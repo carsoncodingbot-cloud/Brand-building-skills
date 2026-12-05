@@ -61,6 +61,19 @@
   $$('[data-car]').forEach(function (b) { b.addEventListener('click', function () { var sec = b.closest('section'), track = sec && $('[data-car-track]', sec); if (!track) return; var card = $('.car__rail > *', track), step = (card ? card.getBoundingClientRect().width : 300) + 20; track.scrollBy({ left: step * Number(b.getAttribute('data-car')), behavior: 'smooth' }); }); });
   $$('[data-quote-size]').forEach(function (b) { b.addEventListener('click', function () { if (window.SGQ) window.SGQ.preset({ size: b.getAttribute('data-quote-size') }); var q = $('#sg-quote'); if (q) q.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
 
+  /* ---- Build stages: tabs swap the designer capture; gently auto-advances until someone touches it ---- */
+  $$('[data-stages]').forEach(function (root) {
+    var tabs = $$('.stg__tab', root), imgs = $$('.stg__img', root), timer = null, touched = false;
+    function show(k) { tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-stage') === k); }); imgs.forEach(function (i) { i.classList.toggle('on', i.getAttribute('data-stage') === k); }); }
+    function stop() { touched = true; clearInterval(timer); }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { stop(); show(t.getAttribute('data-stage')); }); });
+    root.addEventListener('pointerenter', function () { clearInterval(timer); });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      var n = tabs.length - 1;
+      new IntersectionObserver(function (es) { clearInterval(timer); if (es[0].isIntersecting && !touched) timer = setInterval(function () { n = (n + 1) % tabs.length; show(tabs[n].getAttribute('data-stage')); }, 3200); }, { threshold: .35 }).observe(root);
+    }
+  });
+
   /* ---- Page preset for the quiz (type / size pages) ---- */
   if (CFG.preset && window.SGQ) window.SGQ.preset(CFG.preset);
 
