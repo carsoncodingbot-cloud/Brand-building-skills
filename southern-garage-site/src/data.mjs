@@ -87,13 +87,13 @@ export const TYPES = [
 // ---------- Sizes ----------
 // doors: what's in the package. Verified for 30x35 / 30x50 / 40x60 from owner notes; others vf.
 export const SIZES = [
-  { slug: '30x35', w: 30, l: 35, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x35', use: 'A roomy two-car garage with space for a workbench, or a one-bay shop with storage.', okDoors: true },
-  { slug: '30x40', w: 30, l: 40, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x40', use: 'Two to three vehicles, or two vehicles plus a real workshop area at the back.' },
-  { slug: '30x50', w: 30, l: 50, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x50', use: 'A three-car garage, or a two-car garage with a full shop, lifts or a side-by-side and trailer bay.', okDoors: true },
-  { slug: '30x60', w: 30, l: 60, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x60', use: 'A serious workshop, equipment barn or four-plus vehicle building. Lean-tos extend the covered area.' },
-  { slug: '30x70', w: 30, l: 70, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x70', use: 'Multi-bay storage, a fleet or equipment building, or a shop with drive-through lanes.' },
-  { slug: '30x100', w: 30, l: 100, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x100', use: 'Long equipment barns, storage rows and light commercial use — often with a vertical roof.' },
-  { slug: '40x60', w: 40, l: 60, h: 14, doors: '(2) 12′×12′ + walk-in', photo: 's40x60', use: 'A large workshop or commercial building with room for lifts, equipment and a crane-height ceiling.', okDoors: true },
+  { slug: '30x35', label: 'Two-car garage', w: 30, l: 35, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x35', use: 'A roomy two-car garage with space for a workbench, or a one-bay shop with storage.', okDoors: true },
+  { slug: '30x40', label: 'Garage & workshop', w: 30, l: 40, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x40', use: 'Two to three vehicles, or two vehicles plus a real workshop area at the back.' },
+  { slug: '30x50', label: 'Three-car garage or shop', w: 30, l: 50, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x50', use: 'A three-car garage, or a two-car garage with a full shop, lifts or a side-by-side and trailer bay.', okDoors: true },
+  { slug: '30x60', label: 'Workshop with lean-to', w: 30, l: 60, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x60', use: 'A serious workshop, equipment barn or four-plus vehicle building. Lean-tos extend the covered area.' },
+  { slug: '30x70', label: 'Multi-bay building', w: 30, l: 70, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x70', use: 'Multi-bay storage, a fleet or equipment building, or a shop with drive-through lanes.' },
+  { slug: '30x100', label: 'Vertical-roof equipment barn', w: 30, l: 100, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x100', use: 'Long equipment barns, storage rows and light commercial use — often with a vertical roof.' },
+  { slug: '40x60', label: 'Commercial shop', w: 40, l: 60, h: 14, doors: '(2) 12′×12′ + walk-in', photo: 's40x60', use: 'A large workshop or commercial building with room for lifts, equipment and a crane-height ceiling.', okDoors: true },
 ];
 export const BARN = { slug: '30x20-raised-center-barn', name: '30×20 raised-center barn', photo: 'barn30x20' };
 

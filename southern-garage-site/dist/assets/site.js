@@ -57,6 +57,11 @@
     });
   });
 
+  /* ---- Top-selling carousel: arrows scroll one card; "Get this price" presets the quiz and brings it into view ---- */
+  var track = $('[data-car-track]');
+  if (track) $$('[data-car]').forEach(function (b) { b.addEventListener('click', function () { var card = $('.card', track), step = (card ? card.getBoundingClientRect().width : 300) + 20; track.scrollBy({ left: step * Number(b.getAttribute('data-car')), behavior: 'smooth' }); }); });
+  $$('[data-quote-size]').forEach(function (b) { b.addEventListener('click', function () { if (window.SGQ) window.SGQ.preset({ size: b.getAttribute('data-quote-size') }); var q = $('#sg-quote'); if (q) q.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+
   /* ---- Page preset for the quiz (type / size pages) ---- */
   if (CFG.preset && window.SGQ) window.SGQ.preset(CFG.preset);
 

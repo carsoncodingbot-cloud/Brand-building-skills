@@ -33,6 +33,10 @@ function pickerSection(defaultSlug = '30x50') {
 <a class="btn" data-r="cta" href="/#sg-quote">Get this price ${ARROW}</a><p class="readout__fine">${vf('*With approved financing — payment varies. Prices effective [date].')}</p></div></div></div></section>`;
 }
 
+// Top-selling buildings: a scroll-snap carousel right after the funnel (the live site had one; the rebuild had dropped it)
+const topSelling = () => `<section class="sec sec--tight top" id="top-selling"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Top-selling buildings</div><h2>Start with a size people actually buy.</h2></div><div class="car__ctl" aria-label="Scroll top-selling buildings"><button type="button" class="car__btn" data-car="-1" aria-label="Previous">${ARROW}</button><button type="button" class="car__btn" data-car="1" aria-label="Next">${ARROW}</button></div></div></div>
+<div class="car" data-car-track tabindex="0" role="region" aria-label="Top-selling steel buildings"><div class="car__rail">${SIZES.map((s) => `<article class="card"><a class="card__ph" href="/steel-buildings/${s.slug}/" aria-label="${s.w}×${s.l} details">${photo(s.photo, { ratio: '3/2' })}<span class="card__tag n">${s.w}′ × ${s.l}′ × ${s.h}′</span></a><div class="card__bd"><h3>${s.label}</h3><dl class="card__kv"><div><dt>Floor area</dt><dd class="n">${num(s.w * s.l)} sq ft</dd></div><div><dt>Fits roughly</dt><dd class="n">${veh(s)} vehicles</dd></div><div><dt>Price</dt><dd>${vf('$[price] + tax')}</dd></div></dl><div class="card__cta"><button type="button" class="btn btn--sm" data-quote-size="${esc(widthPreset(s))}">Get this price</button><a class="card__more" href="/steel-buildings/${s.slug}/">Details ${ARROW}</a></div></div></article>`).join('')}</div></div></section>`;
+
 const typeTiles = () => `<div class="tiles">${TYPES.map((t) => `<a class="tile${rv}" href="/${t.slug}/">${t.photo ? photo(t.photo, { ratio: '3/2' }) : `<div class="tile__draw">${elev(t.slug)}</div>`}<div class="tile__bd"><h3>${t.name}</h3><p>${t.lead.split(' — ')[0].replace(/\.$/, '')}.</p><span class="tile__go">View ${t.short.toLowerCase()} ${ARROW}</span></div></a>`).join('')}</div>`;
 
 const ANAT = `<svg viewBox="-90 0 1040 380" role="img" aria-label="Cross-section of a steel building showing roof panels, frame, trusses, doors, slab and turn-down footing"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -101,7 +105,7 @@ add({ path: '/', quiz: true, ld: [localBusinessLD(), { '@context': 'https://sche
   body: `<section class="hero" ${heroPhoto('hero')}><div class="wrap hero__grid"><div><div class="eyebrow">American Steel Builders · Clanton, AL</div><h1>Custom steel garages &amp; shops. <span class="o">One number, in writing.</span></h1>
 <p class="lead">Garages, shops, barns and carports — slab, steel, delivery and install on one invoice, built by one crew.</p>
 <div class="hero__facts"><div><b class="n">${SITE.priceLockMonths} mo</b><small>Price locked in writing</small></div><div><b>1 crew</b><small>Slab to install</small></div><div><b>1 invoice</b><small>One whole number</small></div></div></div>${quizCard()}</div></section>
-${strip()}${pickerSection('30x50')}
+${topSelling()}${strip()}${pickerSection('30x50')}
 <section class="sec sec--dark2" id="buildings"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">What we build</div><h2>Steel built for how you use it.</h2></div><p class="lead">Six building types, each drawn up for your site and delivered by our own crew.</p></div>${typeTiles()}</div></section>
 ${insideNumber(true)}${threeD()}${quoteCheck()}${processSection(false)}${areasSection()}${reviewsSlot()}${postsTeaser()}${faqSection(FAQ_CORE, true)}${ctaBand()}` });
 
