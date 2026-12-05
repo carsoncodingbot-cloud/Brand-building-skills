@@ -1,4 +1,4 @@
-import { SITE, LOGO, LOGO_ASPECT, PHOTOS, TYPES, SIZES, STATES, STATES_INDEXABLE, REGIONS } from './data.mjs';
+import { SITE, LOGO, LOGO_ASPECT, PHOTOS, TYPES, SIZES, STATES, STATES_INDEXABLE, REGIONS, PRICES } from './data.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const vf = (t) => (SITE.preview ? `<span class="vf">${t}</span>` : t);
@@ -109,7 +109,11 @@ export const quizCard = () => `<div class="sgq" id="sg-quote"><div class="qcard"
 export const ctaBand = (h = 'Get your whole number — in about 30 seconds.', p = `Four taps, a ZIP and your contact. Locked in writing for ${SITE.priceLockMonths} months.`) =>
   `<section class="band"><div class="wrap band__in"><div><h2>${h}</h2><p>${p}</p></div><div class="band__btns"><a class="btn btn--lg" href="/#sg-quote" data-preset="">See What My Building Costs ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div></div></section>`;
 
-export const sizeRow = (s) => `<a class="srow" href="/steel-buildings/${s.slug}/"><b class="n">${s.w}′ × ${s.l}′ × ${s.h}′</b><span class="n">${num(s.w * s.l)} sq ft</span><span>${s.doors}</span><span class="price">${vf('$[price] + tax')}</span><span class="go">View ${ARROW}</span></a>`;
+export const veh = (s) => Math.floor(s.l / 20) * Math.floor(s.w / 10);
+export const priceOf = (slug) => { const p = PRICES[slug]; return p ? { whole: `$${num(p.price)} + tax`, monthly: p.monthly ? `as low as $${num(p.monthly)}/mo*` : null, effective: p.effective } : null; };
+export const anyPrices = Object.keys(PRICES).length > 0;
+export const sizeHead = () => `<div class="srow srow--h"><span>Size</span><span>Floor area</span><span>Doors in package</span><span>${anyPrices ? 'Whole number' : 'Fits roughly'}</span><span></span></div>`;
+export const sizeRow = (s) => { const p = priceOf(s.slug); return `<a class="srow" href="/steel-buildings/${s.slug}/"><b class="n">${s.w}′ × ${s.l}′ × ${s.h}′</b><span class="n">${num(s.w * s.l)} sq ft</span><span>${s.doors}</span><span class="${p ? 'price' : 'n'}">${p ? p.whole : `${veh(s)} vehicles`}</span><span class="go">${p ? 'View' : 'Price it'} ${ARROW}</span></a>`; };
 
 // ---------- "Building Experts" popup (markup; behavior in /assets/popup.js) ----------
 export const popupMarkup = () => `<div class="pop" id="sg-pop" role="dialog" aria-modal="true" aria-labelledby="pop-h" aria-hidden="true" hidden>

@@ -95,6 +95,9 @@ export const SIZES = [
   { slug: '30x100', label: 'Vertical-roof equipment barn', w: 30, l: 100, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x100', use: 'Long equipment barns, storage rows and light commercial use — often with a vertical roof.' },
   { slug: '40x60', label: 'Commercial shop', w: 40, l: 60, h: 14, doors: '(2) 12′×12′ + walk-in', photo: 's40x60', use: 'A large workshop or commercial building with room for lifts, equipment and a crane-height ceiling.', okDoors: true },
 ];
+// REAL PRICES ONLY. Empty = the site shows no price and sends people to the quiz instead of a placeholder.
+// Example: '30x50': { price: 14789, monthly: 189, effective: '2026-12-01' }
+export const PRICES = {};
 export const BARN = { slug: '30x20-raised-center-barn', name: '30×20 raised-center barn', photo: 'barn30x20' };
 
 // Old live URLs -> new URLs (emit as _redirects for Cloudflare Pages / Netlify; keeps any existing ranking)
