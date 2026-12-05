@@ -87,13 +87,13 @@ export const TYPES = [
 // ---------- Sizes ----------
 // doors: what's in the package. Verified for 30x35 / 30x50 / 40x60 from owner notes; others vf.
 export const SIZES = [
-  { slug: '30x35', label: 'Two-car garage', w: 30, l: 35, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x35', use: 'A roomy two-car garage with space for a workbench, or a one-bay shop with storage.', okDoors: true },
-  { slug: '30x40', label: 'Garage & workshop', w: 30, l: 40, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x40', use: 'Two to three vehicles, or two vehicles plus a real workshop area at the back.' },
-  { slug: '30x50', label: 'Three-car garage or shop', w: 30, l: 50, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x50', use: 'A three-car garage, or a two-car garage with a full shop, lifts or a side-by-side and trailer bay.', okDoors: true },
-  { slug: '30x60', label: 'Workshop with lean-to', w: 30, l: 60, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x60', use: 'A serious workshop, equipment barn or four-plus vehicle building. Lean-tos extend the covered area.' },
-  { slug: '30x70', label: 'Multi-bay building', w: 30, l: 70, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x70', use: 'Multi-bay storage, a fleet or equipment building, or a shop with drive-through lanes.' },
-  { slug: '30x100', label: 'Vertical-roof equipment barn', w: 30, l: 100, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x100', use: 'Long equipment barns, storage rows and light commercial use — often with a vertical roof.' },
-  { slug: '40x60', label: 'Commercial shop', w: 40, l: 60, h: 14, doors: '(2) 12′×12′ + walk-in', photo: 's40x60', use: 'A large workshop or commercial building with room for lifts, equipment and a crane-height ceiling.', okDoors: true },
+  { slug: '30x35', label: 'Front-entry garage', w: 30, l: 35, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x35', use: 'A front-entry garage with two roll-up doors and a walk-in door — room for vehicles, a workbench and storage.', okDoors: true },
+  { slug: '30x40', label: 'Side-entry garage', w: 30, l: 40, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x40', use: 'A side-entry garage with two roll-up doors — parking up front and space behind it for tools and storage.' },
+  { slug: '30x50', label: 'Side-entry garage', w: 30, l: 50, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x50', use: 'A side-entry garage with room behind the doors for a shop area, equipment or a trailer.', okDoors: true },
+  { slug: '30x60', label: 'Workshop with lean-to', w: 30, l: 60, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x60', use: 'An enclosed workshop with a covered lean-to along one side for open-air parking and outdoor work.' },
+  { slug: '30x70', label: 'Side-entry garage', w: 30, l: 70, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x70', use: 'A long side-entry building with multiple bays for vehicles, equipment and storage.' },
+  { slug: '30x100', label: 'Vertical-roof steel building', w: 30, l: 100, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x100', use: 'A long vertical-roof building for equipment, storage rows and light commercial use.' },
+  { slug: '40x60', label: 'Steel workshop garage', w: 40, l: 60, h: 14, doors: '(2) 12′×12′ + walk-in', photo: 's40x60', use: 'A 40-foot-wide workshop with 14-foot walls — room for lifts, equipment and taller doors.', okDoors: true },
 ];
 // REAL PRICES ONLY. Empty = the site shows no price and sends people to the quiz instead of a placeholder.
 // Example: '30x50': { price: 14789, monthly: 189, effective: '2026-12-01' }
@@ -201,12 +201,12 @@ export const POSTS = [
   { slug: 'how-big-a-steel-garage-do-you-need', seo: 'How Big a Steel Garage Do You Need? A Sizing Guide', title: 'How big a steel garage do you need? Sizing by vehicles, tools and space', date: '2026-11-16', read: 5,
     desc: 'A practical way to size a steel garage or shop: parking bays, workbench room, lift clearance and door size — plus common sizes and what fits in them.',
     body: `<p>Most people buy a building that is one size too small. The fix is to plan from what you need to put inside, not from a price.</p>
-<h2>Start with vehicles</h2><p>A comfortable parking bay is about 10 feet by 20 feet. A 30′ × 50′ building has 1,500 square feet — roughly six of those bays, before you leave any room to walk around.</p>
-<h2>Add workspace</h2><p>If you want a bench, tool storage or a shop area, add 10 to 20 feet of length for it. Many two-car owners choose 30′ × 40′ or 30′ × 50′ for exactly this reason.</p>
+<h2>Start with what goes inside</h2><p>List what has to fit: each vehicle, the trailer, the mower, the workbench. Measure the big ones. Leave room to open doors and walk around them — a building that only just fits is one size too small.</p>
+<h2>Add workspace</h2><p>If you want a bench, tool storage or a shop area, add 10 to 20 feet of length for it. Many owners choose 30′ × 40′ or 30′ × 50′ for exactly this reason.</p>
 <h2>Check the height</h2><p>Standard wall height is 12 feet. If you plan on a vehicle lift, check the clearance it needs — many two-post lifts need 12 feet or more — and consider a 14-foot wall.</p>
 <h2>Pick the doors</h2><p>A 10′ × 10′ door fits most cars and pickups. Taller trucks, equipment and RVs often need 12′ × 12′ or larger. Doors on the end wall let you drive straight through.</p>
 <h2>Plan for growth</h2><p>Adding length later is possible but not free. It is usually cheaper to buy the extra 10 feet now.</p>
-<p>Try it yourself: <a href="/sizes-and-prices/">our size picker draws each building to scale</a> and shows how many vehicles fit.</p>` },
+<p>Try it yourself: <a href="/sizes-and-prices/">our size picker draws each building to scale</a> on a 10-foot grid.</p>` },
   { slug: 'steel-building-permits', seo: 'Steel Building Permits: What to Ask Your County First', title: 'Do you need a permit for a steel building? What to ask your county', date: '2026-11-16', read: 4,
     desc: 'Permit rules for steel garages, shops and barns vary by county. These are the questions to ask before you order, and what engineered plans have to cover.',
     body: `<p>The honest answer is: <strong>it depends on where you build.</strong> Permit rules for accessory buildings are set by your county or city, not by the building company. Here is what to ask before you order.</p>

@@ -32,7 +32,7 @@
       cur = slug; var d = data[slug];
       $$('.chip', picker).forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-size') === slug); });
       $$('.plan-wrap', picker).forEach(function (p) { p.hidden = p.getAttribute('data-plan') !== slug; });
-      $('[data-r=size]', picker).innerHTML = d.size; $('[data-r=sqft]', picker).textContent = d.sqft; $('[data-r=veh]', picker).textContent = d.veh; $('[data-r=doors]', picker).textContent = d.doors;
+      $('[data-r=size]', picker).innerHTML = d.size; $('[data-r=sqft]', picker).textContent = d.sqft; $('[data-r=span]', picker).textContent = d.span; $('[data-r=doors]', picker).textContent = d.doors;
     };
     $$('.chip', picker).forEach(function (c) { c.addEventListener('click', function () { set(c.getAttribute('data-size')); }); if (c.getAttribute('aria-pressed') === 'true') cur = c.getAttribute('data-size'); });
     var cta = $('[data-r=cta]', picker);

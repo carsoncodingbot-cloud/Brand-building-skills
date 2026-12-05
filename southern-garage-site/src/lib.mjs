@@ -30,18 +30,15 @@ export function photo(key, { ratio = '3/2', cls = '', eager = false, sizes = '' 
 export function planSVG(s, { id = '' } = {}) {
   const W = 800, H = 440, ml = 70, mr = 90, mt = 84, mb = 76, aw = W - ml - mr, ah = H - mt - mb;
   const sc = Math.min(aw / s.l, ah / s.w), bw = s.l * sc, bh = s.w * sc, x = ml + (aw - bw) / 2, y = mt + (ah - bh) / 2;
-  const cols = Math.floor(s.l / 20), rows = Math.floor(s.w / 10), ox = x + (bw - cols * 20 * sc) / 2, oy = y + (bh - rows * 10 * sc) / 2;
-  let bays = '';
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) bays += `<rect class="p-bay" x="${(ox + c * 20 * sc + 3).toFixed(1)}" y="${(oy + r * 10 * sc + 3).toFixed(1)}" width="${(20 * sc - 6).toFixed(1)}" height="${(10 * sc - 6).toFixed(1)}" rx="3"/>`;
-  const dw = (s.w >= 40 ? 12 : 10) * sc, d1 = x + bw * 0.27 - dw / 2, d2 = x + bw * 0.55 - dw / 2, wk = x + bw * 0.84 - 1.5 * sc;
+  let bays = '';   // 10-ft floor grid, to scale (a true reference, not a parking estimate)
+  for (let f = 10; f < s.l; f += 10) bays += `<line class="p-grid" x1="${(x + f * sc).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + f * sc).toFixed(1)}" y2="${(y + bh).toFixed(1)}"/>`;
+  for (let f = 10; f < s.w; f += 10) bays += `<line class="p-grid" x1="${x.toFixed(1)}" y1="${(y + f * sc).toFixed(1)}" x2="${(x + bw).toFixed(1)}" y2="${(y + f * sc).toFixed(1)}"/>`;
   const t = y - 30, rx = x + bw + 34, tick = 7;
   return `<svg class="plan" ${id ? `id="${id}"` : ''} viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Plan view of a ${s.w} by ${s.l} foot steel building, drawn to scale">
 <rect class="p-wall" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2"/>${bays}
-<rect class="p-door" x="${d1.toFixed(1)}" y="${(y + bh - 4).toFixed(1)}" width="${dw.toFixed(1)}" height="8"/><rect class="p-door" x="${d2.toFixed(1)}" y="${(y + bh - 4).toFixed(1)}" width="${dw.toFixed(1)}" height="8"/><rect class="p-walk" x="${wk.toFixed(1)}" y="${(y + bh - 4).toFixed(1)}" width="${(3 * sc).toFixed(1)}" height="8"/>
 <g class="p-dim"><line x1="${x.toFixed(1)}" y1="${t}" x2="${(x + bw).toFixed(1)}" y2="${t}"/><line x1="${x.toFixed(1)}" y1="${t - tick}" x2="${x.toFixed(1)}" y2="${t + tick}"/><line x1="${(x + bw).toFixed(1)}" y1="${t - tick}" x2="${(x + bw).toFixed(1)}" y2="${t + tick}"/>
 <line x1="${rx.toFixed(1)}" y1="${y.toFixed(1)}" x2="${rx.toFixed(1)}" y2="${(y + bh).toFixed(1)}"/><line x1="${(rx - tick).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(rx + tick).toFixed(1)}" y2="${y.toFixed(1)}"/><line x1="${(rx - tick).toFixed(1)}" y1="${(y + bh).toFixed(1)}" x2="${(rx + tick).toFixed(1)}" y2="${(y + bh).toFixed(1)}"/></g>
-<text class="p-lbl" x="${(x + bw / 2).toFixed(1)}" y="${t - 12}" text-anchor="middle">${s.l}′</text><text class="p-lbl" x="${(rx + 14).toFixed(1)}" y="${(y + bh / 2 + 6).toFixed(1)}">${s.w}′</text>
-<text class="p-sub" x="${(x + bw / 2).toFixed(1)}" y="${(y + bh + 34).toFixed(1)}" text-anchor="middle">FRONT WALL · DOORS</text></svg>`;
+<text class="p-lbl" x="${(x + bw / 2).toFixed(1)}" y="${t - 12}" text-anchor="middle">${s.l}′</text><text class="p-lbl" x="${(rx + 14).toFixed(1)}" y="${(y + bh / 2 + 6).toFixed(1)}">${s.w}′</text></svg>`;
 }
 
 // ---------- Header / footer ----------
@@ -109,11 +106,10 @@ export const quizCard = () => `<div class="sgq" id="sg-quote"><div class="qcard"
 export const ctaBand = (h = 'Get your whole number — in about 30 seconds.', p = `Four taps, a ZIP and your contact. Locked in writing for ${SITE.priceLockMonths} months.`) =>
   `<section class="band"><div class="wrap band__in"><div><h2>${h}</h2><p>${p}</p></div><div class="band__btns"><a class="btn btn--lg" href="/#sg-quote" data-preset="">See What My Building Costs ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div></div></section>`;
 
-export const veh = (s) => Math.floor(s.l / 20) * Math.floor(s.w / 10);
 export const priceOf = (slug) => { const p = PRICES[slug]; return p ? { whole: `$${num(p.price)} + tax`, monthly: p.monthly ? `as low as $${num(p.monthly)}/mo*` : null, effective: p.effective } : null; };
 export const anyPrices = Object.keys(PRICES).length > 0;
-export const sizeHead = () => `<div class="srow srow--h"><span>Size</span><span>Floor area</span><span>Doors in package</span><span>${anyPrices ? 'Whole number' : 'Fits roughly'}</span><span></span></div>`;
-export const sizeRow = (s) => { const p = priceOf(s.slug); return `<a class="srow" href="/steel-buildings/${s.slug}/"><b class="n">${s.w}′ × ${s.l}′ × ${s.h}′</b><span class="n">${num(s.w * s.l)} sq ft</span><span>${s.doors}</span><span class="${p ? 'price' : 'n'}">${p ? p.whole : `${veh(s)} vehicles`}</span><span class="go">${p ? 'View' : 'Price it'} ${ARROW}</span></a>`; };
+export const sizeHead = () => `<div class="srow srow--h"><span>Size</span><span>Floor area</span><span>Doors in package</span><span>${anyPrices ? 'Whole number' : 'Clear span'}</span><span></span></div>`;
+export const sizeRow = (s) => { const p = priceOf(s.slug); return `<a class="srow" href="/steel-buildings/${s.slug}/"><b class="n">${s.w}′ × ${s.l}′ × ${s.h}′</b><span class="n">${num(s.w * s.l)} sq ft</span><span>${s.doors}</span><span class="${p ? 'price' : 'n'}">${p ? p.whole : `${s.w}′ wide`}</span><span class="go">${p ? 'View' : 'Price it'} ${ARROW}</span></a>`; };
 
 // ---------- "Building Experts" popup (markup; behavior in /assets/popup.js) ----------
 export const popupMarkup = () => `<div class="pop" id="sg-pop" role="dialog" aria-modal="true" aria-labelledby="pop-h" aria-hidden="true" hidden>
