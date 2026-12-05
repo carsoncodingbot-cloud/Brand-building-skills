@@ -1,4 +1,5 @@
 import { SITE, PHOTOS, TYPES, SIZES, STATES, REGIONS, STATES_INDEXABLE, STEPS, FAQ_CORE, POSTS } from './data.mjs';
+import { REVIEWS, RATING, BUILDS } from './proof.mjs';
 import { esc, vf, abs, num, ARROW, elev, photo, planSVG, page, breadcrumbs, crumbLD, faqLD, faqBlock, quizCard, ctaBand, sizeRow, sizeHead, priceOf, anyPrices, localBusinessLD } from './lib.mjs';
 
 const widthPreset = (s) => (s.w >= 40 ? 'Commercial (40′+)' : 'Triple (26–30′ wide)');
@@ -60,10 +61,15 @@ const areasSection = () => `<section class="sec sec--dark2" id="areas"><div clas
 <div class="zip" data-zip-main><label for="zipin">Your ZIP code</label><form class="zip__row" data-zip><input id="zipin" inputmode="numeric" maxlength="5" placeholder="e.g. 35045" autocomplete="postal-code"><button class="btn" type="submit">Check</button></form><div class="zip__res" aria-live="polite"></div></div></div>
 <div class="regions ${rv.trim()}">${REGIONS.map(([n, slugs]) => `<div class="region"><h3>${n}</h3>${slugs.map((sl) => { const s = stateBySlug(sl); return `<a class="st" data-state="${s.ab}" href="/service-areas/#${s.slug}"><span>${s.name}</span>${ARROW}</a>`; }).join('')}</div>`).join('')}</div></div></section>`;
 
-// "Design it in 3D" — the owner's real 3D design tool (it was buried in the old nav)
-const threeD = () => `<section class="sec"><div class="wrap split"><div class="${rv.trim()}"><div class="eyebrow">3D design tool</div><h2>Design it in 3D. See it before you buy.</h2><p class="lead" style="margin-top:18px">Choose your size and style, then customize colors, doors, windows and add-ons — and see your building before it’s built. Prefer to talk it through? A builder is a call away.</p>
-<div class="phero__cta"><a class="btn btn--lg" href="${SITE.designToolUrl}" rel="noopener" target="_blank">Open the 3D design tool ${ARROW}</a><a class="btn btn--ghost btn--lg" href="/#sg-quote">Just get a price</a></div></div>
-<div class="anat${rv}" style="display:grid;place-items:center;padding:clamp(28px,4vw,56px)"><div style="width:min(100%,420px);color:var(--orange)">${elev('steel-garages', 'elev elev--xl')}</div></div></div></section>`;
+// 3D designer showcase: a rendering of the owner's own 30x35 on a phone, framed with the real designer's controls
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.95 5.98 6.6.96-4.78 4.65 1.13 6.57L12 17.02 6.1 20.13l1.13-6.57L2.45 8.94l6.6-.96L12 2z"/></svg>';
+const threeD = () => `<section class="sec d3" id="design-3d"><div class="wrap d3__grid"><div class="${rv.trim()}"><div class="eyebrow">3D building designer</div><h2>Build it on your phone. See it before you buy.</h2><p class="lead" style="margin-top:18px">Open our 3D designer, pick your size and roof, drop in doors and windows, choose your colors, and send it to us for a price. Free to design. No obligation.</p>
+<ol class="d3__steps"><li><b>Size &amp; style</b><span>Width, length, wall height and roof.</span></li><li><b>Walls, doors &amp; windows</b><span>Place every opening where you want it.</span></li><li><b>Colors</b><span>Roof, walls and trim.</span></li><li><b>Request a quote</b><span>Your design comes straight to our team.</span></li></ol>
+<div class="phero__cta"><a class="btn btn--lg" href="${SITE.designToolUrl}" rel="noopener" target="_blank">Open the 3D designer ${ARROW}</a><a class="btn btn--ghost btn--lg" href="/#sg-quote">Just get my price</a></div></div>
+<div class="d3__stage${rv}"><div class="phone" role="img" aria-label="3D rendering of a 30 by 35 front-entry steel garage shown in the building designer on a phone"><div class="phone__screen"><img src="/render/garage-30x35.jpg" alt="" loading="lazy" decoding="async" width="1100" height="1473">
+<div class="phone__top"><span class="phone__pill n">30′ W × 35′ L × 12′ H</span><span class="phone__seg"><i class="on">3D</i><i>2D</i></span></div>
+<div class="phone__panel"><span class="on">Size</span><span>Walls</span><span>Doors</span><span>Colors</span></div><div class="phone__cta">Request a quote ${ARROW}</div></div></div>
+<p class="d3__cap">3D rendering of our 30×35 front-entry garage.</p></div></div></section>`;
 
 // "Ask every builder" — six questions; our answers only (no claims about anyone else)
 const quoteCheck = () => `<section class="sec sec--paper" id="quote-check"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">The quote check</div><h2>Ask every builder these six questions.</h2></div><p class="lead">Compare any steel building quote on the same page. Here are our answers.</p></div>
@@ -77,8 +83,15 @@ const quoteCheck = () => `<section class="sec sec--paper" id="quote-check"><div 
 ].map(([q, a], i) => `<div class="qc__row"><span class="qc__n n">${String(i + 1).padStart(2, '0')}</span><b>${q}</b><p>${a}</p></div>`).join('')}</div>
 <p class="note">Want the longer list? <a href="/blog/questions-to-ask-before-buying-a-steel-building/" class="o" style="font-weight:800">10 questions to ask before you buy a steel building →</a></p></div></section>`;
 
-const reviewsSlot = () => `<section class="sec"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Proof</div><h2>What owners say, in their own words.</h2></div></div>
-<div class="slot${rv}"><h3>Real Google reviews go here</h3><p>This section shows your actual Google reviews, pulled live from your Business Profile — name, stars, date and text exactly as posted. Nothing here is written, rewritten or rotated by us. The current site’s hard-coded review list and “just ordered” alerts are not carried over.</p></div></div></section>`;
+const firstSentence = (s) => { const m = s.match(/^.*?[.?!](?=\s|$)/); const o = (m ? m[0] : s); return o.length > 110 ? o.slice(0, 107).replace(/\s+\S*$/, '') + '…' : o; };
+const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const reviewsSection = () => `<section class="sec sec--tight" id="reviews"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Reviews</div><h2>What owners say, in their own words.</h2></div><div class="rsum"><div class="rsum__score"><b class="n">${RATING.value}</b><span class="stars">${STAR.repeat(5)}</span></div><p>${RATING.count} reviews on ${RATING.source}</p><div class="car__ctl" aria-label="Scroll reviews"><button type="button" class="car__btn" data-car="-1" aria-label="Previous reviews">${ARROW}</button><button type="button" class="car__btn" data-car="1" aria-label="Next reviews">${ARROW}</button></div></div></div></div>
+<div class="car" data-car-track tabindex="0" role="region" aria-label="Customer reviews"><div class="car__rail">${REVIEWS.map((r) => `<figure class="rcard"><span class="stars" aria-label="${r.rating} out of 5 stars">${STAR.repeat(r.rating)}<span class="stars__off">${STAR.repeat(5 - r.rating)}</span></span><blockquote>${esc(r.text)}</blockquote><figcaption><i aria-hidden="true">${esc(r.name[0])}</i><b>${esc(r.name)}</b></figcaption></figure>`).join('')}</div></div>
+<div class="wrap"><p class="note"><a href="${SITE.facebook}&sk=reviews" rel="noopener" target="_blank" class="o" style="font-weight:800">Leave a review →</a></p></div></section>`;
+
+const buildsSection = () => `<section class="sec sec--paper" id="builds"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Real builds</div><h2>Straight from our job sites.</h2></div><p class="lead">Recent jobs from our crews, as posted on our Facebook page. Tap any one to see the full post.</p></div>
+<div class="builds">${BUILDS.slice(0, 8).map((b) => `<a class="build${rv}" href="${b.url}" rel="noopener" target="_blank"><img src="${b.img}" alt="${esc(firstSentence(b.caption))}" loading="lazy" decoding="async" width="720" height="720"><span class="build__cap"><b>${esc(firstSentence(b.caption))}</b><small>${fmtDate(b.date)}</small></span></a>`).join('')}</div>
+<p class="note"><a href="${SITE.facebook}" rel="noopener" target="_blank" class="o" style="font-weight:800">See every build on Facebook →</a></p></div></section>`;
 
 const postsTeaser = () => `<section class="sec sec--dark2"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Learn before you buy</div><h2>Straight answers on steel buildings.</h2></div><a class="btn btn--ghost" href="/blog/">All articles ${ARROW}</a></div>
 <div class="posts">${POSTS.slice(0, 3).map(postCard).join('')}</div></div></section>`;
@@ -104,9 +117,9 @@ add({ path: '/', quiz: true, ld: [localBusinessLD(), { '@context': 'https://sche
   body: `<section class="hero" ${heroPhoto('hero')}><div class="wrap hero__grid"><div><div class="eyebrow">American Steel Builders · Clanton, AL</div><h1>Custom steel garages &amp; shops. <span class="o">One number, in writing.</span></h1>
 <p class="lead">Garages, shops, barns and carports — slab, steel, delivery and install on one invoice, built by one crew.</p>
 <div class="hero__facts"><div><b class="n">${SITE.priceLockMonths} mo</b><small>Price locked in writing</small></div><div><b>1 crew</b><small>Slab to install</small></div><div><b>1 invoice</b><small>One whole number</small></div></div></div>${quizCard()}</div></section>
-${topSelling()}${strip()}${pickerSection('30x50')}
+${strip()}${topSelling()}${reviewsSection()}${threeD()}${buildsSection()}
 <section class="sec sec--dark2" id="buildings"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">What we build</div><h2>Steel built for how you use it.</h2></div><p class="lead">Six building types, each drawn up for your site and delivered by our own crew.</p></div>${typeTiles()}</div></section>
-${insideNumber(true)}${threeD()}${quoteCheck()}${processSection(false)}${areasSection()}${reviewsSlot()}${postsTeaser()}${faqSection(FAQ_CORE, true)}${ctaBand()}` });
+${insideNumber(false)}${quoteCheck()}${processSection(false)}${areasSection()}${postsTeaser()}${faqSection(FAQ_CORE, true)}${ctaBand()}` });
 
 // ---- Buildings hub ----
 add({ path: '/steel-buildings/', quiz: true, ld: [crumbLD([['Home', '/'], ['Steel buildings', '/steel-buildings/']])],
@@ -142,8 +155,7 @@ for (const s of SIZES) {
 <section class="sec"><div class="wrap split"><div class="${rv.trim()}">${photo(s.photo, { ratio: '3/2' })}</div><div class="${rv.trim()}"><div class="eyebrow">Spec sheet</div><h2 class="n">${s.w}′ × ${s.l}′ × ${s.h}′</h2>
 <dl class="kv" style="margin-top:24px"><div><dt>Floor area</dt><dd class="n">${num(s.w * s.l)} sq ft</dd></div><div><dt>Clear span</dt><dd class="n">${s.w}′ — no interior posts</dd></div><div><dt>Doors in package</dt><dd>${s.okDoors ? s.doors : vf(s.doors)}</dd></div><div><dt>Frame / panels</dt><dd>14-gauge / 29-gauge</dd></div><div><dt>Roof load</dt><dd>${vf('35 PSF standard')}</dd></div>${(() => { const p = priceOf(s.slug); return p ? `<div><dt>Whole number</dt><dd>${p.whole}</dd></div>${p.monthly ? `<div><dt>Monthly</dt><dd>${p.monthly}</dd></div>` : ''}` : ''; })()}</dl>
 <div class="phero__cta"><button type="button" class="btn" data-quote-size="${esc(widthPreset(s))}">Price this building ${ARROW}</button></div></div></div></section>
-<section class="sec sec--paper"><div class="wrap split"><div class="${rv.trim()}"><div class="eyebrow">Drawn to scale</div><h2>${s.w}′ × ${s.l}′, on a 10-foot grid.</h2><p class="lead" style="margin-top:18px">${s.use}</p><p class="note">Plan view, drawn to scale. Each grid square is 10′ × 10′.</p></div><div class="anat${rv}" style="padding:20px">${planSVG(s)}</div></div></section>
-${insideNumber(false)}
+${reviewsSection()}${insideNumber(false)}
 ${rel.length ? `<section class="sec sec--dark2"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Compare</div><h2>Next sizes.</h2></div><a class="btn btn--ghost" href="/sizes-and-prices/">All sizes ${ARROW}</a></div><div class="stable${rv}">${rel.map(sizeRow).join('')}</div></div></section>` : ''}
 ${faqSection(faq, true, `${s.w}×${s.l}: your questions.`)}${ctaBand()}` });
 }
@@ -152,7 +164,7 @@ ${faqSection(faq, true, `${s.w}×${s.l}: your questions.`)}${ctaBand()}` });
 add({ path: '/sizes-and-prices/', quiz: true, ld: [crumbLD([['Home', '/'], ['Sizes & Prices', '/sizes-and-prices/']])],
   title: 'Steel Building Sizes & Prices | Southern Garage Co.', desc: 'Every steel building size we build — 30×35 to 30×100 and 40×60 — priced as one whole number with slab, steel, doors, delivery and install.',
   body: `${interiorHero({ trail: [['Home', '/'], ['Sizes & Prices', '/sizes-and-prices/']], h1: 'Sizes &amp; prices.', lead: 'One whole number per size — slab, steel, doors, delivery and install — with the monthly beside it.', quiz: true })}
-${pickerSection('30x50')}<section class="sec sec--dark2"><div class="wrap"><div class="stable${rv}">${sizeHead()}${SIZES.map(sizeRow).join('')}</div><p class="note">Every building is priced as one whole number — slab, steel, doors, delivery and install — and locked in writing for ${SITE.priceLockMonths} months.</p><p class="note">Need another size, height, roof style or door setup? Every building is custom. <a href="/#sg-quote" class="o" style="font-weight:800">Get the whole number →</a></p></div></section>${insideNumber(true)}${quoteCheck()}${ctaBand()}` });
+<section class="sec sec--dark2"><div class="wrap"><div class="stable${rv}">${sizeHead()}${SIZES.map(sizeRow).join('')}</div><p class="note">Every building is priced as one whole number — slab, steel, doors, delivery and install — and locked in writing for ${SITE.priceLockMonths} months.</p><p class="note">Need another size, height, roof style or door setup? Every building is custom. <a href="/#sg-quote" class="o" style="font-weight:800">Get the whole number →</a></p></div></section>${threeD()}${insideNumber(true)}${quoteCheck()}${ctaBand()}` });
 
 // ---- How it's built ----
 const specs = [['What does “gauge” mean?', FAQ_CORE[0][1]], ['What is a clear-span building?', FAQ_CORE[1][1]], ['What’s a turn-down footing?', FAQ_CORE[2][1]], ['Regular, A-frame or vertical roof?', FAQ_CORE[3][1]],
