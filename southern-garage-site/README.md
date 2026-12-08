@@ -33,6 +33,14 @@ Every building render on the site is a screenshot of your own Sensei designer (`
 - `hero-sq-1400.webp` / `-700.webp` (desktop), `hero-1600.webp` / `-800.webp` (phones), `hero-sq.mp4` (a silent 6 s loop of the desktop hero: clouds and trees move, building does not; skipped on phones, slow connections and reduced-motion).
 - Building types use your own photos. A type with no photo (RV cover) shows text only. Nothing on the site is a drawing of a building.
 
+## Local layer (map, live forecast, city pages)
+- `tools/localdata.py` → `src/localdata.json`. For each of the 83 cities it asks the National Weather Service (`api.weather.gov/points`) for the county and forecast grid, and NOAA NCEI for the nearest station's 1991–2020 monthly normals. Add a city to `CITIES` in that file, rerun it, rebuild. Both sources are US government data, free, no key.
+- `tools/usmap.mjs` → `src/usmap.mjs`. Map outlines and city dots (needs `us-atlas`, `d3-geo`, `topojson-client`; pass their folder as `MAPDEPS`).
+- `src/local.mjs` builds the blocks from that data: coverage map, slab forecast, climate calendar, the home page local line, the six steps on a phone, the slab photo figures. City pages and `/concrete-slabs/` are assembled in `src/pages.mjs`.
+- `src/local.js` runs in the browser: finds the visitor's nearest city (`?near=alabama/birmingham` or `?st=GA` in the address overrides it; otherwise an approximate lookup through `get.geojs.io`), loads the live forecast from `api.weather.gov` and grades each day for a pour. If either service is down the page falls back to Clanton and a plain "call us" line. Nothing is invented.
+- Pour-day rules live in one place, `grade()` in `src/local.js`: dry (under 30% rain), high between 50 and 92°F, night above freezing, wind under 20 mph. Change them there.
+- Slab photos: originals in `photos-src/pads/`, published versions in `public/pads/` (upscaled and colour-balanced only; nothing added or removed).
+
 ## Bottom bar
 `offerBar()` in `lib.mjs` renders the black bar pinned to the bottom of every page (button, moving line, phone). Edit the `OBAR` list to change the line; every item must be a fact you can back up. On pages with the quiz it carries the ids the funnel script expects.
 
@@ -46,6 +54,9 @@ If Sensei changes your color list, the captures have to be redone. Colony Green 
 5. **State and city pages** — every state page is written from `src/states.mjs`: public, checkable facts about that state's weather, ground and permit system. Read your own states once and correct anything that does not match how you build there. City pages exist only where a real job is on record (`CITIES` in `pages.mjs` + `JOBS` in `proof.mjs`); add a city by adding its job. Do not mass-produce city pages without a job behind them: Google treats those as doorway pages.
 6. **Redirects** — `dist/_redirects` maps every old URL to its new one (Cloudflare Pages / Netlify format).
 7. **Legal** — `/privacy/` and `/terms/` are drafts and need legal review.
+8. **Concrete claims** — `/concrete-slabs/` and the home page say the same crew pours the slab and that we can often build on an existing slab. The FAQ answers there (`SLAB_FAQ` in `pages.mjs`) avoid any thickness, PSI or cure-time numbers on purpose. Add your real spec only if you want it in writing.
+9. **Project updates** — the phone on the home page shows example messages for the six steps (`NOTES` in `local.mjs`). Keep it only if customers really do get updates by call or text at those points; otherwise edit the messages or remove `phoneSequence()` from the home page.
+10. **City pages** — every number on them comes from `src/localdata.json`. The nearby-town lists (`near` in `tools/localdata.py`) were typed in; read the ones for cities you know.
 
 ## Hosting
 Any static host works (Cloudflare Pages, Netlify, Vercel, GitHub Pages). Keep GoHighLevel for CRM, texts and automations; the site posts leads to its webhook.

@@ -89,7 +89,7 @@ window.SG_PLACES=[["alabama/clanton","Clanton","AL",32.8387,-86.6294,"BMX/68,55"
     where(function (l) {
       if (!l) return; var p = l.p, set = function (k, v) { var n = $('[data-l=' + k + ']', el); if (n) n.textContent = v; };
       set('kick', 'Building near'); set('place', l.label); set('county', p.county); set('rain', p.rain); set('frz', p.frz); set('hot', p.hot);
-      var a = $('[data-l=link]', el); if (a) { a.setAttribute('href', '/steel-buildings/' + p.key + '/'); $('span', a).textContent = p.name + ' page'; }
+      var a = $('[data-l=link]', el); if (a) { a.setAttribute('href', a.getAttribute('href').replace(window.SG_HQ, p.key)); $('span', a).textContent = p.name + ' page'; }
       el.classList.add('is-geo');
     });
   });
