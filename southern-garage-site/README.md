@@ -49,3 +49,6 @@ If Sensei changes your color list, the captures have to be redone. Colony Green 
 
 ## Hosting
 Any static host works (Cloudflare Pages, Netlify, Vercel, GitHub Pages). Keep GoHighLevel for CRM, texts and automations; the site posts leads to its webhook.
+
+## Share link (`staging/`)
+`node build.mjs && node tools/staging.mjs` writes `staging/`: the same 52 pages with every path made relative, so the folder opens from any address, and every page marked `noindex`. It is for showing people the site before launch. Do not deploy `staging/` to southerngarage.com; deploy `dist/`.
