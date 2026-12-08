@@ -101,11 +101,11 @@ export const faqBlock = (items) => `<div class="faq">${items.map(([q, a]) => `<d
 
 // The quiz card: markup only; logic is /assets/quiz.js (ported from the live site, behavior unchanged).
 export const quizCard = () => `<div class="sgq" id="sg-quote"><div class="qcard">
-<div class="qhead"><h2>See What Your Building Costs</h2><p class="qsub"><span>Your custom price in ~30 seconds</span><i>·</i><span>locked in writing for ${SITE.priceLockMonths} months</span><i>·</i><span>no pressure</span></p></div>
+<div class="qhead"><h2>See What Your Building Costs</h2><p class="qsub"><span>Takes about 30 seconds</span><i>·</i><span>locked in writing for ${SITE.priceLockMonths} months</span><i>·</i><span>no pressure</span></p></div>
 <div class="qprog"><i id="sgq-bar"></i></div><ol class="qperks" aria-label="What your written quote covers"><li>3D design</li><li>Slab</li><li>Install</li><li>ZIP price</li><li>Price lock</li></ol><div class="qbody" id="sgq-body"></div>
 <div class="qfoot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Your info is secure &amp; never shared.</div></div></div>`;
 
-export const ctaBand = (h = 'Get your whole number — in about 30 seconds.', p = `Four taps, a ZIP and your contact. Locked in writing for ${SITE.priceLockMonths} months.`) =>
+export const ctaBand = (h = 'Get your whole number in writing.', p = `Four taps, a ZIP and your contact. About 30 seconds. Your price is locked for ${SITE.priceLockMonths} months.`) =>
   `<section class="band dk"><div class="wrap band__in"><div><h2>${h}</h2><p>${p}</p></div><div class="band__btns"><a class="btn btn--lg" href="/#sg-quote" data-preset="">See What My Building Costs ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div></div></section>`;
 
 export const priceOf = (slug) => { const p = PRICES[slug]; return p ? { whole: `$${num(p.price)} + tax`, monthly: p.monthly ? `as low as $${num(p.monthly)}/mo*` : null, effective: p.effective } : null; };
@@ -138,7 +138,8 @@ const offerBar = (quiz) => { const run = OBAR.map((t) => `<span>${t}</span>`).jo
 export function page({ path, title, desc, body, ld = [], noindex = false, quiz = false, ogImage = null, bodyClass = '', preset = null, states = {}, popup = true }) {
   const url = abs(path);
   const robots = noindex ? '<meta name="robots" content="noindex,follow">' : '';
-  const ldAll = ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
+  const ldFull = ld.some((o) => o['@id'] === abs('/#business')) ? ld : [...ld, localBusinessLD()];
+  const ldAll = ldFull.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
@@ -164,8 +165,8 @@ ${popup ? `<script src="/assets/popup.js" defer></script>` : ''}
 }
 
 export const localBusinessLD = () => ({ '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': abs('/#business'), name: SITE.name, alternateName: `${SITE.name} — ${SITE.tagline}`, url: abs('/'), logo: abs(LOGO), image: abs('/og.png'), telephone: '+1-205-941-6115',
-  description: 'Custom steel garages, workshops, barns and carports — slab, steel, delivery and install on one invoice.',
-  address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'US' }, areaServed: STATES.map((s) => ({ '@type': 'State', name: s.name })), sameAs: [SITE.facebook] });
+  description: 'Custom steel garages, workshops, barns and carports. Slab, steel, delivery and install on one invoice.',
+  address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'US' }, areaServed: STATES.map((s) => ({ '@type': 'State', name: s.name })), sameAs: [SITE.facebook, SITE.mapUrl] });
 
 // The font's own multiplication sign is blunt. Every visible "×" is wrapped so CSS can draw a sharp, pointed one in its place
 // (see .x in site.css). The character itself stays in the HTML, so search engines and screen readers still read "30×100".

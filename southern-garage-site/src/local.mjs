@@ -100,7 +100,7 @@ export function coverageMap({ h = 'Where we build.', lead = `${STATES.length} st
   const paths = Object.entries(MAP.states).map(([ab, s]) => (s.on
     ? `<path class="map__st on" data-ab="${ab}" d="${s.d}" tabindex="0" role="button" aria-label="${stateOf(ab).name}: show details"/>`
     : `<path class="map__st" d="${s.d}"/>`)).join('');
-  const labels = Object.entries(MAP.states).filter(([, s]) => s.on).map(([ab, s]) => `<text class="map__lb" data-lb="${ab}" x="${s.c[0]}" y="${s.c[1]}">${ab}</text>`).join('');
+  const labels = Object.entries(MAP.states).filter(([, s]) => s.on).map(([ab, s]) => `<text class="map__lb" data-lb="${ab}" x="${s.c[0]}" y="${ab === 'AL' ? s.c[1] + 44 : s.c[1]}">${ab}</text>`).join('');
   const dots = PLACES.filter((p) => p.key !== HQ.key).map((p) => { const [x, y] = MAP.pts[p.key]; return `<a href="${p.path}" class="map__city" data-in="${p.ab}" aria-label="${esc(p.name)}, ${p.ab}"><circle cx="${x}" cy="${y}" r="9" class="map__hit"/><circle cx="${x}" cy="${y}" r="3.4"/><title>${esc(p.name)}, ${p.ab}</title></a>`; }).join('');
   const [hx, hy] = MAP.hq;
   const hq = `<a href="${HQ.path}" class="map__hq" aria-label="${SITE.city}, Alabama: our home base"><circle class="map__pulse" cx="${hx}" cy="${hy}" r="7"/><circle cx="${hx}" cy="${hy}" r="6.5"/><text x="${hx + 13}" y="${hy + 4.5}">${SITE.city}</text></a>`;
@@ -138,7 +138,7 @@ export const padSrc = (k, w = 1600) => `/pads/${k}-${w}.webp`;
 // A job photo with the brand tag and a word set over it.
 export const shot = (k, word, line, { cls = '', eager = false, sizes = '(max-width:900px) 100vw, 50vw', tag = 'Job photo' } = {}) => `<figure class="shot ${cls}" style="--ar:1600/${PADS[k][0]}"><img src="${padSrc(k)}" srcset="${padSrc(k, 800)} 800w, ${padSrc(k)} 1600w" sizes="${sizes}" alt="${esc(PADS[k][1])}" width="1600" height="${PADS[k][0]}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}><figcaption><small>Southern Garage Co. · ${tag}</small>${word ? `<b>${word}</b>` : ''}${line ? `<span>${line}</span>` : ''}</figcaption></figure>`;
 
-export const slabSection = () => `<section class="sec slab" id="concrete"><div class="wrap"><div class="sh sh--pair rv"><div><div class="eyebrow">Concrete</div><h2>We pour the slab, too.</h2></div><p class="lead">Most steel quotes stop at the steel and leave the concrete to you. Ours is the same crew, on the same invoice, pouring to the same plans the building is made from.</p></div>
+export const slabSection = () => `<section class="sec slab" id="concrete"><div class="wrap"><div class="sh sh--pair rv"><div><div class="eyebrow">Concrete</div><h2>We pour the slab, too.</h2></div><p class="lead">Formed, poured, troweled and cut by our own crew before the steel arrives, to the same plans the building is made from.</p></div>
 <div class="slab__grid"><div class="slab__main rv">${shot('crew', 'Poured by us.', 'Our crew on a slab, before the steel arrives.', { sizes: '(max-width:900px) 100vw, 46vw' })}</div>
 <div class="slab__side rv">${slabForecast({ geo: true })}<div class="slab__pair">${shot('trowel', '', 'Troweled smooth', { sizes: '(max-width:900px) 50vw, 24vw' })}${shot('joints', '', 'Joints cut', { sizes: '(max-width:900px) 50vw, 24vw' })}</div>
 <div class="phero__cta"><a class="btn" href="/concrete-slabs/">How we pour a slab ${ARROW}</a><a class="btn btn--ghost" href="/#sg-quote">Price slab + building</a></div></div></div></div></section>`;

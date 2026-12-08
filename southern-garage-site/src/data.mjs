@@ -62,27 +62,27 @@ export const PHOTOS = {
 // ---------- Building types ----------
 export const TYPES = [
   { slug: 'steel-garages', name: 'Steel garages', short: 'Garages', blurb: 'Single, double and triple-bay garages', photo: 'garage', quiz: 'Garage',
-    h1: 'Custom Steel Garages', lead: 'One-, two- and three-bay steel garages with your choice of doors, windows, roof style and colors — slab, steel, delivery and install on one invoice.',
+    h1: 'Custom Steel Garages', lead: 'One-, two- and three-bay steel garages with your choice of doors, windows, roof style and colors: slab, steel, delivery and install on one invoice.',
     why: ['Roll-up or carriage-style garage doors, walk-in doors and windows placed where you want them.', 'Regular, A-frame or vertical roof styles in your choice of colors.', 'Delivered and installed by our crew, with engineered plans for your site.'],
     sizes: ['30x35', '30x40', '30x50'],
     faq: [['How wide is a two-car steel garage?', 'Most two-car garages are 20–24 feet wide; a triple-bay is typically 26–30 feet wide. Length depends on whether you want workshop or storage space behind the vehicles.'], ['Can I add a workshop area to a garage?', 'Yes. Many owners choose a longer building — for example 30 by 50 — so the vehicles park in front and the back third works as a shop.']] },
   { slug: 'steel-workshops', name: 'Steel workshops', short: 'Workshops', blurb: 'Clear-span, work-ready shops', photo: 'workshop', quiz: 'Workshop / Shop',
-    h1: 'Custom Steel Workshops & Shops', lead: 'Clear-span steel workshops with no posts in your way — room for lifts, benches, welders and equipment, with the height to use them.',
+    h1: 'Custom Steel Workshops & Shops', lead: 'Clear-span steel workshops with no posts in your way. Room for lifts, benches, welders and equipment, with the height to use them.',
     why: ['Clear-span framing means the whole floor is usable.', 'Taller walls and larger doors for lifts, equipment and trucks.', 'Insulation-ready, and quoted with the slab so it is one number.'],
     sizes: ['30x50', '30x60', '40x60'],
     faq: [['How tall should a workshop be?', 'Check the clearance your lift or equipment needs, then add room above it. Many two-post lifts need 12 feet or more, so a 14-foot wall is common for shops.'], ['What door size do I need?', 'A 10 by 10 door fits most cars and pickups. Taller trucks, equipment and RVs often need 12 by 12 or larger.']] },
   { slug: 'steel-barns', name: 'Steel barns', short: 'Barns', blurb: 'Raised-center & ag buildings', photo: 'barn', quiz: 'Barn',
-    h1: 'Custom Steel Barns', lead: 'Raised-center and vertical-roof steel barns for hay, livestock, tractors and storage — built to your site, delivered and installed.',
+    h1: 'Custom Steel Barns', lead: 'Raised-center and vertical-roof steel barns for hay, livestock, tractors and storage. Built to your site, delivered and installed.',
     why: ['Raised-center aisle barns with room for tractors and hay.', 'Vertical roofs that shed water and debris quickly.', 'Metal that does not rot or feed termites.'],
     sizes: ['30x20', '30x60', '40x60'],
     faq: [['What is a raised-center barn?', 'A raised-center barn has a taller center aisle with lower side sections, so equipment and hay can move through the middle while stalls or storage sit to the sides.']] },
   { slug: 'steel-carports', name: 'Steel carports', short: 'Carports', blurb: 'Open-air steel cover', photo: 'carport', quiz: 'Carport',
-    h1: 'Steel Carports', lead: 'Open-air steel cover for trucks, cars, boats and equipment — installed on your site by our crew.',
+    h1: 'Steel Carports', lead: 'Open-air steel cover for trucks, cars, boats and equipment. Installed on your site by our crew.',
     why: ['Open sides for easy access and airflow.', 'Sized for one vehicle up to a full row of equipment.', 'Can be enclosed later as a garage.'],
     sizes: [],
     faq: [['Do I need a concrete slab for a carport?', 'Not always. Many carports are anchored to a prepared gravel or concrete pad. Your plans specify what your site requires.']] },
   { slug: 'rv-covers', name: 'RV & boat covers', short: 'RV & boat covers', blurb: 'Tall, wide, covered', photo: null, quiz: 'Garage',
-    h1: 'Steel RV & Boat Covers', lead: 'Extra-tall, extra-wide steel covers sized for motorhomes, trailers and boats — open or enclosed.',
+    h1: 'Steel RV & Boat Covers', lead: 'Extra-tall, extra-wide steel covers sized for motorhomes, trailers and boats. Open or enclosed.',
     why: ['Clearance sized to your rig, not a generic default.', 'Open-front or fully enclosed.', 'Steel construction that stands up to sun, rain and hail.'],
     sizes: [],
     faq: [['How tall does an RV cover need to be?', 'Measure the highest point of your RV including roof units, then add at least a foot of clearance. Class A motorhomes often need 14 feet or more of door height.']] },
@@ -158,7 +158,7 @@ export const FAQ_CORE = [
 // ---------- Blog (real, defensible content only — no prices, no invented stats) ----------
 export const POSTS = [
   { slug: 'questions-to-ask-before-buying-a-steel-building', photo: 'garage', seo: '10 Questions to Ask Before You Buy a Steel Building', title: '10 questions to ask before you buy a steel building', date: '2026-11-16', read: 6,
-    desc: 'A checklist for comparing steel building quotes: what is included, who installs, when you pay — and what a straight answer sounds like.',
+    desc: 'A checklist for comparing steel building quotes: what is included, who installs, when you pay. And what a straight answer sounds like.',
     body: `<p>Steel building quotes look alike and are not. Use these ten questions to compare them, and write the answers down. A good builder will be glad you asked.</p>
 <h2>1. Is the slab in the number?</h2><p>The concrete is a major cost and the line most quotes leave out. A straight answer names the thickness and footing — for us, a 4″ slab with an 8″ × 8″ turn-down footing — and says whether it is on the same invoice.</p>
 <h2>2. Is delivery included?</h2><p>Ask for delivery to your exact address, not “delivery available.”</p>
@@ -172,7 +172,7 @@ export const POSTS = [
 <h2>10. What is the real lead time, and who do I call?</h2><p>Ask for a date range and a person’s name and number — not a ticket queue.</p>
 <p>Want to see ours? <a href="/#sg-quote">Get your whole number in about 30 seconds</a>, or <a href="/sizes-and-prices/">browse sizes and prices</a>.</p>` },
   { slug: 'how-much-does-a-steel-garage-cost', photo: 's30x50', seo: 'How Much Does a Steel Garage Cost? What Moves the Price', title: 'How much does a steel garage cost? What actually moves the price', date: '2026-11-16', read: 6,
-    desc: 'What really drives the price of a steel garage — size, gauge, roof, slab, doors, delivery and code — and the questions that expose an incomplete quote.',
+    desc: 'What really drives the price of a steel garage. Size, gauge, roof, slab, doors, delivery and code. And the questions that expose an incomplete quote.',
     body: `<p>Two quotes for the “same” steel garage can be thousands of dollars apart, and the cheaper one is often the more expensive one by the time it is built. The price of a steel building is not one number — it is a stack of decisions. Here is what actually moves it.</p>
 <h2>1. Size and height</h2><p>Floor area is the biggest driver: more square feet means more steel, more panels and more concrete. Wall height matters too — a 14-foot wall costs more than a 12-foot wall, and it is worth it if you plan on a lift, a tall truck or an RV.</p>
 <h2>2. Steel gauge</h2><p>Gauge is thickness, and a lower number is thicker. A 12-gauge frame costs more than a 14-gauge frame because there is more steel in it. Heavier gauge is worth considering for heavy snow, high wind and commercial use. <a href="/blog/steel-gauge-explained/">Here is how to decide.</a></p>
@@ -208,7 +208,7 @@ export const POSTS = [
 <h2>How they compare</h2><ul><li><strong>Floor space:</strong> clear-span has no interior posts.</li><li><strong>Materials:</strong> steel does not rot or feed termites the way untreated wood can.</li><li><strong>Foundation:</strong> steel buildings usually sit on a slab with a footing; post-frame can be set in the ground.</li><li><strong>Cost:</strong> comparable on a finished-building basis once the slab, doors and install are counted.</li></ul>
 <p>The honest answer depends on your site and your use. If you want a wide-open floor for a shop, lifts or equipment, clear-span steel is hard to beat. <a href="/steel-workshops/">See steel workshops.</a></p>` },
   { slug: 'how-big-a-steel-garage-do-you-need', photo: 's30x40', seo: 'How Big a Steel Garage Do You Need? A Sizing Guide', title: 'How big a steel garage do you need? Sizing by vehicles, tools and space', date: '2026-11-16', read: 5,
-    desc: 'A practical way to size a steel garage or shop: parking bays, workbench room, lift clearance and door size — plus common sizes and what fits in them.',
+    desc: 'A practical way to size a steel garage or shop: parking bays, workbench room, lift clearance and door size. Plus common sizes and what fits in them.',
     body: `<p>Most people buy a building that is one size too small. The fix is to plan from what you need to put inside, not from a price.</p>
 <h2>Start with what goes inside</h2><p>List what has to fit: each vehicle, the trailer, the mower, the workbench. Measure the big ones. Leave room to open doors and walk around them — a building that only just fits is one size too small.</p>
 <h2>Add workspace</h2><p>If you want a bench, tool storage or a shop area, add 10 to 20 feet of length for it. Many owners choose 30′ × 40′ or 30′ × 50′ for exactly this reason.</p>

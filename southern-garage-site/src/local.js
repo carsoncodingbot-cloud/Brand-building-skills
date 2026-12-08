@@ -133,7 +133,7 @@
     root.addEventListener('pointerleave', function () { if (touched) open(-1); });
     place(); window.addEventListener('resize', place); if (img && !img.complete) img.addEventListener('load', place);
     root.classList.add('is-on');
-    function turn() { var live = spots.filter(function (b) { return !b.hidden; }); if (!live.length) return; n = (n + 1) % live.length; open(spots.indexOf(live[n])); }
+    function turn() { var live = spots.filter(function (b) { return !b.hidden; }); if (!live.length) return; n++; if (n >= live.length) { clearInterval(timer); return open(-1); } open(spots.indexOf(live[n])); }   // one pass, then quiet
     if (!calm) setTimeout(function () { if (touched) return; turn(); timer = setInterval(turn, 2800); }, 1200);
   });
 

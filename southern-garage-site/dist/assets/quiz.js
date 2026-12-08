@@ -48,13 +48,13 @@ var steps = [
   },
   function(){
     return backBtn()+stepLabel()+
-    '<div class="qq">Roughly what size? <span style="font-weight:400;font-size:.85rem;color:rgba(255,255,255,.55)">Close is fine \u2014 we\u2019ll dial it in.</span></div>'+
+    '<div class="qq">Roughly what size? <span style="font-weight:400;font-size:.85rem;color:rgba(255,255,255,.55)">Close is fine, we\u2019ll dial it in.</span></div>'+
     '<div class="qopts" data-key="size">'+
       optBtn('Single (12\u201318\u2032 wide)','Single &middot; 12\u201318\u2032 wide')+
       optBtn('Double (20\u201324\u2032 wide)','Double &middot; 20\u201324\u2032 wide')+
       optBtn('Triple (26\u201330\u2032 wide)','Triple &middot; 26\u201330\u2032 wide')+
       optBtn('Commercial (40\u2032+)','Commercial &middot; 40\u2032+')+
-      optBtn('Not sure yet','Not sure yet \u2014 help me decide',null,true)+
+      optBtn('Not sure yet','Not sure yet, help me decide',null,true)+
     '</div>';
   },
   function(){
@@ -162,7 +162,7 @@ function tracking(){
 }
 
 /* ZIP -> city/state enrichment: resolves {city,state,state_abbr} from the
-   ZIP via a free, no-key lookup. Non-blocking — 2.5s cap, and on any miss
+   ZIP via a free, no-key lookup. Non-blocking, 2.5s cap, and on any miss
    the lead still fires with city left blank. */
 function lookupZip(zip, cb){
   var done = false;
@@ -199,7 +199,7 @@ function submit(btn){
         '<div class="qpane qdone">'+
           '<div class="ok">'+ic.check+'</div>'+
           '<h3>You\u2019re all set, '+(answers.name.split(' ')[0]||'')+'!</h3>'+
-          '<p>We\u2019re pulling your numbers now. A building specialist will reach out shortly with your custom price \u2014 locked in writing for 6 months.</p>'+
+          '<p>We\u2019re pulling your numbers now. A building specialist will reach out shortly with your custom price, locked in writing for 6 months.</p>'+
           '<a href="'+SG_PHONE_HREF+'">Need it faster? Call '+SG_PHONE+'</a>'+
         '</div>';
       try{ if(window.fbq) fbq('track','Lead'); }catch(e){}

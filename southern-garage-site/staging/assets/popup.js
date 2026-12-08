@@ -1,4 +1,4 @@
-/* "Building Experts" lead popup — same mechanics as the live site (auto-open ~7s, once per visit, name/phone/email/ZIP, webhook),
+/* "Building Experts" lead popup, same mechanics as the live site (auto-open ~7s, once per visit, name/phone/email/ZIP, webhook),
    rebuilt for the new design system. Rating + install photos render ONLY when real values are set in SG_CONFIG.popup. */
 (function () {
   var pop = document.getElementById('sg-pop'); if (!pop) return;
@@ -52,7 +52,7 @@
     if (bad) return showErr(bad);
     btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
     lookupZip(v.zip, function (geo) {
-      var payload = Object.assign({}, v, geo, tracking(), { source: 'Southern Garage Popup — Building Experts' });
+      var payload = Object.assign({}, v, geo, tracking(), { source: 'Southern Garage Popup, Building Experts' });
       function done() { $('.pop__main').hidden = true; $('.pop__done').hidden = false; try { if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
       if (!CFG.webhook) return done();
       fetch(CFG.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(done).catch(done);
