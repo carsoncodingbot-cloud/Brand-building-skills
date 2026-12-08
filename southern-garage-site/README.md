@@ -24,6 +24,7 @@ Every building render on the site is a screenshot of your own Sensei designer (`
 - `public/designer/c/<part>-<color>.webp` — one transparent layer per part (roof, wall, trim, wainscot) per color, 72 in all. The phone on the home page stacks them, so any combination of the 18 colors is a real capture, not a tint.
 - `public/designer/c/start.webp` — the building cut out of the studio backdrop in the starting colors.
 - `public/designer/{slab,frame,finished}.webp` — the same building at three build stages, same camera.
+- `public/designer/size-<size>.webp` — exact-size renders for the size pages. Only 30×40 and 30×100 exist so far; the other size pages show no render rather than a wrong one.
 - `src/designer.json` — color names, swatch values (sampled from the rendered wall) and the starting colors. Generated; do not hand-edit.
 
 If Sensei changes your color list, the captures have to be redone. Colony Green and Copper are marked premium because the designer marks them with a `$`.

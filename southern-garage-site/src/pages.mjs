@@ -191,6 +191,11 @@ ${insideNumber(true)}${faqSection([...t.faq, ...FAQ_CORE.slice(0, 3)], false, `$
 }
 
 // ---- Size pages ----
+// Exact-size studio renders captured from the 3D designer (public/designer/size-<slug>.webp). Only sizes listed here show one.
+const SIZE_RENDER = { '30x40': [1000, 500], '30x100': [947, 473] };
+const sizeRender = (s) => { const d = SIZE_RENDER[s.slug]; return d ? `<section class="sec sec--dark2"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">In 3D</div><h2>The ${s.w}×${s.l}, rendered.</h2></div><p class="lead">A ${s.w}′ × ${s.l}′ × ${s.h}′ garage in our 3D designer. Doors, windows and colors are yours to move and change.</p></div>
+<div class="win${rv}" style="max-width:1000px;margin-inline:auto"><div class="win__bar"><i></i><i></i><i></i><span>3D building designer · ${s.w}′ W × ${s.l}′ L × ${s.h}′ H</span></div><div class="win__view" style="aspect-ratio:${d[0]}/${d[1]}"><img class="stg__img on" src="/designer/size-${s.slug}.webp" alt="3D rendering of a ${s.w} by ${s.l} foot steel garage with a vertical roof" loading="lazy" decoding="async" width="${d[0]}" height="${d[1]}"></div></div>
+<div class="stg__foot${rv}"><p class="note">Captured from our own 3D designer with its starting door layout. Your doors go where you put them.</p><div class="phero__cta"><a class="btn" href="${SITE.designToolUrl}" rel="noopener" target="_blank">Design this size in 3D ${ARROW}</a><button type="button" class="btn btn--ghost" data-quote-size="${esc(widthPreset(s))}">Price this building</button></div></div></div></section>` : ''; };
 for (const s of SIZES) {
   const idx = SIZES.indexOf(s), rel = [SIZES[idx - 1], SIZES[idx + 1]].filter(Boolean);
   const faq = [
@@ -205,7 +210,7 @@ for (const s of SIZES) {
 <section class="sec"><div class="wrap split"><div class="${rv.trim()}">${photo(s.photo, { ratio: '3/2' })}</div><div class="${rv.trim()}"><div class="eyebrow">Spec sheet</div><h2 class="n">${s.w}′ × ${s.l}′ × ${s.h}′</h2>
 <dl class="kv" style="margin-top:24px"><div><dt>Floor area</dt><dd class="n">${num(s.w * s.l)} sq ft</dd></div><div><dt>Clear span</dt><dd class="n">${s.w}′ — no interior posts</dd></div><div><dt>Doors in package</dt><dd>${s.okDoors ? s.doors : vf(s.doors)}</dd></div><div><dt>Frame / panels</dt><dd>14-gauge / 29-gauge</dd></div><div><dt>Roof load</dt><dd>${vf('35 PSF standard')}</dd></div>${(() => { const p = priceOf(s.slug); return p ? `<div><dt>Whole number</dt><dd>${p.whole}</dd></div>${p.monthly ? `<div><dt>Monthly</dt><dd>${p.monthly}</dd></div>` : ''}` : ''; })()}</dl>
 <div class="phero__cta"><button type="button" class="btn" data-quote-size="${esc(widthPreset(s))}">Price this building ${ARROW}</button></div></div></div></section>
-${reviewsSection()}${insideNumber(false)}
+${sizeRender(s)}${reviewsSection()}${insideNumber(false)}
 ${rel.length ? `<section class="sec sec--dark2"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Compare</div><h2>Next sizes.</h2></div><a class="btn btn--ghost" href="/sizes-and-prices/">All sizes ${ARROW}</a></div><div class="stable${rv}">${rel.map(sizeRow).join('')}</div></div></section>` : ''}
 ${faqSection(faq, true, `${s.w}×${s.l}: your questions.`)}${ctaBand()}` });
 }
