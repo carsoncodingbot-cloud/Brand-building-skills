@@ -52,10 +52,14 @@
     if (bad) return showErr(bad);
     btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
     lookupZip(v.zip, function (geo) {
-      var payload = Object.assign({}, v, geo, tracking(), { source: 'Southern Garage Popup, Building Experts' });
+      /* PC.webhook: optional separate GoHighLevel webhook for the popup. The extra keys
+         (full_name, postal_code…) match the fields the earlier popup sent, so a workflow
+         already mapped to them keeps working. */
+      var hook = PC.webhook || CFG.webhook, nm = v.name.split(' ');
+      var payload = Object.assign({}, v, geo, tracking(), { full_name: v.name, first_name: nm[0], last_name: nm.slice(1).join(' '), postal_code: v.zip, page: location.href, source: PC.source || 'Southern Garage Popup, Building Experts' });
       function done() { $('.pop__main').hidden = true; $('.pop__done').hidden = false; try { if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
-      if (!CFG.webhook) return done();
-      fetch(CFG.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(done).catch(done);
+      if (!hook) return done();
+      fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(done).catch(done);
     });
   });
 })();

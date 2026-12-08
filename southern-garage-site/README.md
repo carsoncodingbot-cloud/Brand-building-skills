@@ -63,3 +63,24 @@ Any static host works (Cloudflare Pages, Netlify, Vercel, GitHub Pages). Keep Go
 
 ## Share link (`staging/`)
 `node build.mjs && node tools/staging.mjs` writes `staging/`: the same 52 pages with every path made relative, so the folder opens from any address, and every page marked `noindex`. It is for showing people the site before launch. Do not deploy `staging/` to southerngarage.com; deploy `dist/`.
+
+## GoHighLevel paste build
+
+`node tools/ghl.mjs` turns every built page into one self-contained block for a
+single GoHighLevel Custom Code element (stylesheet, markup and scripts inline,
+image/font/video URLs made absolute, GHL's section padding cleared, page links
+without trailing slashes). Output goes to `ghl-out/` (git-ignored) or `GHL_OUT`.
+
+```
+node build.mjs
+GHL_WEBHOOK=… GHL_POPUP_WEBHOOK=… node tools/ghl.mjs
+```
+
+- `GHL_WEBHOOK` / `GHL_POPUP_WEBHOOK`: the inbound webhooks. Pass them on the
+  command line only. Never commit them; this repository is public.
+- `GHL_ASSETS`: base URL serving `dist/`. Defaults to this repository at the last
+  commit that touched `dist/`, so push before generating. Point it at the real
+  host once the files live somewhere permanent.
+- The block was checked against the live GHL page shell: computed styles match
+  the standalone build on desktop and phone. GHL's own `.drawer`, `p + p` and
+  `body` rules are the three collisions the shim handles.
