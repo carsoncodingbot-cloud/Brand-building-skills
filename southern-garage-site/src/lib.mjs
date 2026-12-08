@@ -2,6 +2,8 @@ import { SITE, LOGO, LOGO_ASPECT, LOGO_LIGHT, LOGO_LIGHT_ASPECT, PHOTOS, TYPES, 
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const vf = (t) => (SITE.preview ? `<span class="vf">${t}</span>` : t);
+// Internal notes to the owner (things to confirm before launch). They render ONLY in preview mode; a customer never sees one.
+export const todo = (t, wrap = (x) => x) => (SITE.preview ? wrap(`<span class="vf">${t}</span>`) : '');
 export const abs = (p) => SITE.domain + p;
 export const num = (n) => n.toLocaleString('en-US');
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';

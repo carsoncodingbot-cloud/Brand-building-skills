@@ -134,7 +134,7 @@ export const REGIONS = [
   ['Tennessee Valley & Midwest', ['tennessee', 'kentucky', 'ohio', 'indiana']],
   ['South Central & Plains', ['texas', 'oklahoma', 'kansas', 'missouri']],
 ];
-export const STATES_INDEXABLE = false;   // flip to true once each state page has real, state-specific content (jobs, counties, photos)
+export const STATES_INDEXABLE = true;    // state pages carry real state-specific content (src/states.mjs), so they are indexable and in the sitemap
 
 // ---------- Process (from the live site, tightened) ----------
 export const STEPS = [
