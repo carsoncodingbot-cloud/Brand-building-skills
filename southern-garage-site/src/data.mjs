@@ -22,12 +22,16 @@ export const SITE = {
   rtoUrl: 'https://ezpaybuildings.net/DealerContractForm.aspx?d=6941',
   designToolUrl: 'https://southerngarageco.sensei3d.com',
   facebook: 'https://www.facebook.com/profile.php?id=61576593310422',
+  // Your Hearth contractor link. Blank = the calculator button falls back to financingUrl.
+  hearthUrl: '',
   // Popup extras render ONLY when real: set rating/ratingCount from your Google profile, and installs to real job-photo URLs.
   popup: { rating: null, ratingCount: null, installs: [], autoOpenMs: 7000 },
 };
 
 const CDN = 'https://assets.cdn.filesafe.space/u7qOZfVZ1CzSkoPHQviC/media/';
 export const LOGO = '/brand/logo.png';       // dark-background lockup, transparent (no white plate). Swap in the sealed master file when you have it.
+export const LOGO_LIGHT = '/brand/logo-light.png';   // same lockup for white backgrounds
+export const LOGO_LIGHT_ASPECT = 791 / 286;
 export const LOGO_ASPECT = 1269 / 480;
 // PHOTO MANIFEST — swap `src` for verified real-job photos (job record: size, city, date) and set verified:true.
 // `fp` is the focal point so crops never cut the building. Nothing else in the site needs to change.
@@ -148,7 +152,7 @@ export const FAQ_CORE = [
 
 // ---------- Blog (real, defensible content only — no prices, no invented stats) ----------
 export const POSTS = [
-  { slug: 'questions-to-ask-before-buying-a-steel-building', seo: '10 Questions to Ask Before You Buy a Steel Building', title: '10 questions to ask before you buy a steel building', date: '2026-11-16', read: 6,
+  { slug: 'questions-to-ask-before-buying-a-steel-building', photo: 'garage', seo: '10 Questions to Ask Before You Buy a Steel Building', title: '10 questions to ask before you buy a steel building', date: '2026-11-16', read: 6,
     desc: 'A checklist for comparing steel building quotes: what is included, who installs, when you pay — and what a straight answer sounds like.',
     body: `<p>Steel building quotes look alike and are not. Use these ten questions to compare them, and write the answers down. A good builder will be glad you asked.</p>
 <h2>1. Is the slab in the number?</h2><p>The concrete is a major cost and the line most quotes leave out. A straight answer names the thickness and footing — for us, a 4″ slab with an 8″ × 8″ turn-down footing — and says whether it is on the same invoice.</p>
@@ -162,7 +166,7 @@ export const POSTS = [
 <h2>9. What is not included?</h2><p>Permits, site prep, electrical and gravel are common exclusions. Ask directly and get the answer in writing.</p>
 <h2>10. What is the real lead time, and who do I call?</h2><p>Ask for a date range and a person’s name and number — not a ticket queue.</p>
 <p>Want to see ours? <a href="/#sg-quote">Get your whole number in about 30 seconds</a>, or <a href="/sizes-and-prices/">browse sizes and prices</a>.</p>` },
-  { slug: 'how-much-does-a-steel-garage-cost', seo: 'How Much Does a Steel Garage Cost? What Moves the Price', title: 'How much does a steel garage cost? What actually moves the price', date: '2026-11-16', read: 6,
+  { slug: 'how-much-does-a-steel-garage-cost', photo: 's30x50', seo: 'How Much Does a Steel Garage Cost? What Moves the Price', title: 'How much does a steel garage cost? What actually moves the price', date: '2026-11-16', read: 6,
     desc: 'What really drives the price of a steel garage — size, gauge, roof, slab, doors, delivery and code — and the questions that expose an incomplete quote.',
     body: `<p>Two quotes for the “same” steel garage can be thousands of dollars apart, and the cheaper one is often the more expensive one by the time it is built. The price of a steel building is not one number — it is a stack of decisions. Here is what actually moves it.</p>
 <h2>1. Size and height</h2><p>Floor area is the biggest driver: more square feet means more steel, more panels and more concrete. Wall height matters too — a 14-foot wall costs more than a 12-foot wall, and it is worth it if you plan on a lift, a tall truck or an RV.</p>
@@ -174,7 +178,7 @@ export const POSTS = [
 <h2>7. Local code</h2><p>Wind and snow loads depend on where you build. Engineered plans for your site cost something, and a building built without them may not pass inspection.</p>
 <h2>How to compare quotes honestly</h2><ul><li>Ask for one whole number that includes the slab, steel, doors, delivery, installation and sales tax.</li><li>Ask what is <em>not</em> included.</li><li>Ask how long the price is locked and whether that is in writing.</li><li>Ask when you pay: a small deposit to order and the balance after install is very different from paying most of it up front.</li></ul>
 <p>Want to see what a particular size includes? <a href="/sizes-and-prices/">Browse sizes and prices</a>, or <a href="/#sg-quote">get your whole number in about 30 seconds</a>.</p>` },
-  { slug: 'steel-gauge-explained', seo: 'Steel Gauge Explained: 14 vs 12 Frames, 29 vs 26 Panels', title: 'Steel gauge explained: 14-gauge vs 12-gauge frames, 29-gauge vs 26-gauge panels', date: '2026-11-16', read: 4,
+  { slug: 'steel-gauge-explained', photo: 'workshop', seo: 'Steel Gauge Explained: 14 vs 12 Frames, 29 vs 26 Panels', title: 'Steel gauge explained: 14-gauge vs 12-gauge frames, 29-gauge vs 26-gauge panels', date: '2026-11-16', read: 4,
     desc: 'What steel gauge means, why a lower number is thicker, and when upgrading the frame or panels on a steel building is worth the money.',
     body: `<p>Steel gauge is one of the first specs on any steel building quote, and it is one of the least understood. The rule is simple and backwards: <strong>the lower the gauge number, the thicker the steel.</strong></p>
 <h2>Frame: 14-gauge vs 12-gauge</h2><p>The frame is the skeleton — the tubing that carries the load. A 12-gauge frame is made from thicker tubing than a 14-gauge frame. Our standard frame is 14-gauge, with 12-gauge as the upgrade.</p>
@@ -182,7 +186,7 @@ export const POSTS = [
 <h2>When does upgrading make sense?</h2><ul><li><strong>Heavy snow or high wind areas</strong> — your engineered plans specify what your site requires.</li><li><strong>Commercial or shop use</strong> — hanging loads, cranes, frequent door use and bigger spans.</li><li><strong>Long-term ownership</strong> — thicker steel resists dents and flex.</li></ul>
 <h2>When is the standard fine?</h2><p>For a typical residential garage or storage building in an ordinary load area, standard gauge built to engineered plans is a sound choice. The right answer comes from your site, not from a sales pitch.</p>
 <p>Not sure which you need? <a href="/#sg-quote">Tell us your ZIP and we will tell you what your site calls for.</a></p>` },
-  { slug: 'slab-footing-or-gravel', seo: 'Slab, Footing or Gravel: What Goes Under a Steel Building', title: 'Slab, footing or gravel? What goes under a steel building', date: '2026-11-16', read: 5,
+  { slug: 'slab-footing-or-gravel', photo: 's40x60', seo: 'Slab, Footing or Gravel: What Goes Under a Steel Building', title: 'Slab, footing or gravel? What goes under a steel building', date: '2026-11-16', read: 5,
     desc: 'A steel building is only as good as what it sits on. Monolithic slabs, turn-down footings, gravel pads and anchoring explained in plain English.',
     body: `<p>A steel building is only as good as what it sits on. The foundation is also the part that most quotes leave out, so it is worth understanding before you compare prices.</p>
 <h2>The monolithic slab</h2><p>For garages and shops, the standard answer is a concrete slab poured as one piece. Ours is 4 inches thick, 3,000 PSI concrete, poured monolithically with the footing.</p>
@@ -191,14 +195,14 @@ export const POSTS = [
 <h2>Site prep matters</h2><p>The ground has to be level, compacted and accessible. Slope, trees, soft soil and tight access all add work before a single anchor goes in.</p>
 <h2>Cure time</h2><p>Concrete needs time to cure before heavy loads go on it. Your installer should schedule the building install after the slab has cured as your engineered plans specify.</p>
 <h2>Ask this</h2><p>When you compare quotes: is the slab in the number, who pours it, and who is responsible if it is not level? One crew and one invoice for the slab and the steel removes that gap. <a href="/how-its-built/">See how it all goes together.</a></p>` },
-  { slug: 'clear-span-vs-post-frame', seo: 'Clear-Span Steel vs Post-Frame Buildings: The Difference', title: 'Clear-span steel vs. post-frame buildings: what is the difference?', date: '2026-11-16', read: 4,
+  { slug: 'clear-span-vs-post-frame', photo: 's30x60', seo: 'Clear-Span Steel vs Post-Frame Buildings: The Difference', title: 'Clear-span steel vs. post-frame buildings: what is the difference?', date: '2026-11-16', read: 4,
     desc: 'Clear-span steel buildings have no interior posts; post-frame buildings use posts set in the ground. Here is how they compare for garages, shops and barns.',
     body: `<p>If you are shopping for a garage, shop or barn, you will see two common construction styles: clear-span steel and post-frame (often called “pole barn”). They look similar from the road and behave very differently.</p>
 <h2>Clear-span steel</h2><p>A clear-span steel building uses a steel frame with trusses that carry the roof across the full width, so there are no support posts inside. You can park, work and store across the whole floor, and place doors almost anywhere.</p>
 <h2>Post-frame</h2><p>Post-frame buildings use large posts set into the ground or anchored at intervals, with framing between them. They are common and often cost less up front, but posts can limit how you use the floor and where doors can go.</p>
 <h2>How they compare</h2><ul><li><strong>Floor space:</strong> clear-span has no interior posts.</li><li><strong>Materials:</strong> steel does not rot or feed termites the way untreated wood can.</li><li><strong>Foundation:</strong> steel buildings usually sit on a slab with a footing; post-frame can be set in the ground.</li><li><strong>Cost:</strong> comparable on a finished-building basis once the slab, doors and install are counted.</li></ul>
 <p>The honest answer depends on your site and your use. If you want a wide-open floor for a shop, lifts or equipment, clear-span steel is hard to beat. <a href="/steel-workshops/">See steel workshops.</a></p>` },
-  { slug: 'how-big-a-steel-garage-do-you-need', seo: 'How Big a Steel Garage Do You Need? A Sizing Guide', title: 'How big a steel garage do you need? Sizing by vehicles, tools and space', date: '2026-11-16', read: 5,
+  { slug: 'how-big-a-steel-garage-do-you-need', photo: 's30x40', seo: 'How Big a Steel Garage Do You Need? A Sizing Guide', title: 'How big a steel garage do you need? Sizing by vehicles, tools and space', date: '2026-11-16', read: 5,
     desc: 'A practical way to size a steel garage or shop: parking bays, workbench room, lift clearance and door size — plus common sizes and what fits in them.',
     body: `<p>Most people buy a building that is one size too small. The fix is to plan from what you need to put inside, not from a price.</p>
 <h2>Start with what goes inside</h2><p>List what has to fit: each vehicle, the trailer, the mower, the workbench. Measure the big ones. Leave room to open doors and walk around them — a building that only just fits is one size too small.</p>
@@ -207,7 +211,7 @@ export const POSTS = [
 <h2>Pick the doors</h2><p>A 10′ × 10′ door fits most cars and pickups. Taller trucks, equipment and RVs often need 12′ × 12′ or larger. Doors on the end wall let you drive straight through.</p>
 <h2>Plan for growth</h2><p>Adding length later is possible but not free. It is usually cheaper to buy the extra 10 feet now.</p>
 <p>Try it yourself: <a href="/sizes-and-prices/">our size picker draws each building to scale</a> on a 10-foot grid.</p>` },
-  { slug: 'steel-building-permits', seo: 'Steel Building Permits: What to Ask Your County First', title: 'Do you need a permit for a steel building? What to ask your county', date: '2026-11-16', read: 4,
+  { slug: 'steel-building-permits', photo: 'barn', seo: 'Steel Building Permits: What to Ask Your County First', title: 'Do you need a permit for a steel building? What to ask your county', date: '2026-11-16', read: 4,
     desc: 'Permit rules for steel garages, shops and barns vary by county. These are the questions to ask before you order, and what engineered plans have to cover.',
     body: `<p>The honest answer is: <strong>it depends on where you build.</strong> Permit rules for accessory buildings are set by your county or city, not by the building company. Here is what to ask before you order.</p>
 <h2>Questions to ask your county or city</h2><ul><li>Do I need a permit for a building this size?</li><li>What are the setback rules from property lines, roads and septic?</li><li>Do you require engineered, stamped plans? Which wind and snow loads?</li><li>Is a foundation inspection required before the building goes up?</li><li>Are there size limits on accessory buildings on my lot?</li></ul>
@@ -218,3 +222,8 @@ export const POSTS = [
 ];
 
 export const NAV_TYPES = TYPES;
+
+// Colour chart for the phone designer on the home page. Generated from real captures of the owner's 3D designer
+// (see README, "3D designer captures"). Do not hand-edit: the layer files in public/designer/c must match.
+import { readFileSync } from 'node:fs';
+export const DESIGNER = JSON.parse(readFileSync(new URL('./designer.json', import.meta.url), 'utf8'));

@@ -1,0 +1,132 @@
+{
+ "w": 840,
+ "h": 328,
+ "parts": [
+  "roof",
+  "wall",
+  "trim",
+  "wainscot"
+ ],
+ "start": {
+  "roof": "galvalume",
+  "wall": "charcoal",
+  "trim": "black",
+  "wainscot": "black"
+ },
+ "designerDefault": {
+  "Roof": "Galvalume",
+  "Wall": "Gallery Blue",
+  "Trim": "Galvalume",
+  "Wainscot": "Galvalume"
+ },
+ "colors": [
+  {
+   "name": "Barn Red",
+   "slug": "barn-red",
+   "hex": "#752316",
+   "premium": false
+  },
+  {
+   "name": "Black",
+   "slug": "black",
+   "hex": "#1A1E22",
+   "premium": false
+  },
+  {
+   "name": "Brown",
+   "slug": "brown",
+   "hex": "#53301C",
+   "premium": false
+  },
+  {
+   "name": "Burgundy",
+   "slug": "burgundy",
+   "hex": "#371112",
+   "premium": false
+  },
+  {
+   "name": "Burnished Slate",
+   "slug": "burnished-slate",
+   "hex": "#423618",
+   "premium": false
+  },
+  {
+   "name": "Charcoal",
+   "slug": "charcoal",
+   "hex": "#4D4842",
+   "premium": false
+  },
+  {
+   "name": "Clay",
+   "slug": "clay",
+   "hex": "#857862",
+   "premium": false
+  },
+  {
+   "name": "Crimson Red",
+   "slug": "crimson-red",
+   "hex": "#931521",
+   "premium": false
+  },
+  {
+   "name": "Forest Green",
+   "slug": "forest-green",
+   "hex": "#0C2C17",
+   "premium": false
+  },
+  {
+   "name": "Gallery Blue",
+   "slug": "gallery-blue",
+   "hex": "#182953",
+   "premium": false
+  },
+  {
+   "name": "Galvalume",
+   "slug": "galvalume",
+   "hex": "#90949A",
+   "premium": false
+  },
+  {
+   "name": "Light Stone",
+   "slug": "light-stone",
+   "hex": "#B7A585",
+   "premium": false
+  },
+  {
+   "name": "Pewter Gray",
+   "slug": "pewter-gray",
+   "hex": "#857B78",
+   "premium": false
+  },
+  {
+   "name": "State Blue",
+   "slug": "state-blue",
+   "hex": "#415273",
+   "premium": false
+  },
+  {
+   "name": "Tan",
+   "slug": "tan",
+   "hex": "#A78767",
+   "premium": false
+  },
+  {
+   "name": "White",
+   "slug": "white",
+   "hex": "#D8DCE4",
+   "premium": false
+  },
+  {
+   "name": "Colony Green",
+   "slug": "colony-green",
+   "hex": "#2B381A",
+   "premium": true
+  },
+  {
+   "name": "Copper",
+   "slug": "copper",
+   "hex": "#A86946",
+   "premium": true
+  }
+ ]
+}

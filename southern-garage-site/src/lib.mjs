@@ -1,4 +1,4 @@
-import { SITE, LOGO, LOGO_ASPECT, PHOTOS, TYPES, SIZES, STATES, STATES_INDEXABLE, REGIONS, PRICES } from './data.mjs';
+import { SITE, LOGO, LOGO_ASPECT, LOGO_LIGHT, LOGO_LIGHT_ASPECT, PHOTOS, TYPES, SIZES, STATES, STATES_INDEXABLE, REGIONS, PRICES } from './data.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const vf = (t) => (SITE.preview ? `<span class="vf">${t}</span>` : t);
@@ -23,7 +23,7 @@ export const elev = (slug, cls = 'elev') => `<svg class="${cls}" viewBox="0 0 72
 export function photo(key, { ratio = '3/2', cls = '', eager = false, sizes = '' } = {}) {
   const p = PHOTOS[key];
   if (!p) return '';
-  return `<figure class="ph ${cls}" style="--r:${ratio};--fp:${p.fp}"><img src="${p.src}" alt="${esc(p.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}${sizes ? ` sizes="${sizes}"` : ''}></figure>`;
+  return `<figure class="ph ${cls}" style="--ar:${ratio};--fp:${p.fp}"><img src="${p.src}" alt="${esc(p.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}${sizes ? ` sizes="${sizes}"` : ''}></figure>`;
 }
 
 // ---------- To-scale plan view (static SVG; JS only toggles which one is visible) ----------
@@ -51,7 +51,7 @@ function header(path) {
   return `<header class="hdr" id="hdr">
 ${SITE.preview ? `<div class="proto">REDESIGN PREVIEW — photos are from the current site and are <b>not yet verified as real jobs</b>. Items in <span class="vf">dashed yellow</span> need confirming before launch.</div>` : ''}
 <div class="wrap hdr__bar">
-<a class="logo" href="/" aria-label="${esc(SITE.name)} — home"><img src="${LOGO}" alt="${esc(SITE.name)} — ${esc(SITE.tagline)}" width="${Math.round(50 * LOGO_ASPECT)}" height="50"></a>
+<a class="logo" href="/" aria-label="${esc(SITE.name)} — home"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)} — ${esc(SITE.tagline)}" width="${Math.round(52 * LOGO_LIGHT_ASPECT)}" height="52"></a>
 <nav class="nav" aria-label="Primary"><ul>
 <li class="nav__item has-mega"><button type="button" aria-expanded="false" aria-controls="m-b">Buildings<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
 <div class="mega mega--b" id="m-b"><div class="mega__col"><p class="mega__h">What we build</p><div class="mega__links">${types}</div></div>
@@ -68,7 +68,7 @@ ${nav.slice(1).map(([n, h]) => `<li class="nav__item"><a href="${h}"${path === h
 <div class="hdr__cta"><a class="hdr__tel" href="${SITE.phoneHref}"><small>Talk to a builder</small>${SITE.phone}</a><a class="btn btn--sm" href="/#sg-quote">Get My Price</a></div>
 <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 </div></header>
-<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer__top"><img src="${LOGO}" alt="${esc(SITE.name)}" width="${Math.round(42 * LOGO_ASPECT)}" height="42"><button type="button" id="closeDrawer" aria-label="Close menu">✕</button></div>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer__top"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)}" width="${Math.round(42 * LOGO_LIGHT_ASPECT)}" height="42"><button type="button" id="closeDrawer" aria-label="Close menu">✕</button></div>
 <details><summary>Buildings</summary>${TYPES.map((t) => `<a href="/${t.slug}/">${t.short}</a>`).join('')}</details>
 <a class="drawer__big" href="/sizes-and-prices/">Sizes &amp; Prices</a>
 <details><summary>Service Areas</summary>${STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('')}<a href="/service-areas/">All service areas</a></details>
@@ -79,7 +79,7 @@ ${nav.slice(1).map(([n, h]) => `<a class="drawer__big" href="${h}">${n}</a>`).jo
 
 function footer() {
   const col = (h, links) => `<div><h4>${h}</h4>${links.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div>`;
-  return `<footer class="ftr"><div class="wrap">
+  return `<footer class="ftr dk"><div class="wrap">
 <div class="ftr__grid">
 <div class="ftr__brand"><img src="${LOGO}" alt="${esc(SITE.name)} — ${esc(SITE.tagline)}" width="${Math.round(54 * LOGO_ASPECT)}" height="54" loading="lazy"><a class="ftr__tel" href="${SITE.phoneHref}">${SITE.phone}</a><address>${SITE.street}<br>${SITE.city}, ${SITE.region}<br>${vf(SITE.hours)}</address></div>
 ${col('Buildings', TYPES.map((t) => [t.short, `/${t.slug}/`]))}
@@ -104,7 +104,7 @@ export const quizCard = () => `<div class="sgq" id="sg-quote"><div class="qcard"
 <div class="qfoot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Your info is secure &amp; never shared.</div></div></div>`;
 
 export const ctaBand = (h = 'Get your whole number — in about 30 seconds.', p = `Four taps, a ZIP and your contact. Locked in writing for ${SITE.priceLockMonths} months.`) =>
-  `<section class="band"><div class="wrap band__in"><div><h2>${h}</h2><p>${p}</p></div><div class="band__btns"><a class="btn btn--lg" href="/#sg-quote" data-preset="">See What My Building Costs ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div></div></section>`;
+  `<section class="band dk"><div class="wrap band__in"><div><h2>${h}</h2><p>${p}</p></div><div class="band__btns"><a class="btn btn--lg" href="/#sg-quote" data-preset="">See What My Building Costs ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div></div></section>`;
 
 export const priceOf = (slug) => { const p = PRICES[slug]; return p ? { whole: `$${num(p.price)} + tax`, monthly: p.monthly ? `as low as $${num(p.monthly)}/mo*` : null, effective: p.effective } : null; };
 export const anyPrices = Object.keys(PRICES).length > 0;

@@ -179,3 +179,47 @@ export const BUILDS = [
   "url": "https://www.facebook.com/122163993470886443/posts/122197292666886443"
  }
 ];
+
+// Full text of real job posts, grouped by job city, for the city pages.
+export const JOBS = {
+ "athens": [
+  {
+   "img": "/builds/00.webp",
+   "date": "2026-09-27",
+   "url": "https://www.facebook.com/122163993470886443/posts/122202761180886443",
+   "text": "Steel building and concrete slab in Athens, Georgia.\n\nThe customer wanted one company to handle everything instead of hiring a concrete contractor and a building company separately. Our crew did both. Slab first, then the building, one crew and one invoice.\n\nThese photos are from the drone after we wrapped up.\n\nIf you have land and a building in mind, text your ZIP to (205) 941-6115 and we'll send you a written price, usually the same day."
+  },
+  {
+   "img": "/builds/01.webp",
+   "date": "2026-09-27",
+   "url": "https://www.facebook.com/122163993470886443/posts/122202760730886443",
+   "text": "This is the crew that built the Athens job.\n\nThey poured the slab, then came back and put the building up on it. The customer dealt with one crew and paid one bill, which is what he wanted from the start.\n\nIf you have questions about a project of your own, text us at (205) 941-6115."
+  },
+  {
+   "img": "/builds/02.webp",
+   "date": "2026-09-27",
+   "url": "https://www.facebook.com/122163993470886443/posts/122202760364886443",
+   "text": "Finished shot of the Athens job. We did the concrete slab and the building on this one, start to finish.\n\nIf you're thinking about a building of your own, now is a good time to get a price. We schedule concrete in the order jobs are signed, and the fall calendar fills up fast once the weather turns.\n\nText us your ZIP code and the size you have in mind, and we'll send you a written price, usually the same day.\n\n(205) 941-6115"
+  }
+ ],
+ "huntsville": [
+  {
+   "img": "/builds/05.webp",
+   "date": "2026-08-25",
+   "url": "https://www.facebook.com/122163993470886443/posts/122197738652886443",
+   "text": "Just wrapped this one up outside Huntsville. It had a little of everything on it — 30x50x12, lean-to running the whole 50 foot side, concrete, 2 inch insulation, three roll up doors and a walk in.\n\nWe handled all of it. One crew, one invoice.\n\nIf you've been trying to line up a project like this with two or three different contractors, this is exactly why we do it this way.\n\nText us what you're wanting to build and we'll get you a real number in writing — usually same day. (205) 941-6115"
+  },
+  {
+   "img": "/builds/06.webp",
+   "date": "2026-08-25",
+   "url": "https://www.facebook.com/122163993470886443/posts/122197738310886443",
+   "text": "Inside the Huntsville build. That white on the walls and roof is the 2 inch insulation.\n\nIf you've ever stood in a metal building on a humid morning, you know why it's there. They sweat. Ceiling drips on everything under it.\n\nThe insulation keeps the condensation down and takes the edge off in July and January both. Cheap to add during the build. A pain to add after.\n\nAsk about it anywhere you get a quote, not just here. And if you want ours with it figured in, text us — takes a couple minutes. (205) 941-6115"
+  },
+  {
+   "img": "/builds/07.webp",
+   "date": "2026-08-25",
+   "url": "https://www.facebook.com/122163993470886443/posts/122197737950886443",
+   "text": "One more thing about this build worth pointing out — the owner did it all at once instead of piecing it out.\n\nThat lean-to is 15 wide and runs the full 50 foot side. Enclosed, same slab as the main building. One job, one invoice.\n\nSmart move honestly. We get calls all the time about adding onto buildings we set years back, and it's always more money the second trip out. He skipped all that.\n\nIf you're thinking about one, text us the whole wish list — size, doors, concrete, lean-to, whatever. We'll put a number on all of it in writing and you can trim from there.\n\nCosts nothing to see the big number. (205) 941-6115"
+  }
+ ]
+};

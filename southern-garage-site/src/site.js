@@ -74,6 +74,70 @@
     }
   });
 
+  /* ---- Phone colour chart: each swatch swaps in a real designer capture for that part of the building ---- */
+  $$('[data-designer]').forEach(function (root) {
+    var cfg = JSON.parse(root.getAttribute('data-designer')), bld = $('.bld', root), base = $('.bld__base', root);
+    var dir = base.getAttribute('src').replace(/[^\/]+$/, ''), parts = Object.keys(cfg.start), state = {}, layers = {}, part = 'wall', touched = false, timer = null, n = 0, warmed = {};
+    var tabs = $$('.cp__tab', root), sws = $$('.sw', root), combos = $$('.combo', root);
+    parts.forEach(function (p) { state[p] = cfg.start[p]; layers[p] = { cur: null, want: '' }; });
+    function url(p, c) { return dir + p + '-' + c + '.webp'; }
+    function warm(list) { list.forEach(function (u) { if (!warmed[u]) { warmed[u] = 1; new Image().src = u; } }); }
+    function paint(p, c) {
+      var L = layers[p], u = url(p, c), im = new Image();
+      L.want = u; im.alt = ''; im.className = 'bld__layer'; im.decoding = 'async';
+      im.onload = function () {
+        if (L.want !== u) return;
+        var old = L.cur; L.cur = im; bld.appendChild(im);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { im.classList.add('on'); }); });
+        if (old) setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); }, 520);
+      };
+      im.src = u;
+    }
+    function sync() {
+      tabs.forEach(function (t) { var p = t.getAttribute('data-part'); t.setAttribute('aria-selected', p === part); t.firstChild.style.setProperty('--c', cfg.colors[state[p]][1]); });
+      sws.forEach(function (s) { s.setAttribute('aria-pressed', s.getAttribute('data-color') === state[part]); });
+      var c = cfg.colors[state[part]];
+      $('[data-cp-part]', root).textContent = cfg.labels[part];
+      $('[data-cp-name]', root).textContent = c[0] + (c[2] ? ' · premium' : '');
+      parts.forEach(function (p) { var d = $('[data-dot=' + p + ']', root), nm = $('[data-name=' + p + ']', root); if (d) d.style.setProperty('--c', cfg.colors[state[p]][1]); if (nm) nm.textContent = cfg.colors[state[p]][0]; });
+      combos.forEach(function (b, i) { var k = cfg.combos[i]; b.setAttribute('aria-pressed', parts.every(function (p) { return k[p] === state[p]; })); });
+    }
+    function set(p, c) { if (state[p] === c) return; state[p] = c; paint(p, c); }
+    function combo(i) { var k = cfg.combos[i]; parts.forEach(function (p) { set(p, k[p]); }); sync(); }
+    function stop() { if (touched) return; touched = true; clearInterval(timer); root.classList.add('is-live'); warm(Object.keys(cfg.colors).map(function (c) { return url(part, c); })); }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { stop(); part = t.getAttribute('data-part'); warm(Object.keys(cfg.colors).map(function (c) { return url(part, c); })); sync(); }); });
+    sws.forEach(function (s) { s.addEventListener('click', function () { stop(); set(part, s.getAttribute('data-color')); sync(); }); });
+    combos.forEach(function (b, i) { b.addEventListener('click', function () { stop(); combo(i); }); });
+    if ('IntersectionObserver' in window) {
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      new IntersectionObserver(function (es) {
+        clearInterval(timer);
+        if (!es[0].isIntersecting || touched) return;
+        cfg.combos.forEach(function (k) { warm(parts.map(function (p) { return url(p, k[p]); })); });
+        if (!calm) timer = setInterval(function () { n = (n + 1) % cfg.combos.length; combo(n); }, 2800);
+      }, { threshold: .3 }).observe(root);
+    }
+  });
+
+  /* ---- Payment calculator (estimate only; the APR is an example the visitor controls) ---- */
+  $$('[data-calc]').forEach(function (root) {
+    var term = 120, money = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
+    var I = function (k) { return $('[data-i=' + k + ']', root); }, O = function (k) { return $('[data-o=' + k + ']', root); };
+    function fill(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min)) * 100 + '%'); }
+    function calc() {
+      var cost = +I('cost').value, downPct = +I('down').value, apr = +I('apr').value, down = (cost * downPct) / 100, P = cost - down, r = apr / 1200;
+      var pay = r ? (P * r) / (1 - Math.pow(1 + r, -term)) : P / term;
+      O('cost').textContent = money(cost); O('down').textContent = downPct + '% (' + money(down) + ')'; O('term').textContent = term + ' months';
+      var a = O('apr'), tgt = a.querySelector('.vf') || a; tgt.textContent = apr.toFixed(2) + '%';
+      O('pay').textContent = Math.round(pay).toLocaleString('en-US');
+      O('sum').textContent = 'Based on a ' + money(cost) + ' building, ' + money(down) + ' down, ' + term + ' months at ' + apr.toFixed(2) + '% APR.';
+      ['cost', 'down', 'apr'].forEach(function (k) { fill(I(k)); });
+    }
+    ['cost', 'down', 'apr'].forEach(function (k) { I(k).addEventListener('input', calc); });
+    $$('[data-term]', root).forEach(function (b) { b.addEventListener('click', function () { term = +b.getAttribute('data-term'); $$('[data-term]', root).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); calc(); }); });
+    calc();
+  });
+
   /* ---- Page preset for the quiz (type / size pages) ---- */
   if (CFG.preset && window.SGQ) window.SGQ.preset(CFG.preset);
 

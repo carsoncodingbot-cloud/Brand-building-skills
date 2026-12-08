@@ -16,6 +16,17 @@ npm run preview    # build + serve dist/ at http://localhost:4173
 | `src/site.css` | The design system (tokens at the top of the file) |
 | `src/quiz.js` / `src/quiz.css` | Your funnel, ported from the live site — behavior unchanged |
 | `src/popup.js` | The "Building Experts" popup |
+| `src/proof.mjs` | Google reviews, rating, Facebook job posts |
+| `src/designer.json` + `public/designer/` | 3D designer captures (see below) |
+
+## 3D designer captures
+Every building render on the site is a screenshot of your own Sensei designer (`southerngarageco.sensei3d.com`) in **Studio** mode: a 30′ × 40′ × 12′ Triple Wide Garage, Alabama, default camera.
+- `public/designer/c/<part>-<color>.webp` — one transparent layer per part (roof, wall, trim, wainscot) per color, 72 in all. The phone on the home page stacks them, so any combination of the 18 colors is a real capture, not a tint.
+- `public/designer/c/start.webp` — the building cut out of the studio backdrop in the starting colors.
+- `public/designer/{slab,frame,finished}.webp` — the same building at three build stages, same camera.
+- `src/designer.json` — color names, swatch values (sampled from the rendered wall) and the starting colors. Generated; do not hand-edit.
+
+If Sensei changes your color list, the captures have to be redone. Colony Green and Copper are marked premium because the designer marks them with a `$`.
 
 ## Before launch (nothing here ships by accident)
 1. **Webhook** — paste your GoHighLevel inbound webhook into `SITE.ghlWebhook` in `data.mjs` **at deploy time only**. Never commit it: this repo is public. Blank = nothing is sent.
