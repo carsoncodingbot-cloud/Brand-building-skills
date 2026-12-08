@@ -17,7 +17,7 @@ export const SITE = {
   priceLockMonths: 6,
   // Paste the GoHighLevel inbound webhook at deploy time (never commit it). Blank = nothing is sent.
   ghlWebhook: '',
-  preview: true,                           // shows the yellow "unverified items" strip; set false to ship
+  preview: false,                          // true outlines every unverified item for an internal fact-check pass; never ship or share with it on
   financingUrl: 'https://www.hfsfinancial.net/promo/68824f87ad37817b6cd4a051/',
   rtoUrl: 'https://ezpaybuildings.net/DealerContractForm.aspx?d=6941',
   designToolUrl: 'https://southerngarageco.sensei3d.com',
@@ -28,29 +28,34 @@ export const SITE = {
   popup: { rating: null, ratingCount: null, installs: [], autoOpenMs: 7000 },
 };
 
-const CDN = 'https://assets.cdn.filesafe.space/u7qOZfVZ1CzSkoPHQviC/media/';
 export const LOGO = '/brand/logo.png';       // dark-background lockup, transparent (no white plate). Swap in the sealed master file when you have it.
 export const LOGO_LIGHT = '/brand/logo-light.png';   // same lockup for white backgrounds
 export const LOGO_LIGHT_ASPECT = 791 / 286;
 export const LOGO_ASPECT = 1269 / 480;
-// PHOTO MANIFEST — swap `src` for verified real-job photos (job record: size, city, date) and set verified:true.
-// `fp` is the focal point so crops never cut the building. Nothing else in the site needs to change.
-const P = (id, fp, alt, extra = {}) => ({ src: CDN + id, fp, alt, verified: false, ...extra });
+const CDN = 'https://assets.cdn.filesafe.space/u7qOZfVZ1CzSkoPHQviC/media/';
+// PHOTO MANIFEST. Two kinds, never mixed up on the page:
+//  P() — photos from the company's own media library (the live site). Swap in verified job photos as they come.
+//  C() — size covers in public/covers/: photoreal images made from our own 3D-designer model (Charcoal walls, black wainscot,
+//        Galvalume roof), so the shape, siding, wainscot and trim match what the designer draws. They illustrate a size; they are
+//        not photos of a customer's job and no page says they are. Real jobs live in src/proof.mjs.
+// `fp` is the focal point so crops never cut the building.
+const P = (id, fp, alt, extra = {}) => ({ src: CDN + id, fp, alt, ...extra });
+const C = (key, fp, alt, big = 1280) => ({ src: `/covers/${key}-${big}.webp`, small: `/covers/${key}-${big / 2}.webp`, big, fp, alt });
 export const PHOTOS = {
-  hero:        P('695754b3c902bf28f7e647ab.png', '50% 62%', 'Gray steel building with black wainscot at sunset'),
+  hero:        { src: '/covers/hero-sq-1400.webp', small: '/covers/hero-sq-700.webp', wide: '/covers/hero-800.webp', fp: '50% 66%', alt: 'Charcoal steel garage with a black wainscot and two white roll-up doors on a concrete apron in front of tall pines' },
   garage:      P('6a2a2477d119f1993ac2e0a7.png', '50% 58%', 'Steel garage with two black carriage-style doors'),
   workshop:    P('68c762f213643f23b5a6a458.jpeg', '50% 55%', 'Large clear-span steel workshop with a roll-up door'),
   barn:        P('6a2a23f961b1ee5d8875bb05.png', '50% 55%', 'Red steel barn with three roll-up doors'),
   carport:     P('6a2b36489bdda92b22da3e1f.webp', '50% 55%', 'Steel carport covering two vehicles', { lowres: true }),
   commercial:  P('6964c69402f1bee1e8d4f065.png', '50% 55%', 'Wide steel commercial building with a large door'),
-  rv:          null,   // no matching photo yet — the site shows a drawn elevation instead of a mismatched image
-  s30x35:      P('696461a1f8a93b52bfdd8429.png', '50% 58%', '30 by 35 steel garage with two roll-up doors'),
-  s30x40:      P('69646f84f13bc3f7b7b26f20.png', '50% 58%', '30 by 40 steel garage with two roll-up doors'),
-  s30x50:      P('696462a2f13bc32b8db01080.png', '50% 62%', '30 by 50 steel building'),
-  s30x60:      P('69645fc202f1be0951c21a7d.png', '50% 62%', '30 by 60 steel workshop with a lean-to'),
-  s30x70:      P('696468a1f13bc30a5db0e2c6.png', '50% 62%', '30 by 70 steel building with multiple bays at sunset'),
-  s30x100:     P('69646202c7683b7aeebb44d9.png', '50% 62%', '30 by 100 vertical-roof steel building at sunset'),
-  s40x60:      P('6964610b02f1be51f8c248f9.png', '50% 62%', '40 by 60 steel shop with a large roll-up door'),
+  rv:          null,   // no real RV-cover photo yet. Nothing is shown in its place: no drawing, no stand-in image.
+  s30x35:      C('s30x35', '50% 58%', '30 by 35 steel garage in Charcoal with two roll-up doors on the front and a walk-in door'),
+  s30x40:      C('s30x40', '50% 58%', '30 by 40 side-entry steel garage in Charcoal with two roll-up doors'),
+  s30x50:      C('s30x50', '50% 58%', '30 by 50 side-entry steel garage in Charcoal with two roll-up doors and a walk-in door'),
+  s30x60:      C('s30x60', '50% 60%', '30 by 60 steel workshop in Charcoal with two roll-up doors'),
+  s30x70:      C('s30x70', '50% 58%', '30 by 70 steel building in Charcoal with doors along the side'),
+  s30x100:     C('s30x100', '50% 60%', '30 by 100 steel building in Charcoal running deep behind two roll-up doors'),
+  s40x60:      C('s40x60', '50% 58%', '40 by 60 steel workshop in Charcoal with two tall roll-up doors'),
   barn30x20:   P('69646cfa98efbd0448039ee4.png', '50% 55%', 'Raised-center steel barn'),
 };
 
@@ -94,7 +99,7 @@ export const SIZES = [
   { slug: '30x35', label: 'Front-entry garage', w: 30, l: 35, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x35', use: 'A front-entry garage with two roll-up doors and a walk-in door — room for vehicles, a workbench and storage.', okDoors: true },
   { slug: '30x40', label: 'Side-entry garage', w: 30, l: 40, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x40', use: 'A side-entry garage with two roll-up doors — parking up front and space behind it for tools and storage.' },
   { slug: '30x50', label: 'Side-entry garage', w: 30, l: 50, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x50', use: 'A side-entry garage with room behind the doors for a shop area, equipment or a trailer.', okDoors: true },
-  { slug: '30x60', label: 'Workshop with lean-to', w: 30, l: 60, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x60', use: 'An enclosed workshop with a covered lean-to along one side for open-air parking and outdoor work.' },
+  { slug: '30x60', label: 'Steel workshop', w: 30, l: 60, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x60', use: 'A 60-foot enclosed workshop. Add a covered lean-to along one side for open-air parking and outdoor work.' },
   { slug: '30x70', label: 'Side-entry garage', w: 30, l: 70, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x70', use: 'A long side-entry building with multiple bays for vehicles, equipment and storage.' },
   { slug: '30x100', label: 'Vertical-roof steel building', w: 30, l: 100, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x100', use: 'A long vertical-roof building for equipment, storage rows and light commercial use.' },
   { slug: '40x60', label: 'Steel workshop garage', w: 40, l: 60, h: 14, doors: '(2) 12′×12′ + walk-in', photo: 's40x60', use: 'A 40-foot-wide workshop with 14-foot walls — room for lifts, equipment and taller doors.', okDoors: true },

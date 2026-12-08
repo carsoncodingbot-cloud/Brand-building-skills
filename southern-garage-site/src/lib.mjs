@@ -23,7 +23,8 @@ export const elev = (slug, cls = 'elev') => `<svg class="${cls}" viewBox="0 0 72
 export function photo(key, { ratio = '3/2', cls = '', eager = false, sizes = '' } = {}) {
   const p = PHOTOS[key];
   if (!p) return '';
-  return `<figure class="ph ${cls}" style="--ar:${ratio};--fp:${p.fp}"><img src="${p.src}" alt="${esc(p.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}${sizes ? ` sizes="${sizes}"` : ''}></figure>`;
+  const set = p.small ? ` srcset="${p.small} ${p.big / 2}w, ${p.src} ${p.big}w" sizes="${sizes || '(max-width:700px) 100vw, (max-width:1100px) 50vw, 640px'}"` : '';
+  return `<figure class="ph ${cls}" style="--ar:${ratio};--fp:${p.fp}"><img src="${p.src}"${set} alt="${esc(p.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></figure>`;
 }
 
 // ---------- To-scale plan view (static SVG; JS only toggles which one is visible) ----------
@@ -49,7 +50,6 @@ function header(path) {
   const sizes = SIZES.map((s) => `<a class="mega__row" href="/steel-buildings/${s.slug}/"><b class="n">${s.w}′ × ${s.l}′ × ${s.h}′</b><span>${num(s.w * s.l)} sq ft</span></a>`).join('');
   const states = STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('');
   return `<header class="hdr" id="hdr">
-${SITE.preview ? `<div class="proto">REDESIGN PREVIEW — photos are from the current site and are <b>not yet verified as real jobs</b>. Items in <span class="vf">dashed yellow</span> need confirming before launch.</div>` : ''}
 <div class="wrap hdr__bar">
 <a class="logo" href="/" aria-label="${esc(SITE.name)} — home"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)} — ${esc(SITE.tagline)}" width="${Math.round(52 * LOGO_LIGHT_ASPECT)}" height="52"></a>
 <nav class="nav" aria-label="Primary"><ul>
@@ -87,7 +87,7 @@ ${col('Sizes', [...SIZES.map((s) => [`${s.w}′ × ${s.l}′`, `/steel-buildings
 ${col('Company', [['About', '/about/'], ['How it’s built', '/how-its-built/'], ['Financing', '/financing/'], ['Service areas', '/service-areas/'], ['Blog', '/blog/'], ['Dealer program', '/dealer-program/'], ['Contact', '/contact/']])}
 </div>
 <div class="ftr__states"><h4>We install in</h4><p>${STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('')}</p></div>
-<div class="ftr__legal"><p>© ${new Date().getFullYear()} ${SITE.legal} All rights reserved. Prices shown are effective on the date listed. Financing is subject to approved credit; payment varies. By requesting a price you agree ${SITE.name} may contact you by phone, text or email about your quote; consent is not a condition of purchase; message and data rates may apply; reply STOP to opt out.</p><p><a href="#" data-sg-popup>Ask a builder</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p></div>
+<div class="ftr__legal"><p>© ${new Date().getFullYear()} ${SITE.legal} All rights reserved. Prices shown are effective on the date listed. Financing is subject to approved credit; payment varies. By requesting a price you agree ${SITE.name} may contact you by phone, text or email about your quote; consent is not a condition of purchase; message and data rates may apply; reply STOP to opt out. Size images are illustrations made from our 3D building designer; your building is built to your own design.</p><p><a href="#" data-sg-popup>Ask a builder</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p></div>
 </div></footer>`;
 }
 
@@ -126,6 +126,12 @@ export const popupMarkup = () => `<div class="pop" id="sg-pop" role="dialog" ari
 <p class="pop__fine">By submitting, you agree we may call or text you about your quote. Consent is not a condition of purchase.</p></div>
 <div class="pop__done" hidden><h3>You’re all set.</h3><p>We’ve got your info and we’ll reach out shortly with your exact pricing. Talk soon.</p><a class="btn" href="${SITE.phoneHref}">Need it faster? Call ${SITE.phone}</a></div></div></div></div>`;
 
+// ---------- Offer bar: thin black strip pinned to the bottom of every page, with a moving line of the things we put in writing ----------
+// On quiz pages it carries the ids the funnel script expects (it hides the bar while the quiz itself is on screen).
+const OBAR = [`Price locked ${SITE.priceLockMonths} months, in writing`, 'Slab, steel, delivery &amp; install on one invoice', `Installed in ${STATES.length} states`, 'Financing on approved credit', 'Design yours free in 3D', 'One crew, start to finish'];
+const offerBar = (quiz) => { const run = OBAR.map((t) => `<span>${t}</span>`).join('');
+  return `<div class="obar" id="${quiz ? 'sgq-sticky' : 'sg-obar'}"><a class="obar__btn" href="/#sg-quote"${quiz ? ' id="sgq-stickybtn"' : ''}>Get My Price</a><div class="obar__mq"><div class="obar__run">${run}</div><div class="obar__run" aria-hidden="true">${run}</div></div><a class="obar__tel" href="${SITE.phoneHref}">${SITE.phone}</a></div>`; };
+
 // ---------- Page shell ----------
 export function page({ path, title, desc, body, ld = [], noindex = false, quiz = false, ogImage = null, bodyClass = '', preset = null, states = {}, popup = true }) {
   const url = abs(path);
@@ -135,7 +141,7 @@ export function page({ path, title, desc, body, ld = [], noindex = false, quiz =
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${robots}
-<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(SITE.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${ogImage || abs('/og.png')}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#100D0A"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(SITE.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${ogImage ? (ogImage[0] === '/' ? abs(ogImage) : ogImage) : abs('/og.png')}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#100D0A"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 ${ldAll}
@@ -146,7 +152,7 @@ ${header(path)}
 <main id="top">${body}</main>
 ${footer()}
 ${popup ? popupMarkup() : ''}
-${quiz ? `<div class="stickybar" id="sgq-sticky"><span>Your price in ~30 seconds — locked ${SITE.priceLockMonths} months</span><a href="#sg-quote" id="sgq-stickybtn">Show My Price</a></div>` : ''}
+${offerBar(quiz)}
 <script>window.SG_CONFIG=${JSON.stringify({ webhook: SITE.ghlWebhook, phone: SITE.phone, phoneHref: SITE.phoneHref, preset, states, popup: SITE.popup })}</script>
 ${quiz ? `<script src="/assets/quiz.js" defer></script>` : ''}
 ${popup ? `<script src="/assets/popup.js" defer></script>` : ''}
