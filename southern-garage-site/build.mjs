@@ -3,7 +3,7 @@ import { mkdirSync, rmSync, writeFileSync, readFileSync, cpSync, existsSync } fr
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, REDIRECTS, STATES } from './src/data.mjs';
-import { page, abs } from './src/lib.mjs';
+import { page, abs, sharpX } from './src/lib.mjs';
 import { pages, notFound } from './src/pages.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url)), dist = join(root, 'dist');
@@ -21,7 +21,7 @@ const out = (path, html) => { const f = path.endsWith('.html') ? join(dist, path
 const seen = new Set(), sm = [];
 for (const p of [...pages, notFound]) {
   if (seen.has(p.path)) throw new Error('duplicate path ' + p.path); seen.add(p.path);
-  let html = page({ ...p, states });
+  let html = sharpX(page({ ...p, states }));
   out(p.path, html);
   if (!p.noindex && p.path !== '/404.html') sm.push(p.path);
 }

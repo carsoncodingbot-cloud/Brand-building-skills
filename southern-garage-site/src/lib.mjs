@@ -157,3 +157,7 @@ ${popup ? `<script src="/assets/popup.js" defer></script>` : ''}
 export const localBusinessLD = () => ({ '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': abs('/#business'), name: SITE.name, alternateName: `${SITE.name} — ${SITE.tagline}`, url: abs('/'), logo: abs(LOGO), image: abs('/og.png'), telephone: '+1-205-941-6115',
   description: 'Custom steel garages, workshops, barns and carports — slab, steel, delivery and install on one invoice.',
   address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'US' }, areaServed: STATES.map((s) => ({ '@type': 'State', name: s.name })), sameAs: [SITE.facebook] });
+
+// The font's own multiplication sign is blunt. Every visible "×" is wrapped so CSS can draw a sharp, pointed one in its place
+// (see .x in site.css). The character itself stays in the HTML, so search engines and screen readers still read "30×100".
+export const sharpX = (html) => html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title>[\s\S]*?<\/title>|<[^>]+>)/).map((seg, i) => (i % 2 ? seg : seg.replace(/×/g, '<abbr class="x">×</abbr>'))).join('');

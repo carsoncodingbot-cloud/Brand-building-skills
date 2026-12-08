@@ -25,6 +25,12 @@ p{text-wrap:pretty}.n{font-variant-numeric:tabular-nums}
 .sec{padding:clamp(64px,8vw,112px) 0;position:relative}
 .sec--paper{background:var(--paper);color:var(--pink)}.sec--paper h1,.sec--paper h2,.sec--paper h3{color:#14100c}
 .sec--paper .lead{color:#4a4037}.sec--dark2{background:var(--ink2);border-block:1px solid var(--line)}
+/* Sharp, pointed multiplication sign. The font's own x is blunt; this draws ours over the real character (which stays in the HTML).
+   Three weights so it matches the text around it: regular (default), medium (700 text) and black (800-900 text). */
+:root{--x-r:polygon(0% 0%,15.2% 4.6%,50% 39.4%,84.8% 4.6%,100% 0%,95.4% 15.2%,60.6% 50%,95.4% 84.8%,100% 100%,84.8% 95.4%,50% 60.6%,15.2% 95.4%,0% 100%,4.6% 84.8%,39.4% 50%,4.6% 15.2%);--x-m:polygon(0% 0%,22.6% 5.7%,50% 33%,77.4% 5.7%,100% 0%,94.3% 22.6%,67% 50%,94.3% 77.4%,100% 100%,77.4% 94.3%,50% 67%,22.6% 94.3%,0% 100%,5.7% 77.4%,33% 50%,5.7% 22.6%);--x-b:polygon(0% 0%,29% 6.4%,50% 27.4%,71% 6.4%,100% 0%,93.6% 29%,72.6% 50%,93.6% 71%,100% 100%,71% 93.6%,50% 72.6%,29% 93.6%,0% 100%,6.4% 71%,27.4% 50%,6.4% 29%);--xp:var(--x-r)}
+h1,h2,h3,h4,b,strong,summary,.n,.btn,.kv dd{--xp:var(--x-b)}
+.crumbs,.win__bar,.card__dim{--xp:var(--x-m)}
+.x{display:inline-block;width:.6em;height:.6em;margin:0 .07em;overflow:hidden;vertical-align:.05em;text-decoration:none;border:0;line-height:1;white-space:nowrap;background:currentColor;-webkit-clip-path:var(--xp);clip-path:var(--xp)}
 .eyebrow{display:flex;align-items:center;gap:12px;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
 .eyebrow::before{content:"";width:24px;height:2px;background:currentColor}
 .lead{font-size:18px;max-width:58ch;color:var(--t2)}
