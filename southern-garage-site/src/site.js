@@ -51,7 +51,7 @@
       fetch('https://api.zippopotam.us/us/' + z).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         var p = d && d.places && d.places[0]; if (!p) { res.textContent = 'We couldn’t find that ZIP.'; return; }
         var ab = p['state abbreviation'], city = p['place name'], S = CFG.states || {};
-        if (S[ab]) { res.innerHTML = '<b class="yes">Yes</b> — we install in <b>' + city + ', ' + ab + '</b>. <a href="#sg-quote">Get your price →</a>'; var h = $('.st[data-state="' + ab + '"]'); if (h) h.classList.add('hit'); if (window.SGQ) window.SGQ.preset({ zip: z }); }
+        if (S[ab]) { res.innerHTML = '<b class="yes">Yes</b> — we install in <b>' + city + ', ' + ab + '</b>. <a href="#sg-quote">Get your price →</a>'; var h = $('.st[data-state="' + ab + '"]'); if (h) h.classList.add('hit'); document.dispatchEvent(new CustomEvent('sg:state', { detail: ab })); if (window.SGQ) window.SGQ.preset({ zip: z }); }
         else res.innerHTML = 'We don’t list <b>' + p['state'] + '</b> yet. Call <a href="' + (CFG.phoneHref || '#') + '">' + (CFG.phone || '') + '</a> and we’ll tell you straight.';
       }).catch(function () { res.textContent = 'Couldn’t check right now — please call us.'; });
     });

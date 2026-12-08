@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, REDIRECTS, STATES } from './src/data.mjs';
 import { page, abs, sharpX } from './src/lib.mjs';
 import { pages, notFound } from './src/pages.mjs';
+import { clientData } from './src/local.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url)), dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true }); mkdirSync(join(dist, 'assets'), { recursive: true });
@@ -15,6 +16,7 @@ writeFileSync(join(dist, 'assets/site.css'), css);
 writeFileSync(join(dist, 'assets/site.js'), readFileSync(join(root, 'src/site.js'), 'utf8'));
 writeFileSync(join(dist, 'assets/quiz.js'), readFileSync(join(root, 'src/quiz.js'), 'utf8'));
 writeFileSync(join(dist, 'assets/popup.js'), readFileSync(join(root, 'src/popup.js'), 'utf8'));
+writeFileSync(join(dist, 'assets/local.js'), clientData() + '\n' + readFileSync(join(root, 'src/local.js'), 'utf8'));
 
 const states = Object.fromEntries(STATES.map((s) => [s.ab, s.name]));
 const out = (path, html) => { const f = path.endsWith('.html') ? join(dist, path) : join(dist, path, 'index.html'); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); };

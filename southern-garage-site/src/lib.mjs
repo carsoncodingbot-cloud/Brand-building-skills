@@ -45,8 +45,8 @@ export function planSVG(s, { id = '' } = {}) {
 }
 
 // ---------- Header / footer ----------
-const nav = [['Sizes & Prices', '/sizes-and-prices/'], ['How It’s Built', '/how-its-built/'], ['Financing', '/financing/']];
-const company = [['About', '/about/', 'Who we are and how we work'], ['Blog', '/blog/', 'Plain-English steel building guides'], ['Dealer program', '/dealer-program/', 'Sell steel buildings, zero inventory'], ['Contact', '/contact/', 'Call, text or visit']];
+const nav = [['Sizes & Prices', '/sizes-and-prices/'], ['Concrete', '/concrete-slabs/'], ['Financing', '/financing/']];
+const company = [['About', '/about/', 'Who we are and how we work'], ['How it’s built', '/how-its-built/', 'Frame, panels, slab and install'], ['Blog', '/blog/', 'Plain-English steel building guides'], ['Dealer program', '/dealer-program/', 'Sell steel buildings, zero inventory'], ['Contact', '/contact/', 'Call, text or visit']];
 function header(path) {
   const types = TYPES.map((t) => `<a class="mega__link" href="/${t.slug}/"><span class="mega__ico">${elev(t.slug)}</span><span><b>${t.short}</b><small>${t.blurb}</small></span></a>`).join('');
   const sizes = SIZES.map((s) => `<a class="mega__row" href="/steel-buildings/${s.slug}/"><b class="n">${s.w}′ × ${s.l}′ × ${s.h}′</b><span>${num(s.w * s.l)} sq ft</span></a>`).join('');
@@ -86,7 +86,7 @@ function footer() {
 <div class="ftr__brand"><img src="${LOGO}" alt="${esc(SITE.name)} — ${esc(SITE.tagline)}" width="${Math.round(54 * LOGO_ASPECT)}" height="54" loading="lazy"><a class="ftr__tel" href="${SITE.phoneHref}">${SITE.phone}</a><address>${SITE.street}<br>${SITE.city}, ${SITE.region}<br>${vf(SITE.hours)}</address></div>
 ${col('Buildings', TYPES.map((t) => [t.short, `/${t.slug}/`]))}
 ${col('Sizes', [...SIZES.map((s) => [`${s.w}′ × ${s.l}′`, `/steel-buildings/${s.slug}/`]), ['All sizes & prices', '/sizes-and-prices/']])}
-${col('Company', [['About', '/about/'], ['How it’s built', '/how-its-built/'], ['Financing', '/financing/'], ['Service areas', '/service-areas/'], ['Blog', '/blog/'], ['Dealer program', '/dealer-program/'], ['Contact', '/contact/']])}
+${col('Company', [['About', '/about/'], ['Concrete slabs', '/concrete-slabs/'], ['How it’s built', '/how-its-built/'], ['Financing', '/financing/'], ['Service areas', '/service-areas/'], ['Blog', '/blog/'], ['Dealer program', '/dealer-program/'], ['Contact', '/contact/']])}
 </div>
 <div class="ftr__states"><h4>We install in</h4><p>${STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('')}</p></div>
 <div class="ftr__legal"><p>© ${new Date().getFullYear()} ${SITE.legal} All rights reserved. Prices shown are effective on the date listed. Financing is subject to approved credit; payment varies. By requesting a price you agree ${SITE.name} may contact you by phone, text or email about your quote; consent is not a condition of purchase; message and data rates may apply; reply STOP to opt out. Size images are illustrations made from our 3D building designer; your building is built to your own design.</p><p><a href="#" data-sg-popup>Ask a builder</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p></div>
@@ -102,7 +102,7 @@ export const faqBlock = (items) => `<div class="faq">${items.map(([q, a]) => `<d
 // The quiz card: markup only; logic is /assets/quiz.js (ported from the live site, behavior unchanged).
 export const quizCard = () => `<div class="sgq" id="sg-quote"><div class="qcard">
 <div class="qhead"><h2>See What Your Building Costs</h2><p class="qsub"><span>Your custom price in ~30 seconds</span><i>·</i><span>locked in writing for ${SITE.priceLockMonths} months</span><i>·</i><span>no pressure</span></p></div>
-<div class="qprog"><i id="sgq-bar"></i></div><div class="qbody" id="sgq-body"></div>
+<div class="qprog"><i id="sgq-bar"></i></div><ol class="qperks" aria-label="What your written quote covers"><li>3D design</li><li>Slab</li><li>Install</li><li>ZIP price</li><li>Price lock</li></ol><div class="qbody" id="sgq-body"></div>
 <div class="qfoot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Your info is secure &amp; never shared.</div></div></div>`;
 
 export const ctaBand = (h = 'Get your whole number — in about 30 seconds.', p = `Four taps, a ZIP and your contact. Locked in writing for ${SITE.priceLockMonths} months.`) =>
@@ -159,6 +159,7 @@ ${offerBar(quiz)}
 ${quiz ? `<script src="/assets/quiz.js" defer></script>` : ''}
 ${popup ? `<script src="/assets/popup.js" defer></script>` : ''}
 <script src="/assets/site.js" defer></script>
+<script src="/assets/local.js" defer></script>
 </body></html>`.replaceAll(quiz ? 'href="/#sg-quote"' : '\u0000', 'href="#sg-quote"');
 }
 
