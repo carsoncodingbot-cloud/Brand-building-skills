@@ -51,6 +51,7 @@ Every building render on the site is a screenshot of your own Sensei designer (`
 - What a bundle includes is written in `BUNDLE_STACK`. Read it once: every line is a promise.
 - The home page and every state and city page lead with the buildings, not the bundles: `buildingsSection()` in `pages.mjs` lists every size and each card opens its spec page. The bundle offer sits on the spec page (`bundleUpsell()`): sizes in `BUNDLES` link to their bundle, the rest to the concrete page.
 - The Commercial tile in the quiz shows the 40×60×14 picture (`quizCard()` in `lib.mjs`).
+- The `/bundles/` hero carries one invoice card (`bundleHeroAside()` in `pages.mjs`, `.inv` in `site.css`): the building photo whole and uncovered, the seven lines with ticks, a "7 in 1" total and a footer link to the bundle cards. Every label in it is `white-space:nowrap` and its type scales with the card (`cqw`), so nothing breaks onto a second line; the card narrows on short screens (`150vh` rule) so it stays above the pinned banner. Size links under the buttons come from `bundleHeroSizes()`.
 
 ## Christmas layer
 `xmas: ['12-01', '12-25']` in `SITE` (`src/data.mjs`) puts lights, snow, a Santa hat and a sleigh on the bottom banner, plus a "days until Christmas" line in the moving text. It turns itself on and off by the visitor's calendar, every year; set it to `null` to remove it. Add `?xmas=1` to any address to preview it out of season. The sleigh is `public/brand/xmas-sleigh.webp`. It is decoration only: it makes no offer and sets no deadline.

@@ -213,10 +213,19 @@ const LOCAL_SHOTS = ['s30x50', 's30x35', 's30x60x14', 's30x40', 's40x60', 's30x3
 const TYPE_SHOT = { 'steel-garages': 's30x35', 'steel-workshops': 's30x60x14', 'commercial-steel-buildings': 's40x60' };
 let localN = 0;
 const nextLocalShot = () => LOCAL_SHOTS[localN++ % LOCAL_SHOTS.length];
-function interiorHero({ trail, h1, lead, quiz = false, aside = '', cta = '', chip = false, shot = '', self = false }) {
+function interiorHero({ trail, h1, lead, quiz = false, aside = '', cta = '', chip = false, shot = '', self = false, foot = '' }) {
   const fig = quiz && shot ? heroShot(shot, self) : '';
-  return `<section class="phero${quiz || aside ? '' : ' phero--solo'}${fig ? ` phero--shot phero--v${HERO_STYLE}` : ''}"><div class="wrap phero__grid"><div class="phero__copy"><div class="phero__txt">${breadcrumbs(trail)}<h1>${h1}</h1><p class="lead">${lead}</p>${chip ? `<a class="gchip gchip--in" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Rated ${RATING.value} on Google from ${RATING.count} reviews">${GLOGO}<b class="n">${RATING.value}</b><span class="stars">${STAR.repeat(5)}</span><small>${RATING.count} Google reviews</small></a>` : ''}${cta ? `<div class="phero__cta">${cta}</div>` : ''}</div>${fig}</div>${quiz ? quizCard() : aside}</div></section>`;
+  return `<section class="phero${quiz || aside ? '' : ' phero--solo'}${aside && !quiz ? ' phero--bh' : ''}${fig ? ` phero--shot phero--v${HERO_STYLE}` : ''}"><div class="wrap phero__grid"><div class="phero__copy"><div class="phero__txt">${breadcrumbs(trail)}<h1>${h1}</h1><p class="lead">${lead}</p>${chip ? `<a class="gchip gchip--in" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Rated ${RATING.value} on Google from ${RATING.count} reviews">${GLOGO}<b class="n">${RATING.value}</b><span class="stars">${STAR.repeat(5)}</span><small>${RATING.count} Google reviews</small></a>` : ''}${cta ? `<div class="phero__cta">${cta}</div>` : ''}${foot}</div>${fig}</div>${quiz ? quizCard() : aside}</div></section>`;
 }
+
+// Bundles landing hero, right-hand side: one invoice card. The building (never covered), the seven lines, the number.
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const bundleHeroSizes = () => `<nav class="bh__sz" aria-label="Bundle sizes"><span>Four sizes</span>${BUNDLES.map((b) => `<a class="n" href="/bundles/${b.slug}/" aria-label="The ${b.w} by ${b.l} bundle">${b.w}×${b.l}</a>`).join('')}</nav>`;
+const bundleHeroAside = () => { const b = BUNDLES[2];
+  return `<aside class="inv${rv}" aria-label="What is on one bundle invoice"><div class="inv__hd"><div><small>Southern Garage Co.</small><b>One invoice</b></div><span><em>Shown: </em><span class="n">${b.w}×${b.l}×${b.h}</span></span></div>
+<div class="inv__ph">${photo(b.photo, { eager: true, sizes: '(max-width:1000px) 100vw, 46vw' })}</div>
+<ul class="inv__ls">${BUNDLE_STACK.map(([k, h]) => `<li><span class="inv__ic">${BI[k]}</span><b>${h}</b><i class="inv__ok">${CHECK}<span>Included</span></i></li>`).join('')}<li class="inv__sum"><span class="inv__tag">7 in 1</span><b>All four sizes</b></li></ul>
+<a class="inv__tot" href="#bundles" aria-label="Your number, sent in writing and locked ${SITE.priceLockMonths} months. See the four bundles."><span>Your number</span><b><em>Sent </em>in writing, locked ${SITE.priceLockMonths} months</b><i aria-hidden="true">${ARROW}</i></a></aside>`; };
 
 // ================= PAGES =================
 export const pages = [];
@@ -350,7 +359,7 @@ const BUNDLE_FAQ = (b) => [
 add({ path: '/bundles/', ld: [crumbLD([['Home', '/'], ['Bundles', '/bundles/']]), faqLD(BUNDLE_FAQ(BUNDLES[2]).slice(1))],
   title: 'Steel Building Bundles: Slab, Steel & Install | Southern Garage Co.', ogImage: PHOTOS[BUNDLES[2].photo].src,
   desc: `Bundle packages in four sizes: concrete slab, steel building, doors, delivery and install on one invoice. Price locked in writing for ${SITE.priceLockMonths} months.`,
-  body: `${interiorHero({ trail: [['Home', '/'], ['Bundles', '/bundles/']], h1: 'Bundle packages.<br><span class="o">One number, everything in it.</span>', lead: 'Four sizes with the slab, the steel, the doors, delivery and install already put together. Pick one and we send the price for your ZIP in writing.', chip: true, cta: `<a class="btn btn--lg" href="#bundles">Pick a bundle ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a>` })}
+  body: `${interiorHero({ trail: [['Home', '/'], ['Bundles', '/bundles/']], h1: '<span class="bh__k">Bundle packages</span>One number,<br><span class="o">everything in it.</span>', lead: 'Four sizes, already put&nbsp;together: slab, steel, doors, delivery and&nbsp;install. One&nbsp;price for your&nbsp;ZIP, in&nbsp;writing.', chip: true, aside: bundleHeroAside(), foot: bundleHeroSizes(), cta: `<a class="btn btn--lg" href="#bundles">Pick a bundle ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a>` })}
 ${bundlesSection('Four sizes. Pick yours.', 'Every bundle carries the same seven things. The only question is how much room you want.', 'The bundles')}${stackSection()}${reviewsSection()}${slabSection()}${financeCalc()}${faqSection(BUNDLE_FAQ(BUNDLES[2]).slice(1), true, 'Bundle questions, answered.')}${ctaBand()}` });
 for (const b of BUNDLES) {
   const trail = [['Home', '/'], ['Bundles', '/bundles/'], [`${b.w}×${b.l}`, `/bundles/${b.slug}/`]], faq = BUNDLE_FAQ(b), rest = BUNDLES.filter((x) => x !== b);
