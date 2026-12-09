@@ -1,6 +1,7 @@
 import { SITE, PHOTOS, TYPES, SIZES, STATES, REGIONS, STATES_INDEXABLE, STEPS, FAQ_CORE, POSTS, DESIGNER, BUNDLES, BUNDLE_STACK } from './data.mjs';
 import { REVIEWS, RATING, BUILDS, JOBS } from './proof.mjs';
 import { STATE_INFO, CITY_INFO } from './states.mjs';
+const XG = '<abbr class="x">×</abbr>';   // for strings that script writes into the page; static HTML is wrapped by sharpX
 import { esc, vf, todo, abs, num, ARROW, elev, photo, planSVG, page, breadcrumbs, crumbLD, faqLD, faqBlock, quizCard, ctaBand, priceOf, anyPrices, localBusinessLD } from './lib.mjs';
 
 import { padRatio, PLACES, placesIn, HQ, list, coverageMap, heroSpots, localBar, slabSection, phoneSequence, shot, padSrc } from './local.mjs';
@@ -27,7 +28,7 @@ const strip = () => `<div class="strip"><div class="wrap strip__grid">
 function pickerSection(defaultSlug = '30x50') {
   const chips = SIZES.map((s) => `<button class="chip" type="button" data-size="${s.slug}" aria-pressed="${s.slug === defaultSlug}">${s.w}×${s.l}</button>`).join('');
   const plans = SIZES.map((s) => `<div class="plan-wrap" data-plan="${s.slug}" ${s.slug === defaultSlug ? '' : 'hidden'}>${planSVG(s)}</div>`).join('');
-  const data = JSON.stringify(Object.fromEntries(SIZES.map((s) => [s.slug, { size: `${s.w}′×${s.l}′<small>×${s.h}′</small>`, sqft: `${num(s.w * s.l)} sq ft`, span: `${s.w}′, no posts`, doors: s.doors, preset: widthPreset(s), href: `/steel-buildings/${s.slug}/` }])));
+  const data = JSON.stringify(Object.fromEntries(SIZES.map((s) => [s.slug, { size: `${s.w}′${XG}${s.l}′<small>${XG}${s.h}′</small>`, sqft: `${num(s.w * s.l)} sq ft`, span: `${s.w}′, no posts`, doors: s.doors, preset: widthPreset(s), href: `/steel-buildings/${s.slug}/` }])));
   const d = SIZES.find((s) => s.slug === defaultSlug);
   return `<section class="sec" id="sizes"><div class="wrap">
 <div class="sh${rv}"><div><div class="eyebrow">Sizes &amp; prices</div><h2>See it to scale.<br>Then see the number.</h2></div><p class="lead">Pick a footprint. We draw it to scale on a 10-foot grid and send the whole price in writing.</p></div>

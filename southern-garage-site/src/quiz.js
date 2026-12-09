@@ -34,8 +34,9 @@ var ic = {
 function optBtn(value, label, icon, cls){
   return '<button type="button" class="qopt'+(cls?' '+cls:'')+'" data-v="'+value+'">'+(icon||'')+'<span>'+label+'</span></button>';
 }
+var XG = '<abbr class="x">×</abbr>';   /* the site's pointed multiplication sign, same markup the build writes */
 function sizeBtn(value, dims, walls, sqft){
-  return '<button type="button" class="qopt qopt--size" data-v="'+value+'"><b>'+dims+'</b><span>'+walls+'′ walls &middot; '+sqft+' sq ft</span></button>';
+  return '<button type="button" class="qopt qopt--size" data-v="'+value+'"><b>'+dims.replace(/×/g, XG)+'</b><span>'+walls+'′ walls &middot; '+sqft+' sq ft</span></button>';
 }
 function backBtn(){
   return step>0 ? '<button type="button" class="qback" id="sgq-back">&#8592; Back</button>' : '';
