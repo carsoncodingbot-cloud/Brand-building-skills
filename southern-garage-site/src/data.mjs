@@ -43,8 +43,9 @@ export const LOGO_ASPECT = 1269 / 480;
 const CDN = 'https://assets.cdn.filesafe.space/u7qOZfVZ1CzSkoPHQviC/media/';
 // PHOTO MANIFEST. Two kinds, never mixed up on the page:
 //  P() — photos from the company's own media library (the live site). Swap in verified job photos as they come.
-//  C() — size covers in public/covers/: photoreal images made from our own 3D-designer model (Charcoal walls, black wainscot,
-//        Galvalume roof), so the shape, siding, wainscot and trim match what the designer draws. They illustrate a size; they are
+//  C() — size covers in public/covers/: photoreal images built from our own quote renders and job photos (Pewter Gray walls, black roof and trim,
+//        white doors, no wainscot). Siding and roof direction follow the picture guide: level siding at 30 ft wide and under,
+//        vertical siding wider than that; roll-up doors closed in every picture. They illustrate a size; they are
 //        not photos of a customer's job and no page says they are. Real jobs live in src/proof.mjs.
 // `fp` is the focal point so crops never cut the building.
 const P = (id, fp, alt, extra = {}) => ({ src: CDN + id, fp, alt, ...extra });
@@ -52,26 +53,26 @@ const C = (key, fp, alt, big = 1280) => ({ src: `/covers/${key}-${big}.webp`, sm
 //  B() — article covers in public/blog/, 16:9. Subject photos for the topic (tools, steel, a pad); none stands in for a customer job.
 const B = (slug, alt) => ({ src: `/blog/${slug}-1280.webp`, small: `/blog/${slug}-640.webp`, big: 1280, fp: '50% 50%', alt, ar: '16/9' });
 export const PHOTOS = {
-  hero:        { src: '/covers/hero-sq-1400.webp', small: '/covers/hero-sq-700.webp', wide: '/covers/hero-800.webp', fp: '50% 66%', alt: 'Charcoal steel garage with a black wainscot and two white roll-up doors on a concrete apron in front of tall pines' },
+  hero:        { src: '/covers/hero-sq-1400.webp', small: '/covers/hero-sq-700.webp', wide: '/covers/hero-800.webp', fp: '50% 66%', alt: 'Pewter gray steel garage with a black roof and two white roll-up doors on a concrete slab, in a green pasture with a wooded ridge behind' },
   garage:      P('6a2a2477d119f1993ac2e0a7.png', '50% 58%', 'Steel garage with two black carriage-style doors', { ar: '1200/628' }),
   workshop:    P('68c762f213643f23b5a6a458.jpeg', '50% 38%', 'Large clear-span steel workshop with a roll-up door', { ar: '1360/1020' }),
   barn:        P('6a2a23f961b1ee5d8875bb05.png', '50% 55%', 'Red steel barn with two roll-up doors', { ar: '1200/628' }),
   carport:     P('6a2b36489bdda92b22da3e1f.webp', '50% 55%', 'Steel carport covering two vehicles', { lowres: true, ar: '400/209' }),
   commercial:  P('6964c69402f1bee1e8d4f065.png', '50% 55%', 'Wide steel commercial building with a large door', { ar: '2400/1200' }),
   rv:          null,   // no real RV-cover photo yet. Nothing is shown in its place: no drawing, no stand-in image.
-  s24x30:      C('s24x30', '50% 58%', '24 by 30 steel garage in Charcoal with two roll-up doors and a walk-in door'),
-  s30x30:      C('s30x30', '50% 58%', '30 by 30 steel garage in Charcoal with two roll-up doors, a walk-in door and a window'),
-  s30x35:      C('s30x35', '50% 58%', '30 by 35 steel garage in Charcoal with two roll-up doors on the front and a walk-in door'),
-  s30x40:      C('s30x40', '50% 58%', '30 by 40 side-entry steel garage in Charcoal with two roll-up doors'),
-  s30x50:      C('s30x50', '50% 58%', '30 by 50 side-entry steel garage in Charcoal with two roll-up doors and a walk-in door'),
-  s30x60:      C('s30x60', '50% 60%', '30 by 60 steel workshop in Charcoal with two roll-up doors'),
-  s30x60x14:   C('s30x60x14', '50% 58%', '30 by 60 steel workshop in Charcoal with 14-foot walls, one tall roll-up door, two walk-in doors and windows down the side'),
-  s30x70:      C('s30x70', '50% 58%', '30 by 70 steel building in Charcoal with doors along the side'),
-  s30x100:     C('s30x100', '50% 60%', '30 by 100 steel building in Charcoal running deep behind two roll-up doors'),
-  s40x60:      C('s40x60', '50% 58%', '40 by 60 steel workshop in Charcoal with vertical siding and two tall roll-up doors'),
+  s24x30:      C('s24x30', '50% 58%', '24 by 30 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, in a pasture with old oak trees'),
+  s30x30:      C('s30x30', '50% 58%', '30 by 30 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, in a clearing among tall pines'),
+  s30x35:      C('s30x35', '50% 58%', '30 by 35 steel garage in Pewter Gray with a black roof, two white roll-up doors on the front and a walk-in door, beside a hay field'),
+  s30x40:      C('s30x40', '50% 58%', '30 by 40 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, in front of hardwoods in fall color'),
+  s30x50:      C('s30x50', '50% 58%', '30 by 50 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, beside a farm pond'),
+  s30x60:      C('s30x60', '50% 60%', '30 by 60 steel workshop in Pewter Gray with 14-foot walls and two white roll-up doors, on a hilltop above blue foothills'),
+  s30x60x14:   C('s30x60x14', '50% 58%', '30 by 60 steel workshop in Pewter Gray with 14-foot walls, two white roll-up doors and a walk-in door, on a wooded lot'),
+  s30x70:      C('s30x70', '50% 58%', '30 by 70 steel building in Pewter Gray with a black roof and two white roll-up doors on the front, on a farm with a white board fence'),
+  s30x100:     C('s30x100', '50% 60%', '30 by 100 steel building in Pewter Gray running deep behind two white roll-up doors, beside a cotton field at sunset'),
+  s40x60:      C('s40x60', '50% 58%', '40 by 60 steel workshop in Pewter Gray with vertical siding, two tall white roll-up doors and a walk-in door between them'),
   barn30x20:   P('69646cfa98efbd0448039ee4.png', '50% 55%', 'Raised-center steel barn', { ar: '1200/800' }),
   'post-questions-to-ask-before-buying-a-steel-building': B('questions-to-ask-before-buying-a-steel-building', 'Open notebook, pencil, tape measure and work gloves on a truck tailgate with a steel garage behind'),
-  'post-how-much-does-a-steel-garage-cost': B('how-much-does-a-steel-garage-cost', 'Charcoal steel garage with two white roll-up doors at dusk'),
+  'post-how-much-does-a-steel-garage-cost': B('how-much-does-a-steel-garage-cost', 'Pewter gray steel garage with two white roll-up doors in pine woods on a misty morning'),
   'post-steel-gauge-explained': B('steel-gauge-explained', 'Stacked galvanized square steel tubing seen end-on'),
   'post-slab-footing-or-gravel': B('slab-footing-or-gravel', 'Fresh concrete slab with a thickened edge on a red-clay pad'),
   'post-clear-span-vs-post-frame': B('clear-span-vs-post-frame', 'Empty clear-span steel building interior with no posts across the floor'),
@@ -119,22 +120,23 @@ export const SIZES = [
   { slug: '24x30', label: 'Compact garage', w: 24, l: 30, h: 10, doors: '(2) roll-up + walk-in', photo: 's24x30', use: 'Our smallest standard garage: two roll-up doors, a walk-in door and 720 square feet of clear floor.' },
   { slug: '30x30', label: 'Front-entry garage', w: 30, l: 30, h: 12, doors: '(2) 10′×10′ + walk-in + window', photo: 's30x30', use: 'A square front-entry garage with two roll-up doors, a walk-in door and a window.', okDoors: true },
   { slug: '30x35', label: 'Front-entry garage', w: 30, l: 35, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x35', use: 'A front-entry garage with two roll-up doors and a walk-in door. Room for vehicles, a workbench and storage.', okDoors: true },
-  { slug: '30x40', label: 'Side-entry garage', w: 30, l: 40, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x40', use: 'A side-entry garage with two roll-up doors. Parking up front and space behind it for tools and storage.' },
-  { slug: '30x50', label: 'Side-entry garage', w: 30, l: 50, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x50', use: 'A side-entry garage with room behind the doors for a shop area, equipment or a trailer.', okDoors: true },
-  { slug: '30x60', label: 'Steel workshop', w: 30, l: 60, h: 14, doors: '(1) 12′×12′ + (2) walk-in + (5) windows', photo: 's30x60x14', use: 'A 60-foot workshop with 14-foot walls and a 12-foot door for lifts, equipment and anything tall.', okDoors: true },
-  { slug: '30x70', label: 'Side-entry garage', w: 30, l: 70, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x70', use: 'A long side-entry building with multiple bays for vehicles, equipment and storage.' },
+  { slug: '30x40', label: 'Front-entry garage', w: 30, l: 40, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x40', use: 'A front-entry garage with two roll-up doors. Parking up front and space behind it for tools and storage.' },
+  { slug: '30x50', label: 'Garage plus shop', w: 30, l: 50, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x50', use: 'A front-entry garage with room behind the doors for a shop area, equipment or a trailer.', okDoors: true },
+  { slug: '30x60', label: 'Steel workshop', w: 30, l: 60, h: 14, doors: '(2) 10′×10′ + walk-in', photo: 's30x60x14', use: 'A 60-foot workshop with 14-foot walls, so there is headroom inside for a lift, behind two 10-foot roll-up doors.', okDoors: true },
+  { slug: '30x70', label: 'Long garage and shop', w: 30, l: 70, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x70', use: 'A long building with two roll-up doors on the front and 70 feet of floor behind them for vehicles, equipment and storage.' },
   { slug: '30x100', label: 'Vertical-roof steel building', w: 30, l: 100, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x100', use: 'A long vertical-roof building for equipment, storage rows and light commercial use.' },
   // Every 40-wide building is built with vertical siding (owner, Dec 2026).
   { slug: '40x60', label: 'Steel workshop garage', w: 40, l: 60, h: 14, doors: '(2) 12′×12′ + walk-in', photo: 's40x60', siding: 'Vertical', use: 'A 40-foot-wide workshop with 14-foot walls and vertical siding. Room for lifts, equipment and taller doors.', okDoors: true },
 ];
 
 // ---------- Bundle packages: one size, everything in it, one number ----------
-// Door and window counts for 30x30 and 30x60x14 are the ones on the live size pages; 30x35 and 30x50 are from owner notes.
+// Door and window counts for 30x30 are the ones on the live size page; 30x35 and 30x50 are from owner notes.
+// 30x60: 14 ft walls with two 10x10 doors and one walk-in (owner, Dec 2026), the same building its picture shows.
 export const BUNDLES = [
   { slug: '30x30', w: 30, l: 30, h: 12, kicker: 'The square one', photo: 's30x30', pitch: 'Two doors up front and a deep, square bay behind them.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door', 'One window'] },
   { slug: '30x35', w: 30, l: 35, h: 12, kicker: 'The front-entry', photo: 's30x35', pitch: 'Our front-entry garage, with five more feet for a workbench.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door'] },
   { slug: '30x50', w: 30, l: 50, h: 12, kicker: 'Garage plus shop', photo: 's30x50', pitch: 'Garage up front, shop in the back, on one slab.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door'] },
-  { slug: '30x60', w: 30, l: 60, h: 14, kicker: 'The tall one', photo: 's30x60x14', pitch: 'Fourteen-foot walls and a 12-foot door for the tall stuff.', doors: ['One 12′ × 12′ roll-up door', 'Two walk-in doors', 'Five windows'] },
+  { slug: '30x60', w: 30, l: 60, h: 14, kicker: 'The tall one', photo: 's30x60x14', pitch: 'Fourteen-foot walls, so there is headroom for a lift.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door'] },
 ];
 // What every bundle carries. [icon key, name, one plain line]
 export const BUNDLE_STACK = [
