@@ -10,6 +10,29 @@
   if (PC.rating && PC.ratingCount) { $('.pop__rate').hidden = false; $('.pop__rate b').textContent = PC.rating; $('.pop__rate span').textContent = 'Based on ' + PC.ratingCount + ' Google reviews'; }
   if (PC.installs && PC.installs.length) { var w = $('.pop__inst'); w.hidden = false; $('.pop__thumbs').innerHTML = PC.installs.slice(0, 5).map(function (u) { return '<i style="background-image:url(\'' + u + '\')"></i>'; }).join(''); }
 
+  /* Sale campaign: shows only while SG_CONFIG.offer is on and its real end date has not passed.
+     The clock counts down to midnight Central on that date; nothing resets it. */
+  var OF = CFG.offer, endsAt = null;
+  if (OF && OF.on && OF.name && OF.line && /^\d{4}-\d{2}-\d{2}$/.test(OF.ends || '')) {
+    endsAt = new Date(OF.ends + 'T23:59:59-06:00').getTime();
+    if (isNaN(endsAt) || endsAt <= Date.now()) endsAt = null;
+  }
+  if (endsAt) {
+    pop.classList.add('pop--offer');
+    var ob = $('.pop__offer'); ob.hidden = false; $('.pop__pitch').hidden = true;
+    $('.pop__offer .pop__tag').textContent = OF.name; $('.pop__offer .pop__big').textContent = OF.line; $('.pop__offer .pop__sub').textContent = OF.sub || '';
+    $('#pop-h').textContent = 'Lock in your ' + OF.name + ' price.';
+    $('.pop__ctal').textContent = 'Lock in my price';
+    if (OF.terms) { var tm = $('.pop__terms'); tm.hidden = false; tm.textContent = OF.terms; }
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tick = function () {
+      var t = Math.max(0, endsAt - Date.now()), d = Math.floor(t / 864e5), h = Math.floor(t % 864e5 / 36e5), m = Math.floor(t % 36e5 / 6e4), sec = Math.floor(t % 6e4 / 1e3);
+      $('[data-cd=d]').textContent = pad(d); $('[data-cd=h]').textContent = pad(h); $('[data-cd=m]').textContent = pad(m); $('[data-cd=s]').textContent = pad(sec);
+      if (!t) { clearInterval(iv); pop.classList.remove('pop--offer'); ob.hidden = true; $('.pop__pitch').hidden = false; }
+    };
+    var iv = setInterval(tick, 1000); tick();
+  }
+
   function lock(v) { document.documentElement.style.overflow = v ? 'hidden' : ''; }
   function focusables() { return $$('a[href],button:not([disabled]),input,[tabindex]:not([tabindex="-1"])').filter(function (e) { return e.offsetParent !== null; }); }
   function open() {
@@ -50,13 +73,14 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) mark(f.email, 'Please enter a valid email.');
     if (!/^\d{5}$/.test(v.zip)) mark(f.zip, 'Please enter your 5-digit ZIP.');
     if (bad) return showErr(bad);
-    btn.disabled = true; btn.firstChild.textContent = 'Sending… ';
+    btn.disabled = true; $('.pop__ctal').textContent = 'Sending…';
     lookupZip(v.zip, function (geo) {
       /* PC.webhook: optional separate GoHighLevel webhook for the popup. The extra keys
          (full_name, postal_code…) match the fields the earlier popup sent, so a workflow
          already mapped to them keeps working. */
       var hook = PC.webhook || CFG.webhook, nm = v.name.split(' ');
       var payload = Object.assign({}, v, geo, tracking(), { full_name: v.name, first_name: nm[0], last_name: nm.slice(1).join(' '), postal_code: v.zip, page: location.href, source: PC.source || 'Southern Garage Popup, Building Experts' });
+      if (endsAt) payload.offer = OF.name + ': ' + OF.line;
       function done() { $('.pop__main').hidden = true; $('.pop__done').hidden = false; try { if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
       if (!hook) return done();
       fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(done).catch(done);

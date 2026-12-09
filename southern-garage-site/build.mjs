@@ -2,7 +2,7 @@
 import { mkdirSync, rmSync, writeFileSync, readFileSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, REDIRECTS, STATES } from './src/data.mjs';
+import { SITE, REDIRECTS, STATES, BUNDLES } from './src/data.mjs';
 import { page, abs, sharpX } from './src/lib.mjs';
 import { pages, notFound } from './src/pages.mjs';
 import { clientData } from './src/local.mjs';
@@ -28,7 +28,7 @@ for (const p of [...pages, notFound]) {
   if (!p.noindex && p.path !== '/404.html') sm.push(p.path);
 }
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm.map((u) => `<url><loc>${abs(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(join(dist, 'llms.txt'), `# ${SITE.name}\n\n> Custom steel garages, shops, barns and carports, with the concrete slab poured by the same crew. Based at ${SITE.street}, ${SITE.city}, ${SITE.region}. Delivers and installs in ${STATES.length} states: ${STATES.map((s) => s.name).join(', ')}. Phone ${SITE.phone}.\n\n## What a quote covers\n- Slab, steel, delivery and install on one invoice, plus local sales tax\n- Price locked in writing for ${SITE.priceLockMonths} months\n- Free 3D design tool: ${SITE.designToolUrl}\n\n## Key pages\n${[['Sizes', '/sizes-and-prices/'], ['Concrete slabs', '/concrete-slabs/'], ['How it is built', '/how-its-built/'], ['Financing', '/financing/'], ['Service areas and city pages', '/service-areas/'], ['Guides', '/blog/'], ['Contact', '/contact/']].map(([n, u]) => `- [${n}](${abs(u)})`).join('\n')}\n\n## Local data\nEvery city page shows the National Weather Service forecast for that city and NOAA 1991-2020 climate normals from a named station.\n`);
+writeFileSync(join(dist, 'llms.txt'), `# ${SITE.name}\n\n> Custom steel garages, shops, barns and carports, with the concrete slab poured by the same crew. Based at ${SITE.street}, ${SITE.city}, ${SITE.region}. Delivers and installs in ${STATES.length} states: ${STATES.map((s) => s.name).join(', ')}. Phone ${SITE.phone}.\n\n## What a quote covers\n- Slab, steel, delivery and install on one invoice, plus local sales tax\n- Price locked in writing for ${SITE.priceLockMonths} months\n- Free 3D design tool: ${SITE.designToolUrl}\n\n## Key pages\n${[['Bundle packages', '/bundles/'], ['Sizes', '/sizes-and-prices/'], ['Concrete slabs', '/concrete-slabs/'], ['How it is built', '/how-its-built/'], ['Financing', '/financing/'], ['Service areas and city pages', '/service-areas/'], ['Guides', '/blog/'], ['Contact', '/contact/']].map(([n, u]) => `- [${n}](${abs(u)})`).join('\n')}\n\n## Bundle packages\nSlab, steel building, doors, engineered plans, delivery and install on one invoice.\n${BUNDLES.map((b) => `- [${b.w}x${b.l}x${b.h} bundle](${abs(`/bundles/${b.slug}/`)}): ${b.pitch}`).join('\n')}\n`);
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 writeFileSync(join(dist, '_redirects'), REDIRECTS.map(([a, b]) => `${a} ${b} 301`).join('\n') + '\n');
 writeFileSync(join(dist, '_headers'), '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n');

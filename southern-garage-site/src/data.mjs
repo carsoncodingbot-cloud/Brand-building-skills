@@ -26,6 +26,11 @@ export const SITE = {
   hearthUrl: '',
   // Popup extras render ONLY when real: set rating/ratingCount from your Google profile, and installs to real job-photo URLs.
   popup: { rating: null, ratingCount: null, installs: [], autoOpenMs: 7000 },
+  // SALE CAMPAIGN for the popup and the bottom banner. Leave `on: false` until every field is real.
+  //   name  'Black Friday Sale'          line  the exact offer, e.g. 'Up to 25% off'
+  //   sub   one sentence under it         ends  last day, 'YYYY-MM-DD' (counts down to midnight Central, then switches itself off)
+  //   terms the fine print shown under the form
+  offer: { on: false, name: '', line: '', sub: '', ends: '', terms: '' },
 };
 
 export const LOGO = '/brand/logo.png';       // dark-background lockup, transparent (no white plate). Swap in the sealed master file when you have it.
@@ -40,23 +45,35 @@ const CDN = 'https://assets.cdn.filesafe.space/u7qOZfVZ1CzSkoPHQviC/media/';
 //        not photos of a customer's job and no page says they are. Real jobs live in src/proof.mjs.
 // `fp` is the focal point so crops never cut the building.
 const P = (id, fp, alt, extra = {}) => ({ src: CDN + id, fp, alt, ...extra });
-const C = (key, fp, alt, big = 1280) => ({ src: `/covers/${key}-${big}.webp`, small: `/covers/${key}-${big / 2}.webp`, big, fp, alt });
+const C = (key, fp, alt, big = 1280) => ({ src: `/covers/${key}-${big}.webp`, small: `/covers/${key}-${big / 2}.webp`, big, fp, alt, ar: '1280/850' });
+//  B() — article covers in public/blog/, 16:9. Subject photos for the topic (tools, steel, a pad); none stands in for a customer job.
+const B = (slug, alt) => ({ src: `/blog/${slug}-1280.webp`, small: `/blog/${slug}-640.webp`, big: 1280, fp: '50% 50%', alt, ar: '16/9' });
 export const PHOTOS = {
   hero:        { src: '/covers/hero-sq-1400.webp', small: '/covers/hero-sq-700.webp', wide: '/covers/hero-800.webp', fp: '50% 66%', alt: 'Charcoal steel garage with a black wainscot and two white roll-up doors on a concrete apron in front of tall pines' },
-  garage:      P('6a2a2477d119f1993ac2e0a7.png', '50% 58%', 'Steel garage with two black carriage-style doors'),
-  workshop:    P('68c762f213643f23b5a6a458.jpeg', '50% 55%', 'Large clear-span steel workshop with a roll-up door'),
-  barn:        P('6a2a23f961b1ee5d8875bb05.png', '50% 55%', 'Red steel barn with three roll-up doors'),
-  carport:     P('6a2b36489bdda92b22da3e1f.webp', '50% 55%', 'Steel carport covering two vehicles', { lowres: true }),
-  commercial:  P('6964c69402f1bee1e8d4f065.png', '50% 55%', 'Wide steel commercial building with a large door'),
+  garage:      P('6a2a2477d119f1993ac2e0a7.png', '50% 58%', 'Steel garage with two black carriage-style doors', { ar: '1200/628' }),
+  workshop:    P('68c762f213643f23b5a6a458.jpeg', '50% 38%', 'Large clear-span steel workshop with a roll-up door', { ar: '1360/1020' }),
+  barn:        P('6a2a23f961b1ee5d8875bb05.png', '50% 55%', 'Red steel barn with two roll-up doors', { ar: '1200/628' }),
+  carport:     P('6a2b36489bdda92b22da3e1f.webp', '50% 55%', 'Steel carport covering two vehicles', { lowres: true, ar: '400/209' }),
+  commercial:  P('6964c69402f1bee1e8d4f065.png', '50% 55%', 'Wide steel commercial building with a large door', { ar: '2400/1200' }),
   rv:          null,   // no real RV-cover photo yet. Nothing is shown in its place: no drawing, no stand-in image.
+  s24x30:      C('s24x30', '50% 58%', '24 by 30 steel garage in Charcoal with two roll-up doors and a walk-in door'),
+  s30x30:      C('s30x30', '50% 58%', '30 by 30 steel garage in Charcoal with two roll-up doors, a walk-in door and a window'),
   s30x35:      C('s30x35', '50% 58%', '30 by 35 steel garage in Charcoal with two roll-up doors on the front and a walk-in door'),
   s30x40:      C('s30x40', '50% 58%', '30 by 40 side-entry steel garage in Charcoal with two roll-up doors'),
   s30x50:      C('s30x50', '50% 58%', '30 by 50 side-entry steel garage in Charcoal with two roll-up doors and a walk-in door'),
   s30x60:      C('s30x60', '50% 60%', '30 by 60 steel workshop in Charcoal with two roll-up doors'),
+  s30x60x14:   C('s30x60x14', '50% 58%', '30 by 60 steel workshop in Charcoal with 14-foot walls, one tall roll-up door, two walk-in doors and windows down the side'),
   s30x70:      C('s30x70', '50% 58%', '30 by 70 steel building in Charcoal with doors along the side'),
   s30x100:     C('s30x100', '50% 60%', '30 by 100 steel building in Charcoal running deep behind two roll-up doors'),
-  s40x60:      C('s40x60', '50% 58%', '40 by 60 steel workshop in Charcoal with two tall roll-up doors'),
-  barn30x20:   P('69646cfa98efbd0448039ee4.png', '50% 55%', 'Raised-center steel barn'),
+  s40x60:      C('s40x60', '50% 58%', '40 by 60 steel workshop in Charcoal with vertical siding and two tall roll-up doors'),
+  barn30x20:   P('69646cfa98efbd0448039ee4.png', '50% 55%', 'Raised-center steel barn', { ar: '1200/800' }),
+  'post-questions-to-ask-before-buying-a-steel-building': B('questions-to-ask-before-buying-a-steel-building', 'Open notebook, pencil, tape measure and work gloves on a truck tailgate with a steel garage behind'),
+  'post-how-much-does-a-steel-garage-cost': B('how-much-does-a-steel-garage-cost', 'Charcoal steel garage with two white roll-up doors at dusk'),
+  'post-steel-gauge-explained': B('steel-gauge-explained', 'Stacked galvanized square steel tubing seen end-on'),
+  'post-slab-footing-or-gravel': B('slab-footing-or-gravel', 'Fresh concrete slab with a thickened edge on a red-clay pad'),
+  'post-clear-span-vs-post-frame': B('clear-span-vs-post-frame', 'Empty clear-span steel building interior with no posts across the floor'),
+  'post-how-big-a-steel-garage-do-you-need': B('how-big-a-steel-garage-do-you-need', 'Wooden stake, string line and tape measure laid out on a graded building pad'),
+  'post-steel-building-permits': B('steel-building-permits', 'Rolled building plans, a pencil and a level on a truck tailgate'),
 };
 
 // ---------- Building types ----------
@@ -96,13 +113,35 @@ export const TYPES = [
 // ---------- Sizes ----------
 // doors: what's in the package. Verified for 30x35 / 30x50 / 40x60 from owner notes; others vf.
 export const SIZES = [
-  { slug: '30x35', label: 'Front-entry garage', w: 30, l: 35, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x35', use: 'A front-entry garage with two roll-up doors and a walk-in door — room for vehicles, a workbench and storage.', okDoors: true },
-  { slug: '30x40', label: 'Side-entry garage', w: 30, l: 40, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x40', use: 'A side-entry garage with two roll-up doors — parking up front and space behind it for tools and storage.' },
+  { slug: '24x30', label: 'Compact garage', w: 24, l: 30, h: 10, doors: '(2) roll-up + walk-in', photo: 's24x30', use: 'Our smallest standard garage: two roll-up doors, a walk-in door and 720 square feet of clear floor.' },
+  { slug: '30x30', label: 'Front-entry garage', w: 30, l: 30, h: 12, doors: '(2) 10′×10′ + walk-in + window', photo: 's30x30', use: 'A square front-entry garage with two roll-up doors, a walk-in door and a window.', okDoors: true },
+  { slug: '30x35', label: 'Front-entry garage', w: 30, l: 35, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x35', use: 'A front-entry garage with two roll-up doors and a walk-in door. Room for vehicles, a workbench and storage.', okDoors: true },
+  { slug: '30x40', label: 'Side-entry garage', w: 30, l: 40, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x40', use: 'A side-entry garage with two roll-up doors. Parking up front and space behind it for tools and storage.' },
   { slug: '30x50', label: 'Side-entry garage', w: 30, l: 50, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x50', use: 'A side-entry garage with room behind the doors for a shop area, equipment or a trailer.', okDoors: true },
-  { slug: '30x60', label: 'Steel workshop', w: 30, l: 60, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x60', use: 'A 60-foot enclosed workshop. Add a covered lean-to along one side for open-air parking and outdoor work.' },
+  { slug: '30x60', label: 'Steel workshop', w: 30, l: 60, h: 14, doors: '(1) 12′×12′ + (2) walk-in + (5) windows', photo: 's30x60x14', use: 'A 60-foot workshop with 14-foot walls and a 12-foot door for lifts, equipment and anything tall.', okDoors: true },
   { slug: '30x70', label: 'Side-entry garage', w: 30, l: 70, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x70', use: 'A long side-entry building with multiple bays for vehicles, equipment and storage.' },
   { slug: '30x100', label: 'Vertical-roof steel building', w: 30, l: 100, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x100', use: 'A long vertical-roof building for equipment, storage rows and light commercial use.' },
-  { slug: '40x60', label: 'Steel workshop garage', w: 40, l: 60, h: 14, doors: '(2) 12′×12′ + walk-in', photo: 's40x60', use: 'A 40-foot-wide workshop with 14-foot walls — room for lifts, equipment and taller doors.', okDoors: true },
+  // Every 40-wide building is built with vertical siding (owner, Dec 2026).
+  { slug: '40x60', label: 'Steel workshop garage', w: 40, l: 60, h: 14, doors: '(2) 12′×12′ + walk-in', photo: 's40x60', siding: 'Vertical', use: 'A 40-foot-wide workshop with 14-foot walls and vertical siding. Room for lifts, equipment and taller doors.', okDoors: true },
+];
+
+// ---------- Bundle packages: one size, everything in it, one number ----------
+// Door and window counts for 30x30 and 30x60x14 are the ones on the live size pages; 30x35 and 30x50 are from owner notes.
+export const BUNDLES = [
+  { slug: '30x30', w: 30, l: 30, h: 12, kicker: 'The square one', photo: 's30x30', pitch: 'Two doors up front and a deep, square bay behind them.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door', 'One window'] },
+  { slug: '30x35', w: 30, l: 35, h: 12, kicker: 'The front-entry', photo: 's30x35', pitch: 'Our front-entry garage, with five more feet for a workbench.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door'] },
+  { slug: '30x50', w: 30, l: 50, h: 12, kicker: 'Garage plus shop', photo: 's30x50', pitch: 'Garage up front, shop in the back, on one slab.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door'] },
+  { slug: '30x60', w: 30, l: 60, h: 14, kicker: 'The tall one', photo: 's30x60x14', pitch: 'Fourteen-foot walls and a 12-foot door for the tall stuff.', doors: ['One 12′ × 12′ roll-up door', 'Two walk-in doors', 'Five windows'] },
+];
+// What every bundle carries. [icon key, name, one plain line]
+export const BUNDLE_STACK = [
+  ['slab', 'Concrete slab', '4″ slab with an 8″ × 8″ turn-down footing, poured by our crew.'],
+  ['steel', 'Steel building', '14-gauge American steel frame and 29-gauge panels, made to order.'],
+  ['doors', 'Doors and windows', 'The doors and windows listed for the size, placed where you want them.'],
+  ['plans', 'Engineered plans', 'Drawn for your site and rated for your local wind and snow load.'],
+  ['truck', 'Delivery and install', 'Brought to your property and put up by our own crew.'],
+  ['cube', 'Free 3D design', 'Move the doors, pick the colors and see it before you order.'],
+  ['lock', '6-month price lock', 'Your number in writing, good for 6 months.'],
 ];
 // REAL PRICES ONLY. Empty = the site shows no price and sends people to the quiz instead of a placeholder.
 // Example: '30x50': { price: 14789, monthly: 189, effective: '2026-12-01' }
@@ -115,24 +154,25 @@ export const REDIRECTS = [
   ['/30x50-steel-garages', '/steel-buildings/30x50/'], ['/30x50-steel-building', '/steel-buildings/30x50/'], ['/30x50-steel-garages-overview-867577', '/steel-buildings/30x50/'],
   ['/30x60-steel-garage-overview', '/steel-buildings/30x60/'], ['/30x60-14-steel-garage-overview', '/steel-buildings/30x60/'],
   ['/30x100-steel-garage-overview-', '/steel-buildings/30x100/'], ['/40x60-steel-garages', '/steel-buildings/40x60/'],
-  ['/30x30-steel-garages', '/steel-buildings/30x35/'], ['/30x20-raised-center-barn', '/steel-barns/'],
+  ['/30x30-steel-garages', '/bundles/30x30/'], ['/30x20-raised-center-barn', '/steel-barns/'],
   ['/alabama', '/steel-buildings/alabama/'], ['/alabama-803069', '/steel-buildings/alabama/'], ['/texas', '/steel-buildings/texas/'],
-  ['/louisiana', '/steel-buildings/louisiana/'], ['/kansas', '/steel-buildings/kansas/'], ['/arkansas', '/service-areas/'], ['/location1', '/service-areas/'],
+  ['/louisiana', '/steel-buildings/louisiana/'], ['/kansas', '/steel-buildings/kansas/'], ['/arkansas', '/steel-buildings/arkansas/'], ['/location1', '/service-areas/'],
   ['/dealerprogram', '/dealer-program/'], ['/about', '/about/'], ['/contact', '/contact/'],
 ];
 
-// ---------- States: the 16 states Southern Garage installs in (confirmed by the owner) ----------
+// ---------- States: the 17 states Southern Garage installs in (confirmed by the owner) ----------
 export const STATES = [
   { slug: 'alabama', name: 'Alabama', ab: 'AL' }, { slug: 'georgia', name: 'Georgia', ab: 'GA' }, { slug: 'florida', name: 'Florida', ab: 'FL' }, { slug: 'louisiana', name: 'Louisiana', ab: 'LA' },
   { slug: 'north-carolina', name: 'North Carolina', ab: 'NC' }, { slug: 'south-carolina', name: 'South Carolina', ab: 'SC' }, { slug: 'virginia', name: 'Virginia', ab: 'VA' }, { slug: 'west-virginia', name: 'West Virginia', ab: 'WV' },
   { slug: 'tennessee', name: 'Tennessee', ab: 'TN' }, { slug: 'kentucky', name: 'Kentucky', ab: 'KY' }, { slug: 'ohio', name: 'Ohio', ab: 'OH' }, { slug: 'indiana', name: 'Indiana', ab: 'IN' },
   { slug: 'texas', name: 'Texas', ab: 'TX' }, { slug: 'oklahoma', name: 'Oklahoma', ab: 'OK' }, { slug: 'kansas', name: 'Kansas', ab: 'KS' }, { slug: 'missouri', name: 'Missouri', ab: 'MO' },
+  { slug: 'arkansas', name: 'Arkansas', ab: 'AR' },
 ];
 export const REGIONS = [
   ['Deep South & Gulf', ['alabama', 'georgia', 'florida', 'louisiana']],
   ['Carolinas & Mid-Atlantic', ['north-carolina', 'south-carolina', 'virginia', 'west-virginia']],
   ['Tennessee Valley & Midwest', ['tennessee', 'kentucky', 'ohio', 'indiana']],
-  ['South Central & Plains', ['texas', 'oklahoma', 'kansas', 'missouri']],
+  ['South Central & Plains', ['texas', 'oklahoma', 'arkansas', 'kansas', 'missouri']],
 ];
 export const STATES_INDEXABLE = true;    // state pages carry real state-specific content (src/states.mjs), so they are indexable and in the sitemap
 
@@ -157,7 +197,7 @@ export const FAQ_CORE = [
 
 // ---------- Blog (real, defensible content only — no prices, no invented stats) ----------
 export const POSTS = [
-  { slug: 'questions-to-ask-before-buying-a-steel-building', photo: 'garage', seo: '10 Questions to Ask Before You Buy a Steel Building', title: '10 questions to ask before you buy a steel building', date: '2026-11-16', read: 6,
+  { slug: 'questions-to-ask-before-buying-a-steel-building', short: 'Ask whether the slab is in the number, whether delivery to your exact address is included, who installs it and what gauge the steel is, then work down the rest of the list. Get every answer in writing.', photo: 'garage', seo: '10 Questions to Ask Before You Buy a Steel Building', title: '10 questions to ask before you buy a steel building', date: '2026-11-16', read: 6,
     desc: 'A checklist for comparing steel building quotes: what is included, who installs, when you pay. And what a straight answer sounds like.',
     body: `<p>Steel building quotes look alike and are not. Use these ten questions to compare them, and write the answers down. A good builder will be glad you asked.</p>
 <h2>1. Is the slab in the number?</h2><p>The concrete is a major cost and the line most quotes leave out. A straight answer names the thickness and footing — for us, a 4″ slab with an 8″ × 8″ turn-down footing — and says whether it is on the same invoice.</p>
@@ -171,7 +211,7 @@ export const POSTS = [
 <h2>9. What is not included?</h2><p>Permits, site prep, electrical and gravel are common exclusions. Ask directly and get the answer in writing.</p>
 <h2>10. What is the real lead time, and who do I call?</h2><p>Ask for a date range and a person’s name and number — not a ticket queue.</p>
 <p>Want to see ours? <a href="/#sg-quote">Get your whole number in about 30 seconds</a>, or <a href="/sizes-and-prices/">browse sizes and prices</a>.</p>` },
-  { slug: 'how-much-does-a-steel-garage-cost', photo: 's30x50', seo: 'How Much Does a Steel Garage Cost? What Moves the Price', title: 'How much does a steel garage cost? What actually moves the price', date: '2026-11-16', read: 6,
+  { slug: 'how-much-does-a-steel-garage-cost', short: 'There is no single price. Size and wall height move it most, then steel gauge, roof style, the slab, doors, delivery and the loads your county requires. Compare quotes line by line and check the concrete is in the number.', photo: 's30x50', seo: 'How Much Does a Steel Garage Cost? What Moves the Price', title: 'How much does a steel garage cost? What actually moves the price', date: '2026-11-16', read: 6,
     desc: 'What really drives the price of a steel garage. Size, gauge, roof, slab, doors, delivery and code. And the questions that expose an incomplete quote.',
     body: `<p>Two quotes for the “same” steel garage can be thousands of dollars apart, and the cheaper one is often the more expensive one by the time it is built. The price of a steel building is not one number — it is a stack of decisions. Here is what actually moves it.</p>
 <h2>1. Size and height</h2><p>Floor area is the biggest driver: more square feet means more steel, more panels and more concrete. Wall height matters too — a 14-foot wall costs more than a 12-foot wall, and it is worth it if you plan on a lift, a tall truck or an RV.</p>
@@ -183,7 +223,7 @@ export const POSTS = [
 <h2>7. Local code</h2><p>Wind and snow loads depend on where you build. Engineered plans for your site cost something, and a building built without them may not pass inspection.</p>
 <h2>How to compare quotes honestly</h2><ul><li>Ask for one whole number that includes the slab, steel, doors, delivery, installation and sales tax.</li><li>Ask what is <em>not</em> included.</li><li>Ask how long the price is locked and whether that is in writing.</li><li>Ask when you pay: a small deposit to order and the balance after install is very different from paying most of it up front.</li></ul>
 <p>Want to see what a particular size includes? <a href="/sizes-and-prices/">Browse sizes and prices</a>, or <a href="/#sg-quote">get your whole number in about 30 seconds</a>.</p>` },
-  { slug: 'steel-gauge-explained', photo: 'workshop', seo: 'Steel Gauge Explained: 14 vs 12 Frames, 29 vs 26 Panels', title: 'Steel gauge explained: 14-gauge vs 12-gauge frames, 29-gauge vs 26-gauge panels', date: '2026-11-16', read: 4,
+  { slug: 'steel-gauge-explained', short: 'The lower the gauge number, the thicker the steel. Our standard frame is 14-gauge with 12-gauge as the upgrade. Standard panels are 29-gauge, with 26-gauge as the heavier option.', photo: 'workshop', seo: 'Steel Gauge Explained: 14 vs 12 Frames, 29 vs 26 Panels', title: 'Steel gauge explained: 14-gauge vs 12-gauge frames, 29-gauge vs 26-gauge panels', date: '2026-11-16', read: 4,
     desc: 'What steel gauge means, why a lower number is thicker, and when upgrading the frame or panels on a steel building is worth the money.',
     body: `<p>Steel gauge is one of the first specs on any steel building quote, and it is one of the least understood. The rule is simple and backwards: <strong>the lower the gauge number, the thicker the steel.</strong></p>
 <h2>Frame: 14-gauge vs 12-gauge</h2><p>The frame is the skeleton — the tubing that carries the load. A 12-gauge frame is made from thicker tubing than a 14-gauge frame. Our standard frame is 14-gauge, with 12-gauge as the upgrade.</p>
@@ -191,7 +231,7 @@ export const POSTS = [
 <h2>When does upgrading make sense?</h2><ul><li><strong>Heavy snow or high wind areas</strong> — your engineered plans specify what your site requires.</li><li><strong>Commercial or shop use</strong> — hanging loads, cranes, frequent door use and bigger spans.</li><li><strong>Long-term ownership</strong> — thicker steel resists dents and flex.</li></ul>
 <h2>When is the standard fine?</h2><p>For a typical residential garage or storage building in an ordinary load area, standard gauge built to engineered plans is a sound choice. The right answer comes from your site, not from a sales pitch.</p>
 <p>Not sure which you need? <a href="/#sg-quote">Tell us your ZIP and we will tell you what your site calls for.</a></p>` },
-  { slug: 'slab-footing-or-gravel', photo: 's40x60', seo: 'Slab, Footing or Gravel: What Goes Under a Steel Building', title: 'Slab, footing or gravel? What goes under a steel building', date: '2026-11-16', read: 5,
+  { slug: 'slab-footing-or-gravel', short: 'For a garage or shop: a concrete slab poured as one piece with its footing. Ours is 4 inches of 3,000 PSI concrete with an 8″ × 8″ turn-down edge, and wedge anchors tie the steel to it.', photo: 's40x60', seo: 'Slab, Footing or Gravel: What Goes Under a Steel Building', title: 'Slab, footing or gravel? What goes under a steel building', date: '2026-11-16', read: 5,
     desc: 'A steel building is only as good as what it sits on. Monolithic slabs, turn-down footings, gravel pads and anchoring explained in plain English.',
     body: `<p>A steel building is only as good as what it sits on. The foundation is also the part that most quotes leave out, so it is worth understanding before you compare prices.</p>
 <h2>The monolithic slab</h2><p>For garages and shops, the standard answer is a concrete slab poured as one piece. Ours is 4 inches thick, 3,000 PSI concrete, poured monolithically with the footing.</p>
@@ -200,14 +240,14 @@ export const POSTS = [
 <h2>Site prep matters</h2><p>The ground has to be level, compacted and accessible. Slope, trees, soft soil and tight access all add work before a single anchor goes in.</p>
 <h2>Cure time</h2><p>Concrete needs time to cure before heavy loads go on it. Your installer should schedule the building install after the slab has cured as your engineered plans specify.</p>
 <h2>Ask this</h2><p>When you compare quotes: is the slab in the number, who pours it, and who is responsible if it is not level? One crew and one invoice for the slab and the steel removes that gap. <a href="/how-its-built/">See how it all goes together.</a></p>` },
-  { slug: 'clear-span-vs-post-frame', photo: 's30x60', seo: 'Clear-Span Steel vs Post-Frame Buildings: The Difference', title: 'Clear-span steel vs. post-frame buildings: what is the difference?', date: '2026-11-16', read: 4,
+  { slug: 'clear-span-vs-post-frame', short: 'A clear-span steel building has no posts inside, so the whole floor is usable. A post-frame building stands on posts and often costs less up front, but the posts can limit how you use the floor.', photo: 's30x60', seo: 'Clear-Span Steel vs Post-Frame Buildings: The Difference', title: 'Clear-span steel vs. post-frame buildings: what is the difference?', date: '2026-11-16', read: 4,
     desc: 'Clear-span steel buildings have no interior posts; post-frame buildings use posts set in the ground. Here is how they compare for garages, shops and barns.',
     body: `<p>If you are shopping for a garage, shop or barn, you will see two common construction styles: clear-span steel and post-frame (often called “pole barn”). They look similar from the road and behave very differently.</p>
 <h2>Clear-span steel</h2><p>A clear-span steel building uses a steel frame with trusses that carry the roof across the full width, so there are no support posts inside. You can park, work and store across the whole floor, and place doors almost anywhere.</p>
 <h2>Post-frame</h2><p>Post-frame buildings use large posts set into the ground or anchored at intervals, with framing between them. They are common and often cost less up front, but posts can limit how you use the floor and where doors can go.</p>
 <h2>How they compare</h2><ul><li><strong>Floor space:</strong> clear-span has no interior posts.</li><li><strong>Materials:</strong> steel does not rot or feed termites the way untreated wood can.</li><li><strong>Foundation:</strong> steel buildings usually sit on a slab with a footing; post-frame can be set in the ground.</li><li><strong>Cost:</strong> comparable on a finished-building basis once the slab, doors and install are counted.</li></ul>
 <p>The honest answer depends on your site and your use. If you want a wide-open floor for a shop, lifts or equipment, clear-span steel is hard to beat. <a href="/steel-workshops/">See steel workshops.</a></p>` },
-  { slug: 'how-big-a-steel-garage-do-you-need', photo: 's30x40', seo: 'How Big a Steel Garage Do You Need? A Sizing Guide', title: 'How big a steel garage do you need? Sizing by vehicles, tools and space', date: '2026-11-16', read: 5,
+  { slug: 'how-big-a-steel-garage-do-you-need', short: 'Plan from what has to fit inside, not from a price. List every vehicle and tool, leave room to open doors and walk around them, add 10 to 20 feet of length for a bench or shop, and check the wall height if you want a lift.', photo: 's30x40', seo: 'How Big a Steel Garage Do You Need? A Sizing Guide', title: 'How big a steel garage do you need? Sizing by vehicles, tools and space', date: '2026-11-16', read: 5,
     desc: 'A practical way to size a steel garage or shop: parking bays, workbench room, lift clearance and door size. Plus common sizes and what fits in them.',
     body: `<p>Most people buy a building that is one size too small. The fix is to plan from what you need to put inside, not from a price.</p>
 <h2>Start with what goes inside</h2><p>List what has to fit: each vehicle, the trailer, the mower, the workbench. Measure the big ones. Leave room to open doors and walk around them — a building that only just fits is one size too small.</p>
@@ -216,7 +256,7 @@ export const POSTS = [
 <h2>Pick the doors</h2><p>A 10′ × 10′ door fits most cars and pickups. Taller trucks, equipment and RVs often need 12′ × 12′ or larger. Doors on the end wall let you drive straight through.</p>
 <h2>Plan for growth</h2><p>Adding length later is possible but not free. It is usually cheaper to buy the extra 10 feet now.</p>
 <p>Try it yourself: <a href="/sizes-and-prices/">our size picker draws each building to scale</a> on a 10-foot grid.</p>` },
-  { slug: 'steel-building-permits', photo: 'barn', seo: 'Steel Building Permits: What to Ask Your County First', title: 'Do you need a permit for a steel building? What to ask your county', date: '2026-11-16', read: 4,
+  { slug: 'steel-building-permits', short: 'It depends on where you build. Your county or city sets the rules, so ask them about permits, setbacks, engineered plans and inspections before you order.', photo: 'barn', seo: 'Steel Building Permits: What to Ask Your County First', title: 'Do you need a permit for a steel building? What to ask your county', date: '2026-11-16', read: 4,
     desc: 'Permit rules for steel garages, shops and barns vary by county. These are the questions to ask before you order, and what engineered plans have to cover.',
     body: `<p>The honest answer is: <strong>it depends on where you build.</strong> Permit rules for accessory buildings are set by your county or city, not by the building company. Here is what to ask before you order.</p>
 <h2>Questions to ask your county or city</h2><ul><li>Do I need a permit for a building this size?</li><li>What are the setback rules from property lines, roads and septic?</li><li>Do you require engineered, stamped plans? Which wind and snow loads?</li><li>Is a foundation inspection required before the building goes up?</li><li>Are there size limits on accessory buildings on my lot?</li></ul>

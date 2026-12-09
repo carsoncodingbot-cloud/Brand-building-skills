@@ -1,8 +1,8 @@
-/* Southern Garage Co. — the local layer: where the visitor is, the live slab forecast, the coverage map, the hero callouts,
+/* Southern Garage Co. — the local layer: where the visitor is, the coverage map, the hero callouts,
    the build-update phone and the quote checklist. No dependencies. window.SG_PLACES / SG_STATES / SG_HQ are written above this by build.mjs. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-  var P = (window.SG_PLACES || []).map(function (a) { return { key: a[0], name: a[1], ab: a[2], lat: a[3], lon: a[4], grid: a[5], county: a[6], rain: a[7], frz: a[8], hot: a[9] }; });
+  var P = (window.SG_PLACES || []).map(function (a) { return { key: a[0], name: a[1], ab: a[2], lat: a[3], lon: a[4], grid: a[5], county: a[6],  }; });
   var byKey = {}; P.forEach(function (p) { byKey[p.key] = p; });
   var ST = window.SG_STATES || {}, calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var store = function (k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
@@ -10,7 +10,7 @@
   function nearest(lat, lon, ab) { var best = null, bd = 1e9; P.forEach(function (p) { if (ab && p.ab !== ab) return; var d = miles(lat, lon, p.lat, p.lon); if (d < bd) { bd = d; best = p; } }); return best && { p: best, mi: bd }; }
 
   /* ---- Where is the visitor? ?near= or ?st= in the address wins, then a saved answer, then an approximate lookup from the connection.
-     Only the nearest city we have a page for is kept; no coordinates are stored. Outside our 16 states it resolves to nothing. ---- */
+     Only the nearest city we have a page for is kept; no coordinates are stored. Outside our service states it resolves to nothing. ---- */
   var waiting = [], loc, started = false;
   function done(v) { loc = v || null; waiting.forEach(function (f) { f(loc); }); waiting = []; }
   function where(cb) {
@@ -33,61 +33,11 @@
     }).catch(function () { clearTimeout(to); done(null); });
   }
 
-  /* ---- Slab forecast: National Weather Service 7-day forecast, graded for pouring concrete ---- */
-  var DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], DAYL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  function grade(d) {
-    var w = d.pop >= 60 ? ['hold', 'Rain likely'] : d.hi < 40 ? ['hold', 'Too cold'] : d.lo != null && d.lo <= 25 ? ['hold', 'Hard freeze']
-      : d.pop >= 30 ? ['watch', 'Rain chance'] : d.lo != null && d.lo <= 32 ? ['watch', 'Night freeze'] : d.hi < 50 ? ['watch', 'Slow cure'] : d.hi >= 93 ? ['watch', 'Dawn pour'] : d.wind >= 20 ? ['watch', 'Windy'] : ['go', 'Pour day'];
-    d.g = w[0]; d.why = w[1]; return d;
-  }
-  function days(periods) {
-    var out = [];
-    for (var i = 0; i < periods.length && out.length < 6; i++) {
-      var a = periods[i], b = periods[i + 1]; if (!a.isDaytime) continue;
-      var t = new Date(a.startTime), wind = Math.max.apply(null, (String(a.windSpeed).match(/\d+/g) || [0]).map(Number));
-      out.push(grade({ dow: t.getDay(), today: !out.length && /today|this/i.test(a.name), hi: a.temperature, lo: b && !b.isDaytime ? b.temperature : null, pop: (a.probabilityOfPrecipitation && a.probabilityOfPrecipitation.value) || 0, wind: wind, sky: a.shortForecast }));
-    }
-    return out;
-  }
-  var wxCache = {};
-  function forecast(grid) {
-    if (wxCache[grid]) return wxCache[grid];
-    var key = 'sg_wx_' + grid, hit = null; try { hit = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
-    if (hit && Date.now() - hit.t < 18e5) return (wxCache[grid] = Promise.resolve(hit));
-    var snap = (window.SG_WX_SNAP || {})[grid];
-    return (wxCache[grid] = fetch('https://api.weather.gov/gridpoints/' + grid + '/forecast', { headers: { Accept: 'application/geo+json' } }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-      var o = { t: Date.now(), d: days(j.properties.periods), up: j.properties.updateTime || j.properties.updated }; if (!o.d.length) throw 0;
-      try { sessionStorage.setItem(key, JSON.stringify(o)); } catch (e) {} return o;
-    }).catch(function () { if (snap) return snap; throw 0; }));
-  }
-  function callLine(d, where) {
-    var i = -1; d.some(function (x, k) { if (x.g === 'go') { i = k; return true; } });
-    if (i < 0) return 'No clear pour day in the next ' + d.length + ' days near ' + where + '. We watch the forecast and pick the window with you.';
-    return d[i].today ? 'Today is a good day to pour in ' + where + '.' : 'Next good pour day near ' + where + ': <b>' + DAYL[d[i].dow] + '</b>.';
-  }
-  function stamp(o) { var t = new Date(o.up || o.t), s = isNaN(t) ? '' : t.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); return (o.snap ? 'National Weather Service forecast, saved ' : 'National Weather Service forecast, updated ') + s + '.'; }
-  function paintWx(el, grid, label) {
-    var list = $('[data-wx-days]', el), call = $('[data-wx-call]', el), pl = $('[data-wx-place]', el), mini = el.hasAttribute('data-wx-mini');
-    if (pl) pl.textContent = label;
-    forecast(grid).then(function (o) {
-      var d = mini ? o.d.slice(0, 3) : o.d;
-      list.innerHTML = d.map(function (x) { return '<li class="wx__d is-' + x.g + '"><b>' + (x.today ? 'Today' : DAY[x.dow]) + '</b><i></i><span class="n">' + x.hi + '°' + (x.lo != null && !mini ? '<small>' + x.lo + '°</small>' : '') + '</span><em>' + x.why + '</em>' + (mini ? '' : '<u class="n">' + x.pop + '% rain</u>') + '</li>'; }).join('');
-      if (call) call.innerHTML = callLine(o.d, label.split(',')[0]);
-      var st = $('[data-wx-stamp]', el); if (st) st.textContent = stamp(o);
-      el.classList.add('is-live');
-    }).catch(function () { if (call) call.textContent = 'The forecast is not loading right now. Call us and we will look at the week with you.'; el.classList.add('is-off'); });
-  }
-  $$('[data-wx]').forEach(function (el) {
-    var geo = el.getAttribute('data-wx-geo'), grid = el.getAttribute('data-grid'), label = el.getAttribute('data-wx-label');
-    if (!geo) return paintWx(el, grid, label);
-    where(function (l) { if (l && (geo === '*' || geo === l.p.ab)) paintWx(el, l.p.grid, l.p.name + ', ' + l.p.ab); else paintWx(el, grid, label); });
-  });
-
-  /* ---- Local line under the hero: the visitor's nearest city, from the same NOAA numbers its page uses ---- */
+  /* ---- Local line under the hero: names the visitor's nearest city and links to its page ---- */
   $$('[data-local]').forEach(function (el) {
     where(function (l) {
       if (!l) return; var p = l.p, set = function (k, v) { var n = $('[data-l=' + k + ']', el); if (n) n.textContent = v; };
-      set('kick', 'Building near'); set('place', l.label); set('county', p.county); set('rain', p.rain); set('frz', p.frz); set('hot', p.hot);
+      set('kick', 'We build near'); set('place', l.label); set('say', 'Delivered and installed across ' + p.county + (/ County| Parish|city$/i.test(p.county) ? '' : ' County') + ' by our own crew.');
       var a = $('[data-l=link]', el); if (a) { a.setAttribute('href', a.getAttribute('href').replace(window.SG_HQ, p.key)); $('span', a).textContent = p.name + ' page'; }
       el.classList.add('is-geo');
     });
@@ -153,12 +103,4 @@
     new IntersectionObserver(function (es, io) { if (es[0].isIntersecting && !ran) { ran = true; io.disconnect(); play(); } }, { threshold: .45 }).observe($('.lock', root) || root);
   });
 
-  /* ---- Quote checklist: each answered question ticks off one more thing the written quote covers. Reads the funnel's own progress bar. ---- */
-  (function () {
-    var bar = $('#sgq-bar'), items = $$('.qperks li'); if (!bar || !items.length || !('MutationObserver' in window)) return;
-    function sync() { var pct = parseFloat(bar.style.width) || 20, k = pct >= 100 && $('.qdone') ? items.length : Math.round(pct / 20) - 1; items.forEach(function (li, i) { var was = li.classList.contains('on'); li.classList.toggle('on', i < k); if (!was && i < k) { li.classList.remove('pop'); void li.offsetWidth; li.classList.add('pop'); } }); }
-    new MutationObserver(sync).observe(bar, { attributes: true, attributeFilter: ['style'] });
-    var body = $('#sgq-body'); if (body) new MutationObserver(sync).observe(body, { childList: true });
-    sync();
-  })();
 })();

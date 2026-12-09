@@ -9,90 +9,114 @@ var SG_PHONE_HREF = CFG.phoneHref || 'tel:+12059416115';
 /* ══════════════ STATE ══════════════ */
 var answers = {building_type:'', size:'', timeline:'', zip:'', name:'', phone:'', email:''};
 var step = 0;
-var TOTAL = 5;
+var BUNDLE = CFG.bundle || null;   /* bundle pages: size and type are already chosen, so the funnel is three steps */
+if(BUNDLE){ answers.building_type = BUNDLE.type || 'Garage'; answers.size = BUNDLE.size; }
 
 var body = document.getElementById('sgq-body');
 var bar  = document.getElementById('sgq-bar');
+var track = document.getElementById('sgq-track');
+var stampsEl = document.getElementById('sgq-stamps');
+var meter = document.getElementById('sgq-meter');
 
 /* inline icons */
+var S = 'fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"';
 var ic = {
-  garage:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8"/><path d="M7 16h10"/></svg>',
-  carport:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-6 10 6"/><path d="M4 9v12M20 9v12"/><path d="M8 21v-3a4 4 0 018 0v3"/></svg>',
-  barn:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l4-5h10l4 5v11"/><path d="M9 21v-6h6v6"/><path d="M3 10h18"/></svg>',
-  shop:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5a1.5 1.5 0 0 1 1.5-1.5h15a1.5 1.5 0 0 1 1.5 1.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8.5 8V6.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5V8"/><path d="M3 13h18"/><path d="M10 13v2.5h4V13"/></svg>',
-  check:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2ecc71" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
-  arrow:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  garage:'<svg width="26" height="26" viewBox="0 0 24 24" '+S+'><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8"/><path d="M7 16h10"/></svg>',
+  carport:'<svg width="26" height="26" viewBox="0 0 24 24" '+S+'><path d="M2 10l10-6 10 6"/><path d="M4 9v12M20 9v12"/><path d="M7 19h10M9 19v-3h6v3"/></svg>',
+  barn:'<svg width="26" height="26" viewBox="0 0 24 24" '+S+'><path d="M3 21V10l4-5h10l4 5v11"/><path d="M9 21v-6h6v6"/><path d="M3 10h18"/></svg>',
+  shop:'<svg width="26" height="26" viewBox="0 0 24 24" '+S+'><path d="M14.5 5.5a4 4 0 00-5.2 5.2L3 17l4 4 6.3-6.3a4 4 0 005.2-5.2l-2.8 2.8-2.5-.7-.7-2.5z"/></svg>',
+  check:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+  tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3"/></svg>',
+  arrow:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 };
 
-function optBtn(value, label, icon, wide){
-  return '<button type="button" class="qopt'+(wide?' wide':'')+'" data-v="'+value+'">'+(icon||'')+'<span>'+label+'</span></button>';
+function optBtn(value, label, icon, cls){
+  return '<button type="button" class="qopt'+(cls?' '+cls:'')+'" data-v="'+value+'">'+(icon||'')+'<span>'+label+'</span></button>';
+}
+function sizeBtn(value, dims, walls, sqft){
+  return '<button type="button" class="qopt qopt--size" data-v="'+value+'"><b>'+dims+'</b><span>'+walls+'′ walls &middot; '+sqft+' sq ft</span></button>';
 }
 function backBtn(){
   return step>0 ? '<button type="button" class="qback" id="sgq-back">&#8592; Back</button>' : '';
 }
-function stepLabel(){
-  return '<div class="qstep-label">Step '+(step+1)+' of '+TOTAL+'</div>';
-}
+function hint(t){ return ' <span class="qhint">'+t+'</span>'; }
 
-/* ══════════════ STEPS ══════════════ */
-var steps = [
-  function(){
-    return backBtn()+stepLabel()+
-    '<div class="qq">What are you looking to build?</div>'+
+/* ══════════════ STEPS ══════════════
+   Each step: a short name for the progress track, the stamp it earns (something
+   every written quote already includes), and its markup. */
+var S_TYPE = { name:'Type', stamp:'Free 3D design', html:function(){
+  return '<div class="qq">What are you building?</div>'+
     '<div class="qopts" data-key="building_type">'+
       optBtn('Garage','Garage',ic.garage)+
-      optBtn('Carport','Carport',ic.carport)+
-      optBtn('Barn','Barn',ic.barn)+
       optBtn('Workshop / Shop','Workshop',ic.shop)+
+      optBtn('Barn','Barn',ic.barn)+
+      optBtn('Carport','Carport',ic.carport)+
     '</div>';
-  },
-  function(){
-    return backBtn()+stepLabel()+
-    '<div class="qq">Roughly what size? <span style="font-weight:400;font-size:.85rem;color:rgba(255,255,255,.55)">Close is fine, we\u2019ll dial it in.</span></div>'+
+}};
+var S_SIZE = { name:'Size', stamp:'Slab in the price', html:function(){
+  return '<div class="qq">Pick a size.'+hint('Close is fine. We’ll dial it in.')+'</div>'+
     '<div class="qopts" data-key="size">'+
-      optBtn('Single (12\u201318\u2032 wide)','Single &middot; 12\u201318\u2032 wide')+
-      optBtn('Double (20\u201324\u2032 wide)','Double &middot; 20\u201324\u2032 wide')+
-      optBtn('Triple (26\u201330\u2032 wide)','Triple &middot; 26\u201330\u2032 wide')+
-      optBtn('Commercial (40\u2032+)','Commercial &middot; 40\u2032+')+
-      optBtn('Not sure yet','Not sure yet, help me decide',null,true)+
+      sizeBtn('24x30x10','24×30','10','720')+
+      sizeBtn('30x35x12','30×35','12','1,050')+
+      sizeBtn('30x50x12','30×50','12','1,500')+
+      sizeBtn('30x60x14','30×60','14','1,800')+
+      optBtn('Not sure yet','Not sure yet, help me decide',null,'wide')+
     '</div>';
-  },
-  function(){
-    return backBtn()+stepLabel()+
-    '<div class="qq">When do you want it installed? <span style="font-weight:400;font-size:.85rem;color:rgba(255,255,255,.55)">\u201CJust looking\u201D is a fine answer.</span></div>'+
+}};
+var S_WHEN = { name:'Timing', stamp:'Delivery + install', html:function(){
+  return '<div class="qq">When do you want it up?'+hint('“Just looking” is a fine answer.')+'</div>'+
     '<div class="qopts" data-key="timeline">'+
       optBtn('As soon as possible','As soon as possible')+
-      optBtn('1\u20133 months','1\u20133 months')+
-      optBtn('3\u20136 months','3\u20136 months')+
+      optBtn('1–3 months','1–3 months')+
+      optBtn('3–6 months','3–6 months')+
       optBtn('Just getting prices','Just getting prices')+
     '</div>';
-  },
-  function(){
-    return backBtn()+stepLabel()+
-    '<div class="qq">Where will it be installed? <span style="font-weight:400;font-size:.85rem;color:rgba(255,255,255,.55)">Pricing &amp; delivery change by area.</span></div>'+
+}};
+var S_ZIP = { name:'ZIP', stamp:'Priced for your ZIP', kind:'zip', html:function(){
+  return '<div class="qq">Where is it going?'+hint('Price and delivery change by area.')+'</div>'+
     '<div class="qfield"><label for="sgq-zip">Installation ZIP code</label>'+
     '<input id="sgq-zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 35210" value="'+answers.zip+'"></div>'+
     '<div class="qerr" id="sgq-err">Please enter a valid 5-digit ZIP code.</div>'+
     '<button type="button" class="qnext" id="sgq-next">Continue '+ic.arrow+'</button>';
-  },
-  function(){
-    return backBtn()+stepLabel()+
-    '<div class="qq">Where should we send your number?</div>'+
+}};
+var S_YOU = { name:'Price', stamp:'6-month price lock', kind:'contact', html:function(){
+  return '<div class="qq">Where should we send your number?</div>'+
     '<div class="qfield"><label for="sgq-name">Full name</label>'+
     '<input id="sgq-name" autocomplete="name" placeholder="First and last name" value="'+answers.name+'"></div>'+
-    '<div class="qfield"><label for="sgq-phone">Phone</label>'+
+    '<div class="qrow"><div class="qfield"><label for="sgq-phone">Phone</label>'+
     '<input id="sgq-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555" value="'+answers.phone+'"></div>'+
     '<div class="qfield"><label for="sgq-email">Email</label>'+
-    '<input id="sgq-email" type="email" autocomplete="email" placeholder="you@example.com" value="'+answers.email+'"></div>'+
+    '<input id="sgq-email" type="email" autocomplete="email" placeholder="you@example.com" value="'+answers.email+'"></div></div>'+
     '<div class="qerr" id="sgq-err">Please fill in all three fields with a valid phone and email.</div>'+
-    '<button type="button" class="qnext" id="sgq-next">SHOW ME MY PRICE '+ic.arrow+'</button>'+
+    '<button type="button" class="qnext" id="sgq-next">'+(BUNDLE?'SEND MY BUNDLE PRICE ':'SHOW ME MY PRICE ')+ic.arrow+'</button>'+
     '<p class="qconsent">By submitting, you agree Southern Garage may contact you by phone, text, or email about your quote, including via automated technology. Consent is not a condition of purchase. Msg &amp; data rates may apply. Reply STOP to opt out.</p>';
+}};
+var steps = BUNDLE ? [S_WHEN, S_ZIP, S_YOU] : [S_TYPE, S_SIZE, S_WHEN, S_ZIP, S_YOU];
+var TOTAL = steps.length;
+
+/* progress track + stamps: built once, then only classes change */
+function paintTrack(done){
+  if(track){
+    if(!track.firstChild) track.innerHTML = steps.map(function(s, i){ return '<li><i>'+ic.tick+'<b>'+(i+1)+'</b></i><span>'+s.name+'</span></li>'; }).join('');
+    [].forEach.call(track.children, function(li, i){
+      var was = li.classList.contains('done'); li.className = (done || i < step) ? 'done' : (i === step ? 'now' : '');
+      if(li.className === 'done' && !was && track.getAttribute('data-live')) li.classList.add('hit');
+    });
+    track.setAttribute('data-live','1');
+    track.style.setProperty('--p', done ? 1 : (TOTAL > 1 ? step/(TOTAL-1) : 1));
   }
-];
+  if(stampsEl){
+    if(!stampsEl.firstChild) stampsEl.innerHTML = steps.map(function(s){ return '<li><i>'+ic.lock+ic.tick+'</i>'+s.stamp+'</li>'; }).join('');
+    [].forEach.call(stampsEl.children, function(li, i){ var on = done || i < step; if(on && !li.classList.contains('on')) li.classList.add('on'); if(!on) li.classList.remove('on'); });
+  }
+  if(meter) meter.textContent = done ? 'Done' : (step+1)+' of '+TOTAL;
+}
 
 function render(){
   bar.style.width = ((step+1)/TOTAL*100)+'%';
-  body.innerHTML = '<div class="qpane">'+steps[step]()+'</div>';
+  body.innerHTML = '<div class="qpane">'+backBtn()+'<div class="qstep-label">Step '+(step+1)+' of '+TOTAL+'</div>'+steps[step].html()+'</div>';
+  paintTrack(false);
   wire();
   var firstInput = body.querySelector('input');
   if(firstInput && step>0) firstInput.focus({preventScroll:true});
@@ -104,11 +128,14 @@ function wire(){
 
   var grid = body.querySelector('.qopts');
   if(grid){
-    var key = grid.getAttribute('data-key');
+    var key = grid.getAttribute('data-key'), busy = false;
     grid.querySelectorAll('.qopt').forEach(function(btn){
+      if(answers[key] && answers[key] === btn.getAttribute('data-v')) btn.classList.add('was');
       btn.addEventListener('click', function(){
+        if(busy) return; busy = true;
         answers[key] = btn.getAttribute('data-v');
-        step++; render();
+        btn.classList.add('picked');
+        setTimeout(function(){ step++; render(); }, 190);   /* long enough to see the press land */
       });
     });
   }
@@ -116,11 +143,11 @@ function wire(){
   var next = document.getElementById('sgq-next');
   if(next){
     next.addEventListener('click', function(){
-      if(step === 3){
+      if(steps[step].kind === 'zip'){
         var zip = document.getElementById('sgq-zip').value.trim();
         if(!/^\d{5}$/.test(zip)){ showErr('sgq-zip'); return; }
         answers.zip = zip; step++; render();
-      } else if(step === 4){
+      } else if(steps[step].kind === 'contact'){
         var n = document.getElementById('sgq-name'), p = document.getElementById('sgq-phone'), e = document.getElementById('sgq-email');
         var digits = p.value.replace(/\D/g,'');
         var ok = true;
@@ -139,6 +166,22 @@ function wire(){
       f.addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); next.click(); }});
     });
   }
+}
+
+/* a short burst of brand-coloured confetti when the quote is sent */
+function burst(){
+  try{
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var card = body.closest('.qcard'); if(!card) return;
+    var box = document.createElement('div'); box.className = 'qburst'; box.setAttribute('aria-hidden','true');
+    var cols = ['#FA5F1E','#17120E','#FFB48F','#E9E2D8','#FA5F1E'];
+    for(var i=0;i<26;i++){
+      var p = document.createElement('i'), a = (Math.PI*2*i/26) + (i%2?.2:-.15), d = 90 + (i*37%110);
+      p.style.cssText = 'background:'+cols[i%cols.length]+';--x:'+Math.round(Math.cos(a)*d)+'px;--y:'+Math.round(Math.sin(a)*d - 40)+'px;--r:'+(i*47%360)+'deg;animation-delay:'+(i%5*18)+'ms;'+(i%3?'':'border-radius:50%;');
+      box.appendChild(p);
+    }
+    card.appendChild(box); setTimeout(function(){ box.remove(); }, 1500);
+  }catch(e){}
 }
 
 function showErr(id){
@@ -191,10 +234,11 @@ function submit(btn){
   btn.innerHTML = 'Sending\u2026';
 
   lookupZip(answers.zip, function(geo){
-    var payload = Object.assign({}, answers, geo, tracking(), {source:'Southern Garage Hero Quote Form'});
+    var payload = Object.assign({}, answers, geo, tracking(), {source: BUNDLE ? 'Southern Garage Bundle Funnel' : 'Southern Garage Hero Quote Form'});
+    if(BUNDLE) payload.bundle = BUNDLE.label;
 
     function done(){
-      bar.style.width = '100%';
+      bar.style.width = '100%'; paintTrack(true); burst();
       body.innerHTML =
         '<div class="qpane qdone">'+
           '<div class="ok">'+ic.check+'</div>'+
@@ -227,9 +271,10 @@ if('IntersectionObserver' in window){
   },{threshold:.25}).observe(document.getElementById('sg-quote'));
 }
 
-/* preset hook (added): lets size/type pages and the size picker pre-answer the first questions */
+/* preset hook: size cards and type pages pre-answer the first questions */
 window.SGQ={preset:function(o){for(var k in o)answers[k]=o[k];
-  if(o.size){if(!answers.building_type)answers.building_type=(o.size.indexOf('Commercial')===0)?'Workshop / Shop':'Garage';step=2;}
+  if(BUNDLE){ render(); return; }
+  if(o.size){if(!answers.building_type)answers.building_type='Garage';step=2;}
   else if(o.building_type){step=1;}
   render();}};
 render();

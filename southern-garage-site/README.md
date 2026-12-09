@@ -33,13 +33,23 @@ Every building render on the site is a screenshot of your own Sensei designer (`
 - `hero-sq-1400.webp` / `-700.webp` (desktop), `hero-1600.webp` / `-800.webp` (phones), `hero-sq.mp4` (a silent 6 s loop of the desktop hero: clouds and trees move, building does not; skipped on phones, slow connections and reduced-motion).
 - Building types use your own photos. A type with no photo (RV cover) shows text only. Nothing on the site is a drawing of a building.
 
-## Local layer (map, live forecast, city pages)
-- `tools/localdata.py` → `src/localdata.json`. For each of the 83 cities it asks the National Weather Service (`api.weather.gov/points`) for the county and forecast grid, and NOAA NCEI for the nearest station's 1991–2020 monthly normals. Add a city to `CITIES` in that file, rerun it, rebuild. Both sources are US government data, free, no key.
+## Local layer (map, home-page local line, city pages)
+- `tools/localdata.py` → `src/localdata.json`. For each of the 88 cities it asks the National Weather Service (`api.weather.gov/points`) for the county. Add a city to `CITIES` in that file, rerun it, rebuild. (The file also still collects NOAA climate normals; the site no longer shows them.)
 - `tools/usmap.mjs` → `src/usmap.mjs`. Map outlines and city dots (needs `us-atlas`, `d3-geo`, `topojson-client`; pass their folder as `MAPDEPS`).
-- `src/local.mjs` builds the blocks from that data: coverage map, slab forecast, climate calendar, the home page local line, the six steps on a phone, the slab photo figures. City pages and `/concrete-slabs/` are assembled in `src/pages.mjs`.
-- `src/local.js` runs in the browser: finds the visitor's nearest city (`?near=alabama/birmingham` or `?st=GA` in the address overrides it; otherwise an approximate lookup through `get.geojs.io`), loads the live forecast from `api.weather.gov` and grades each day for a pour. If either service is down the page falls back to Clanton and a plain "call us" line. Nothing is invented.
-- Pour-day rules live in one place, `grade()` in `src/local.js`: dry (under 30% rain), high between 50 and 92°F, night above freezing, wind under 20 mph. Change them there.
+- `src/local.mjs` builds the blocks from that data: coverage map, the home-page local line, the six steps on a phone, the slab photo figures. City pages and `/concrete-slabs/` are assembled in `src/pages.mjs`.
+- `src/local.js` runs in the browser: finds the visitor's nearest city (`?near=alabama/birmingham` or `?st=GA` in the address overrides it; otherwise an approximate lookup through `get.geojs.io`) and fills in the one-line "We build near …" bar. If the lookup is down the bar stays on Clanton. There is no weather on the site any more: no forecast, no climate calendar.
 - Slab photos: originals in `photos-src/pads/`, published versions in `public/pads/` (upscaled and colour-balanced only; nothing added or removed).
+
+## Quiz and bundle funnel
+- `src/quiz.js` + `src/quiz.css`. Five steps: building (Garage, Workshop / Shop, Barn, Carport), size (24x30x10, 30x35x12, 30x50x12, 30x60x14, Not sure yet), timing, ZIP, contact. Each finished step lights a stamp under the card.
+- Bundles live in `BUNDLES` and `BUNDLE_STACK` in `data.mjs`. `/bundles/` lists them and each `/bundles/<size>/` page runs a three-step version of the quiz (timing, ZIP, contact) that posts `bundle` and `source: Southern Garage Bundle Funnel`.
+- What a bundle includes is written in `BUNDLE_STACK`. Read it once: every line is a promise.
+
+## Sale popup
+`SITE.offer` in `data.mjs` switches the popup and the bottom bar into sale mode. It is **off** and empty. To run a sale set `on: true`, a `name`, the exact `line` (the offer in your own words), `ends` (`YYYY-MM-DD`, the real last day) and `terms`. The countdown runs to that date and the sale turns itself off when it passes. Do not run it with an offer you will not honor or an end date you will move.
+
+## Photos never get cropped
+`photo()` in `lib.mjs` gives each frame the photo's own shape (`ar` on the entry in `PHOTOS`). Covers are shot wide, with the whole building inside the middle of the frame. Keep both rules when you add photos.
 
 ## Bottom bar
 `offerBar()` in `lib.mjs` renders the black bar pinned to the bottom of every page (button, moving line, phone). Edit the `OBAR` list to change the line; every item must be a fact you can back up. On pages with the quiz it carries the ids the funnel script expects.

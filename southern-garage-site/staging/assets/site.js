@@ -158,4 +158,11 @@
   var rv = $$('.rv'), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm || !('IntersectionObserver' in window)) rv.forEach(function (e) { e.classList.add('in'); });
   else { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08, rootMargin: '0px 0px -4% 0px' }); rv.forEach(function (e) { io.observe(e); }); }
+  /* Sale campaign: while SG_CONFIG.offer is on and before its real end date, the bottom banner leads with it. */
+  (function () {
+    var o = CFG.offer; if (!o || !o.on || !o.name || !o.line || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(o.ends || '')) return;
+    var end = new Date(o.ends + 'T23:59:59-06:00').getTime(); if (isNaN(end) || end <= Date.now()) return;
+    var when = new Date(o.ends + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    [].forEach.call(document.querySelectorAll('.obar__run'), function (r) { var s = document.createElement('span'); s.className = 'obar__offer'; s.textContent = o.name + ': ' + o.line + ' · ends ' + when; r.insertBefore(s, r.firstChild); });
+  })();
 })();

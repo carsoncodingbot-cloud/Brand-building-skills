@@ -229,6 +229,20 @@ export const STATE_INFO = {
     metros: ['Kansas City', 'St. Louis', 'Springfield', 'Columbia', 'Jefferson City', 'Joplin', 'St. Joseph', 'Cape Girardeau', 'Rolla', 'Branson', 'Sedalia', 'Poplar Bluff', 'West Plains', 'Lebanon'],
     faq: [['Does Missouri require a building permit for a steel garage?', 'It depends on your city or county. Missouri has no statewide building code, so the rules are entirely local. Your local office can tell you in one phone call.'], ['Do you install in the Ozarks?', 'Type your ZIP into the service-area check and we will tell you straight.']],
   },
+  arkansas: {
+    blurb: 'Ozark hills, Delta clay and spring storms. Built and anchored for all three.',
+    lead: 'Steel garages, shops and barns delivered and installed in Arkansas, with the slab and building handled by one crew.',
+    intro: 'Arkansas ground changes fast, from Ozark rock to Delta clay. The pad and the plans get set for the ground you actually have.',
+    conds: [
+      ['Storms', 'Spring storm season', 'Strong thunderstorms and tornado-season wind are part of an Arkansas spring. Anchoring to the slab and the correct wind rating are the first things we settle.'],
+      ['Ground', 'Rock up north, clay out east', 'Ozark lots often need more grading on a slope. Delta and river-valley clay needs a well-drained, compacted pad.'],
+      ['Ice', 'Winter ice', 'Ice storms load a roof quickly. A vertical roof sheds faster, and the 12-gauge frame upgrade adds strength.'],
+      ['Heat', 'Long humid summers', 'Metal does not rot or feed termites. Ask about insulation if you plan to work inside in July.'],
+    ],
+    code: 'Arkansas leaves most building permits to cities and counties, and rural requirements are often lighter than in town. Ask your city or county office what they need for your size of building.',
+    metros: ['Little Rock', 'North Little Rock', 'Conway', 'Benton', 'Bryant', 'Cabot', 'Sherwood', 'Maumelle', 'Jacksonville', 'Searcy', 'Hot Springs', 'Russellville', 'Pine Bluff', 'Arkadelphia', 'Fayetteville', 'Fort Smith', 'Jonesboro'],
+    faq: [['Do you deliver and install across Arkansas?', 'Type your ZIP into the service-area check and we will tell you straight.'], ['Can you build on a sloped Ozark lot?', 'Usually, yes. The site is graded and the pad is built up level before the slab is poured. Send us photos of the spot and we will tell you what it needs.']],
+  },
 };
 
 // City notes: only for cities that already have a real job on record (see CITIES in pages.mjs).

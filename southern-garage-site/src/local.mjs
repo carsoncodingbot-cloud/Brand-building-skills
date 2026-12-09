@@ -55,7 +55,7 @@ export const placesIn = (stSlug) => PLACES.filter((p) => p.st === stSlug);
 export const HQ = PLACES.find((p) => p.key === 'alabama/clanton');
 
 // Data the browser needs: every city (for "nearest to you") and a line per state. Written into /assets/local.js by build.mjs.
-export const clientData = () => `window.SG_PLACES=${JSON.stringify(PLACES.map((p) => [p.key, p.name, p.ab, p.lat, p.lon, p.gridId, p.countyShort, Math.round(p.clim.rain), Math.round(p.clim.frz), Math.round(p.clim.hot)]))};window.SG_STATES=${JSON.stringify(Object.fromEntries(STATES.map((s) => [s.ab, { n: s.name, s: s.slug, b: STATE_INFO[s.slug].blurb }])))};window.SG_HQ=${JSON.stringify(HQ.key)};`;
+export const clientData = () => `window.SG_PLACES=${JSON.stringify(PLACES.map((p) => [p.key, p.name, p.ab, p.lat, p.lon, '', p.countyShort]))};window.SG_STATES=${JSON.stringify(Object.fromEntries(STATES.map((s) => [s.ab, { n: s.name, s: s.slug, b: STATE_INFO[s.slug].blurb }])))};window.SG_HQ=${JSON.stringify(HQ.key)};`;
 
 // ---------- Live slab forecast (markup; /assets/local.js fills it from api.weather.gov) ----------
 // `geo` lets the widget follow the visitor: true = anywhere we have a city, or a state abbreviation = only inside that state.
@@ -128,7 +128,7 @@ const SPOTS = [
 export const heroSpots = () => `<div class="spots" data-spots data-ox="0" data-oy="72">${SPOTS.map(([x, y, h, p]) => `<button type="button" class="spot" data-x="${x}" data-y="${y}"><i></i><span><b>${h}</b>${p}</span></button>`).join('')}</div>`;
 export const heroForecast = () => `<a class="hero__wx" href="#concrete" data-wx data-wx-mini data-wx-geo="*" data-grid="${HQ.gridId}" data-wx-label="${HQ.name}, ${HQ.ab}"><small>Slab forecast<b data-wx-place>${HQ.name}, ${HQ.ab}</b></small><ol class="wx__days" data-wx-days>${'<li class="wx__d is-wait"><b>&nbsp;</b><i></i><span>&nbsp;</span><em>&nbsp;</em></li>'.repeat(3)}</ol></a>`;
 export const localBar = () => `<div class="lbar" data-local><div class="wrap lbar__in"><p class="lbar__where"><i></i><small data-l="kick">Home base</small><b data-l="place">${HQ.name}, ${HQ.ab}</b></p>
-<dl><div><dt>County</dt><dd data-l="county">${HQ.countyShort}</dd></div><div><dt>Rain a year</dt><dd class="n"><span data-l="rain">${r0(HQ.clim.rain)}</span> in.</dd></div><div><dt>Freezing nights</dt><dd class="n" data-l="frz">${r0(HQ.clim.frz)}</dd></div><div><dt>Days at 90°F+</dt><dd class="n" data-l="hot">${r0(HQ.clim.hot)}</dd></div></dl>
+<p class="lbar__say" data-l="say">Slab, steel, delivery and install by our own crew.</p>
 <a class="lbar__go" data-l="link" href="${HQ.path}"><span>${HQ.name} page</span> ${ARROW}</a></div></div>`;
 
 // ---------- Real slab photos (public/pads; originals in photos-src/pads) ----------
@@ -140,7 +140,7 @@ export const shot = (k, word, line, { cls = '', eager = false, sizes = '(max-wid
 
 export const slabSection = () => `<section class="sec slab" id="concrete"><div class="wrap"><div class="sh sh--pair rv"><div><div class="eyebrow">Concrete</div><h2>We pour the slab, too.</h2></div><p class="lead">Formed, poured, troweled and cut by our own crew before the steel arrives, to the same plans the building is made from.</p></div>
 <div class="slab__grid"><div class="slab__main rv">${shot('crew', 'Poured by us.', 'Our crew on a slab, before the steel arrives.', { sizes: '(max-width:900px) 100vw, 46vw' })}</div>
-<div class="slab__side rv">${slabForecast({ geo: true })}<div class="slab__pair">${shot('trowel', '', 'Troweled smooth', { sizes: '(max-width:900px) 50vw, 24vw' })}${shot('joints', '', 'Joints cut', { sizes: '(max-width:900px) 50vw, 24vw' })}</div>
+<div class="slab__side rv"><ul class="checks slab__checks"><li><span><b>4″ slab, 8″ × 8″ turn-down footing.</b> Poured as one piece.</span></li><li><span><b>Formed to the building’s plans.</b> Door openings and anchor lines land where the frame needs them.</span></li><li><span><b>Same crew stands the steel.</b> Nobody to chase, nothing to line up.</span></li></ul><div class="slab__pair">${shot('trowel', '', 'Troweled smooth', { sizes: '(max-width:900px) 50vw, 24vw' })}${shot('joints', '', 'Joints cut', { sizes: '(max-width:900px) 50vw, 24vw' })}</div>
 <div class="phero__cta"><a class="btn" href="/concrete-slabs/">How we pour a slab ${ARROW}</a><a class="btn btn--ghost" href="/#sg-quote">Price slab + building</a></div></div></div></div></section>`;
 
 // ---------- The six steps, arriving on a phone ----------
