@@ -71,7 +71,7 @@ export const PHOTOS = {
   s30x100:     C('s30x100', '50% 60%', '30 by 100 steel building in Pewter Gray running deep behind two white roll-up doors, beside a cotton field at sunset'),
   s40x60:      C('s40x60', '50% 58%', '40 by 60 steel workshop in Pewter Gray with vertical siding, two tall white roll-up doors and a walk-in door between them'),
   barn30x20:   P('69646cfa98efbd0448039ee4.png', '50% 55%', 'Raised-center steel barn', { ar: '1200/800' }),
-  'post-questions-to-ask-before-buying-a-steel-building': B('questions-to-ask-before-buying-a-steel-building', 'Open notebook, pencil, tape measure and work gloves on a truck tailgate with a steel garage behind'),
+  'post-questions-to-ask-before-buying-a-steel-building': B('questions-to-ask-before-buying-a-steel-building', 'Pewter gray steel garage with two white roll-up doors at the end of a gravel drive in pine woods'),
   'post-how-much-does-a-steel-garage-cost': B('how-much-does-a-steel-garage-cost', 'Pewter gray steel garage with two white roll-up doors in pine woods on a misty morning'),
   'post-steel-gauge-explained': B('steel-gauge-explained', 'Stacked galvanized square steel tubing seen end-on'),
   'post-slab-footing-or-gravel': B('slab-footing-or-gravel', 'Fresh concrete slab with a thickened edge on a red-clay pad'),

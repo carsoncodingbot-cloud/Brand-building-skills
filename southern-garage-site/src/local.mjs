@@ -86,7 +86,7 @@ const SPOTS = [
   [62, 42, 'Black roof', 'Or any roof color in the 3D designer.'],
   [44.5, 57, 'Roll-up doors', 'Sized to what you park. Add as many as you need.'],
   [62, 60, 'Walk-in door', 'Doors go on the wall that suits your lot.'],
-  [40, 68.5, 'Concrete, poured by us', 'Same crew, same invoice.'],
+  [73, 65.8, 'Concrete, poured by us', 'Same crew, same invoice.'],
 ];
 export const heroSpots = () => `<div class="spots" data-spots data-ox="0" data-oy="72">${SPOTS.map(([x, y, h, p]) => `<button type="button" class="spot" data-x="${x}" data-y="${y}"><i></i><span><b>${h}</b>${p}</span></button>`).join('')}</div>`;
 export const localBar = () => `<div class="lbar" data-local><div class="wrap lbar__in"><p class="lbar__where"><i></i><small data-l="kick">Home base</small><b data-l="place">${HQ.name}, ${HQ.ab}</b></p>
