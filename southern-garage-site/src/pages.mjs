@@ -222,10 +222,10 @@ function interiorHero({ trail, h1, lead, quiz = false, aside = '', cta = '', chi
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const bundleHeroSizes = () => `<nav class="bh__sz" aria-label="Bundle sizes"><span>Four sizes</span>${BUNDLES.map((b) => `<a class="n" href="/bundles/${b.slug}/" aria-label="The ${b.w} by ${b.l} bundle">${b.w}×${b.l}</a>`).join('')}</nav>`;
 const bundleHeroAside = () => { const b = BUNDLES[2];
-  return `<aside class="inv${rv}" aria-label="What is on one bundle invoice"><div class="inv__hd"><div><small>Southern Garage Co.</small><b>One invoice</b></div><span><em>Shown: </em><span class="n">${b.w}×${b.l}×${b.h}</span></span></div>
+  return `<aside class="inv${rv}" aria-label="What is on one bundle invoice"><div class="inv__hd"><small>Shown: the <span class="n">${b.w}×${b.l}×${b.h}</span> bundle</small><b>One invoice <span class="inv__tag">7 in 1</span></b></div>
 <div class="inv__ph">${photo(b.photo, { eager: true, sizes: '(max-width:1000px) 100vw, 46vw' })}</div>
-<ul class="inv__ls">${BUNDLE_STACK.map(([k, h]) => `<li><span class="inv__ic">${BI[k]}</span><b>${h}</b><i class="inv__ok">${CHECK}<span>Included</span></i></li>`).join('')}<li class="inv__sum"><span class="inv__tag">7 in 1</span><b>All four sizes</b></li></ul>
-<a class="inv__tot" href="#bundles" aria-label="Your number, sent in writing and locked ${SITE.priceLockMonths} months. See the four bundles."><span>Your number</span><b><em>Sent </em>in writing, locked ${SITE.priceLockMonths} months</b><i aria-hidden="true">${ARROW}</i></a></aside>`; };
+<ul class="inv__ls">${BUNDLE_STACK.map(([k, h]) => `<li><span class="inv__ic">${BI[k]}</span><b>${h}</b><i class="inv__ok" aria-hidden="true">${CHECK}</i></li>`).join('')}<li class="inv__sum"><span class="inv__ic inv__ic--k n" aria-hidden="true"><span>×4</span></span><b>On all four sizes</b></li></ul>
+<a class="inv__tot" href="#bundles" aria-label="Your number, sent in writing for your ZIP. See the four bundles."><span>Your number</span><b>Sent in writing for your ZIP</b><i aria-hidden="true">${ARROW}</i></a></aside>`; };
 
 // ================= PAGES =================
 export const pages = [];
