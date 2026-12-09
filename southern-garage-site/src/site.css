@@ -177,9 +177,12 @@ a:hover>.ph img,.tile:hover .ph img{transform:scale(1.05)}
 .fin__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
 .calc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,36px);box-shadow:0 1px 2px rgba(20,16,12,.05),0 40px 70px -44px rgba(20,16,12,.45)}
 .calc__row{margin-bottom:24px}.calc__lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:12px}.calc__lab b{font-size:17px;letter-spacing:0;color:var(--t1);font-weight:900;font-variant-numeric:tabular-nums;text-transform:none}
-.calc input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--orange) var(--p,50%),#E9E3DB var(--p,50%));cursor:pointer}
-.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--orange);border:4px solid #fff;box-shadow:0 2px 8px rgba(20,16,12,.3)}
-.calc input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--orange);border:4px solid #fff;box-shadow:0 2px 8px rgba(20,16,12,.3)}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:-17px 0;background:none;cursor:pointer;touch-action:pan-y}
+.calc input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;border:2px solid var(--t1);background:linear-gradient(90deg,var(--orange) var(--p,50%),#fff var(--p,50%))}
+.calc input[type=range]::-moz-range-track{height:6px;border-radius:99px;border:2px solid var(--t1);background:linear-gradient(90deg,var(--orange) var(--p,50%),#fff var(--p,50%))}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--orange);border:2px solid var(--t1);box-shadow:0 3px 0 var(--t1)}
+.calc input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--orange);border:2px solid var(--t1);box-shadow:0 3px 0 var(--t1)}
+.calc input[type=range]:focus-visible{outline:none}.calc input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--t1);outline-offset:3px}
 .calc__terms{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.calc__terms button{min-height:44px;border-radius:8px;border:1.5px solid var(--line2);background:#fff;font:800 13px/1 Montserrat,sans-serif;color:var(--t2);cursor:pointer;transition:all .15s}.calc__terms button:hover{border-color:var(--orange)}.calc__terms button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#fff}
 .calc__out{border:1px solid #F8D8C6;background:#FFF6F1;border-radius:16px;padding:22px 18px;text-align:center}
 .calc__out small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a7d70}
@@ -532,8 +535,9 @@ body{padding-bottom:46px}
 .slab__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,2vw,24px)}
 .slab__main .shot{height:100%;min-height:480px;aspect-ratio:auto}.slab__side{display:grid;gap:clamp(16px,2vw,24px);align-content:start}
 .slab__pair{display:grid;grid-template-columns:1fr 1fr;gap:inherit}.slab__pair .shot{aspect-ratio:4/3}.slab__pair .shot figcaption span{font-size:14px;font-weight:800}.slab__pair .shot figcaption small{display:none}.slab .phero__cta{margin-top:4px}
-.story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.story__it--a,.story__it--d{grid-column:span 5}.story__it--b,.story__it--c{grid-column:span 7}.story__it--e,.story__it--f{grid-column:span 6}
+.story{display:grid;gap:clamp(28px,3.4vw,48px)}
+.story__row{display:flex;align-items:flex-start;gap:clamp(14px,2vw,24px)}
+.story__it{flex:var(--r,1.5) 1 0%;min-width:0}
 .story .shot{height:100%;min-height:clamp(320px,36vw,520px);aspect-ratio:auto}
 /* Concrete page hero and statement */
 .chero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:min(80vh,740px);overflow:hidden;background:#3a342d}
@@ -570,10 +574,10 @@ body{padding-bottom:46px}
 .seq .note{max-width:310px;margin-top:0;text-align:center}
 /* Quote checklist inside the funnel card */
 .gchip--in{margin-top:22px}
-@media(max-width:1100px){.cov__grid,.slab__grid,.live__grid,.seq__grid{grid-template-columns:1fr}.seq__stage{position:static}.cov__pick{display:block}.slab__main .shot{min-height:0;aspect-ratio:4/3}}
+@media(max-width:1100px){.cov__grid,.slab__grid,.live__grid,.seq__grid{grid-template-columns:minmax(0,1fr)}.seq__stage{position:static}.cov__pick{display:block}.slab__main .shot{min-height:0;aspect-ratio:4/3}}
 @media(max-width:760px){
   .lbar dl{flex:1 1 100%;gap:4px 18px}.lbar dl div:first-child{flex:1 1 100%}.lbar__in{gap:8px 18px}.stat{padding:20px 16px;border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}.stat:nth-child(odd){border-left:0}
-  .story__it{grid-column:1/-1!important}.story .shot{min-height:0;aspect-ratio:4/5}.story__it--c .shot,.story__it--e .shot,.story__it--f .shot{aspect-ratio:4/3}
+  .story__row{flex-direction:column;gap:28px}.story__it{flex:none;width:100%}.story .shot{min-height:0;aspect-ratio:4/5}.story__it--c .shot,.story__it--e .shot,.story__it--f .shot{aspect-ratio:4/3}
   .map__lb{font-size:19px}.map__city circle:not(.map__hit){r:5}.map__hq text{font-size:20px}.map__panel{padding:20px 18px}
   .chero{min-height:560px}.chero__in{padding-top:90px}.chero__cap{display:none}.lock{height:600px}
 }

@@ -94,8 +94,10 @@ export const localBar = () => `<div class="lbar" data-local><div class="wrap lba
 <a class="lbar__go" data-l="link" href="${HQ.path}"><span>${HQ.name} page</span> ${ARROW}</a></div></div>`;
 
 // ---------- Real slab photos (public/pads; originals in photos-src/pads) ----------
-const PADS = { trowel: [914, 'Power trowel on a freshly poured concrete slab with the crew in the background'], stubs: [936, 'Finished concrete slab with plumbing stub-ups and an entry apron on red clay'], crew: [1707, 'Southern Garage crew finishing a large concrete slab under a blue sky'], edge: [1963, 'Thickened, formed edge of a new concrete slab in front of pines'],
+const PADS = { trowel: [914, 'Power trowel on a freshly poured concrete slab with the crew in the background'], stubs: [936, 'Finished concrete slab with plumbing stub-ups and an entry apron on red clay'], crew: [1707, 'Southern Garage crew working a formed concrete pad cut into red clay under a blue sky'], edge: [1963, 'Freshly poured concrete slab with a thickened edge in front of pines'],
   rain: [1504, 'Wet concrete slab and apron after rain, with pines behind'], 'joints-field': [1152, 'New concrete slab with saw-cut control joints in an open field'], joints: [1200, 'Concrete slab with saw-cut control joints in evening light'], yard: [1104, 'New slab with stub-ups inside a fenced back yard'], apron: [1080, 'Slab and entry apron in a fenced yard at sunset'] };
+// Width over height. A row of photos sized by this ratio comes out the same height with nothing cropped.
+export const padRatio = (k) => +(1600 / PADS[k][0]).toFixed(4);
 export const padSrc = (k, w = 1600) => `/pads/${k}-${w}.webp`;
 // A job photo with the brand tag and a word set over it.
 export const shot = (k, word, line, { cls = '', eager = false, sizes = '(max-width:900px) 100vw, 50vw', tag = 'Job photo' } = {}) => `<figure class="shot ${cls}" style="--ar:1600/${PADS[k][0]}"><img src="${padSrc(k)}" srcset="${padSrc(k, 800)} 800w, ${padSrc(k)} 1600w" sizes="${sizes}" alt="${esc(PADS[k][1])}" width="1600" height="${PADS[k][0]}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}><figcaption><small>Southern Garage Co. · ${tag}</small>${word ? `<b>${word}</b>` : ''}${line ? `<span>${line}</span>` : ''}</figcaption></figure>`;
