@@ -111,14 +111,16 @@ const LAUREL = (() => { let s = ''; const cx = 64, cy = 50, R = 46; for (let k =
 const PART_LABEL = { roof: 'Roof', wall: 'Walls', trim: 'Trim', wainscot: 'Wainscot' };
 const COLOR = Object.fromEntries(DESIGNER.colors.map((c) => [c.slug, c]));
 const COMBOS = [
+  ['Barn red', { roof: 'galvalume', wall: 'barn-red', trim: 'white', wainscot: 'white' }],
   ['Charcoal', { roof: 'galvalume', wall: 'charcoal', trim: 'black', wainscot: 'black' }],
   ['Blackout', { roof: 'black', wall: 'black', trim: 'black', wainscot: 'charcoal' }],
-  ['Barn red', { roof: 'galvalume', wall: 'barn-red', trim: 'white', wainscot: 'white' }],
   ['Navy & silver', { roof: 'galvalume', wall: 'gallery-blue', trim: 'galvalume', wainscot: 'galvalume' }],
 ];
 const D3_DIMS = '30′ W × 40′ L × 12′ H';
 const threeD = () => {
-  const st = DESIGNER.start, first = 'wall';
+  // The base capture is the designer's default (Charcoal). The phone opens on the first combo, so its layers are in the markup from the start.
+  const base = DESIGNER.start, st = COMBOS[0][1], first = 'wall';
+  const startLayers = DESIGNER.parts.filter((p) => st[p] !== base[p]).map((p) => `<img class="bld__layer on" data-part="${p}" src="/designer/c/${p}-${st[p]}.webp" alt="" loading="lazy" decoding="async">`).join('');
   const cfg = esc(JSON.stringify({ start: st, labels: PART_LABEL, colors: Object.fromEntries(DESIGNER.colors.map((c) => [c.slug, [c.name, c.hex, c.premium ? 1 : 0]])), combos: COMBOS.map(([, c]) => c) }));
   const tabs = DESIGNER.parts.map((p) => `<button type="button" class="cp__tab" role="tab" aria-selected="${p === first}" data-part="${p}"><i style="--c:${COLOR[st[p]].hex}"></i>${PART_LABEL[p]}</button>`).join('');
   const swatches = DESIGNER.colors.map((c) => `<button type="button" class="sw" data-color="${c.slug}" style="--c:${c.hex}" aria-pressed="${c.slug === st[first]}" aria-label="${c.name}${c.premium ? ' (premium color)' : ''}"></button>`).join('');
@@ -133,7 +135,7 @@ const threeD = () => {
 <p class="cp__sel"><span data-cp-part>${PART_LABEL[first]}</span><b data-cp-name>${COLOR[st[first]].name}</b></p>
 <div class="cp__grid">${swatches}</div>
 <a class="cp__cta" href="${SITE.designToolUrl}" rel="noopener" target="_blank">Design yours in 3D ${ARROW}</a></div></div>
-<div class="bld" role="img" aria-label="3D rendering of a 30 by 40 foot steel garage. Its colors change as you pick them."><img class="bld__base" src="/designer/c/start.webp" width="${DESIGNER.w}" height="${DESIGNER.h}" alt="" loading="lazy" decoding="async"></div></div>
+<div class="bld" role="img" aria-label="3D rendering of a 30 by 40 foot steel garage. Its colors change as you pick them."><img class="bld__base" src="/designer/c/start.webp" width="${DESIGNER.w}" height="${DESIGNER.h}" alt="" loading="lazy" decoding="async">${startLayers}</div></div>
 <div class="d3__tag d3__tag--r"><small>Try a combo</small><div class="combos">${combos}</div></div></div>
 <p class="d3__cap">Tap a color. Every view is a real capture from our 3D building designer. Screen colors vary from painted steel.</p>
 <ol class="d3__steps${rv}"><li><b>Size &amp; style</b><span>Width, length, wall height and roof.</span></li><li><b>Walls, doors &amp; windows</b><span>Place every opening where you want it.</span></li><li><b>Colors</b><span>Roof, walls and trim.</span></li><li><b>Request a quote</b><span>Your design comes straight to our team.</span></li></ol>

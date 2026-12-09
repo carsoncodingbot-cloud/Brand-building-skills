@@ -31,6 +31,9 @@ export const SITE = {
   //   sub   one sentence under it         ends  last day, 'YYYY-MM-DD' (counts down to midnight Central, then switches itself off)
   //   terms the fine print shown under the form
   offer: { on: false, name: '', line: '', sub: '', ends: '', terms: '' },
+  // CHRISTMAS LAYER on the bottom banner (lights, snow, Santa's sleigh, a days-to-Christmas line).
+  // It shows itself from the first date to the second (month-day, every year) and is gone the next morning. Set to null to switch it off.
+  xmas: ['12-01', '12-25'],
 };
 
 export const LOGO = '/brand/logo.png';       // dark-background lockup, transparent (no white plate). Swap in the sealed master file when you have it.

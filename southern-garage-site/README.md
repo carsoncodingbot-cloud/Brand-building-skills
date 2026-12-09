@@ -45,6 +45,9 @@ Every building render on the site is a screenshot of your own Sensei designer (`
 - Bundles live in `BUNDLES` and `BUNDLE_STACK` in `data.mjs`. `/bundles/` lists them and each `/bundles/<size>/` page runs a three-step version of the quiz (timing, ZIP, contact) that posts `bundle` and `source: Southern Garage Bundle Funnel`.
 - What a bundle includes is written in `BUNDLE_STACK`. Read it once: every line is a promise.
 
+## Christmas layer
+`xmas: ['12-01', '12-25']` in `SITE` (`src/data.mjs`) puts lights, snow, a Santa hat and a sleigh on the bottom banner, plus a "days until Christmas" line in the moving text. It turns itself on and off by the visitor's calendar, every year; set it to `null` to remove it. Add `?xmas=1` to any address to preview it out of season. The sleigh is `public/brand/xmas-sleigh.webp`. It is decoration only: it makes no offer and sets no deadline.
+
 ## Sale popup
 `SITE.offer` in `data.mjs` switches the popup and the bottom bar into sale mode. It is **off** and empty. To run a sale set `on: true`, a `name`, the exact `line` (the offer in your own words), `ends` (`YYYY-MM-DD`, the real last day) and `terms`. The countdown runs to that date and the sale turns itself off when it passes. Do not run it with an offer you will not honor or an end date you will move.
 

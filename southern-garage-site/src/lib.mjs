@@ -123,7 +123,7 @@ export const popupMarkup = () => `<div class="pop" id="sg-pop" role="dialog" ari
 <div class="pop__scrim" data-close></div>
 <div class="pop__card"><button type="button" class="pop__x" data-close aria-label="Close">×</button>
 <div class="pop__side">
-<div class="pop__sidein"><img class="pop__logo" src="${LOGO_LIGHT}" alt="${esc(SITE.name)}" width="${Math.round(46 * LOGO_LIGHT_ASPECT)}" height="46"><img class="pop__ph" src="${PHOTOS.s30x50.small}" alt="" loading="lazy" decoding="async" width="640" height="425">
+<div class="pop__sidein"><img class="pop__logo" src="${LOGO_LIGHT}" alt="${esc(SITE.name)}" width="${Math.round(46 * LOGO_LIGHT_ASPECT)}" height="46"><div class="pop__phw"><img class="pop__ph" src="${PHOTOS.s30x50.small}" srcset="${PHOTOS.s30x50.small} 640w, ${PHOTOS.s30x50.src} 1280w" sizes="(max-width:760px) 100vw, 340px" alt="${esc(PHOTOS.s30x50.alt)}" loading="lazy" decoding="async" width="640" height="425"><span class="pop__size n">30×50×12</span></div>
 <div class="pop__offer" hidden><span class="pop__tag"></span><b class="pop__big"></b><p class="pop__sub"></p>
 <div class="pop__cd" role="timer" aria-label="Time left"><small>Ends in</small><ol><li><b data-cd="d">00</b><span>days</span></li><li><b data-cd="h">00</b><span>hrs</span></li><li><b data-cd="m">00</b><span>min</span></li><li><b data-cd="s">00</b><span>sec</span></li></ol></div></div>
 <div class="pop__pitch"><span class="pop__tag">Building Experts</span><b class="pop__big">One number.<br>Everything in it.</b></div>
@@ -142,7 +142,7 @@ export const popupMarkup = () => `<div class="pop" id="sg-pop" role="dialog" ari
 // On quiz pages it carries the ids the funnel script expects (it hides the bar while the quiz itself is on screen).
 const OBAR = [`Price locked ${SITE.priceLockMonths} months, in writing`, 'Slab, steel, delivery &amp; install on one invoice', `Installed in ${STATES.length} states`, 'Financing on approved credit', 'Design yours free in 3D', 'One crew, start to finish'];
 const offerBar = (quiz) => { const run = OBAR.map((t) => `<span>${t}</span>`).join('');
-  return `<div class="obar" id="${quiz ? 'sgq-sticky' : 'sg-obar'}"><a class="obar__btn" href="/#sg-quote"${quiz ? ' id="sgq-stickybtn"' : ''}>Get My Price</a><span class="obar__one">${OBAR[0]}</span><div class="obar__mq"><div class="obar__run">${run}</div><div class="obar__run" aria-hidden="true">${run}</div></div><a class="obar__tel" href="${SITE.phoneHref}">${SITE.phone}</a></div>`; };
+  return `<div class="obar" id="${quiz ? 'sgq-sticky' : 'sg-obar'}"><a class="obar__btn" href="/#sg-quote"${quiz ? ' id="sgq-stickybtn"' : ''}>Get My Price</a><div class="obar__mq"><div class="obar__run">${run}</div><div class="obar__run" aria-hidden="true">${run}</div></div><a class="obar__tel" href="${SITE.phoneHref}">${SITE.phone}</a></div>`; };
 
 // ---------- Page shell ----------
 export function page({ path, title, desc, body, ld = [], noindex = false, quiz = false, ogImage = null, bodyClass = '', preset = null, states = {}, popup = true, bundle = null }) {
@@ -166,7 +166,7 @@ ${header(path)}
 ${footer()}
 ${popup ? popupMarkup() : ''}
 ${offerBar(quiz)}
-<script>window.SG_CONFIG=${JSON.stringify({ webhook: SITE.ghlWebhook, phone: SITE.phone, phoneHref: SITE.phoneHref, preset, states, popup: SITE.popup, ...(bundle ? { bundle: { label: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, size: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, type: 'Garage' } } : {}), ...(SITE.offer && SITE.offer.on ? { offer: SITE.offer } : {}) })}</script>
+<script>window.SG_CONFIG=${JSON.stringify({ webhook: SITE.ghlWebhook, phone: SITE.phone, phoneHref: SITE.phoneHref, preset, states, popup: SITE.popup, ...(bundle ? { bundle: { label: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, size: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, type: 'Garage' } } : {}), ...(SITE.offer && SITE.offer.on ? { offer: SITE.offer } : {}), ...(SITE.xmas ? { xmas: SITE.xmas } : {}) })}</script>
 ${quiz ? `<script src="/assets/quiz.js" defer></script>` : ''}
 ${popup ? `<script src="/assets/popup.js" defer></script>` : ''}
 <script src="/assets/site.js" defer></script>
