@@ -836,6 +836,20 @@ a.o:hover{text-decoration-color:var(--t1)}
   .pop__x{background:#fff}
 }
 @media(max-width:760px) and (max-height:620px){.pop__phw{width:70%;margin:14px auto 0;border:2px solid var(--t1);border-radius:14px;box-shadow:0 4px 0 var(--t1)}.pop__pitch,.pop__offer{margin-top:10px}}
+/* ---------- Bundle step-up on size pages; "tap in" size cards on the home page ---------- */
+button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.ups{padding-top:0}
+.ups__card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:center;padding:clamp(26px,3.6vw,48px);background:#fff;border:2px solid var(--t1);border-radius:24px;box-shadow:0 7px 0 var(--t1)}
+.ups__copy h2{margin-top:14px}.ups__copy .lead{margin-top:16px}
+.ups__in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ups__in li{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;background:var(--bg2,#F5F3EF);border:2px solid var(--t1);border-radius:14px;box-shadow:0 3px 0 var(--t1)}
+.ups__in li:last-child{grid-column:1/-1}
+.ups__in b{font-size:14px;font-weight:900;letter-spacing:-.01em;line-height:1.2;color:var(--t1)}
+.ups__ic{--bg:var(--orange);flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--bg);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.ups__in li:nth-child(even) .ups__ic{--bg:var(--t1)}
+.ups__ic svg{width:21px;height:21px}
+@media(max-width:900px){.ups__card{grid-template-columns:1fr}}
+@media(max-width:520px){.ups__in{grid-template-columns:1fr}.ups__card{border-radius:20px}}
 /* ---------- The quote funnel card ("Quote Pass") ----------
    A five-step run: the track at the top fills as you answer, every tile presses like a button,
    and each answer stamps one more thing your written quote already covers. */
