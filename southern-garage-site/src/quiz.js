@@ -54,13 +54,14 @@ var S_TYPE = { name:'Type', stamp:'Free 3D design', html:function(){
       optBtn('Commercial Garage','Commercial Garage',ic.shop)+
     '</div>');
 }};
+/* the size list follows the answer to step 1: commercial buyers see the wide, 14-foot-wall sizes */
+var SIZES_RES = [['24x30x10','24×30','10','720'],['30x35x12','30×35','12','1,050'],['30x50x12','30×50','12','1,500'],['30x60x14','30×60','14','1,800']];
+var SIZES_COM = [['30x60x14','30×60','14','1,800'],['36x50x14','36×50','14','1,800'],['40x50x14','40×50','14','2,000'],['40x60x14','40×60','14','2,400']];
 var S_SIZE = { name:'Size', stamp:'Slab in the price', html:function(){
-  return '<div class="qq">Pick a size.'+hint('Close is fine. We’ll dial it in.')+'</div>'+
+  var com = /commercial/i.test(answers.building_type);
+  return '<div class="qq">'+(com?'Pick a commercial size.':'Pick a size.')+hint(com?'All with 14′ walls. Close is fine, we’ll dial it in.':'Close is fine. We’ll dial it in.')+'</div>'+
     '<div class="qopts" data-key="size">'+
-      sizeBtn('24x30x10','24×30','10','720')+
-      sizeBtn('30x35x12','30×35','12','1,050')+
-      sizeBtn('30x50x12','30×50','12','1,500')+
-      sizeBtn('30x60x14','30×60','14','1,800')+
+      (com?SIZES_COM:SIZES_RES).map(function(s){ return sizeBtn(s[0],s[1],s[2],s[3]); }).join('')+
       optBtn('Not sure yet','Not sure yet, help me decide',null,'wide')+
     '</div>';
 }};
