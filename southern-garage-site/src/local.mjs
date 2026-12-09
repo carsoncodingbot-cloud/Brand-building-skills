@@ -57,43 +57,6 @@ export const HQ = PLACES.find((p) => p.key === 'alabama/clanton');
 // Data the browser needs: every city (for "nearest to you") and a line per state. Written into /assets/local.js by build.mjs.
 export const clientData = () => `window.SG_PLACES=${JSON.stringify(PLACES.map((p) => [p.key, p.name, p.ab, p.lat, p.lon, '', p.countyShort]))};window.SG_STATES=${JSON.stringify(Object.fromEntries(STATES.map((s) => [s.ab, { n: s.name, s: s.slug, b: STATE_INFO[s.slug].blurb }])))};window.SG_HQ=${JSON.stringify(HQ.key)};`;
 
-// ---------- Live slab forecast (markup; /assets/local.js fills it from api.weather.gov) ----------
-// `geo` lets the widget follow the visitor: true = anywhere we have a city, or a state abbreviation = only inside that state.
-export const slabForecast = ({ place = HQ, geo = false, cls = '' } = {}) => `<div class="wx ${cls}" data-wx data-grid="${place.gridId}" data-wx-label="${esc(`${place.name}, ${place.ab}`)}"${geo ? ` data-wx-geo="${geo === true ? '*' : geo}"` : ''}>
-<div class="wx__top"><div class="wx__where"><small>Slab forecast</small><b data-wx-place>${place.name}, ${place.ab}</b></div><p class="wx__call" data-wx-call>Checking the National Weather Service forecast…</p></div>
-<ol class="wx__days" data-wx-days aria-live="polite">${'<li class="wx__d is-wait"><b>&nbsp;</b><i></i><span>&nbsp;</span><em>&nbsp;</em></li>'.repeat(6)}</ol>
-<p class="wx__src"><span data-wx-stamp>National Weather Service forecast.</span> A good pour day is dry, above 50°F, with no freeze that night. Our crew makes the final call on site.</p></div>`;
-
-// ---------- Climate calendar: twelve months of NOAA normals, graded for concrete work ----------
-const GRADE = { prime: 'Prime', wet: 'Wet', hot: 'Hot', cold: 'Cold' };
-export function climateCalendar(p) {
-  // Bars float from the average daily low to the average daily high on a fixed 10-100°F scale, so every city reads against the same 50°F and 32°F lines.
-  const n = p.normals, c = p.clim, pct = (t) => Math.max(0, Math.min(100, ((t - 10) / 90) * 100)).toFixed(1);
-  const cols = n.rain.map((r, i) => `<li class="cal__m is-${c.grade[i]}"><span class="cal__bar"><i style="--b:${pct(n.lo[i])}%;--h:${(pct(n.hi[i]) - pct(n.lo[i])).toFixed(1)}%"></i></span><b>${MON[i]}</b><span class="cal__t n">${r0(n.hi[i])}°<small>${r0(n.lo[i])}°</small></span><em class="n">${r1(r)}″ rain</em><u>${GRADE[c.grade[i]]}</u></li>`).join('');
-  return `<figure class="cal" aria-label="Average monthly rainfall and temperatures in ${esc(p.name)}, graded for pouring concrete"><ol class="cal__grid">${cols}</ol>
-<figcaption><span class="cal__key"><i></i>Easiest months to pour</span><small>Each bar runs from the average daily low to the average daily high. The upper line is 50°F, the mark we like for a pour. The lower line is freezing. Source: NOAA 1991–2020 climate normals, ${esc(p.normals.station)} station (${p.normals.stationId}).</small></figcaption></figure>`;
-}
-
-// Sentences built from the normals. Used for the page lead, the condition rows and the FAQ, so each city reads from its own numbers.
-export function climateFacts(p) {
-  const c = p.clim, n = p.normals, where = p.name;
-  const rainLine = `${r0(c.rain)} inches of rain in an average year${c.wetDays ? `, spread over about ${r0(c.wetDays)} wet days` : ''}`;
-  const frzLine = c.frz < 3 ? 'almost no freezing nights' : `about ${r0(c.frz)} nights at or below freezing`;
-  const best = c.prime.length ? monthRuns(c.prime) : null;
-  const conds = [];
-  conds.push(['Rain', `${r0(c.rain)} inches a year`, `${where} gets about ${rainLine}. ${MONTH[c.wettest]} is the wettest month (${r1(n.rain[c.wettest])} in.) and ${MONTH[c.driest]} the driest (${r1(n.rain[c.driest])} in.). The pad is graded so water runs away from the slab, and a vertical roof sheds it straight off the eave.`]);
-  if (c.snow != null && c.snow >= 8) conds.push(['Snow', `${r0(c.snow)} inches of snow a year`, `Snow sits on a roof as weight. In ${where} we quote a certified building with the snow load your permit office asks for, and a vertical roof so it slides off instead of packing in the ribs.`]);
-  conds.push(c.frz >= 20
-    ? ['Cold', `${r0(c.frz)} freezing nights a year`, `Nights drop to freezing about ${r0(c.frz)} times a year here, mostly ${monthRuns(c.cold) || 'in midwinter'}. Fresh concrete has to be kept from freezing while it cures, so winter pours are scheduled around the forecast and protected.`]
-    : ['Cold', c.frz < 3 ? 'Frost is rare' : `Only ${r0(c.frz)} freezing nights a year`, `${where} sees ${frzLine} in an average year, so concrete can be poured in nearly any month. The forecast for the week matters more than the season.`]);
-  if (c.hot >= 25) conds.push(['Heat', `${r0(c.hot)} days at 90°F or hotter`, `Average July highs reach ${r0(c.julHi)}°F. In that heat a slab is poured early in the day and kept damp so it does not dry too fast, and insulation makes the difference between a shop you can work in and one you cannot.`]);
-  const faq = [
-    [`When is the best time of year to pour a concrete slab in ${where}?`, `There is no closed season for concrete in ${where}; the forecast for the week decides the day. ${best ? `On the 30-year averages the easiest months are ${best}: mild highs, few freezing nights and less rain.` : 'On the 30-year averages no month is free of heat, rain or frost.'} ${MONTH[c.driest]} is the driest month (${r1(n.rain[c.driest])} in.) and ${MONTH[c.wettest]} the wettest (${r1(n.rain[c.wettest])} in.). Source: NOAA 1991–2020 normals, ${n.station} station.`],
-    [`How much rain${c.snow != null && c.snow >= 3 ? ' and snow' : ''} does a steel building in ${where} have to handle?`, `About ${rainLine}${c.snow != null && c.snow >= 3 ? `, plus roughly ${r0(c.snow)} inches of snow` : ''}. There are ${frzLine} and about ${r0(c.hot)} days at 90°F or hotter. Those numbers are why we talk through roof style, insulation and drainage before you order.`],
-  ];
-  return { conds: conds.slice(0, 4), faq, best, rainLine, frzLine };
-}
-
 // ---------- Coverage map ----------
 const stateOf = (ab) => STATES.find((s) => s.ab === ab);
 export function coverageMap({ h = 'Where we build.', lead = `${STATES.length} states, one crew standard. Pick yours to see what the ground and the weather ask of a building there, and the cities we have local pages for.`, eyebrow = 'Coverage map', id = 'areas', tag = 'h2' } = {}) {
@@ -126,7 +89,6 @@ const SPOTS = [
   [36, 77.5, 'Concrete, poured by us', 'Same crew, same invoice.'],
 ];
 export const heroSpots = () => `<div class="spots" data-spots data-ox="0" data-oy="72">${SPOTS.map(([x, y, h, p]) => `<button type="button" class="spot" data-x="${x}" data-y="${y}"><i></i><span><b>${h}</b>${p}</span></button>`).join('')}</div>`;
-export const heroForecast = () => `<a class="hero__wx" href="#concrete" data-wx data-wx-mini data-wx-geo="*" data-grid="${HQ.gridId}" data-wx-label="${HQ.name}, ${HQ.ab}"><small>Slab forecast<b data-wx-place>${HQ.name}, ${HQ.ab}</b></small><ol class="wx__days" data-wx-days>${'<li class="wx__d is-wait"><b>&nbsp;</b><i></i><span>&nbsp;</span><em>&nbsp;</em></li>'.repeat(3)}</ol></a>`;
 export const localBar = () => `<div class="lbar" data-local><div class="wrap lbar__in"><p class="lbar__where"><i></i><small data-l="kick">Home base</small><b data-l="place">${HQ.name}, ${HQ.ab}</b></p>
 <p class="lbar__say" data-l="say">Slab, steel, delivery and install by our own crew.</p>
 <a class="lbar__go" data-l="link" href="${HQ.path}"><span>${HQ.name} page</span> ${ARROW}</a></div></div>`;
