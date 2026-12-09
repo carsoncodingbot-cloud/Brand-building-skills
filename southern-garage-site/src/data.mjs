@@ -106,7 +106,7 @@ export const TYPES = [
     why: ['Clearance sized to your rig, not a generic default.', 'Open-front or fully enclosed.', 'Steel construction that stands up to sun, rain and hail.'],
     sizes: [],
     faq: [['How tall does an RV cover need to be?', 'Measure the highest point of your RV including roof units, then add at least a foot of clearance. Class A motorhomes often need 14 feet or more of door height.']] },
-  { slug: 'commercial-steel-buildings', name: 'Commercial steel buildings', short: 'Commercial', blurb: '40′-and-wider steel buildings', photo: 'commercial', quiz: 'Workshop / Shop',
+  { slug: 'commercial-steel-buildings', name: 'Commercial steel buildings', short: 'Commercial', blurb: '40′-and-wider steel buildings', photo: 'commercial', quiz: 'Commercial Garage',
     h1: 'Commercial Steel Buildings', lead: 'Steel buildings 40 feet wide and up for shops, warehouses, equipment storage and light industrial use.',
     why: ['Wider clear spans and taller walls.', 'Heavier-gauge framing options for commercial loads.', 'Engineered plans for your site and local code.'],
     sizes: ['40x60', '30x100'],

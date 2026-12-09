@@ -41,7 +41,7 @@ Every building render on the site is a screenshot of your own Sensei designer (`
 - Slab photos: originals in `photos-src/pads/`, published versions in `public/pads/` (upscaled and colour-balanced only; nothing added or removed).
 
 ## Quiz and bundle funnel
-- `src/quiz.js` + `src/quiz.css`. Five steps: building (Garage, Workshop / Shop, Barn, Carport), size (24x30x10, 30x35x12, 30x50x12, 30x60x14, Not sure yet), timing, ZIP, contact. Each finished step lights a stamp under the card.
+- `src/quiz.js` + `src/quiz.css`. Five steps: building (two photo tiles: Residential Garage, Commercial Garage; the tiles live in a `<template id="sgq-types">` inside the quiz card so image paths stay in the HTML), size (24x30x10, 30x35x12, 30x50x12, 30x60x14, Not sure yet), timing, ZIP, contact. Each finished step lights a stamp under the card.
 - Bundles live in `BUNDLES` and `BUNDLE_STACK` in `data.mjs`. `/bundles/` lists them and each `/bundles/<size>/` page runs a three-step version of the quiz (timing, ZIP, contact) that posts `bundle` and `source: Southern Garage Bundle Funnel`.
 - What a bundle includes is written in `BUNDLE_STACK`. Read it once: every line is a promise.
 

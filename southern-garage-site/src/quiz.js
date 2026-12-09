@@ -46,13 +46,13 @@ function hint(t){ return ' <span class="qhint">'+t+'</span>'; }
    Each step: a short name for the progress track, the stamp it earns (something
    every written quote already includes), and its markup. */
 var S_TYPE = { name:'Type', stamp:'Free 3D design', html:function(){
+  var tpl = document.getElementById('sgq-types');
   return '<div class="qq">What are you building?</div>'+
+    (tpl ? tpl.innerHTML :
     '<div class="qopts" data-key="building_type">'+
-      optBtn('Garage','Garage',ic.garage)+
-      optBtn('Workshop / Shop','Workshop',ic.shop)+
-      optBtn('Barn','Barn',ic.barn)+
-      optBtn('Carport','Carport',ic.carport)+
-    '</div>';
+      optBtn('Residential Garage','Residential Garage',ic.garage)+
+      optBtn('Commercial Garage','Commercial Garage',ic.shop)+
+    '</div>');
 }};
 var S_SIZE = { name:'Size', stamp:'Slab in the price', html:function(){
   return '<div class="qq">Pick a size.'+hint('Close is fine. We’ll dial it in.')+'</div>'+

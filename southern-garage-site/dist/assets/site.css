@@ -925,3 +925,17 @@ a.o:hover{text-decoration-color:var(--t1)}
 .sgq .qstep-label{color:var(--t1)}
 .sgq .qdone a{color:var(--t1);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
 
+/* step 1: two photo tiles. The photo keeps its own shape (never cropped); the arrow chip sits on its bottom edge. */
+.sgq .qopts--pick{gap:12px}
+.sgq .qopt--pick{container-type:inline-size;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:0;overflow:hidden}
+.sgq .qpick__ph{position:relative;display:block;aspect-ratio:640/425;background:#DAD3C8;border-bottom:2px solid var(--t1)}
+.sgq .qpick__ph img{display:block;width:100%;height:100%;object-fit:cover}
+.sgq .qpick__go{position:absolute;right:10px;bottom:-17px;display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--t1);border-radius:50%;background:var(--orange);box-shadow:0 2px 0 var(--t1);transition:transform .15s}
+.sgq .qopt--pick .qpick__go svg{width:16px;height:16px;color:var(--t1)}
+.sgq .qpick__t{display:block;padding:20px 14px 13px;font-size:max(10.5px,min(5.4cqi,12.5px));font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);line-height:1.2}
+.sgq .qpick__t b{display:block;margin-bottom:3px;font-size:min(11.6cqi,25px);font-weight:900;letter-spacing:-.025em;text-transform:none;color:var(--t1);line-height:1.05}
+.sgq .qopt--pick:hover .qpick__go{transform:translateX(3px)}
+.sgq .qopt--pick.picked .qpick__go,.sgq .qopt--pick.was .qpick__go{background:var(--t1)}
+.sgq .qopt--pick.picked .qpick__go svg,.sgq .qopt--pick.was .qpick__go svg{color:#fff}
+@media(prefers-reduced-motion:reduce){.sgq .qpick__go{transition:none}}
+
