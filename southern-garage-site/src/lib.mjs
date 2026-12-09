@@ -9,18 +9,6 @@ export const num = (n) => n.toLocaleString('en-US');
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 export { ARROW };
 
-// ---------- Drawn building elevations (consistent line language; used where no matching real photo exists) ----------
-const L = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
-const ELEV = {
-  'steel-garages': `<path d="M6 22 36 9l30 13M10 22v20h52V22M10 42h52"/><rect x="16" y="28" width="16" height="14"/><rect x="40" y="28" width="16" height="14"/><path d="M16 33h16M16 38h16M40 33h16M40 38h16"/>`,
-  'steel-workshops': `<path d="M4 21 36 13l32 8M8 21v21h56V21M8 42h56"/><rect x="14" y="26" width="26" height="16"/><path d="M14 31h26M14 36h26"/><rect x="46" y="31" width="7" height="11"/><rect x="57" y="27" width="5" height="5"/>`,
-  'steel-barns': `<path d="M8 29 22 23 36 9l14 14 14 6v13H8ZM8 42h56"/><rect x="13" y="32" width="11" height="10"/><rect x="30.5" y="29" width="11" height="13"/><rect x="48" y="32" width="11" height="10"/>`,
-  'steel-carports': `<path d="M5 15 36 8l31 7M10 15v27M62 15v27M4 42h64"/><rect x="21" y="31" width="30" height="8" rx="3"/><circle cx="28" cy="40" r="2.4"/><circle cx="44" cy="40" r="2.4"/><path d="M26 31l4-5h12l4 5"/>`,
-  'rv-covers': `<path d="M6 17 36 6l30 11M12 17v25h48V17M8 42h56"/><path d="M20 42V24q16-8 32 0v18"/><path d="M26 42V28M46 42V28M26 34h20"/>`,
-  'commercial-steel-buildings': `<path d="M3 21 36 14l33 7M5 21v21h62V21M3 42h66"/><rect x="10" y="28" width="14" height="14"/><rect x="29" y="28" width="14" height="14"/><rect x="48" y="28" width="14" height="14"/>`,
-};
-export const elev = (slug, cls = 'elev') => `<svg class="${cls}" viewBox="0 0 72 48" ${L} aria-hidden="true">${ELEV[slug] || ''}</svg>`;
-
 // ---------- Photo block. The frame takes the photo's own shape (`ar`), so a building is never cut off by its frame.
 // Pass `ratio` only where a row of frames must match (type tiles); the focal point then decides what little is trimmed. ----------
 export function photo(key, { ratio = '', cls = '', eager = false, sizes = '' } = {}) {
@@ -49,17 +37,27 @@ export function planSVG(s, { id = '' } = {}) {
 const nav = [['Bundles', '/bundles/'], ['Sizes & Prices', '/sizes-and-prices/'], ['Concrete', '/concrete-slabs/']];
 const company = [['Financing', '/financing/', 'Payment calculator and how to apply'], ['About', '/about/', 'Who we are and how we work'], ['How it’s built', '/how-its-built/', 'Frame, panels, slab and install'], ['Blog', '/blog/', 'Plain-English steel building guides'], ['Dealer program', '/dealer-program/', 'Sell steel buildings, zero inventory'], ['Contact', '/contact/', 'Call, text or visit']];
 function header(path) {
-  const types = TYPES.map((t) => `<a class="mega__link" href="/${t.slug}/"><span class="mega__ico">${elev(t.slug)}</span><span><b>${t.short}</b><small>${t.blurb}</small></span></a>`).join('');
-  const sizes = SIZES.map((s) => `<a class="mega__row" href="/steel-buildings/${s.slug}/"><b class="n">${s.w}′ × ${s.l}′ × ${s.h}′</b><span>${num(s.w * s.l)} sq ft</span></a>`).join('');
+  // Buildings menu: two plain lists and one photo stage. The stage shows the building for whichever row is pointed at.
+  const typeShot = { 'steel-garages': 's30x35', 'steel-workshops': 's30x60x14', 'commercial-steel-buildings': 's40x60' };
+  const sizeOf = (key) => SIZES.find((s) => s.photo === key);
+  const dims = (s) => `${s.w}′ × ${s.l}′ × ${s.h}′`;
+  const types = TYPES.map((t) => `<a class="mtype" href="/${t.slug}/"${typeShot[t.slug] ? ` data-show="t-${t.slug}"` : ' data-show=""'}><span><b>${t.short}</b><small>${t.blurb}</small></span><i aria-hidden="true">${ARROW}</i></a>`).join('');
+  const sizes = SIZES.map((s) => `<a class="mega__row" href="/steel-buildings/${s.slug}/" data-show="s-${s.slug}"><b class="n">${dims(s)}</b><span>${num(s.w * s.l)} sq ft</span></a>`).join('');
+  const shot = (id, key, href, on = false) => { const p = PHOTOS[key], wide = key === 'hero';
+    return `<a class="mstage__shot${on ? ' is-in on' : ''}" data-shot="${id}" href="${href}"${on ? '' : ' tabindex="-1"'}><img src="${wide ? p.wide : p.small}" srcset="${wide ? `${p.wide} 800w, /covers/hero-1600.webp 1600w` : `${p.small} 640w, ${p.src} 1280w`}" sizes="460px" width="${wide ? 800 : 640}" height="${wide ? 500 : 425}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></a>`; };
+  const cap = (id, head, sub, on = false) => `<p class="mstage__cap${on ? ' on' : ''}" data-cap="${id}"><b${/′/.test(head) ? ' class="n"' : ''}>${head}</b><span>${sub}</span></p>`;
+  const stage = `<div class="mstage" data-stage><div class="mstage__ph">${shot('', 'hero', '/steel-buildings/30x35/', true)}${TYPES.filter((t) => typeShot[t.slug]).map((t) => shot(`t-${t.slug}`, typeShot[t.slug], `/${t.slug}/`)).join('')}${SIZES.map((s) => shot(`s-${s.slug}`, s.photo, `/steel-buildings/${s.slug}/`)).join('')}</div>
+<div class="mstage__caps">${cap('', 'Not sure what you need?', 'Tell us what you’re building and your ZIP. We’ll send the whole number in writing.', true)}${TYPES.filter((t) => typeShot[t.slug]).map((t) => cap(`t-${t.slug}`, t.short, `A ${dims(sizeOf(typeShot[t.slug]))} shown in Charcoal`)).join('')}${SIZES.map((s) => cap(`s-${s.slug}`, dims(s), `${s.label} · ${num(s.w * s.l)} sq ft`)).join('')}</div>
+<a class="btn" href="/#sg-quote">Get my price ${ARROW}</a></div>`;
   const states = STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('');
   return `<header class="hdr" id="hdr">
 <div class="wrap hdr__bar">
 <a class="logo" href="/" aria-label="${esc(SITE.name)} — home"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)} — ${esc(SITE.tagline)}" width="${Math.round(52 * LOGO_LIGHT_ASPECT)}" height="52"></a>
 <nav class="nav" aria-label="Primary"><ul>
 <li class="nav__item has-mega"><button type="button" aria-expanded="false" aria-controls="m-b">Buildings<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-<div class="mega mega--b" id="m-b"><div class="mega__col"><p class="mega__h">What we build</p><div class="mega__links">${types}</div></div>
+<div class="mega mega--b" id="m-b"><div class="mega__col"><p class="mega__h">What we build</p><div class="mtypes">${types}</div><a class="mega__all" href="/steel-buildings/">All steel buildings ${ARROW}</a></div>
 <div class="mega__col"><p class="mega__h">By size</p>${sizes}<a class="mega__all" href="/sizes-and-prices/">All sizes &amp; prices ${ARROW}</a></div>
-<div class="mega__cta"><p class="mega__h">Not sure what you need?</p><p>Tell us what you’re building and your ZIP. We’ll send the whole number in writing.</p><a class="btn" href="/#sg-quote">Get my price</a></div></div></li>
+${stage}</div></li>
 ${nav.slice(0, 2).map(([n, h]) => `<li class="nav__item"><a href="${h}"${path === h ? ' aria-current="page"' : ''}>${n.replace('&', '&amp;')}</a></li>`).join('')}
 <li class="nav__item has-mega"><button type="button" aria-expanded="false" aria-controls="m-a">Service Areas<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
 <div class="mega mega--a" id="m-a"><div class="mega__col"><p class="mega__h">We install in</p><div class="mega__states">${states}</div><a class="mega__all" href="/service-areas/">Service area details ${ARROW}</a></div>

@@ -14,6 +14,20 @@
     if (hoverOK) { li.addEventListener('mouseenter', open); li.addEventListener('mouseleave', close); }
     b.addEventListener('click', function () { li.classList.contains('open') ? (li.classList.remove('open'), b.setAttribute('aria-expanded', 'false')) : open(); });
   });
+  /* ---- Buildings menu: the photo follows the row under the pointer (or the keyboard focus) and stays put while you move to it ---- */
+  var stage = $('[data-stage]');
+  if (stage) {
+    var rows = $$('[data-show]'), want = '';
+    var showShot = function (id, row) {
+      var a = $('[data-shot="' + id + '"]', stage); if (!a) { id = ''; a = $('[data-shot=""]', stage); }
+      want = id; rows.forEach(function (r) { r.classList.toggle('is-on', r === row && !!id); });
+      $$('[data-cap]', stage).forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-cap') === id); });
+      a.classList.add('is-in'); var img = $('img', a);
+      var swap = function () { if (want !== id) return; $$('[data-shot]', stage).forEach(function (o) { o.classList.toggle('on', o === a); o.tabIndex = o === a ? 0 : -1; }); };
+      if (img.complete && img.naturalWidth) requestAnimationFrame(swap); else { img.addEventListener('load', swap, { once: true }); }
+    };
+    rows.forEach(function (r) { var go = function () { showShot(r.getAttribute('data-show'), r); }; r.addEventListener('mouseenter', go); r.addEventListener('focus', go); });
+  }
   document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) closeAll(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); closeDrawer(); } });
 

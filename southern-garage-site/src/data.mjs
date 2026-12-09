@@ -48,7 +48,7 @@ const CDN = 'https://assets.cdn.filesafe.space/u7qOZfVZ1CzSkoPHQviC/media/';
 //        not photos of a customer's job and no page says they are. Real jobs live in src/proof.mjs.
 // `fp` is the focal point so crops never cut the building.
 const P = (id, fp, alt, extra = {}) => ({ src: CDN + id, fp, alt, ...extra });
-const C = (key, fp, alt, big = 1280) => ({ src: `/covers/${key}-${big}.webp`, small: `/covers/${key}-${big / 2}.webp`, big, fp, alt, ar: '1280/850' });
+const C = (key, fp, alt, big = 1280) => ({ src: `/covers/${key}-${big}.webp`, small: `/covers/${key}-${big / 2}.webp`, xl: `/covers/${key}-1920.webp`, big, fp, alt, ar: '1280/850' });
 //  B() — article covers in public/blog/, 16:9. Subject photos for the topic (tools, steel, a pad); none stands in for a customer job.
 const B = (slug, alt) => ({ src: `/blog/${slug}-1280.webp`, small: `/blog/${slug}-640.webp`, big: 1280, fp: '50% 50%', alt, ar: '16/9' });
 export const PHOTOS = {

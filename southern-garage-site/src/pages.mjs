@@ -2,7 +2,7 @@ import { SITE, PHOTOS, TYPES, SIZES, STATES, REGIONS, STATES_INDEXABLE, STEPS, F
 import { REVIEWS, RATING, BUILDS, JOBS } from './proof.mjs';
 import { STATE_INFO, CITY_INFO } from './states.mjs';
 const XG = '<abbr class="x">×</abbr>';   // for strings that script writes into the page; static HTML is wrapped by sharpX
-import { esc, vf, todo, abs, num, ARROW, elev, photo, planSVG, page, breadcrumbs, crumbLD, faqLD, faqBlock, quizCard, ctaBand, priceOf, anyPrices, localBusinessLD } from './lib.mjs';
+import { esc, vf, todo, abs, num, ARROW, photo, planSVG, page, breadcrumbs, crumbLD, faqLD, faqBlock, quizCard, ctaBand, priceOf, anyPrices, localBusinessLD } from './lib.mjs';
 
 import { padRatio, PLACES, placesIn, HQ, list, coverageMap, heroSpots, localBar, slabSection, phoneSequence, shot, padSrc } from './local.mjs';
 
@@ -191,8 +191,24 @@ const faqSection = (items = FAQ_CORE, paper = true, h = 'Questions we get every 
 
 const heroPhoto = (key) => `style="background-image:url('${PHOTOS[key].src}');background-position:${PHOTOS[key].fp}"`;
 
-function interiorHero({ trail, h1, lead, quiz = false, aside = '', cta = '', chip = false }) {
-  return `<section class="phero${quiz || aside ? '' : ' phero--solo'}"><div class="wrap phero__grid"><div>${breadcrumbs(trail)}<h1>${h1}</h1><p class="lead">${lead}</p>${chip ? `<a class="gchip gchip--in" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Rated ${RATING.value} on Google from ${RATING.count} reviews">${GLOGO}<b class="n">${RATING.value}</b><span class="stars">${STAR.repeat(5)}</span><small>${RATING.count} Google reviews</small></a>` : ''}${cta ? `<div class="phero__cta">${cta}</div>` : ''}</div>${quiz ? quizCard() : aside}</div></section>`;
+// The building beside the quiz on inside pages. It is always one of the size covers and always says which size it is.
+const HERO_STYLE = process.env.SG_HERO || '1';   // 1 scene that runs off the page edge · 2 framed photo
+function heroShot(key, self = false) {
+  const s = SIZES.find((x) => x.photo === key), p = PHOTOS[key];
+  if (!s || !p) return '';
+  const head = `<b class="n">${s.w}′ × ${s.l}′ × ${s.h}′</b><span>${s.label} · ${num(s.w * s.l)} sq ft</span>`;
+  const tag = self ? `<p class="ptag">${head}<i>Shown in Charcoal</i></p>` : `<a class="ptag" href="/steel-buildings/${s.slug}/">${head}<i>See this size ${ARROW}</i></a>`;
+  const img = (sizes) => `<img src="${p.src}" srcset="${p.small} 640w, ${p.src} 1280w, ${p.xl} 1920w" sizes="${sizes}" width="1280" height="850" alt="${esc(p.alt)}" loading="lazy" decoding="async">`;
+  if (HERO_STYLE === '2') return `<figure class="pframe">${img('(max-width:900px) 100vw, 600px')}${tag}</figure>`;
+  return `<figure class="pscene">${img('(max-width:900px) 100vw, 70vw')}${tag}</figure>`;
+}
+const LOCAL_SHOTS = ['s30x50', 's30x35', 's30x60x14', 's30x40', 's40x60', 's30x30', 's24x30'];
+const TYPE_SHOT = { 'steel-garages': 's30x35', 'steel-workshops': 's30x60x14', 'commercial-steel-buildings': 's40x60' };
+let localN = 0;
+const nextLocalShot = () => LOCAL_SHOTS[localN++ % LOCAL_SHOTS.length];
+function interiorHero({ trail, h1, lead, quiz = false, aside = '', cta = '', chip = false, shot = '', self = false }) {
+  const fig = quiz && shot ? heroShot(shot, self) : '';
+  return `<section class="phero${quiz || aside ? '' : ' phero--solo'}${fig ? ` phero--shot phero--v${HERO_STYLE}` : ''}"><div class="wrap phero__grid"><div class="phero__copy"><div class="phero__txt">${breadcrumbs(trail)}<h1>${h1}</h1><p class="lead">${lead}</p>${chip ? `<a class="gchip gchip--in" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Rated ${RATING.value} on Google from ${RATING.count} reviews">${GLOGO}<b class="n">${RATING.value}</b><span class="stars">${STAR.repeat(5)}</span><small>${RATING.count} Google reviews</small></a>` : ''}${cta ? `<div class="phero__cta">${cta}</div>` : ''}</div>${fig}</div>${quiz ? quizCard() : aside}</div></section>`;
 }
 
 // ================= PAGES =================
@@ -214,7 +230,7 @@ ${threeD()}${financeCalc()}${localBar()}${coverageMap()}${buildsSection()}${post
 // ---- Buildings hub ----
 add({ path: '/steel-buildings/', quiz: true, ld: [crumbLD([['Home', '/'], ['Steel buildings', '/steel-buildings/']])],
   title: 'Custom Steel Buildings & Garages | Southern Garage Co.', desc: 'Browse steel garages, workshops, barns, carports, RV covers and commercial buildings. Every size priced as one whole number and installed by our crew.',
-  body: `${interiorHero({ trail: [['Home', '/'], ['Steel buildings', '/steel-buildings/']], h1: 'Steel buildings, built your way.', lead: 'Pick a building type or a size. Every one is priced as one whole number: slab, steel, delivery and install.', quiz: true })}
+  body: `${interiorHero({ trail: [['Home', '/'], ['Steel buildings', '/steel-buildings/']], h1: 'Steel buildings, built your way.', lead: 'Pick a building type or a size. Every one is priced as one whole number: slab, steel, delivery and install.', quiz: true, shot: 's30x35' })}
 <section class="sec"><div class="wrap">${typeTiles()}</div></section>
 <section class="sec sec--dark2"><div class="wrap"><div class="sh"><div><div class="eyebrow">By size</div><h2>Every size, one whole number.</h2></div></div><div class="cards cards--3">${BY_AREA.map(sizeCard).join('')}</div><p class="note" style="margin-top:24px">Shown in Charcoal with a black wainscot. The images are illustrations of each size.</p></div></section>${ctaBand()}` });
 
@@ -223,7 +239,7 @@ for (const t of TYPES) {
   const related = t.sizes.map((sl) => SIZES.find((s) => s.slug === sl)).filter(Boolean);
   add({ path: `/${t.slug}/`, quiz: true, preset: { building_type: t.quiz }, ld: [crumbLD([['Home', '/'], ['Steel buildings', '/steel-buildings/'], [t.name, `/${t.slug}/`]]), faqLD([...t.faq, ...FAQ_CORE.slice(0, 2)])],
     title: `${t.h1} | Southern Garage Co.`, desc: `${t.h1} from Southern Garage Co.: slab, steel, delivery and install on one invoice. Price locked in writing for 6 months.`, ogImage: t.photo ? PHOTOS[t.photo].src : undefined,
-    body: `${interiorHero({ trail: [['Home', '/'], ['Steel buildings', '/steel-buildings/'], [t.name, `/${t.slug}/`]], h1: `${(t.h1[0] + t.h1.slice(1).toLowerCase()).replace(/\brv\b/g, 'RV').replace(/&/g, '&amp;')}.`, lead: t.lead, quiz: true })}
+    body: `${interiorHero({ trail: [['Home', '/'], ['Steel buildings', '/steel-buildings/'], [t.name, `/${t.slug}/`]], h1: `${(t.h1[0] + t.h1.slice(1).toLowerCase()).replace(/\brv\b/g, 'RV').replace(/&/g, '&amp;')}.`, lead: t.lead, quiz: true, shot: TYPE_SHOT[t.slug] || '' })}
 <section class="sec"><div class="wrap${t.photo ? ' split' : ''}">${t.photo ? `<div class="${rv.trim()}">${photo(t.photo)}</div>` : ''}
 <div class="${rv.trim()}"${t.photo ? '' : ' style="max-width:760px"'}><div class="eyebrow">Why steel</div><h2>${t.short === 'Garages' ? 'Built to park, work and last.' : `Built for ${t.short.toLowerCase()}.`}</h2><ul class="checks">${t.why.map((w) => `<li><span>${w}</span></li>`).join('')}</ul></div></div></section>
 ${related.length ? `<section class="sec sec--dark2"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Popular sizes</div><h2>Common ${t.short.toLowerCase().replace(/s$/, '')} sizes.</h2></div><a class="btn btn--ghost" href="/sizes-and-prices/">All sizes ${ARROW}</a></div><div class="cards cards--3">${related.map(sizeCard).join('')}</div><p class="note" style="margin-top:24px">Shown in Charcoal with a black wainscot. The images are illustrations of each size.</p></div></section>` : ''}
@@ -246,10 +262,11 @@ for (const s of SIZES) {
   add({ path: `/steel-buildings/${s.slug}/`, quiz: true, preset: { size: widthPreset(s) }, ld: [crumbLD([['Home', '/'], ['Steel buildings', '/steel-buildings/'], [`${s.w}×${s.l}`, `/steel-buildings/${s.slug}/`]]), faqLD(faq)],
     title: `${s.w}x${s.l} Steel Garage: Specs & Price | Southern Garage Co.`, ogImage: PHOTOS[s.photo].src,
     desc: `${s.w}′ × ${s.l}′ × ${s.h}′ steel building, ${num(s.w * s.l)} sq ft of clear-span floor. Slab, steel, delivery and install on one invoice. Price locked in writing for 6 months.`,
-    body: `${interiorHero({ trail: [['Home', '/'], ['Steel buildings', '/steel-buildings/'], [`${s.w}×${s.l}`, `/steel-buildings/${s.slug}/`]], h1: `${s.w}×${s.l} steel garage &amp; workshop`, lead: s.use, quiz: true })}
-<section class="sec"><div class="wrap split"><div class="${rv.trim()}">${photo(s.photo)}<p class="note" style="margin-top:12px">A ${s.w}×${s.l} shown in Charcoal with a black wainscot. Image is an illustration; your colors, doors and layout are yours to choose.</p></div><div class="${rv.trim()}"><div class="eyebrow">Spec sheet</div><h2 class="n">${s.w}′ × ${s.l}′ × ${s.h}′</h2>
-<dl class="kv" style="margin-top:24px"><div><dt>Floor area</dt><dd class="n">${num(s.w * s.l)} sq ft</dd></div><div><dt>Clear span</dt><dd class="n">${s.w}′, no interior posts</dd></div><div><dt>Doors in package</dt><dd>${s.okDoors ? s.doors : vf(s.doors)}</dd></div><div><dt>Frame / panels</dt><dd>14-gauge / 29-gauge</dd></div>${s.siding ? `<div><dt>Siding</dt><dd>${s.siding} panels</dd></div>` : ''}<div><dt>Roof load</dt><dd>${vf('35 PSF standard')}</dd></div>${(() => { const p = priceOf(s.slug); return p ? `<div><dt>Whole number</dt><dd>${p.whole}</dd></div>${p.monthly ? `<div><dt>Monthly</dt><dd>${p.monthly}</dd></div>` : ''}` : ''; })()}</dl>
-<div class="phero__cta"><button type="button" class="btn" data-quote-size="${esc(widthPreset(s))}">Price this building ${ARROW}</button></div></div></div></section>
+    body: `${interiorHero({ trail: [['Home', '/'], ['Steel buildings', '/steel-buildings/'], [`${s.w}×${s.l}`, `/steel-buildings/${s.slug}/`]], h1: `${s.w}×${s.l} steel garage &amp; workshop`, lead: s.use, quiz: true, shot: s.photo, self: true })}
+<section class="sec"><div class="wrap split split--top"><div class="${rv.trim()}"><div class="eyebrow">Spec sheet</div><h2 class="n">${s.w}′ × ${s.l}′ × ${s.h}′</h2><p class="lead" style="margin-top:18px">${s.label}. ${num(s.w * s.l)} sq ft of floor with no posts in it.</p><div class="m-only" style="margin-top:22px">${photo(s.photo)}</div><p class="note" style="margin-top:14px">The ${s.w}×${s.l} pictured is in Charcoal with a black wainscot. The image is an illustration; your colors, doors and layout are yours to choose.</p>
+<div class="phero__cta"><button type="button" class="btn" data-quote-size="${esc(widthPreset(s))}">Price this building ${ARROW}</button></div></div><div class="${rv.trim()}">
+<dl class="kv"><div><dt>Floor area</dt><dd class="n">${num(s.w * s.l)} sq ft</dd></div><div><dt>Clear span</dt><dd class="n">${s.w}′, no interior posts</dd></div><div><dt>Doors in package</dt><dd>${s.okDoors ? s.doors : vf(s.doors)}</dd></div><div><dt>Frame / panels</dt><dd>14-gauge / 29-gauge</dd></div>${s.siding ? `<div><dt>Siding</dt><dd>${s.siding} panels</dd></div>` : ''}<div><dt>Roof load</dt><dd>${vf('35 PSF standard')}</dd></div>${(() => { const p = priceOf(s.slug); return p ? `<div><dt>Whole number</dt><dd>${p.whole}</dd></div>${p.monthly ? `<div><dt>Monthly</dt><dd>${p.monthly}</dd></div>` : ''}` : ''; })()}</dl>
+</div></div></section>
 ${sizeRender(s)}${reviewsSection()}${s.slug === '30x40' ? insideNumber(false) : ''}
 ${rel.length ? `<section class="sec sec--dark2"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Compare</div><h2>Next sizes.</h2></div><a class="btn btn--ghost" href="/sizes-and-prices/">All sizes ${ARROW}</a></div><div class="cards cards--3">${rel.map(sizeCard).join('')}</div><p class="note" style="margin-top:24px">Shown in Charcoal with a black wainscot. The images are illustrations of each size.</p></div></section>` : ''}
 ${faqSection(faq, true, `${s.w}×${s.l}: your questions.`)}${ctaBand()}` });
@@ -258,7 +275,7 @@ ${faqSection(faq, true, `${s.w}×${s.l}: your questions.`)}${ctaBand()}` });
 // ---- Sizes & prices ----
 add({ path: '/sizes-and-prices/', quiz: true, ld: [crumbLD([['Home', '/'], ['Sizes & Prices', '/sizes-and-prices/']])],
   title: 'Steel Building Sizes & Prices | Southern Garage Co.', desc: 'Common steel building sizes from 24×30 to 30×100 and 40×60. Each one priced as one whole number: slab, steel, doors, delivery and install.',
-  body: `${interiorHero({ trail: [['Home', '/'], ['Sizes & Prices', '/sizes-and-prices/']], h1: 'Sizes &amp; prices.', lead: `${SIZES.length} common sizes. Each one is priced as one whole number: slab, steel, doors, delivery and install.`, quiz: true })}
+  body: `${interiorHero({ trail: [['Home', '/'], ['Sizes & Prices', '/sizes-and-prices/']], h1: 'Sizes &amp; prices.', lead: `${SIZES.length} common sizes. Each one is priced as one whole number: slab, steel, doors, delivery and install.`, quiz: true, shot: 's30x50' })}
 <section class="sec sec--dark2"><div class="wrap"><div class="cards cards--3">${BY_AREA.map(sizeCard).join('')}<article class="card card--ask${rv}"><div><h3>Need a different size?</h3><p>Every building is drawn for your site. Tell us the width and length and we’ll price it.</p></div><a class="btn" href="#sg-quote">Price my size ${ARROW}</a></article></div><p class="note" style="margin-top:28px">Shown in Charcoal with a black wainscot. The images are illustrations of each size. Every building is priced as one whole number: slab, steel, doors, delivery and install, and locked in writing for ${SITE.priceLockMonths} months.</p><p class="note">Need another size, height, roof style or door setup? Every building is custom. <a href="/#sg-quote" class="o" style="font-weight:800">Get the whole number →</a></p></div></section>${threeD()}${insideNumber(true)}${quoteCheck()}${ctaBand()}` });
 
 // ---- How it's built ----
@@ -266,7 +283,7 @@ const specs = [['What does “gauge” mean?', FAQ_CORE[0][1]], ['What is a clea
   ['How much snow or wind can it take?', `Standard is a ${vf('35 PSF')} roof load, built to ${vf('145 mph wind')} ratings per the current site. Tell us your ZIP and we confirm what your site requires, and your plans are engineered to it.`]];
 add({ path: '/how-its-built/', quiz: true, ld: [crumbLD([['Home', '/'], ['How it’s built', '/how-its-built/']]), faqLD(specs.slice(0, 4))],
   title: 'How Our Steel Buildings Are Built | Southern Garage Co.', desc: 'Slab, footing, frame, trusses, panels and doors, how a Southern Garage steel building goes together, and what is inside the number.',
-  body: `${interiorHero({ trail: [['Home', '/'], ['How it’s built', '/how-its-built/']], h1: 'How it’s built.', lead: 'From the footing up: slab, frame, trusses, panels and doors, and exactly what is inside your number.', quiz: true })}${insideNumber(true)}${processSection(false)}${faqSection(specs, false, 'The specs, in plain English.')}${ctaBand()}` });
+  body: `${interiorHero({ trail: [['Home', '/'], ['How it’s built', '/how-its-built/']], h1: 'How it’s built.', lead: 'From the footing up: slab, frame, trusses, panels and doors, and exactly what is inside your number.', quiz: true, shot: 's30x40' })}${insideNumber(true)}${processSection(false)}${faqSection(specs, false, 'The specs, in plain English.')}${ctaBand()}` });
 
 // ---- Financing ----
 add({ path: '/financing/', ld: [crumbLD([['Home', '/'], ['Financing', '/financing/']])], title: 'Steel Building Financing & Rent-to-Own | Southern Garage Co.', desc: 'Finance or rent-to-own your steel building with approved credit. Whole number first, monthly beside it.',
@@ -303,7 +320,7 @@ for (const p of PLACES) {
     ['Is the slab included in the price?', `Yes. Your number covers the slab, the steel, delivery and install, plus local sales tax, and it is locked in writing for ${SITE.priceLockMonths} months.`]];
   add({ path: p.path, quiz: true, ld: [crumbLD(trail), faqLD(faq), serviceLD(`${p.name}, ${st.name}`, 'City', p.path, [p.lat, p.lon])], ogImage: jobs ? abs(jobs[0].img) : padSrc('joints-field'),
     title: `Steel Buildings in ${p.name}, ${p.ab} | Southern Garage Co.`, desc: `Steel garages, shops and concrete slabs in ${p.name}, ${p.ab}. One crew, one invoice, delivered and installed. Price locked ${SITE.priceLockMonths} months.`,
-    body: `${interiorHero({ trail, h1: `Steel buildings ${jobPrep === 'near' ? 'near' : 'in'} ${p.name}, ${st.name}.`, lead: jobs ? `${p.slug === 'huntsville' ? 'We finished a 30×50×12 with a full-length lean-to, concrete and insulation just outside Huntsville.' : 'We poured the slab and put up the building on a job in Athens, with one crew and one invoice.'} Here it is, straight from the job site.` : `One crew pours the slab and puts up the steel, on one invoice. Delivered and installed in ${p.name} and across ${p.countyFull}.`, quiz: true, chip: true })}
+    body: `${interiorHero({ trail, h1: `Steel buildings ${jobPrep === 'near' ? 'near' : 'in'} ${p.name}, ${st.name}.`, lead: jobs ? `${p.slug === 'huntsville' ? 'We finished a 30×50×12 with a full-length lean-to, concrete and insulation just outside Huntsville.' : 'We poured the slab and put up the building on a job in Athens, with one crew and one invoice.'} Here it is, straight from the job site.` : `One crew pours the slab and puts up the steel, on one invoice. Delivered and installed in ${p.name} and across ${p.countyFull}.`, quiz: true, chip: true, shot: jobs ? '' : nextLocalShot() })}
 ${jobs ? `<section class="sec"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">From the job site</div><h2>A job we built ${jobPrep} ${p.name}.</h2></div><p class="lead">Photos and notes exactly as our crew posted them.</p></div>
 <div class="joblog">${jobs.map((j) => `<article class="job${rv}"><a href="${j.url}" rel="noopener" target="_blank"><img src="${j.img}" alt="Southern Garage job ${jobPrep} ${p.name}, ${st.name}" loading="lazy" decoding="async" width="720" height="720"></a><div class="job__bd"><small>Posted ${fmtDate(j.date)}</small>${j.text.split(/\n+/).map((x) => `<p>${esc(x)}</p>`).join('')}</div></article>`).join('')}</div></div></section>
 <section class="sec sec--dark2"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">${ci.county}, ${st.name}</div><h2>Building around ${p.name}.</h2></div><p class="lead">${ci.note}</p></div>${condRows(ci.conds)}</div></section>` : ''}
@@ -351,7 +368,7 @@ for (const st of STATES) {
   const faq = [...info.faq, [`Do I need a permit for a steel building in ${st.name}?`, info.code], ...FAQ_CORE.slice(0, 2)];
   add({ path, quiz: true, noindex: !STATES_INDEXABLE, ld: [crumbLD(trail), faqLD(faq), serviceLD(st.name, 'State', path)],
     title: `Steel Buildings in ${st.name} | Southern Garage Co.`, desc: `Steel garages, shops and barns in ${st.name}. ${info.blurb} Slab, steel and install on one invoice.`,
-    body: `${interiorHero({ trail, h1: `Steel buildings in ${st.name}.`, lead: info.lead, quiz: true })}
+    body: `${interiorHero({ trail, h1: `Steel buildings in ${st.name}.`, lead: info.lead, quiz: true, shot: nextLocalShot() })}
 <section class="sec"><div class="wrap"><div class="sh sh--pair${rv}"><div><div class="eyebrow">Built for ${st.name}</div><h2>Building in ${st.name}.</h2></div><p class="lead">${info.intro}</p></div>${condRows(info.conds)}</div></section>
 ${localSizes(st.name)}
 <section class="sec"><div class="wrap split"><div class="${rv.trim()}"><div class="eyebrow">Where we install</div><h2>Across ${st.name}.</h2><p class="lead" style="margin-top:18px">We deliver and install in ${st.name}. Type your ZIP and we will tell you yes or no before you fill out anything.</p><a class="btn" style="margin-top:26px" href="/service-areas/#areas">Check your ZIP ${ARROW}</a></div>
@@ -391,7 +408,7 @@ ${SITE.preview ? `<section class="sec sec--dark2"><div class="wrap split"><div c
 
 // ---- Contact ----
 add({ path: '/contact/', quiz: true, popup: false, ld: [crumbLD([['Home', '/'], ['Contact', '/contact/']]), localBusinessLD()], title: 'Contact Southern Garage Co. | Get Your Price', desc: `Call ${SITE.phone}, text us, or get your whole number online. ${SITE.street}, ${SITE.city}, ${SITE.region}.`,
-  body: `${interiorHero({ trail: [['Home', '/'], ['Contact', '/contact/']], h1: 'Talk to a builder.', lead: 'Get your whole number online in about 30 seconds, or call or text. You’ll reach a person.', quiz: true })}
+  body: `${interiorHero({ trail: [['Home', '/'], ['Contact', '/contact/']], h1: 'Talk to a builder.', lead: 'Get your whole number online in about 30 seconds, or call or text. You’ll reach a person.', quiz: true, shot: 's30x30' })}
 <section class="sec"><div class="wrap split"><div class="${rv.trim()}"><div class="eyebrow">Reach us</div><dl class="kv"><div><dt>Phone</dt><dd><a href="${SITE.phoneHref}">${SITE.phone}</a></dd></div><div><dt>Text</dt><dd><a href="${SITE.smsHref}">${SITE.phone}</a></dd></div><div><dt>Address</dt><dd><a href="${SITE.mapUrl}" rel="noopener">${SITE.street}, ${SITE.city}, ${SITE.region}</a></dd></div><div><dt>Hours</dt><dd>${vf(SITE.hours)}</dd></div></dl></div>
 <div class="${rv.trim()}"><div class="panel"><h3>What happens next</h3><p>A specialist reaches out ${vf('within 1 business day')} with your custom price, locked in writing for ${SITE.priceLockMonths} months. No harm if it just sits in a drawer.</p></div></div></div></section>` });
 
