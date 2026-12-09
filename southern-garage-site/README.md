@@ -49,7 +49,7 @@ Every building render on the site is a screenshot of your own Sensei designer (`
 - `src/quiz.js` + `src/quiz.css`. Five steps: building (two photo tiles: Residential Garage, Commercial Garage; the tiles live in a `<template id="sgq-types">` inside the quiz card so image paths stay in the HTML), size (Residential: 24x30x10, 30x35x12, 30x50x12, 30x60x14; Commercial: 30x60x14, 36x50x14, 40x50x14, 40x60x14; both end with Not sure yet), timing, ZIP, contact. Each finished step lights a stamp under the card.
 - Bundles live in `BUNDLES` and `BUNDLE_STACK` in `data.mjs`. `/bundles/` lists them and each `/bundles/<size>/` page runs a three-step version of the quiz (timing, ZIP, contact) that posts `bundle` and `source: Southern Garage Bundle Funnel`.
 - What a bundle includes is written in `BUNDLE_STACK`. Read it once: every line is a promise.
-- The home page leads with the buildings, not the bundles: `homeBuildings()` in `pages.mjs` lists every size and each card opens its spec page. The bundle offer sits on the spec page (`bundleUpsell()`): sizes in `BUNDLES` link to their bundle, the rest to the concrete page.
+- The home page and every state and city page lead with the buildings, not the bundles: `buildingsSection()` in `pages.mjs` lists every size and each card opens its spec page. The bundle offer sits on the spec page (`bundleUpsell()`): sizes in `BUNDLES` link to their bundle, the rest to the concrete page.
 - The Commercial tile in the quiz shows the 40×60×14 picture (`quizCard()` in `lib.mjs`).
 
 ## Christmas layer
