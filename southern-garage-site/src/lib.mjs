@@ -115,8 +115,6 @@ export const ctaBand = (h = 'Get your whole number in writing.', p = `Four taps,
 
 export const priceOf = (slug) => { const p = PRICES[slug]; return p ? { whole: `$${num(p.price)} + tax`, monthly: p.monthly ? `as low as $${num(p.monthly)}/mo*` : null, effective: p.effective } : null; };
 export const anyPrices = Object.keys(PRICES).length > 0;
-export const sizeHead = () => `<div class="srow srow--h"><span>Size</span><span>Floor area</span><span>Doors in package</span><span>${anyPrices ? 'Whole number' : 'Clear span'}</span><span></span></div>`;
-export const sizeRow = (s) => { const p = priceOf(s.slug); return `<a class="srow" href="/steel-buildings/${s.slug}/"><b class="n">${s.w}′ × ${s.l}′ × ${s.h}′</b><span class="n">${num(s.w * s.l)} sq ft</span><span>${s.doors}</span><span class="${p ? 'price' : 'n'}">${p ? p.whole : `${s.w}′ wide`}</span><span class="go">${p ? 'View' : 'Specs'} ${ARROW}</span></a>`; };
 
 // ---------- "Building Experts" popup (markup; behavior in /assets/popup.js) ----------
 // Two faces, one form. Default: the Building Experts quote popup. When SITE.offer is switched on with real terms,
