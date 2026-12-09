@@ -664,6 +664,86 @@ body{padding-bottom:46px}
 .tldr{margin:26px 0 30px;padding:18px 20px 18px;background:#fff;border:2px solid var(--t1);border-radius:16px;box-shadow:0 4px 0 var(--t1)}
 .tldr b{display:inline-block;margin-bottom:8px;padding:5px 10px 4px;background:var(--orange);border-radius:999px;font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#fff}
 .prose .tldr p{margin:0;font-size:17px;font-weight:600;line-height:1.55;color:var(--t1)}
+/* ===== One system everywhere: ink outline, hard shadow, pressable. No soft grey cards, no dark blocks. ===== */
+:root{--mute:#5F554B}
+/* buttons: ink label and ink edge on orange (white on orange fails contrast at this size) */
+.btn{border-color:var(--t1);color:var(--t1);box-shadow:0 4px 0 var(--t1)}
+.btn:hover{background:#FF7A3D;border-color:var(--t1);box-shadow:0 5px 0 var(--t1)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--t1)}
+.btn--ghost,.sec--paper .btn--ghost{background:#fff;border-color:var(--t1);color:var(--t1)}
+.btn--ghost:hover{background:#FFF1EA}
+.pop__f input{border-color:var(--t1)}
+.pop__f input:focus{box-shadow:0 0 0 3px rgba(250,95,30,.35)}
+.lockup__sub,.tldr b{color:var(--t1)}
+.tldr b{border:2px solid var(--t1)}
+.bcard__tag,.pop__tag{color:var(--t1);border:2px solid var(--t1);box-shadow:0 3px 0 var(--t1)}
+.card__size{color:var(--t1)}
+/* eyebrows and inline links in ink; orange stays as the marker */
+.eyebrow{color:var(--t1);gap:10px}
+.eyebrow::before{width:11px;height:11px;border-radius:3px;background:var(--orange);box-shadow:0 0 0 2px var(--t1)}
+.eyebrow .x{margin:0 -.08em;letter-spacing:0}
+a.o{color:var(--t1);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
+a.o:hover{text-decoration-color:var(--t1)}
+/* every remaining card joins the system */
+.gchip,.rsum__g,.hero__tag,.rcard,.build,.calc,.calc__out,.map__panel,.zip,.d3__tag,.combo,.panel,.burger{border:2px solid var(--t1);box-shadow:0 4px 0 var(--t1)}
+.rcard,.build,.zip,.map__panel,.panel{border-radius:16px}
+.gchip{box-shadow:0 3px 0 var(--t1)}
+.hero__tag{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.calc{box-shadow:0 6px 0 var(--t1)}
+.calc__out{background:#FFF1EA;box-shadow:0 3px 0 var(--t1)}
+.build:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--t1)}
+.burger{background:#fff;border-radius:12px;box-shadow:0 3px 0 var(--t1)}
+.win__bar{justify-content:center}
+/* bundle cards: full size on one line, plate under it */
+.bcard__bd{container-type:inline-size}
+.bcard h3{margin-top:0;font-size:min(17.4cqi,46px);line-height:.9;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:proportional-nums}
+.bcard__k{margin:12px 0 4px}
+.bcard__k span{display:inline-block;padding:6px 11px 5px;background:var(--orange);border:2px solid var(--t1);border-radius:9px;box-shadow:0 3px 0 var(--t1);font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--t1)}
+/* reviews: a still grid, no moving wall */
+@media(min-width:641px){.rwall{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none;align-items:start}.rwall__col{animation:none}.rwall__run[aria-hidden]{display:none}.rwall__run{padding-bottom:0}.rwall:not(.is-open) .rwall__run .rcard:nth-child(n+3){display:none}.rwall__more{display:inline-flex}.rwall.is-open~.rwall__foot .rwall__more{display:none}}
+/* job photos: shown whole, caption underneath in ink */
+.shot,.slab .shot,.story .shot,.shot.shot--wide{display:flex;flex-direction:column;gap:12px;height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible;background:none;border-radius:0}
+.shot img{position:static;height:auto;aspect-ratio:var(--ar);border:2px solid var(--t1);border-radius:18px;box-shadow:0 5px 0 var(--t1);background:#D9D2C8}
+.shot:hover img{transform:none}
+.shot::after{display:none}
+.shot figcaption{position:static;padding:0 2px 4px;gap:4px}
+.shot figcaption small{color:var(--mute)}
+.shot figcaption b{font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;line-height:1.1;color:var(--t1)}
+.shot figcaption span,.slab__pair .shot figcaption span{max-width:46ch;font-size:14px;font-weight:600;color:var(--t2)}
+.slab__pair .shot figcaption small{display:flex}
+/* closing band: flat orange, not a dark gradient */
+.band{background:var(--orange);border-block:2px solid var(--t1)}
+.band h2,.band p{color:var(--t1)}
+.band .btn:not(.btn--ghost){background:#fff;border-color:var(--t1);color:var(--t1);box-shadow:0 4px 0 var(--t1)}
+.band .btn:not(.btn--ghost):hover{background:#FFF1EA;border-color:var(--t1)}
+.band .btn--ghost{background:transparent;border-color:var(--t1);color:var(--t1);box-shadow:none}
+.band .btn--ghost:hover{background:rgba(255,255,255,.28);border-color:var(--t1)}
+/* footer on cream */
+.ftr{border-top:2px solid var(--t1)}
+.ftr h4{color:var(--t1)}
+.ftr__legal a{display:inline-block;padding:9px 0}
+/* popup side panel on cream with the picture whole */
+.pop__side{background:#FFF1EA;color:var(--t1);border-right:2px solid var(--t1)}
+.pop__side::after{display:none}
+.pop__ph{position:static;display:block;width:100%;height:auto;margin-top:18px;opacity:1;border:2px solid var(--t1);border-radius:14px;box-shadow:0 4px 0 var(--t1)}
+.pop__pitch,.pop__offer{margin-top:20px;padding-top:0}
+.pop__big,.pop__benes li,.pop__side h3,.pop__side p,.pop__side b{color:var(--t1)}
+.pop__benes{border-top-color:var(--t1)}
+.pop__cd li{border:2px solid var(--t1);box-shadow:0 3px 0 var(--t1)}
+/* bottom bar: one still line on phones, full-size targets */
+.obar__one{display:none}
+@media(max-width:640px){body{padding-bottom:56px}.obar{height:calc(56px + env(safe-area-inset-bottom))}.obar__btn{height:44px}.obar__mq{display:none}.obar__one{display:block;flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.25}.pop__side{border-right:0;border-bottom:2px solid var(--t1)}.pop__ph{display:none}.ftr{padding:44px 0 28px}.ftr__grid>div:not(.ftr__brand){columns:2;column-gap:22px}.ftr__grid h4{column-span:all}.ftr__grid a{break-inside:avoid}}
+@media(max-width:900px){.hero__tag{left:10px;right:auto;top:10px;bottom:auto}}
+@media(max-width:1100px){.hdr__tel{display:inline-flex;align-items:center;min-height:44px}.lbar__go,.bnd__alt a,.rwall__foot a.o{display:inline-block;padding:11px 0}}
+@media(min-width:600px) and (max-width:1100px){.hdr__cta .btn{display:inline-flex;min-height:44px;padding:0 16px;font-size:12.5px}}
+/* small orange text fails contrast: ink text, orange arrow */
+.mega__h,.mega__all,.d3__tag small,.tile__go,.srow .go,.region h3,.hero__tag i,.cond__tag,.lnk,.near__zip,.lbar__go,.map__kick,.bnd__alt a{color:var(--t1)}
+.mega__all svg,.tile__go svg,.srow .go svg,.hero__tag i svg,.lnk svg,.lbar__go svg,.bnd__alt a svg,.card__more svg{color:var(--orange)}
+.pop__pitch h3,.pop__side h3{font-size:clamp(26px,2.7vw,34px);text-wrap:balance}
+/* desktop hero photo is one screen tall, so the whole building is in the first view on any laptop */
+@media(min-width:901px){.hero__media{bottom:auto;height:min(100%,calc(100vh - var(--hdr)));min-height:560px;border-bottom-left-radius:32px;overflow:hidden}.hero .seal{bottom:28px}}
+/* drawer close uses the brand glyph */
+.xg{display:block;width:16px;height:16px;background:currentColor;-webkit-clip-path:var(--x-b);clip-path:var(--x-b)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.ph img{transform:none!important}}
 
 /* ===== QUIZ (ported from the live site; logic unchanged, set in Montserrat) ===== */
@@ -675,6 +755,7 @@ body{padding-bottom:46px}
 .sgq .qcard{position:relative;background:#fff;color:var(--t1);border:2px solid var(--t1);border-radius:24px;box-shadow:0 7px 0 var(--t1),0 34px 60px -30px rgba(20,16,12,.45);overflow:hidden}
 .sgq .qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 22px 0}
 .sgq .qhead h2 .nw{white-space:nowrap}
+.qerr{margin:0 0 12px;padding:11px 13px;background:#FFF1EA;border:2px solid var(--t1);border-radius:12px;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--t1)}.qerr a{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px;white-space:nowrap}
 .sgq .qhead h2{font-size:21px;line-height:1.15;font-weight:900;letter-spacing:-.015em;color:var(--t1);margin:0}
 .sgq .qsub{margin-top:5px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--t3)}
 .sgq .qmeter{flex:none;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:99px;background:var(--t1);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
@@ -776,4 +857,16 @@ body{padding-bottom:46px}
   .sgq .qpane,.sgq .qtrack li.now i,.sgq .qtrack li.hit i,.sgq .qstamps li.on,.sgq .qdone .ok{animation:none}
   .sgq .qtrack::after{transition:none}
 }
+/* ink outline system */
+.sgq .qnext{color:var(--t1);border:2px solid var(--t1);box-shadow:0 5px 0 var(--t1)}
+.sgq .qnext:hover{background:#FF7A3D}
+.sgq .qnext:active{box-shadow:0 1px 0 var(--t1)}
+.sgq .qopt{border-color:var(--t1)}
+.sgq .qopt:active,.sgq .qopt.picked{border-color:var(--t1);background:#FFE6D8}
+.sgq .qopt.was{border-color:var(--t1);background:#FFF4EC}
+.sgq .qfield input{border-color:var(--t1)}
+.sgq .qfield input:focus{box-shadow:0 0 0 3px rgba(250,95,30,.35)}
+.sgq .qstamps li{color:#6F655B;border-color:#CFC6BA}
+.sgq .qstep-label{color:var(--t1)}
+.sgq .qdone a{color:var(--t1);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
 

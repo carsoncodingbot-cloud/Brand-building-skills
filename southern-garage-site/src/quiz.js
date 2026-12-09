@@ -89,7 +89,7 @@ var S_YOU = { name:'Price', stamp:'6-month price lock', kind:'contact', html:fun
     '<div class="qfield"><label for="sgq-email">Email</label>'+
     '<input id="sgq-email" type="email" autocomplete="email" placeholder="you@example.com" value="'+answers.email+'"></div></div>'+
     '<div class="qerr" id="sgq-err">Please fill in all three fields with a valid phone and email.</div>'+
-    '<button type="button" class="qnext" id="sgq-next">'+(BUNDLE?'SEND MY BUNDLE PRICE ':'SHOW ME MY PRICE ')+ic.arrow+'</button>'+
+    '<button type="button" class="qnext" id="sgq-next">'+(BUNDLE?'SEND MY BUNDLE PRICE ':'SEND ME MY PRICE ')+ic.arrow+'</button>'+
     '<p class="qconsent">By submitting, you agree Southern Garage may contact you by phone, text, or email about your quote, including via automated technology. Consent is not a condition of purchase. Msg &amp; data rates may apply. Reply STOP to opt out.</p>';
 }};
 var steps = BUNDLE ? [S_WHEN, S_ZIP, S_YOU] : [S_TYPE, S_SIZE, S_WHEN, S_ZIP, S_YOU];
@@ -132,6 +132,7 @@ function wire(){
     grid.querySelectorAll('.qopt').forEach(function(btn){
       if(answers[key] && answers[key] === btn.getAttribute('data-v')) btn.classList.add('was');
       btn.addEventListener('click', function(){
+        window.SGQuizStarted = true;
         if(busy) return; busy = true;
         answers[key] = btn.getAttribute('data-v');
         btn.classList.add('picked');
@@ -243,10 +244,15 @@ function submit(btn){
         '<div class="qpane qdone">'+
           '<div class="ok">'+ic.check+'</div>'+
           '<h3>You\u2019re all set, '+(answers.name.split(' ')[0]||'')+'!</h3>'+
-          '<p>We\u2019re pulling your numbers now. A building specialist will reach out shortly with your custom price, locked in writing for 6 months.</p>'+
+          '<p>A building specialist will call or text you with your price in writing, locked for 6 months.</p>'+
           '<a href="'+SG_PHONE_HREF+'">Need it faster? Call '+SG_PHONE+'</a>'+
         '</div>';
       try{ if(window.fbq) fbq('track','Lead'); }catch(e){}
+    }
+
+    function fail(){
+      btn.disabled = false; btn.innerHTML = 'TRY AGAIN '+ic.arrow;
+      if(!body.querySelector('.qerr')) btn.insertAdjacentHTML('beforebegin','<p class="qerr" role="alert">That didn\u2019t send. Check your connection and try again, or call or text <a href="'+SG_PHONE_HREF+'">'+SG_PHONE+'</a>.</p>');
     }
 
     if(SG_WEBHOOK_URL.indexOf('http') !== 0){ done(); return; }
@@ -255,7 +261,12 @@ function submit(btn){
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body: JSON.stringify(payload)
-    }).then(done).catch(done);
+    }).then(function(r){ if(r && r.ok === false && r.type !== 'opaque') fail(); else done(); })
+      .catch(function(){
+        /* a blocked preflight means nothing was sent: resend as a simple request before giving up */
+        if(navigator.onLine === false){ fail(); return; }
+        try{ fetch(SG_WEBHOOK_URL, {method:'POST', mode:'no-cors', body: JSON.stringify(payload)}).then(done).catch(fail); }catch(e){ fail(); }
+      });
   });
 }
 

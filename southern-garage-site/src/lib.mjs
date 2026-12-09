@@ -71,7 +71,7 @@ ${nav.slice(2).map(([n, h]) => `<li class="nav__item"><a href="${h}"${path === h
 <div class="hdr__cta"><a class="hdr__tel" href="${SITE.phoneHref}"><small>Talk to a builder</small>${SITE.phone}</a><a class="btn btn--sm" href="/#sg-quote">Get My Price</a></div>
 <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 </div></header>
-<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer__top"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)}" width="${Math.round(42 * LOGO_LIGHT_ASPECT)}" height="42"><button type="button" id="closeDrawer" aria-label="Close menu">✕</button></div>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer__top"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)}" width="${Math.round(42 * LOGO_LIGHT_ASPECT)}" height="42"><button type="button" id="closeDrawer" aria-label="Close menu"><i class="xg" aria-hidden="true"></i></button></div>
 <details><summary>Buildings</summary>${TYPES.map((t) => `<a href="/${t.slug}/">${t.short}</a>`).join('')}</details>
 <a class="drawer__big" href="/bundles/">Bundles</a><a class="drawer__big" href="/sizes-and-prices/">Sizes &amp; Prices</a>
 <details><summary>Service Areas</summary>${STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('')}<a href="/service-areas/">All service areas</a></details>
@@ -82,15 +82,15 @@ ${nav.slice(2).map(([n, h]) => `<a class="drawer__big" href="${h}">${n}</a>`).jo
 
 function footer() {
   const col = (h, links) => `<div><h4>${h}</h4>${links.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div>`;
-  return `<footer class="ftr dk"><div class="wrap">
+  return `<footer class="ftr"><div class="wrap">
 <div class="ftr__grid">
-<div class="ftr__brand"><img src="${LOGO}" alt="${esc(SITE.name)} — ${esc(SITE.tagline)}" width="${Math.round(54 * LOGO_ASPECT)}" height="54" loading="lazy"><a class="ftr__tel" href="${SITE.phoneHref}">${SITE.phone}</a><address>${SITE.street}<br>${SITE.city}, ${SITE.region}<br>${vf(SITE.hours)}</address></div>
+<div class="ftr__brand"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)}, ${esc(SITE.tagline)}" width="${Math.round(54 * LOGO_LIGHT_ASPECT)}" height="54" loading="lazy"><a class="ftr__tel" href="${SITE.phoneHref}">${SITE.phone}</a><address>${SITE.street}<br>${SITE.city}, ${SITE.region}<br>${vf(SITE.hours)}</address></div>
 ${col('Buildings', TYPES.map((t) => [t.short, `/${t.slug}/`]))}
 ${col('Sizes', [...SIZES.map((s) => [`${s.w}′ × ${s.l}′`, `/steel-buildings/${s.slug}/`]), ['All sizes & prices', '/sizes-and-prices/']])}
 ${col('Company', [['About', '/about/'], ['Concrete slabs', '/concrete-slabs/'], ['How it’s built', '/how-its-built/'], ['Financing', '/financing/'], ['Service areas', '/service-areas/'], ['Blog', '/blog/'], ['Dealer program', '/dealer-program/'], ['Contact', '/contact/']])}
 </div>
 <div class="ftr__states"><h4>We install in</h4><p>${STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('')}</p></div>
-<div class="ftr__legal"><p>© ${new Date().getFullYear()} ${SITE.legal} All rights reserved. Prices shown are effective on the date listed. Financing is subject to approved credit; payment varies. By requesting a price you agree ${SITE.name} may contact you by phone, text or email about your quote; consent is not a condition of purchase; message and data rates may apply; reply STOP to opt out. Size images are illustrations made from our 3D building designer; your building is built to your own design.</p><p><a href="#" data-sg-popup>Ask a builder</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p></div>
+<div class="ftr__legal"><p>© ${new Date().getFullYear()} ${SITE.legal} All rights reserved. Financing is subject to approved credit; payment varies. By requesting a price you agree ${SITE.name} may contact you by phone, text or email about your quote; consent is not a condition of purchase; message and data rates may apply; reply STOP to opt out. Size images are illustrations made from our 3D building designer; your building is built to your own design.</p><p><a href="#" data-sg-popup>Ask a builder</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p></div>
 </div></footer>`;
 }
 
@@ -104,19 +104,19 @@ export const faqBlock = (items) => `<div class="faq">${items.map(([q, a]) => `<d
 // The quote funnel card. `bundle` (one of BUNDLES) switches it to the three-step bundle funnel.
 // The track, the meter and the stamps are filled in by /assets/quiz.js; the hidden bar is the progress value other scripts read.
 export const quizCard = (bundle = null) => `<div class="sgq${bundle ? ' sgq--bundle' : ''}" id="sg-quote"><div class="qcard">
-<div class="qhead"><div><h2>${bundle ? `Get the <span class="nw">${bundle.w}×${bundle.l}</span> bundle price` : 'See What Your Building Costs'}</h2><p class="qsub">${bundle ? 'Three quick steps' : 'About 30 seconds'} · no pressure · price locked ${SITE.priceLockMonths} months</p></div><span class="qmeter" id="sgq-meter" aria-hidden="true"></span></div>
+<div class="qhead"><div><h2>${bundle ? `Get the <span class="nw">${bundle.w}×${bundle.l}</span> bundle price` : 'See What Your Building Costs'}</h2><p class="qsub">${bundle ? 'Three quick steps' : 'About 30 seconds'} · a builder sends your price in writing · locked ${SITE.priceLockMonths} months</p></div><span class="qmeter" id="sgq-meter" aria-hidden="true"></span></div>
 <div class="qprog" hidden><i id="sgq-bar"></i></div><ol class="qtrack" id="sgq-track" aria-hidden="true"></ol>
 <div class="qbody" id="sgq-body"></div>
 <div class="qwin"><b>In your number</b><ol class="qstamps" id="sgq-stamps" aria-label="What your written quote covers"></ol></div>
 <div class="qfoot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Your info is secure &amp; never shared.</div></div></div>`;
 
 export const ctaBand = (h = 'Get your whole number in writing.', p = `Four taps, a ZIP and your contact. About 30 seconds. Your price is locked for ${SITE.priceLockMonths} months.`) =>
-  `<section class="band dk"><div class="wrap band__in"><div><h2>${h}</h2><p>${p}</p></div><div class="band__btns"><a class="btn btn--lg" href="/#sg-quote" data-preset="">See What My Building Costs ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div></div></section>`;
+  `<section class="band"><div class="wrap band__in"><div><h2>${h}</h2><p>${p}</p></div><div class="band__btns"><a class="btn btn--lg" href="/#sg-quote" data-preset="">See What My Building Costs ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div></div></section>`;
 
 export const priceOf = (slug) => { const p = PRICES[slug]; return p ? { whole: `$${num(p.price)} + tax`, monthly: p.monthly ? `as low as $${num(p.monthly)}/mo*` : null, effective: p.effective } : null; };
 export const anyPrices = Object.keys(PRICES).length > 0;
 export const sizeHead = () => `<div class="srow srow--h"><span>Size</span><span>Floor area</span><span>Doors in package</span><span>${anyPrices ? 'Whole number' : 'Clear span'}</span><span></span></div>`;
-export const sizeRow = (s) => { const p = priceOf(s.slug); return `<a class="srow" href="/steel-buildings/${s.slug}/"><b class="n">${s.w}′ × ${s.l}′ × ${s.h}′</b><span class="n">${num(s.w * s.l)} sq ft</span><span>${s.doors}</span><span class="${p ? 'price' : 'n'}">${p ? p.whole : `${s.w}′ wide`}</span><span class="go">${p ? 'View' : 'Price it'} ${ARROW}</span></a>`; };
+export const sizeRow = (s) => { const p = priceOf(s.slug); return `<a class="srow" href="/steel-buildings/${s.slug}/"><b class="n">${s.w}′ × ${s.l}′ × ${s.h}′</b><span class="n">${num(s.w * s.l)} sq ft</span><span>${s.doors}</span><span class="${p ? 'price' : 'n'}">${p ? p.whole : `${s.w}′ wide`}</span><span class="go">${p ? 'View' : 'Specs'} ${ARROW}</span></a>`; };
 
 // ---------- "Building Experts" popup (markup; behavior in /assets/popup.js) ----------
 // Two faces, one form. Default: the Building Experts quote popup. When SITE.offer is switched on with real terms,
@@ -124,8 +124,8 @@ export const sizeRow = (s) => { const p = priceOf(s.slug); return `<a class="sro
 export const popupMarkup = () => `<div class="pop" id="sg-pop" role="dialog" aria-modal="true" aria-labelledby="pop-h" aria-hidden="true" hidden>
 <div class="pop__scrim" data-close></div>
 <div class="pop__card"><button type="button" class="pop__x" data-close aria-label="Close">×</button>
-<div class="pop__side"><img class="pop__ph" src="${PHOTOS.hero.small}" alt="" loading="lazy" decoding="async" width="700" height="700">
-<div class="pop__sidein"><img class="pop__logo" src="${LOGO}" alt="${esc(SITE.name)}" width="${Math.round(46 * LOGO_ASPECT)}" height="46">
+<div class="pop__side">
+<div class="pop__sidein"><img class="pop__logo" src="${LOGO_LIGHT}" alt="${esc(SITE.name)}" width="${Math.round(46 * LOGO_LIGHT_ASPECT)}" height="46"><img class="pop__ph" src="${PHOTOS.s30x50.small}" alt="" loading="lazy" decoding="async" width="640" height="425">
 <div class="pop__offer" hidden><span class="pop__tag"></span><b class="pop__big"></b><p class="pop__sub"></p>
 <div class="pop__cd" role="timer" aria-label="Time left"><small>Ends in</small><ol><li><b data-cd="d">00</b><span>days</span></li><li><b data-cd="h">00</b><span>hrs</span></li><li><b data-cd="m">00</b><span>min</span></li><li><b data-cd="s">00</b><span>sec</span></li></ol></div></div>
 <div class="pop__pitch"><span class="pop__tag">Building Experts</span><b class="pop__big">One number.<br>Everything in it.</b></div>
@@ -144,7 +144,7 @@ export const popupMarkup = () => `<div class="pop" id="sg-pop" role="dialog" ari
 // On quiz pages it carries the ids the funnel script expects (it hides the bar while the quiz itself is on screen).
 const OBAR = [`Price locked ${SITE.priceLockMonths} months, in writing`, 'Slab, steel, delivery &amp; install on one invoice', `Installed in ${STATES.length} states`, 'Financing on approved credit', 'Design yours free in 3D', 'One crew, start to finish'];
 const offerBar = (quiz) => { const run = OBAR.map((t) => `<span>${t}</span>`).join('');
-  return `<div class="obar" id="${quiz ? 'sgq-sticky' : 'sg-obar'}"><a class="obar__btn" href="/#sg-quote"${quiz ? ' id="sgq-stickybtn"' : ''}>Get My Price</a><div class="obar__mq"><div class="obar__run">${run}</div><div class="obar__run" aria-hidden="true">${run}</div></div><a class="obar__tel" href="${SITE.phoneHref}">${SITE.phone}</a></div>`; };
+  return `<div class="obar" id="${quiz ? 'sgq-sticky' : 'sg-obar'}"><a class="obar__btn" href="/#sg-quote"${quiz ? ' id="sgq-stickybtn"' : ''}>Get My Price</a><span class="obar__one">${OBAR[0]}</span><div class="obar__mq"><div class="obar__run">${run}</div><div class="obar__run" aria-hidden="true">${run}</div></div><a class="obar__tel" href="${SITE.phoneHref}">${SITE.phone}</a></div>`; };
 
 // ---------- Page shell ----------
 export function page({ path, title, desc, body, ld = [], noindex = false, quiz = false, ogImage = null, bodyClass = '', preset = null, states = {}, popup = true, bundle = null }) {

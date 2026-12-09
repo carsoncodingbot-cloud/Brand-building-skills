@@ -54,10 +54,21 @@
 
   /* auto-open: once per visit, never while someone is mid-quiz or has a menu open */
   var closed = false; try { closed = sessionStorage.getItem('sgPopClosed') === '1'; } catch (e) {}
-  if (!closed && PC.autoOpenMs !== 0) setTimeout(function () {
-    var q = document.querySelector('.sgq'); if (q && q.contains(document.activeElement)) return;
-    if (document.querySelector('.drawer.open,.nav__item.open')) return; open();
-  }, PC.autoOpenMs || 7000);
+  if (!closed && PC.autoOpenMs !== 0) {
+    var ready = false, quiz = document.querySelector('.sgq');
+    var busy = function () {
+      if (window.SGQuizStarted) return true;
+      if (document.querySelector('.drawer.open,.nav__item.open')) return true;
+      var a = document.activeElement; if (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return true;
+      if (quiz) { var r = quiz.getBoundingClientRect(), vh = window.innerHeight; if (r.bottom > vh * .2 && r.top < vh * .8) return true; }
+      return false;
+    };
+    var stop = function () { window.removeEventListener('scroll', tryOpen); document.removeEventListener('mouseout', onOut); };
+    var tryOpen = function () { if (opened) { stop(); return; } if (!ready || busy()) return; stop(); open(); };
+    var onOut = function (e) { if (!e.relatedTarget && e.clientY <= 0) tryOpen(); };
+    /* after the wait, it opens the next time the quiz is off screen (scrolled past) or the pointer leaves the page */
+    setTimeout(function () { ready = true; tryOpen(); window.addEventListener('scroll', tryOpen, { passive: true }); document.addEventListener('mouseout', onOut); }, PC.autoOpenMs || 7000);
+  }
 
   /* submit */
   function showErr(m) { err.textContent = m; err.classList.add('is-vis'); }

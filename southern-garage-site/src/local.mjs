@@ -59,7 +59,7 @@ export const clientData = () => `window.SG_PLACES=${JSON.stringify(PLACES.map((p
 
 // ---------- Coverage map ----------
 const stateOf = (ab) => STATES.find((s) => s.ab === ab);
-export function coverageMap({ h = 'Where we build.', lead = `${STATES.length} states, one crew standard. Pick yours to see what the ground and the weather ask of a building there, and the cities we have local pages for.`, eyebrow = 'Coverage map', id = 'areas', tag = 'h2' } = {}) {
+export function coverageMap({ h = 'Where we build.', lead = `${STATES.length} states, one crew standard. Pick your state for local wind, soil and permit notes, and the cities we have pages for.`, eyebrow = 'Coverage map', id = 'areas', tag = 'h2' } = {}) {
   const paths = Object.entries(MAP.states).map(([ab, s]) => (s.on
     ? `<path class="map__st on" data-ab="${ab}" d="${s.d}" tabindex="0" role="button" aria-label="${stateOf(ab).name}: show details"/>`
     : `<path class="map__st" d="${s.d}"/>`)).join('');
@@ -83,10 +83,10 @@ export function coverageMap({ h = 'Where we build.', lead = `${STATES.length} st
 // ---------- Home: the pieces that follow the visitor ----------
 // Callouts pinned to the hero photo. x / y are percentages of the square source photo (public/covers/hero-sq-1400.webp).
 const SPOTS = [
-  [70, 53, 'Galvalume roof', 'Or any roof color in the 3D designer.'],
-  [37, 66, 'Roll-up doors', 'Sized to what you park. Add as many as you need.'],
-  [80, 73, 'Two-tone wainscot', 'A second color along the bottom of the wall.'],
-  [36, 77.5, 'Concrete, poured by us', 'Same crew, same invoice.'],
+  [47, 63.5, 'Galvalume roof', 'Or any roof color in the 3D designer.'],
+  [38, 74, 'Roll-up doors', 'Sized to what you park. Add as many as you need.'],
+  [68, 78.5, 'Two-tone wainscot', 'A second color along the bottom of the wall.'],
+  [27, 81.5, 'Concrete, poured by us', 'Same crew, same invoice.'],
 ];
 export const heroSpots = () => `<div class="spots" data-spots data-ox="0" data-oy="72">${SPOTS.map(([x, y, h, p]) => `<button type="button" class="spot" data-x="${x}" data-y="${y}"><i></i><span><b>${h}</b>${p}</span></button>`).join('')}</div>`;
 export const localBar = () => `<div class="lbar" data-local><div class="wrap lbar__in"><p class="lbar__where"><i></i><small data-l="kick">Home base</small><b data-l="place">${HQ.name}, ${HQ.ab}</b></p>

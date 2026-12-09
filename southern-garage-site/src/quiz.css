@@ -6,6 +6,7 @@
 .sgq .qcard{position:relative;background:#fff;color:var(--t1);border:2px solid var(--t1);border-radius:24px;box-shadow:0 7px 0 var(--t1),0 34px 60px -30px rgba(20,16,12,.45);overflow:hidden}
 .sgq .qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 22px 0}
 .sgq .qhead h2 .nw{white-space:nowrap}
+.qerr{margin:0 0 12px;padding:11px 13px;background:#FFF1EA;border:2px solid var(--t1);border-radius:12px;font-size:13.5px;font-weight:700;line-height:1.45;color:var(--t1)}.qerr a{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px;white-space:nowrap}
 .sgq .qhead h2{font-size:21px;line-height:1.15;font-weight:900;letter-spacing:-.015em;color:var(--t1);margin:0}
 .sgq .qsub{margin-top:5px;font-size:12.5px;line-height:1.4;font-weight:600;color:var(--t3)}
 .sgq .qmeter{flex:none;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:99px;background:var(--t1);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
@@ -107,3 +108,15 @@
   .sgq .qpane,.sgq .qtrack li.now i,.sgq .qtrack li.hit i,.sgq .qstamps li.on,.sgq .qdone .ok{animation:none}
   .sgq .qtrack::after{transition:none}
 }
+/* ink outline system */
+.sgq .qnext{color:var(--t1);border:2px solid var(--t1);box-shadow:0 5px 0 var(--t1)}
+.sgq .qnext:hover{background:#FF7A3D}
+.sgq .qnext:active{box-shadow:0 1px 0 var(--t1)}
+.sgq .qopt{border-color:var(--t1)}
+.sgq .qopt:active,.sgq .qopt.picked{border-color:var(--t1);background:#FFE6D8}
+.sgq .qopt.was{border-color:var(--t1);background:#FFF4EC}
+.sgq .qfield input{border-color:var(--t1)}
+.sgq .qfield input:focus{box-shadow:0 0 0 3px rgba(250,95,30,.35)}
+.sgq .qstamps li{color:#6F655B;border-color:#CFC6BA}
+.sgq .qstep-label{color:var(--t1)}
+.sgq .qdone a{color:var(--t1);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
