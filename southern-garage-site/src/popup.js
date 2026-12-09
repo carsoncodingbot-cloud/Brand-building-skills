@@ -52,21 +52,21 @@
     if (e.key === 'Tab') { var f = focusables(); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
   });
 
-  /* auto-open: once per visit, never while someone is mid-quiz or has a menu open */
+  /* auto-open: once per visit, about 7 seconds in; never once someone has started the quiz, is typing, or has a menu open */
   var closed = false; try { closed = sessionStorage.getItem('sgPopClosed') === '1'; } catch (e) {}
   if (!closed && PC.autoOpenMs !== 0) {
-    var ready = false, quiz = document.querySelector('.sgq');
+    var ready = false;
     var busy = function () {
       if (window.SGQuizStarted) return true;
       if (document.querySelector('.drawer.open,.nav__item.open')) return true;
       var a = document.activeElement; if (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return true;
-      if (quiz) { var r = quiz.getBoundingClientRect(), vh = window.innerHeight; if (r.bottom > vh * .2 && r.top < vh * .8) return true; }
       return false;
     };
     var stop = function () { window.removeEventListener('scroll', tryOpen); document.removeEventListener('mouseout', onOut); };
     var tryOpen = function () { if (opened) { stop(); return; } if (!ready || busy()) return; stop(); open(); };
     var onOut = function (e) { if (!e.relatedTarget && e.clientY <= 0) tryOpen(); };
-    /* after the wait, it opens the next time the quiz is off screen (scrolled past) or the pointer leaves the page */
+    /* opens after the wait. If the visitor is typing or has a menu open at that moment, it opens on their next scroll instead.
+       Once they have started the quiz it stays out of the way. */
     setTimeout(function () { ready = true; tryOpen(); window.addEventListener('scroll', tryOpen, { passive: true }); document.addEventListener('mouseout', onOut); }, PC.autoOpenMs || 7000);
   }
 
