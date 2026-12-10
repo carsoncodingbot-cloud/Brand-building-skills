@@ -3,16 +3,26 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var CFG = window.SG_CONFIG || {};
 
-  /* ---- Mega menus: hover on pointer devices, click/tap elsewhere, Esc closes ---- */
-  var megas = $$('.nav__item.has-mega');
-  function closeAll(except) { megas.forEach(function (li) { if (li !== except) { li.classList.remove('open'); var b = $('button', li); if (b) b.setAttribute('aria-expanded', 'false'); } }); }
-  var hoverOK = window.matchMedia('(hover:hover)').matches;
+  /* ---- Mega menus. They open on purpose only: the pointer has to rest on the menu's own button for a moment
+          (a pass across the header does nothing), or the button is clicked, tapped or opened from the keyboard.
+          Once open, a menu stays open while the pointer is on its button or its panel and closes shortly after it leaves.
+          A closed panel takes no pointer events at all (site.css), so nothing on the page can open one. ---- */
+  var megas = $$('.nav__item.has-mega'), hdr = $('#hdr');
+  function mark() { if (hdr) hdr.classList.toggle('is-menu', megas.some(function (li) { return li.classList.contains('open'); })); }
+  function shut(li) { clearTimeout(li._in); clearTimeout(li._out); li.classList.remove('open'); var b = $('button', li); if (b) b.setAttribute('aria-expanded', 'false'); mark(); }
+  function closeAll(except) { megas.forEach(function (li) { if (li !== except) shut(li); }); }
+  var hoverOK = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   megas.forEach(function (li) {
-    var b = $('button', li), t;
-    function open() { clearTimeout(t); closeAll(li); li.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
-    function close() { t = setTimeout(function () { li.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }, 120); }
-    if (hoverOK) { li.addEventListener('mouseenter', open); li.addEventListener('mouseleave', close); }
-    b.addEventListener('click', function () { li.classList.contains('open') ? (li.classList.remove('open'), b.setAttribute('aria-expanded', 'false')) : open(); });
+    var b = $('button', li), at = 0;
+    function open() { clearTimeout(li._in); clearTimeout(li._out); if (li.classList.contains('open')) return; closeAll(li); li.classList.add('open'); b.setAttribute('aria-expanded', 'true'); at = Date.now(); mark(); }
+    if (hoverOK) {
+      b.addEventListener('mouseenter', function () { clearTimeout(li._out); clearTimeout(li._in); li._in = setTimeout(open, megas.some(function (x) { return x !== li && x.classList.contains('open'); }) ? 0 : 110); });
+      li.addEventListener('mouseenter', function () { clearTimeout(li._out); });
+      li.addEventListener('mouseleave', function () { clearTimeout(li._in); clearTimeout(li._out); li._out = setTimeout(function () { var f = document.activeElement; if (f && f.tagName === 'INPUT' && li.contains(f)) return; shut(li); }, 220); });   /* typing a ZIP in the panel keeps it open */
+    }
+    /* a click right after the pointer opened it keeps it open (a tap on a touch laptop fires both) */
+    b.addEventListener('click', function () { if (!li.classList.contains('open')) open(); else if (Date.now() - at > 450) shut(li); });
+    li.addEventListener('focusout', function (e) { if (e.relatedTarget && !li.contains(e.relatedTarget)) shut(li); });
   });
   /* ---- Buildings menu: the photo follows the row under the pointer (or the keyboard focus) and stays put while you move to it ---- */
   var stage = $('[data-stage]');
@@ -54,20 +64,27 @@
     $$('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { set(a.getAttribute('data-pick')); }); });
   }
 
-  /* ---- ZIP coverage check ---- */
+  /* ---- ZIP coverage check. Answered on the page from the ZIP's first three digits, which the Postal Service ties to a state.
+          No outside service, so it cannot be "down". Florida ZIPs are sent to the phone, not given a yes (the owner's call, Dec 2026). ---- */
+  var Z3 = '005NY 006-007PR 008VI 009PR 010-027MA 028-029RI 030-038NH 039-049ME 050-054VT 055MA 056-059VT 060-069CT 070-089NJ 100-149NY 150-196PA 197-199DE 200DC 201VA 202-205DC 206-219MD 220-246VA 247-268WV 270-289NC 290-299SC 300-319GA 320-339FL 341-349FL 350-369AL 370-385TN 386-397MS 398-399GA 400-427KY 430-459OH 460-479IN 480-499MI 500-528IA 530-549WI 550-567MN 569DC 570-577SD 580-588ND 590-599MT 600-629IL 630-658MO 660-679KS 680-693NE 700-714LA 716-729AR 730-732OK 733TX 734-749OK 750-799TX 800-816CO 820-831WY 832-838ID 840-847UT 850-865AZ 870-884NM 885TX 889-898NV 900-961CA 967-968HI 970-979OR 980-994WA 995-999AK';
+  var ZNAME = { AK: 'Alaska', AZ: 'Arizona', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DC: 'Washington, D.C.', DE: 'Delaware', HI: 'Hawaii', IA: 'Iowa', ID: 'Idaho', IL: 'Illinois', MA: 'Massachusetts', MD: 'Maryland', ME: 'Maine', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MT: 'Montana', ND: 'North Dakota', NE: 'Nebraska', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NV: 'Nevada', NY: 'New York', OR: 'Oregon', PA: 'Pennsylvania', PR: 'Puerto Rico', RI: 'Rhode Island', SD: 'South Dakota', UT: 'Utah', VI: 'the U.S. Virgin Islands', VT: 'Vermont', WA: 'Washington', WI: 'Wisconsin', WY: 'Wyoming' };
+  var zipState = function (z) { var n = +z.slice(0, 3), hit = ''; Z3.split(' ').some(function (r) { var m = /^(\d{3})(?:-(\d{3}))?([A-Z]{2})$/.exec(r); if (n >= +m[1] && n <= +(m[2] || m[1])) { hit = m[3]; return true; } }); return hit; };
   $$('form[data-zip]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var input = $('input', f), z = input.value.trim(), root = f.closest('[data-zip-main]') || f.parentNode, res = $('.zip__res, .zipmini__res', root) || $('.zipmini__res', f.parentNode);
+      var S = CFG.states || {}, tel = '<a href="' + (CFG.phoneHref || '#') + '">' + (CFG.phone || 'us') + '</a>', quote = $('#sg-quote') ? '#sg-quote' : '/#sg-quote';
       $$('.st').forEach(function (s) { s.classList.remove('hit'); });
       if (!/^\d{5}$/.test(z)) { res.textContent = 'Enter a 5-digit ZIP.'; return; }
-      res.textContent = 'Checking…';
-      fetch('https://api.zippopotam.us/us/' + z).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-        var p = d && d.places && d.places[0]; if (!p) { res.textContent = 'We couldn’t find that ZIP.'; return; }
-        var ab = p['state abbreviation'], city = p['place name'], S = CFG.states || {};
-        if (S[ab]) { res.innerHTML = '<b class="yes">Yes</b> — we install in <b>' + city + ', ' + ab + '</b>. <a href="#sg-quote">Get your price →</a>'; var h = $('.st[data-state="' + ab + '"]'); if (h) h.classList.add('hit'); document.dispatchEvent(new CustomEvent('sg:state', { detail: ab })); if (window.SGQ) window.SGQ.preset({ zip: z }); }
-        else res.innerHTML = 'We don’t list <b>' + p['state'] + '</b> yet. Call <a href="' + (CFG.phoneHref || '#') + '">' + (CFG.phone || '') + '</a> and we’ll tell you straight.';
-      }).catch(function () { res.textContent = 'Couldn’t check right now — please call us.'; });
+      var ab = zipState(z);
+      if (!ab) res.innerHTML = 'We couldn’t place ZIP <b>' + z + '</b>. Call ' + tel + ' and we’ll tell you straight.';
+      else if (ab === 'FL') res.innerHTML = 'That is a <b>Florida</b> ZIP. Call ' + tel + ' and we’ll tell you straight.';
+      else if (S[ab]) {
+        res.innerHTML = '<b class="yes">Yes.</b> We deliver and install in <b>' + S[ab] + '</b>. <a href="' + quote + '">Get my price →</a>';
+        var h = $('.st[data-state="' + ab + '"]'); if (h) h.classList.add('hit');
+        document.dispatchEvent(new CustomEvent('sg:state', { detail: ab })); if (window.SGQ) window.SGQ.preset({ zip: z });
+      }
+      else res.innerHTML = 'We don’t list <b>' + (ZNAME[ab] || ab) + '</b> yet. Call ' + tel + ' and we’ll tell you straight.';
     });
   });
 

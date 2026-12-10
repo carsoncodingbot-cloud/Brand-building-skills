@@ -303,9 +303,9 @@ add({ path: '/', quiz: true, ld: [localBusinessLD(), { '@context': 'https://sche
 <div class="wrap hero__grid"><div class="hero__copy"><a class="gchip" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Rated ${RATING.value} on Google from ${RATING.count} reviews">${GLOGO}<b class="n">${RATING.value}</b><span class="stars">${STAR.repeat(5)}</span><small>${RATING.count} Google reviews</small></a>
 <h1>Steel garages &amp; shops, <span class="o">built on your land.</span></h1>
 <p class="lead">Garages, shops, barns and carports. Slab, steel, delivery and install on one invoice, from one crew, with your price locked in writing for ${SITE.priceLockMonths} months.</p>${quizCard()}</div></div></section>
-${buildingsSection()}${reviewsSection()}${stackSection()}${slabSection()}
+${buildingsSection()}${reviewsSection()}${financeCalc()}${threeD()}${localBar()}${coverageMap()}${stackSection()}${slabSection()}
 <section class="sec sec--dark2" id="buildings"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">What we build</div><h2>Steel built for how you use it.</h2></div><p class="lead">Each one drawn up for your site and put up by our own crew.</p></div>${typeTiles()}</div></section>
-${threeD()}${financeCalc()}${localBar()}${coverageMap()}${buildsSection()}${postsTeaser()}${faqSection(FAQ_CORE, true)}${ctaBand()}` });
+${buildsSection()}${postsTeaser()}${faqSection(FAQ_CORE, true)}${ctaBand()}` });
 
 // ---- Buildings hub ----
 add({ path: '/steel-buildings/', quiz: true, ld: [crumbLD([['Home', '/'], ['Steel buildings', '/steel-buildings/']])],
