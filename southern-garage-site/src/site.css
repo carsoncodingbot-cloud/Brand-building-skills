@@ -1060,7 +1060,8 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .ttab__r b{font-weight:800;font-size:17px;color:#14100c;transition:color .2s}.ttab__r span{font-size:15px;font-weight:600;color:var(--pink)}.ttab__r .n{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ttab__r i{display:grid;color:var(--orange)}.ttab__r i svg{width:18px;height:18px}.ttab__r:hover b{color:var(--orange)}
 @media(max-width:900px){.twn__grid,.rtrio{grid-template-columns:1fr}}
-@media(max-width:640px){.ttab__h{display:none}.ttab__r{grid-template-columns:minmax(0,1fr) auto auto 18px;gap:0 14px}.ttab__r span:nth-child(2){display:none}}
+.ttab--jobs .ttab__r{grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr) 140px}
+@media(max-width:640px){.ttab__h{display:none}.ttab__r{grid-template-columns:minmax(0,1fr) auto auto 18px;gap:0 14px}.ttab__r span:nth-child(2){display:none}.ttab--jobs .ttab__r{grid-template-columns:1fr auto;gap:4px 14px}.ttab--jobs .ttab__r span:nth-child(2){display:block;grid-column:1/-1;order:3}}
 .tpm__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
 .tpm__side{display:grid;gap:16px;align-content:start}.tpm__side .btn{justify-self:start}.checks.tpm__ck{margin-top:6px}
 .toffice{display:flex;flex-direction:column;gap:6px;background:#fff;border:2px solid #14100c;border-radius:16px;padding:22px 24px}
