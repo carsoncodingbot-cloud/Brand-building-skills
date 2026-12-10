@@ -22,7 +22,7 @@ const BLOCKS = [
     start: '/* ---------- Financing with Hearth: lockup, estimate card, checklist ---------- */',
     end: '/*END_FIN*/',
     own: [/^fin(__|$)/, /^hlock(__|$)/],
-    shared: ['checks', 'btn', 'eyebrow', 'is-bad', 'is-set'],
+    shared: ['checks', 'btn', 'eyebrow', 'gchip', 'is-bad', 'is-set'],
   },
 ];
 

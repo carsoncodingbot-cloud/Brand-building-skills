@@ -138,18 +138,17 @@
           term steps from the short one to the long one. They match the customer quote page. ---- */
   $$('[data-fin]').forEach(function (root) {
     var R; try { R = JSON.parse(root.getAttribute('data-fin')); } catch (e) { return; }
-    var APR = R.apr, W = R.ems, LABEL = { excellent: 'Excellent', good: 'Good', fair: 'Fair', building: 'Rebuilding' };
+    var APR = R.apr, LABEL = { excellent: 'Excellent', good: 'Good', fair: 'Fair', building: 'Rebuilding' };
     var money = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
     var pay = function (P, apr, n) { var r = apr / 1200; return money((P * r) / (1 - Math.pow(1 + r, -n))); };
-    var amtEl = $('[data-fin-amt]', root), rng = $('[data-fin-range]', root), num = $('[data-fin-num]', root), live = $('[data-fin-live]', root);
+    var amtEl = $('[data-fin-amt]', root), rng = $('[data-fin-range]', root), live = $('[data-fin-live]', root);
     var tiers = $$('[data-fin-tier]', root), kinds = $$('[data-fin-kind]', root);
-    var tier = '', kind = 'building', spoke, typed, set = false, talk = false;   /* set: they changed the amount; talk: they touched anything */
+    var tier = '', kind = root.getAttribute('data-kind') || 'building', spoke, typed, set = false, talk = false;   /* set: they changed the amount; talk: they touched anything */
     var amount = function () { return Math.round(parseFloat(String(amtEl.value).replace(/[^0-9.]/g, '')) || 0); };
     var out = function (k, v) { $$('[data-fin-o="' + k + '"]', root).forEach(function (e) { e.textContent = v; }); };
-    /* Room a figure needs, in ems, from its digit count alone (widest digit), so the size holds still while the amount moves. */
-    var ems = function (s) { var w = 0, i = 0; for (; i < s.length; i++) w += W[s.charAt(i)] || W.d; return w; };
-    var thumb = function (P) { rng.value = Math.min(R.max, Math.max(R.min, P || R.min)); fill(); };
-    var fill = function () { rng.style.setProperty('--p', ((rng.value - rng.min) / (rng.max - rng.min)) * 100 + '%'); rng.setAttribute('aria-valuetext', money(+rng.value)); };
+    var thumb = function (P) { rng.value = Math.min(R.max, Math.max(R.min, P || R.min)); fill(P); };
+    /* the slider moves in steps, so it speaks the typed amount when there is one in range */
+    var fill = function (P) { rng.style.setProperty('--p', ((rng.value - rng.min) / (rng.max - rng.min)) * 100 + '%'); rng.setAttribute('aria-valuetext', money(P >= R.min && P <= R.max ? P : +rng.value)); };
     function draw(from) {
       var P = amount(), low = P < R.min, ok = !low && P <= R.max;
       if (low && from === 'typing') return;                 /* mid-number: keep the last estimate until they finish */
@@ -165,7 +164,7 @@
       }
       else {
         var a = pay(P, APR.excellent, n), b = pay(P, APR.good, n), one = tier ? pay(P, APR[tier], n) : '', rate = tier ? APR[tier] + '%' : APR.excellent + '% to ' + APR.good + '%';
-        out('lo', one || a); out('hi', one ? '' : b); num.style.setProperty('--ch', (ems(a) + W.to + ems(b)).toFixed(3));
+        out('lo', one || a); out('hi', one ? '' : b);
         out('lead', tier ? LABEL[tier] + ' credit estimate' : 'Estimated monthly payment');
         out('sub1', n + ' months' + (tier ? '' : ',')); out('sub2', tier ? 'at ' + APR[tier] + '% APR' : 'excellent to good credit');
         out('for1', set ? 'on ' + money(P) : 'Example: ' + money(P)); out('for2', (set ? 'for your ' : 'for a ') + what);
