@@ -970,7 +970,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .fin__trust{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
 .fin__call{font-size:15px;font-weight:600;color:var(--t3);white-space:nowrap}
 .fin__call a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:var(--t1);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
-.fin__hr{flex-basis:100%;font-size:14px;font-weight:600;line-height:1.5;color:var(--t3)}.fin__hr span{display:block}.fin__hr b{font-weight:800;color:var(--t1)}
+.fin__hr{flex-basis:100%;font-size:14px;font-weight:600;line-height:1.5;color:var(--t3)}.fin__hr span{display:block}.fin__hr i{display:inline-block;font-style:normal;white-space:nowrap}.fin__hr b{font-weight:800;color:var(--t1)}
 .fin__gets{margin-top:30px}
 .fin__kick{font-size:12px;font-weight:800;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--t1)}
 .checks.fin__ck{margin-top:14px}.fin__ck li{align-items:center;padding:11px 0;font-size:16px;line-height:1.35;color:var(--t2);border-color:var(--line2)}.fin__ck li:last-child{border-bottom:0}.fin__ck li::before{margin-top:0}.fin__ck b,.fin__ck i{white-space:nowrap}.fin__ck i{font-style:normal}
@@ -1007,7 +1007,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
   .fin__steps li{padding:0 0 0 56px;min-height:44px}.fin__steps li::after{left:19px;right:auto;top:48px;bottom:-22px;width:2px;height:auto}.fin__steps li:last-child::after{content:none}
 }
 @media(max-width:560px){
-  .fin{padding-top:44px;scroll-margin-top:-32px}
+  .fin{padding-top:44px;scroll-margin-top:-52px}
   .hlock{--h:28px;border-radius:14px}.fin__intro .hlock{margin-bottom:18px}.fin__intro .eyebrow{display:none}
   .fin__card{margin-top:22px;padding:14px;border-radius:20px;box-shadow:0 6px 0 var(--t1)}
   .fin__f+.fin__f{margin-top:16px}.fin__out+.fin__f{margin-top:18px}
