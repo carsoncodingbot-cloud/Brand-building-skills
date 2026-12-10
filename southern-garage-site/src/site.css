@@ -1076,3 +1076,23 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 @media(min-width:901px){.tpm__side{position:sticky;top:112px}}
 @media(max-width:900px){.tpm__grid{grid-template-columns:1fr}}
 @media(max-width:560px){.tfact{grid-template-columns:1fr;gap:8px}.tfact__tag{padding-top:0}}
+
+/* ---------- Data articles: load table and sourced rules inside article text ---------- */
+.ltab{border-top:2px solid var(--t1);margin:0 0 8px}
+.ltab__h,.ltab__r{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px 104px;gap:0 14px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
+.ltab__h{padding:10px 2px;font-weight:800;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.ltab__h span:not(:first-child),.ltab__r span{text-align:right}
+.ltab__r b{font-weight:800;font-size:16.5px;color:var(--t1);transition:color .2s}.ltab__r:hover b{color:var(--orange)}
+.ltab__r span{font-weight:700;font-size:15px;color:var(--t2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.prose .prose__h3{margin:30px 0 12px;font-size:21px;letter-spacing:-.01em}.prose .prose__h3 a{color:var(--t1);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px;text-decoration-thickness:2px}
+.prose .tfacts{border-top-color:var(--t1)}.prose .tfact{border-bottom-color:var(--line)}
+.prose .tfact__claim{margin:0;font-size:16.5px;color:var(--t1)}.prose .tfact__src{color:var(--mute)}
+.prose .twn__src{margin:18px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:560px){.ltab__h,.ltab__r{grid-template-columns:minmax(0,1fr) 62px 62px 70px;gap:0 8px}.ltab__r b{font-size:15px}.ltab__r span{font-size:13.5px}.ltab__h{font-size:10.5px;letter-spacing:.1em}}
+.prose a.ltab__r{color:inherit;font-weight:inherit;text-decoration:none}
+.tfact__tag{white-space:nowrap}
+.twn__loc{margin-top:22px;padding:20px 22px;background:#fff;border:2px solid var(--t1);border-radius:16px;display:grid;gap:10px;max-width:920px}
+.twn__loc p{font-size:15.5px;font-weight:600;line-height:1.5;color:var(--t1)}.twn__loc a{font-weight:700;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.twn__loc .twn__locn{font-size:13px;font-weight:500;color:var(--mute)}
+.split--post{grid-template-columns:minmax(0,720px) minmax(0,1fr)}
+@media(max-width:980px){.split--post{grid-template-columns:minmax(0,1fr)}.split--post .aside{max-width:520px}}
