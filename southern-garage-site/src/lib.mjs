@@ -101,15 +101,16 @@ export const faqBlock = (items) => `<div class="faq">${items.map(([q, a]) => `<d
 // The quiz card: markup only; logic is /assets/quiz.js (ported from the live site, behavior unchanged).
 // The quote funnel card. `bundle` (one of BUNDLES) switches it to the three-step bundle funnel.
 // The track, the meter and the stamps are filled in by /assets/quiz.js; the hidden bar is the progress value other scripts read.
+// `bundle.pick` (the Concrete page) is the bundle funnel with a size step in front: slab and building, four steps.
 export const quizCard = (bundle = null) => `<div class="sgq${bundle ? ' sgq--bundle' : ''}" id="sg-quote"><div class="qcard">
-<div class="qhead"><div><h2>${bundle ? `Get the <span class="nw">${bundle.w}×${bundle.l}</span> bundle price` : 'See What Your Building Costs'}</h2><p class="qsub">${bundle ? 'Three quick steps' : 'About 30 seconds'} · a builder sends your price in writing · locked ${SITE.priceLockMonths} months</p></div><span class="qmeter" id="sgq-meter" aria-hidden="true"></span></div>
+<div class="qhead"><div><h2>${bundle ? (bundle.pick ? 'Get Your Slab + Building Price' : `Get the <span class="nw">${bundle.w}×${bundle.l}</span> bundle price`) : 'See What Your Building Costs'}</h2><p class="qsub">${bundle ? (bundle.pick ? 'Four quick steps' : 'Three quick steps') : 'About 30 seconds'} · a builder sends your price in writing · locked ${SITE.priceLockMonths} months</p></div><span class="qmeter" id="sgq-meter" aria-hidden="true"></span></div>
 <div class="qprog" hidden><i id="sgq-bar"></i></div><ol class="qtrack" id="sgq-track" aria-hidden="true"></ol>
 <div class="qbody" id="sgq-body"></div>${bundle ? '' : `<template id="sgq-types"><div class="qopts qopts--pick" data-key="building_type">${[['Residential', 's24x30'], ['Commercial', 's40x60']].map(([w, k]) => `<button type="button" class="qopt qopt--pick" data-v="${w} Garage"><span class="qpick__ph"><img src="${PHOTOS[k].small}" srcset="${PHOTOS[k].small} 640w, ${PHOTOS[k].src} 1280w" sizes="(max-width:640px) 46vw, 260px" width="640" height="425" alt="" decoding="async"><i class="qpick__go" aria-hidden="true">${ARROW}</i></span><span class="qpick__t"><b>${w}</b> Garage</span></button>`).join('')}</div></template>`}
 <div class="qwin"><b>In your number</b><ol class="qstamps" id="sgq-stamps" aria-label="What your written quote covers"></ol></div>
 <div class="qfoot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Your info is secure &amp; never shared.</div></div></div>`;
 
-export const ctaBand = (h = 'Get your whole number in writing.', p = `Four taps, a ZIP and your contact. About 30 seconds. Your price is locked for ${SITE.priceLockMonths} months.`) =>
-  `<section class="band"><div class="wrap band__in"><div><h2>${h}</h2><p>${p}</p></div><div class="band__btns"><a class="btn btn--lg" href="/#sg-quote" data-preset="">See What My Building Costs ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div></div></section>`;
+export const ctaBand = (h = 'Get your whole number in writing.', p = `Four taps, a ZIP and your contact. About 30 seconds. Your price is locked for ${SITE.priceLockMonths} months.`, btn = ['/#sg-quote', 'See What My Building Costs']) =>
+  `<section class="band"><div class="wrap band__in"><div><h2>${h}</h2><p>${p}</p></div><div class="band__btns"><a class="btn btn--lg" href="${btn[0]}" data-preset="">${btn[1]} ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div></div></section>`;
 
 export const usd = (n) => `$${num(n)}`;
 // The two prices of a size, formatted. Always shown with "plus tax" beside them; never reworded as a sale or a lowest price.
@@ -167,7 +168,7 @@ ${header(path)}
 ${footer()}
 ${popup ? popupMarkup() : ''}
 ${offerBar(quiz)}
-<script>window.SG_CONFIG=${JSON.stringify({ webhook: SITE.ghlWebhook, phone: SITE.phone, phoneHref: SITE.phoneHref, preset, states, popup: SITE.popup, ...(bundle ? { bundle: { label: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, size: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, type: 'Garage' } } : {}), ...(SITE.offer && SITE.offer.on ? { offer: SITE.offer } : {}), ...(SITE.xmas ? { xmas: SITE.xmas } : {}) })}</script>
+<script>window.SG_CONFIG=${JSON.stringify({ webhook: SITE.ghlWebhook, phone: SITE.phone, phoneHref: SITE.phoneHref, preset, states, popup: SITE.popup, ...(bundle ? { bundle: bundle.pick ? { pick: bundle.pick, type: 'Garage' } : { label: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, size: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, type: 'Garage' } } : {}), ...(SITE.offer && SITE.offer.on ? { offer: SITE.offer } : {}), ...(SITE.xmas ? { xmas: SITE.xmas } : {}) })}</script>
 ${quiz ? `<script src="/assets/quiz.js" defer></script>` : ''}
 ${popup ? `<script src="/assets/popup.js" defer></script>` : ''}
 <script src="/assets/site.js" defer></script>

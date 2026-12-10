@@ -10,7 +10,8 @@ var SG_PHONE_HREF = CFG.phoneHref || 'tel:+12059416115';
 var answers = {building_type:'', size:'', timeline:'', zip:'', name:'', phone:'', email:''};
 var step = 0;
 var BUNDLE = CFG.bundle || null;   /* bundle pages: size and type are already chosen, so the funnel is three steps */
-if(BUNDLE){ answers.building_type = BUNDLE.type || 'Garage'; answers.size = BUNDLE.size; }
+var PICK = BUNDLE && BUNDLE.pick;   /* the Concrete page: the same bundle funnel, with one step in front to pick which slab-and-building size */
+if(BUNDLE){ answers.building_type = BUNDLE.type || 'Garage'; answers.size = BUNDLE.size || ''; }
 
 var body = document.getElementById('sgq-body');
 var bar  = document.getElementById('sgq-bar');
@@ -66,6 +67,13 @@ var S_SIZE = { name:'Size', stamp:'Slab in the price', html:function(){
       optBtn('Not sure yet','Not sure yet, help me decide',null,'wide')+
     '</div>';
 }};
+var S_BSIZE = { name:'Size', stamp:'Slab in the price', html:function(){
+  return '<div class="qq">Which slab and building?'+hint('Close is fine. We’ll dial it in.')+'</div>'+
+    '<div class="qopts" data-key="size">'+
+      PICK.map(function(s){ return sizeBtn(s[0],s[1],s[2],s[3]); }).join('')+
+      optBtn('Slab + building, size not decided','Another size, help me decide',null,'wide')+
+    '</div>';
+}};
 var S_WHEN = { name:'Timing', stamp:'Delivery + install', html:function(){
   return '<div class="qq">When do you want it up?'+hint('“Just looking” is a fine answer.')+'</div>'+
     '<div class="qopts" data-key="timeline">'+
@@ -94,7 +102,7 @@ var S_YOU = { name:'Price', stamp:'6-month price lock', kind:'contact', html:fun
     '<button type="button" class="qnext" id="sgq-next">'+(BUNDLE?'SEND MY BUNDLE PRICE ':'SEND ME MY PRICE ')+ic.arrow+'</button>'+
     '<p class="qconsent">By submitting, you agree Southern Garage may contact you by phone, text, or email about your quote, including via automated technology. Consent is not a condition of purchase. Msg &amp; data rates may apply. Reply STOP to opt out.</p>';
 }};
-var steps = BUNDLE ? [S_WHEN, S_ZIP, S_YOU] : [S_TYPE, S_SIZE, S_WHEN, S_ZIP, S_YOU];
+var steps = PICK ? [S_BSIZE, S_WHEN, S_ZIP, S_YOU] : BUNDLE ? [S_WHEN, S_ZIP, S_YOU] : [S_TYPE, S_SIZE, S_WHEN, S_ZIP, S_YOU];
 var TOTAL = steps.length;
 
 /* progress track + stamps: built once, then only classes change */
@@ -238,7 +246,7 @@ function submit(btn){
 
   lookupZip(answers.zip, function(geo){
     var payload = Object.assign({}, answers, geo, tracking(), {source: BUNDLE ? 'Southern Garage Bundle Funnel' : 'Southern Garage Hero Quote Form'});
-    if(BUNDLE) payload.bundle = BUNDLE.label;
+    if(BUNDLE) payload.bundle = BUNDLE.label || answers.size;
 
     function done(){
       bar.style.width = '100%'; paintTrack(true); burst();
@@ -285,7 +293,7 @@ if('IntersectionObserver' in window){
 }
 
 /* preset hook: size cards and type pages pre-answer the first questions */
-window.SGQ={preset:function(o){for(var k in o)answers[k]=o[k];
+window.SGQ={preset:function(o){for(var k in o) if(!(PICK && k==='size')) answers[k]=o[k];
   if(BUNDLE){ render(); return; }
   if(o.size){if(!answers.building_type)answers.building_type='Garage';step=2;}
   else if(o.building_type){step=1;}
