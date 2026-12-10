@@ -18,8 +18,6 @@ export const SITE = {
   // Paste the GoHighLevel inbound webhook at deploy time (never commit it). Blank = nothing is sent.
   ghlWebhook: '',
   preview: false,                          // true outlines every unverified item for an internal fact-check pass; never ship or share with it on
-  financingUrl: 'https://www.hfsfinancial.net/promo/68824f87ad37817b6cd4a051/',
-  rtoUrl: 'https://ezpaybuildings.net/DealerContractForm.aspx?d=6941',
   designToolUrl: 'https://southerngarageco.sensei3d.com',
   facebook: 'https://www.facebook.com/profile.php?id=61576593310422',
   // Your Hearth contractor link: the "Get monthly payments" buttons go here.
