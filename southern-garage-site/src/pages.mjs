@@ -84,7 +84,7 @@ const priceSection = (s, bundle = false) => { const p = priceOf(s.slug); if (!p)
   const col = (lab, amt, extra) => `<div class="prc__card"><span class="twn__lab">${lab}</span><b class="prc__n n">${amt}<small>plus tax</small></b><ul class="bcard__in"><li><span class="n">${s.w}′ × ${s.l}′ × ${s.h}′ steel building</span></li><li><span class="n">${gdoors(s).replace(/^t/, 'T')}</span></li><li><span>One walk-in door</span></li>${extra}<li><span>Delivery and install</span></li></ul></div>`;
   return `<section class="sec sec--paper prc" id="price"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">The price</div><h2>What the <span style="white-space:nowrap">${s.w}×${s.l}</span>${bundle ? ' bundle' : ''} costs.</h2></div><p class="lead">${bundle ? 'The bundle is the building with its slab. ' : ''}${PRICE_LINE}</p></div>
 <div class="prc__grid${rv}">${bundle ? col('Building + slab', p.slab, '<li><span>Concrete slab</span></li>') + col('Building only', p.only, '') : col('Building only', p.only, '') + col('Building + slab', p.slab, '<li><span>Concrete slab</span></li>')}</div>
-<div class="prc__foot${rv}"><p class="twn__src">Prices effective ${PRICE_DATE}. Both are plus tax. ${PRICE_EXTRAS}</p><div class="phero__cta">${bundle ? `<a class="btn" href="#sg-quote">Get my exact price ${ARROW}</a>` : `<button type="button" class="btn" data-quote-size="${esc(widthPreset(s))}">Get my exact price ${ARROW}</button>`}<a class="btn btn--ghost" href="/financing/">See monthly payments</a></div></div></div></section>`; };
+<div class="prc__foot${rv}"><p class="twn__src">Prices effective ${PRICE_DATE}. Both are plus tax. ${PRICE_EXTRAS}</p><div class="phero__cta">${bundle ? `<a class="btn" href="#sg-quote">Get my exact price ${ARROW}</a>` : `<button type="button" class="btn" data-quote-size="${esc(widthPreset(s))}">Get my exact price ${ARROW}</button>`}<a class="btn btn--ghost" href="${bundle ? '#payment' : `/financing/?size=${s.slug}#payment`}">See monthly payments</a></div></div></div></section>`; };
 // Structured data for a priced size: one Product, two Offers. Only the owner's numbers, in US dollars, tax not included.
 const productLD = (s) => { const p = PRICES[s.slug]; if (!p) return null; const url = abs(`/steel-buildings/${s.slug}/`);
   const offer = (name, price, description) => ({ '@type': 'Offer', name, description, price, priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', valueAddedTaxIncluded: false }, validFrom: PRICE_INFO.effective, availability: 'https://schema.org/MadeToOrder', url: `${url}#price`, seller: { '@id': abs('/#business') } });
@@ -187,15 +187,19 @@ const FIN_BANDS = [['excellent', 'Excellent'], ['good', 'Good'], ['fair', 'Fair'
 const finPay = (P, apr, n) => { const r = apr / 1200; return '$' + Math.round((P * r) / (1 - (1 + r) ** -n)).toLocaleString('en-US'); };
 const hearthLock = (eager = false) => { const l = eager ? 'eager' : 'lazy'; return `<p class="hlock" role="img" aria-label="Southern Garage, financing with Hearth"><img class="hlock__sg" src="/brand/logo-wide.webp" width="660" height="150" alt="" loading="${l}" decoding="async"><i></i><img class="hlock__h" src="/brand/hearth.webp" width="312" height="102" alt="" loading="${l}" decoding="async"></p>`; };
 // kind: which choice the card opens on ('bundle' on the bundle pages). steps: the three-step strip, and the plaque loads eagerly (financing page, where the section is near the top).
-const financeCalc = ({ steps = false, kind = 'building' } = {}) => {
-  const F = SITE.fin, P = F.example, n = P >= F.longAt ? F.long : F.short, usd = (v) => '$' + v.toLocaleString('en-US');
+// `size` starts the calculator on that size's typical price (PRICES): building only, or building + slab when kind is 'bundle'.
+const FIN_SIZES = Object.fromEntries(SIZES.filter((s) => PRICES[s.slug]).map((s) => [s.slug, [PRICES[s.slug].only, PRICES[s.slug].slab, `${s.w}×${s.l}×${s.h}`]]));
+const financeCalc = ({ steps = false, kind = 'building', size = '30x40' } = {}) => {
+  const F = SITE.fin, Z = FIN_SIZES[size], P = Z ? Z[kind === 'bundle' ? 1 : 0] : F.example, n = P >= F.longAt ? F.long : F.short, usd = (v) => '$' + v.toLocaleString('en-US');
   const lo = finPay(P, F.apr.excellent, n), hi = finPay(P, F.apr.good, n);
-  const fine = `*Estimated with Hearth over ${n} months at ${F.apr.excellent}% to ${F.apr.good}% APR. Not an offer of credit. Your rate comes from Hearth’s lenders.`;
+  const fine = `*Estimated with Hearth over ${n} months at ${F.apr.excellent}% to ${F.apr.good}% APR${Z ? ' on the typical price before tax' : ''}. Not an offer of credit. Your rate comes from Hearth’s lenders.`;
   return `<section class="sec sec--dark2 fin" id="payment" aria-labelledby="fin-h"><div class="wrap fin__grid">
 <div class="fin__intro${rv}">${hearthLock(steps)}<div class="eyebrow">Financing with Hearth</div><h2 id="fin-h">Build it now.<br> <span class="o">Pay monthly.</span></h2></div>
 <p class="lead fin__lead${rv}">We partner with Hearth so you can pay monthly. You still work with us. Hearth only helps arrange the financing.</p>
-<div class="fin__card${rv}" data-fin='${JSON.stringify(F)}' data-kind="${kind}" data-tier="">
-<div class="fin__f"><div class="fin__lab"><label class="fin__k" for="fin-amt">Project amount</label><span class="fin__hint" id="fin-amt-h"><span class="fin__ex">Example amount</span><span class="fin__yr">Your amount</span></span></div>
+<div class="fin__card${rv}" data-fin='${JSON.stringify({ ...F, sizes: FIN_SIZES })}' data-kind="${kind}" data-size="${Z ? size : ''}" data-tier="">
+<div class="fin__f"><div class="fin__lab"><span class="fin__k" id="fin-size-l">Start from a size</span><span class="fin__hint">Typical prices</span></div>
+<div class="fin__sz" role="group" aria-labelledby="fin-size-l">${Object.entries(FIN_SIZES).map(([k, z]) => `<button type="button" class="n" data-fin-size="${k}" aria-pressed="${!!Z && k === size}" aria-label="${z[2].replace(/×/g, ' by ')}">${z[2].split('×').slice(0, 2).join('×')}</button>`).join('')}</div></div>
+<div class="fin__f"><div class="fin__lab"><label class="fin__k" for="fin-amt">Project amount</label><span class="fin__hint" id="fin-amt-h"><span class="fin__ex">Example amount</span><span class="fin__ty">Typical price<i>, plus tax</i></span><span class="fin__yr">Your amount</span></span></div>
 <label class="fin__amt" for="fin-amt"><span aria-hidden="true">$</span><input class="n" id="fin-amt" data-fin-amt inputmode="decimal" autocomplete="off" aria-describedby="fin-amt-h fin-bad" value="${P.toLocaleString('en-US')}"></label>
 <input class="fin__range" type="range" data-fin-range min="${F.min}" max="${F.max}" step="250" value="${P}" aria-label="Project amount" style="--p:${(((P - F.min) / (F.max - F.min)) * 100).toFixed(2)}%">
 <div class="fin__ends n" aria-hidden="true"><span>${usd(F.min)}</span><span>${usd(F.max)}</span></div></div>
@@ -203,7 +207,7 @@ const financeCalc = ({ steps = false, kind = 'building' } = {}) => {
 <p class="fin__pay"><span class="sr" data-fin-o="say">${lo} to ${hi} a month</span><span class="fin__num" data-fin-num aria-hidden="true"><span class="fin__ln"><span data-fin-o="lo">${lo}</span><em>to</em><span class="fin__per fin__per--1">/mo*</span></span><span class="fin__ln fin__ln--hi"><span data-fin-o="hi">${hi}</span><span class="fin__per">/mo*</span></span></span></p>
 <p class="fin__bad n" id="fin-bad" data-fin-bad hidden>Enter an amount from ${usd(F.min)} to ${usd(F.max)}</p>
 <p class="fin__sub n"><span data-fin-o="sub1">${n} months,</span> <span data-fin-o="sub2">excellent to good credit</span></p>
-<p class="fin__for n"><span data-fin-o="for1">Example: ${usd(P)}</span> <span data-fin-o="for2">for a ${kind === 'bundle' ? 'building and slab' : 'building'}</span></p></div>
+<p class="fin__for n"><span data-fin-o="for1">${Z ? `Typical price: ${usd(P)} plus tax` : `Example: ${usd(P)}`}</span> <span data-fin-o="for2">${Z ? Z[2] : 'for a'} ${kind === 'bundle' ? 'building and slab' : 'building'}</span></p></div>
 <a class="btn btn--lg fin__go" href="${SITE.hearthUrl}" target="_blank" rel="noopener">Get monthly payments ${ARROW}<span class="sr"> on Hearth, opens in a new tab</span></a>
 <p class="fin__safe"><span>No impact to your credit score.</span> <span>About 60 seconds.</span></p>
 <p class="fin__goes" aria-hidden="true">Opens Hearth’s site in a new tab.</p>
@@ -499,7 +503,7 @@ add({ path: '/bundles/', ld: [crumbLD([['Home', '/'], ['Bundles', '/bundles/']])
   title: 'Steel Building Bundles: Slab, Steel & Install | Southern Garage Co.', ogImage: PHOTOS[BUNDLES[2].photo].src,
   desc: `Bundle packages in four sizes: concrete slab, steel building, doors, delivery and install on one invoice. Price locked in writing for ${SITE.priceLockMonths} months.`,
   body: `${interiorHero({ trail: [['Home', '/'], ['Bundles', '/bundles/']], h1: '<span class="bh__k">Bundle packages</span>One number,<br><span class="o">everything in it.</span>', lead: 'Four sizes, already put&nbsp;together: slab, steel, doors, delivery and&nbsp;install. One&nbsp;price for your&nbsp;ZIP, in&nbsp;writing.', chip: true, aside: bundleHeroAside(), foot: bundleHeroSizes(), cta: `<a class="btn btn--lg" href="#bundles">Pick a bundle ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a>` })}
-${bundlesSection('Four sizes. Pick yours.', 'Every bundle carries the same six things. The only question is how much room you want.', 'The bundles')}${stackSection()}${reviewsSection()}${slabSection()}${financeCalc({ kind: 'bundle' })}${faqSection(BUNDLE_FAQ(BUNDLES[2]).slice(2), true, 'Bundle questions, answered.')}${ctaBand()}` });
+${bundlesSection('Four sizes. Pick yours.', 'Every bundle carries the same six things. The only question is how much room you want.', 'The bundles')}${stackSection()}${reviewsSection()}${slabSection()}${financeCalc({ kind: 'bundle', size: BUNDLES[2].slug })}${faqSection(BUNDLE_FAQ(BUNDLES[2]).slice(2), true, 'Bundle questions, answered.')}${ctaBand()}` });
 for (const b of BUNDLES) {
   const trail = [['Home', '/'], ['Bundles', '/bundles/'], [`${b.w}×${b.l}`, `/bundles/${b.slug}/`]], faq = BUNDLE_FAQ(b), rest = BUNDLES.filter((x) => x !== b), bp = priceOf(b.slug), bs = SIZES.find((s) => s.slug === b.slug);
   add({ path: `/bundles/${b.slug}/`, quiz: true, bundle: b, ld: [crumbLD(trail), faqLD(faq), ...(bp ? [bundleLD(b)] : [])], ogImage: PHOTOS[b.photo].src,
@@ -510,7 +514,7 @@ for (const b of BUNDLES) {
 <div class="bhero__media">${photo(b.photo, { eager: true, sizes: '(max-width:1000px) 100vw, 50vw' })}<p class="note">A ${b.w}×${b.l} shown in Pewter Gray with a black roof and trim. The image is an illustration. Your colors, doors and layout are yours to choose.</p></div></div></section>
 ${bp ? priceSection(bs, true) : ''}
 <section class="sec stk"><div class="wrap split split--top"><div class="${rv.trim()}"><div class="eyebrow">In the ${b.w}×${b.l} bundle</div><h2>Six things.<br>One invoice.</h2><p class="lead" style="margin-top:18px">Nothing to line up and nobody to chase. This is everything your number covers.</p><div class="phero__cta"><a class="btn" href="#sg-quote">Get this bundle price ${ARROW}</a></div></div><div>${stackList(b)}</div></div></section>
-${slabSection()}${threeD()}${reviewsSection()}${financeCalc({ kind: 'bundle' })}
+${slabSection()}${threeD()}${reviewsSection()}${financeCalc({ kind: 'bundle', size: b.slug })}
 <section class="sec sec--dark2 bnd"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Other bundles</div><h2>More room, or less.</h2></div><a class="btn btn--ghost" href="/bundles/">All bundles ${ARROW}</a></div><div class="bcards bcards--3">${rest.map(bundleCard).join('')}</div></div></section>
 ${faqSection(faq, true, `The ${b.w}×${b.l} bundle: your questions.`)}${ctaBand('Get the bundle price in writing.', `Three quick steps. Your number is locked for ${SITE.priceLockMonths} months.`)}` });
 }

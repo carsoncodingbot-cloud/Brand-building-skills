@@ -908,10 +908,14 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .fin__lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
 .fin__k{font-size:12px;font-weight:800;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;color:var(--t1);white-space:nowrap}
 .fin__hint{font-size:13px;font-weight:600;line-height:1.3;color:var(--t3);white-space:nowrap}
-.fin__card[data-kind=bundle] .fin__b,.fin__card:not([data-kind=bundle]) .fin__s,.fin__card.is-set .fin__ex,.fin__card:not(.is-set) .fin__yr{display:none}
+.fin__card[data-kind=bundle] .fin__b,.fin__card:not([data-kind=bundle]) .fin__s,.fin__card.is-set .fin__ex,.fin__card:not(.is-set) .fin__yr,.fin__card[data-size=""] .fin__ty,.fin__card:not([data-size=""]) .fin__ex{display:none}
+.fin__ty i{font-style:normal}.fin__for>span{display:block}
 .fin__seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface2);border:2px solid var(--t1);border-radius:14px}
 .fin__seg button{min-height:44px;padding:0 8px;border:0;border-radius:8px;background:transparent;font:800 15px/1 Montserrat,sans-serif;color:var(--t1);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .fin__seg button:hover{background:#fff}.fin__seg button[aria-pressed=true]{background:var(--t1);color:#fff}
+.fin__sz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fin__sz button{min-height:42px;padding:0 4px;border:2px solid var(--t1);border-radius:12px;background:#fff;font:800 14px/1 Montserrat,sans-serif;letter-spacing:-.01em;color:var(--t1);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.fin__sz button:hover{background:#FFF1EA}.fin__sz button[aria-pressed=true]{background:var(--t1);color:#fff}
 
 .fin__amt{display:flex;align-items:center;gap:6px;height:58px;padding:0 18px;background:#fff;border:2px solid var(--t1);border-radius:14px;cursor:text;transition:background .15s}
 .fin__amt:focus-within{outline:3px solid var(--orange);outline-offset:2px}
@@ -1026,9 +1030,9 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
   .fin__alt>span{font-size:15px}.fin__alt .btn{padding:0 12px;font-size:12px}.fin__alt .btn svg{display:none}
 }
 @media(max-width:360px){.fin__sub span{display:block}}
+@media(max-width:350px){.fin__ty i{display:none}}
 @media(max-width:374px){
   .fin__k,.fin__olead{letter-spacing:.06em}.fin__hint{font-size:12px}
-  .fin__for>span{display:block}
   .fin__go{font-size:14px;letter-spacing:.03em;padding:0 8px}
   .fin__zero span,.fin__ck li{font-size:14px}
   .fin__steps b{font-size:15px}.fin__steps p{font-size:15px}
@@ -1039,7 +1043,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
   .fin__alt>span{font-size:14px}.fin__alt .btn{padding:0 10px;font-size:12px}
   .fin__steps li{padding-left:52px}.fin__steps b{font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){.fin__chips button,.fin__seg button{transition:none}}
+@media(prefers-reduced-motion:reduce){.fin__chips button,.fin__seg button,.fin__sz button{transition:none}}
 /*END_FIN*/
 /*QUIZ_CSS*/
 

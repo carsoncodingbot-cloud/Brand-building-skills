@@ -142,8 +142,14 @@
     var money = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
     var pay = function (P, apr, n) { var r = apr / 1200; return money((P * r) / (1 - Math.pow(1 + r, -n))); };
     var amtEl = $('[data-fin-amt]', root), rng = $('[data-fin-range]', root), live = $('[data-fin-live]', root);
-    var tiers = $$('[data-fin-tier]', root), kinds = $$('[data-fin-kind]', root);
+    var tiers = $$('[data-fin-tier]', root), kinds = $$('[data-fin-kind]', root), sizeBtns = $$('[data-fin-size]', root);
+    /* size: the amount is that size's typical price (building only, or building + slab). Typing or sliding clears it. A link may ask for one: ?size=30x40&kind=bundle */
+    var SZ = R.sizes || {}, size = root.getAttribute('data-size') || '';
     var tier = '', kind = root.getAttribute('data-kind') || 'building', spoke, typed, set = false, talk = false;   /* set: they changed the amount; talk: they touched anything */
+    var fillPrice = function () { amtEl.value = SZ[size][kind === 'bundle' ? 1 : 0].toLocaleString('en-US'); };
+    var q = /[?&]size=([0-9x]+)/.exec(location.search), qk = /[?&]kind=(bundle|building)/.exec(location.search);
+    if (!SZ[size]) size = '';
+    if (q && SZ[q[1]]) { size = q[1]; if (qk) kind = qk[1]; kinds.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-fin-kind') === kind); }); fillPrice(); }
     var amount = function () { return Math.round(parseFloat(String(amtEl.value).replace(/[^0-9.]/g, '')) || 0); };
     var out = function (k, v) { $$('[data-fin-o="' + k + '"]', root).forEach(function (e) { e.textContent = v; }); };
     var thumb = function (P) { rng.value = Math.min(R.max, Math.max(R.min, P || R.min)); fill(P); };
@@ -154,7 +160,8 @@
       if (low && from === 'typing') return;                 /* mid-number: keep the last estimate until they finish */
       var n = P >= R.longAt ? R.long : R.short, what = kind === 'bundle' ? 'building and slab' : 'building';
       root.classList.toggle('is-bad', !ok); root.classList.toggle('is-set', set); $$('[data-fin-bad]', root).forEach(function (e) { e.hidden = ok; });
-      amtEl.setAttribute('aria-invalid', !ok); root.setAttribute('data-tier', tier); root.setAttribute('data-kind', kind);
+      amtEl.setAttribute('aria-invalid', !ok); root.setAttribute('data-tier', tier); root.setAttribute('data-kind', kind); root.setAttribute('data-size', size);
+      sizeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-fin-size') === size); });
       tiers.forEach(function (b) { b.disabled = !ok; });
       if (from === 'range') fill(); else thumb(P);
       var say = 'Enter an amount from ' + money(R.min) + ' to ' + money(R.max);
@@ -167,26 +174,28 @@
         out('lo', one || a); out('hi', one ? '' : b);
         out('lead', tier ? LABEL[tier] + ' credit estimate' : 'Estimated monthly payment');
         out('sub1', n + ' months' + (tier ? '' : ',')); out('sub2', tier ? 'at ' + APR[tier] + '% APR' : 'excellent to good credit');
-        out('for1', set ? 'on ' + money(P) : 'Example: ' + money(P)); out('for2', (set ? 'for your ' : 'for a ') + what);
+        out('for1', size ? 'Typical price: ' + money(P) + ' plus tax' : set ? 'on ' + money(P) : 'Example: ' + money(P)); out('for2', (size ? SZ[size][2] + ' ' : set ? 'for your ' : 'for a ') + what);
         out('term', n + ' months'); out('tnote', n === R.long ? R.short + ' months under ' + money(R.longAt) + '.' : R.long + ' months from ' + money(R.longAt) + '.');
-        out('fine', '*Estimated with Hearth over ' + n + ' months at ' + rate + ' APR. Not an offer of credit. Your rate comes from Hearth’s lenders.');
+        out('fine', '*Estimated with Hearth over ' + n + ' months at ' + rate + ' APR' + (size ? ' on the typical price before tax' : '') + '. Not an offer of credit. Your rate comes from Hearth’s lenders.');
         Object.keys(APR).forEach(function (k) { out('pay-' + k, pay(P, APR[k], n)); });
-        say = (one || a + ' to ' + b) + ' a month over ' + n + ' months, on ' + money(P) + ' for your ' + what;
+        say = (one || a + ' to ' + b) + ' a month over ' + n + ' months, on ' + (size ? 'the typical price of ' + money(P) + ' for a ' + SZ[size][2].replace(/×/g, ' by ') + ' ' + what + ', plus tax' : money(P) + ' for your ' + what);
         out('say', (one || a + ' to ' + b) + ' a month');
       }
       if (talk && live) { clearTimeout(spoke); spoke = setTimeout(function () { live.textContent = say; }, 700); }
     }
     /* Typing: the slider follows at once, the figures wait for a pause so half-typed amounts never show as an estimate. */
     amtEl.addEventListener('input', function () {
-      set = talk = true; amtEl.value = amtEl.value.replace(/[^0-9.,]/g, '').slice(0, 9);
+      set = talk = true; if (size) { size = ''; root.setAttribute('data-size', ''); root.classList.add('is-set'); sizeBtns.forEach(function (b) { b.setAttribute('aria-pressed', false); }); }
+      amtEl.value = amtEl.value.replace(/[^0-9.,]/g, '').slice(0, 9);
       var P = amount(); if (P >= R.min && P <= R.max) thumb(P);
       clearTimeout(typed); typed = setTimeout(function () { draw('typing'); }, 450);
     });
     amtEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') amtEl.blur(); });
     amtEl.addEventListener('blur', function () { clearTimeout(typed); var P = amount(); if (P) amtEl.value = P.toLocaleString('en-US'); draw(); });
-    rng.addEventListener('input', function () { clearTimeout(typed); set = talk = true; amtEl.value = (+rng.value).toLocaleString('en-US'); draw('range'); });
+    rng.addEventListener('input', function () { clearTimeout(typed); set = talk = true; size = ''; amtEl.value = (+rng.value).toLocaleString('en-US'); draw('range'); });
     tiers.forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-fin-tier'); tier = tier === k ? '' : k; talk = true; tiers.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-fin-tier') === tier); }); draw(); }); });
-    kinds.forEach(function (b) { b.addEventListener('click', function () { kind = b.getAttribute('data-fin-kind'); kinds.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-fin-kind') === kind); }); talk = true; draw(); }); });
+    kinds.forEach(function (b) { b.addEventListener('click', function () { kind = b.getAttribute('data-fin-kind'); kinds.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-fin-kind') === kind); }); if (size) fillPrice(); talk = true; draw(); }); });
+    sizeBtns.forEach(function (b) { b.addEventListener('click', function () { clearTimeout(typed); size = b.getAttribute('data-fin-size'); set = false; talk = true; fillPrice(); draw(); }); });
     draw();
   });
 
