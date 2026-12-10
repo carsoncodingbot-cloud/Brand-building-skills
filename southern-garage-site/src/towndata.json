@@ -1,0 +1,1592 @@
+{
+ "_checked": "December 2026",
+ "_states": {
+  "alabama": [
+   {
+    "topic": "contractor_license",
+    "claim": "Alabama's general contractor licensing law applies to projects costing $100,000 or more (raised from $50,000 effective October 1, 2024).",
+    "quote": "The changes include an increase to the minimum contract amount from fifty thousand dollars ($50,000) to one hundred thousand dollars ($100,000)",
+    "url": "https://genconbd.alabama.gov/14104/changes-to-the-alabama-licensing-board-for-general-contractors-section-of-the-code-of-alabama/",
+    "source_name": "Alabama Licensing Board for General Contractors"
+   }
+  ],
+  "florida": [
+   {
+    "topic": "state_code",
+    "claim": "The Florida Building Code applies statewide; updates take effect for use statewide without local adoption.",
+    "quote": "is deemed adopted for use statewide without adoptions by local government.",
+    "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.73.html",
+    "source_name": "Florida Statutes 553.73"
+   },
+   {
+    "topic": "state_code",
+    "claim": "The state adopts an updated Florida Building Code every 3 years.",
+    "quote": "The commission shall adopt an updated Florida Building Code every 3 years through review of the most current updates of the International Building Code",
+    "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.73.html",
+    "source_name": "Florida Statutes 553.73"
+   },
+   {
+    "topic": "state_code",
+    "claim": "The Florida Building Code, 8th Edition (2023), took effect December 31, 2023.",
+    "quote": "The Effective Date for the Florida Building Code, 8th Edition (2023), is December 31, 2023.",
+    "url": "https://www.floridabuilding.org/c/default.aspx",
+    "source_name": "Florida Building Commission"
+   },
+   {
+    "topic": "farm_exemption",
+    "claim": "Nonresidential farm buildings on farms are excluded from the Florida Building Code.",
+    "quote": "(c) Nonresidential farm buildings on farms. (d) Temporary buildings or sheds used exclusively for construction purposes.",
+    "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.73.html",
+    "source_name": "Florida Statutes 553.73(10)"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Property owners may act as their own contractor on farm outbuildings or one- or two-family homes for their own use, if they directly supervise all work.",
+    "quote": "Owners of property when acting as their own contractor and providing direct, onsite supervision themselves of all work not performed by licensed contractors",
+    "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.103.html",
+    "source_name": "Florida Statutes 489.103"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "Acting as a contractor in Florida without being registered or certified is prohibited.",
+    "quote": "Engage in the business or act in the capacity of a contractor or advertise himself or herself or a business organization as available to engage in the business or act in the capacity of a contractor without being duly registered or certified",
+    "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.127.html",
+    "source_name": "Florida Statutes 489.127"
+   },
+   {
+    "topic": "sales_tax",
+    "claim": "Florida's general state sales tax rate is 6 percent (county surtax may add more).",
+    "quote": "Florida's general state sales tax rate is 6% with the following exceptions:",
+    "url": "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
+    "source_name": "Florida Department of Revenue"
+   }
+  ],
+  "georgia": [
+   {
+    "topic": "state_code",
+    "claim": "Georgia's mandatory state minimum codes apply to all construction whether or not the local government enforces them; permissive codes apply only where a locality adopts them.",
+    "quote": "These are applicable to all construction regardless of whether they are locally enforced.",
+    "url": "https://dca.georgia.gov/community-assistance/construction-codes",
+    "source_name": "Georgia Department of Community Affairs"
+   }
+  ],
+  "tennessee": [
+   {
+    "topic": "state_code",
+    "claim": "The State Fire Marshal's Office has adopted the 2018 International Residential Code, with a few amendments, for the state residential program.",
+    "quote": "The SFMO has adopted the 2018 edition of the International Residential Code (IRC) with a few amendments.",
+    "url": "https://www.tn.gov/commerce/fire/residential-permits/fire-residential-faqs.html",
+    "source_name": "TN State Fire Marshal's Office, Residential Permit FAQs"
+   },
+   {
+    "topic": "other",
+    "claim": "A Tennessee city or county can opt out of the state residential permit program at any time.",
+    "quote": "A city or county may opt out at any time.",
+    "url": "https://www.tn.gov/commerce/fire/residential-permits/fire-residential-faqs.html",
+    "source_name": "TN State Fire Marshal's Office, Residential Permit FAQs"
+   }
+  ],
+  "virginia": [
+   {
+    "topic": "state_code",
+    "claim": "Virginia's statewide building code is the 2021 edition of the Uniform Statewide Building Code, based on the 2021 model codes.",
+    "quote": "Note: This code is also known as the 2021 edition of the USBC due to the use of the 2021 editions of the model codes.",
+    "url": "https://law.lis.virginia.gov/admincode/title13/agency5/chapter63/section10/",
+    "source_name": "Virginia Administrative Code 13VAC5-63-10 (Uniform Statewide Building Code, Section 101)"
+   },
+   {
+    "topic": "state_code",
+    "claim": "The statewide building code replaces local building codes in every Virginia county, city and town.",
+    "quote": "Such building code shall supersede the building codes and regulations of the counties, municipalities and other political subdivisions and state agencies.",
+    "url": "https://law.lis.virginia.gov/vacode/title36/chapter6/section36-98/",
+    "source_name": "Code of Virginia § 36-98"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Statewide, a one-story detached storage shed or similar building of 256 square feet or less does not need a building permit.",
+    "quote": "One story detached structures used as tool and storage sheds, playhouses, or similar uses, provided the building area does not exceed 256 square feet",
+    "url": "https://law.lis.virginia.gov/admincode/title13/agency5/chapter63/section80/",
+    "source_name": "Virginia Administrative Code 13VAC5-63-80 (Uniform Statewide Building Code, Section 108.2)"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "A building permit must be obtained from the local building official before building or demolishing a building or structure.",
+    "quote": "Application for a permit shall be made to the building official and a permit shall be obtained prior to the commencement of any of the following activities",
+    "url": "https://law.lis.virginia.gov/admincode/title13/agency5/chapter63/section80/",
+    "source_name": "Virginia Administrative Code 13VAC5-63-80 (Uniform Statewide Building Code, Section 108.1)"
+   },
+   {
+    "topic": "farm_exemption",
+    "claim": "Farm buildings and structures are exempt from the statewide building code, except a farm building operated as a restaurant.",
+    "quote": "farm buildings and structures shall be exempt from the provisions of the Building Code, except for a building or a portion of a building located on a farm that is operated as a restaurant",
+    "url": "https://law.lis.virginia.gov/vacode/title36/chapter6/section36-99/",
+    "source_name": "Code of Virginia § 36-99"
+   },
+   {
+    "topic": "farm_exemption",
+    "claim": "A farm building is a non-residential building on property where farming takes place, used mainly for listed farm uses.",
+    "quote": "\"Farm building or structure\" means a building or structure not used for residential purposes, located on property where farming operations take place, and used primarily for any of the following uses or combination thereof:",
+    "url": "https://law.lis.virginia.gov/vacode/title36/chapter6/section36-97/",
+    "source_name": "Code of Virginia § 36-97"
+   },
+   {
+    "topic": "farm_exemption",
+    "claim": "Farm buildings in a flood plain or mudslide-prone area must still meet flood-proofing or mudslide regulations.",
+    "quote": "However, farm buildings and structures lying within a flood plain or in a mudslide-prone area shall be subject to flood-proofing regulations or mudslide regulations, as applicable.",
+    "url": "https://law.lis.virginia.gov/vacode/title36/chapter6/section36-99/",
+    "source_name": "Code of Virginia § 36-99"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "Contracting work in Virginia requires a license from the Board for Contractors.",
+    "quote": "No person shall engage in, or offer to engage in, contracting work in the Commonwealth unless he has been licensed under the provisions of this chapter.",
+    "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter11/section54.1-1103/",
+    "source_name": "Code of Virginia § 54.1-1103"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "A Class C contractor license covers single contracts over $1,000 but under $30,000.",
+    "quote": "\"Class C contractors\" perform or manage construction, removal, repair, or improvements when (i) the total value referred to in a single contract or project is over $1,000 but less than $30,000",
+    "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter11/section54.1-1100/",
+    "source_name": "Code of Virginia § 54.1-1100"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "A Class B contractor license covers single contracts of $30,000 or more but under $150,000.",
+    "quote": "\"Class B contractors\" perform or manage construction, removal, repair, or improvements when (i) the total value referred to in a single contract or project is $30,000 or more, but less than $150,000",
+    "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter11/section54.1-1100/",
+    "source_name": "Code of Virginia § 54.1-1100"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "A Class A contractor license covers single contracts of $150,000 or more.",
+    "quote": "\"Class A contractors\" perform or manage construction, removal, repair, or improvements when (i) the total value referred to in a single contract or project is $150,000 or more",
+    "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter11/section54.1-1100/",
+    "source_name": "Code of Virginia § 54.1-1100"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "A permit applicant must show a contractor license or file a written statement that they are not subject to contractor licensing.",
+    "quote": "either (i) satisfactory proof to such official or authority that he is duly licensed or certified under the terms of this chapter to carry out or superintend the same, or (ii) file a written statement that he is not subject to licensure or certification as a contractor or subcontractor pursuant to this chapter",
+    "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter11/section54.1-1111/",
+    "source_name": "Code of Virginia § 54.1-1111"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "The property owner, a lessee, their agent, or the contractor may apply for the building permit.",
+    "quote": "Application for a permit shall be made by the owner or lessee of the relevant property or the agent of either or by the RDP, contractor, or subcontractor associated with the work or any of their agents.",
+    "url": "https://law.lis.virginia.gov/admincode/title13/agency5/chapter63/section80/",
+    "source_name": "Virginia Administrative Code 13VAC5-63-80 (Uniform Statewide Building Code, Section 108.3)"
+   },
+   {
+    "topic": "other",
+    "claim": "Virginia's base combined sales tax rate is 5.3 percent: 4.3 percent state plus 1.0 percent local.",
+    "quote": "The retail sales and use tax is imposed at a total combined rate of 5.3 percent statewide. The tax consists of the 4.3 percent state tax and the 1.0 percent local option tax.",
+    "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/20-8",
+    "source_name": "Virginia Department of Taxation, Tax Bulletin 20-8"
+   }
+  ]
+ },
+ "alabama/clanton": {
+  "wind": 110,
+  "windI": 103,
+  "snow": 5,
+  "snowElev": 0,
+  "office": {
+   "name": "City of Clanton Building Department",
+   "phone": "205-755-1105",
+   "address": "505 2nd Ave N, Clanton, AL 35045",
+   "url": "https://www.clantonal.gov/160/Building-Zoning"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Accessory structures in Clanton need a completed building permit application.",
+    "quote": "New single family dwellings, accessory structures, as well as additions or renovations to",
+    "url": "https://www.clantonal.gov/DocumentCenter/View/101/Permit-Requirements-PDF",
+    "source_name": "City of Clanton Building Department"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Clanton requires a plot plan showing property boundaries, setbacks, existing improvements and the proposed accessory building location.",
+    "quote": "Provide an accurate plot plan depicting the boundaries of the property, setbacks, and all",
+    "url": "https://www.clantonal.gov/DocumentCenter/View/101/Permit-Requirements-PDF",
+    "source_name": "City of Clanton Building Department"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "A footing and foundation plan is required for a residential building permit.",
+    "quote": "e) A footing and foundation plan.",
+    "url": "https://www.clantonal.gov/DocumentCenter/View/101/Permit-Requirements-PDF",
+    "source_name": "City of Clanton Building Department"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Clanton requires construction documents to be prepared by a registered design professional.",
+    "quote": "i) All construction documents shall be prepared by a registered design professional with",
+    "url": "https://www.clantonal.gov/DocumentCenter/View/101/Permit-Requirements-PDF",
+    "source_name": "City of Clanton Building Department"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Clanton enforces the 2021 International Residential Code and 2021 International Building Code.",
+    "quote": "The City of Clanton has adopted the following codes which are enforced by the",
+    "url": "https://www.clantonal.gov/DocumentCenter/View/101/Permit-Requirements-PDF",
+    "source_name": "City of Clanton Building Department"
+   },
+   {
+    "topic": "other",
+    "claim": "Property owners acting as their own contractor may apply; otherwise applicants must be contractors licensed in Clanton.",
+    "quote": "Applicants for permits must be contractors licensed to do business in the City of",
+    "url": "https://www.clantonal.gov/DocumentCenter/View/101/Permit-Requirements-PDF",
+    "source_name": "City of Clanton Building Department"
+   }
+  ]
+ },
+ "alabama/birmingham": {
+  "wind": 109,
+  "windI": 101,
+  "snow": 5,
+  "snowElev": 0,
+  "office": {
+   "name": "Permitting Division, Department of Planning, Engineering & Permits",
+   "phone": "205-254-2904",
+   "address": "City Hall, Room 210, 710 20th Street North, Birmingham, AL",
+   "url": "https://www.birminghamal.gov/government/city-departments/pep/divisions-pep/permitting-inspection-division"
+  },
+  "portal": "https://www.birminghamal.gov/permits/",
+  "facts": [
+   {
+    "topic": "max_size",
+    "claim": "Detached accessory buildings in a required rear yard may cover no more than 30 percent of that required rear yard.",
+    "quote": "accessory buildings and structures shall not occupy more than thirty percent of the",
+    "url": "https://s3.us-east-2.amazonaws.com/assets.birminghamal.gov/s3fs-public/2026-07/City%20of%20Birmingham%20Zoning%20Ordinance%20July%202026.pdf",
+    "source_name": "City of Birmingham Zoning Ordinance (July 2026)"
+   },
+   {
+    "topic": "setback",
+    "claim": "In dwelling districts an accessory building must be at least 3 feet from side and rear lot lines, and 5 feet from an alley line if a garage is entered from the alley.",
+    "quote": "required rear yard and shall not be nearer than three feet to any side or rear lot line",
+    "url": "https://s3.us-east-2.amazonaws.com/assets.birminghamal.gov/s3fs-public/2026-07/City%20of%20Birmingham%20Zoning%20Ordinance%20July%202026.pdf",
+    "source_name": "City of Birmingham Zoning Ordinance (July 2026)"
+   },
+   {
+    "topic": "placement",
+    "claim": "Carports outside the rear yard must be attached to the main building and built of materials compatible with it.",
+    "quote": "Carports in any yard other than the rear yard shall be attached to the principal",
+    "url": "https://s3.us-east-2.amazonaws.com/assets.birminghamal.gov/s3fs-public/2026-07/City%20of%20Birmingham%20Zoning%20Ordinance%20July%202026.pdf",
+    "source_name": "City of Birmingham Zoning Ordinance (July 2026)"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Building inspections are scheduled by phone at 205-254-2211.",
+    "quote": "To schedule an inspection, please call 205-254-2211 .",
+    "url": "https://www.birminghamal.gov/government/city-departments/pep/divisions-pep/permitting-inspection-division",
+    "source_name": "City of Birmingham Permitting & Inspection Division"
+   }
+  ]
+ },
+ "alabama/huntsville": {
+  "wind": 106,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 0,
+  "office": {
+   "name": "City of Huntsville Inspection Department",
+   "phone": "256-427-5331",
+   "address": "",
+   "url": "https://www.huntsvilleal.gov/inspections-faqs/"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "A building permit is needed if material and labor for the work exceed $250 or any structural work is involved.",
+    "quote": "A building permit must be obtained if the cost of the material and labor for such work is in excess of $250 dollars",
+    "url": "https://www.huntsvilleal.gov/inspections-faqs/",
+    "source_name": "City of Huntsville Inspection Department FAQ"
+   },
+   {
+    "topic": "placement",
+    "claim": "Accessory structures must be in the rear yard and at least 5 feet from the side and rear property lines.",
+    "quote": "Accessory structures must be in the rear yard, at least five feet from the side and rear property line",
+    "url": "https://www.huntsvilleal.gov/inspections-faqs/",
+    "source_name": "City of Huntsville Inspection Department FAQ"
+   },
+   {
+    "topic": "placement",
+    "claim": "An accessory structure must be at least 10 feet from any other structure, including the house.",
+    "quote": "The accessory structures must be at least ten feet from any other structure including the main house.",
+    "url": "https://www.huntsvilleal.gov/inspections-faqs/",
+    "source_name": "City of Huntsville Inspection Department FAQ"
+   },
+   {
+    "topic": "other",
+    "claim": "The Inspection Office is at 305 Fountain Circle, Huntsville, AL 35801.",
+    "quote": "Inspection Office 305 Fountain Circle Huntsville, AL 35801",
+    "url": "https://www.huntsvilleal.gov/development/building-construction/building-license-permits/",
+    "source_name": "City of Huntsville Building License & Permits"
+   },
+   {
+    "topic": "fee",
+    "claim": "Other residential building permit fees are calculated from the total contracting price.",
+    "quote": "All other residential building permits are calculated using the total contracting price",
+    "url": "https://www.huntsvilleal.gov/development/building-construction/building-license-permits/permit-costs/",
+    "source_name": "City of Huntsville Permit Costs"
+   }
+  ]
+ },
+ "alabama/montgomery": {
+  "wind": 112,
+  "windI": 104,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "alabama/mobile": {
+  "wind": 154,
+  "windI": 142,
+  "snow": 0,
+  "snowElev": 1000,
+  "office": {
+   "name": "City of Mobile Build Mobile (Permitting & Inspections Division)",
+   "phone": "251.208.5895",
+   "address": "Government Plaza Building, 205 Government Street, 3rd Floor, South Tower, Mobile, AL 36602",
+   "url": "https://www.buildmobile.org/"
+  },
+  "county": {
+   "name": "Mobile County Inspection Services Department",
+   "phone": "251-574-3507",
+   "address": "1110 Schillinger Rd North, Mobile, AL 36608",
+   "url": "https://www.mobilecountyal.gov/uploads/BuildingPermitInfo.pdf"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "The City of Mobile Permitting Department handles plan review, permits and inspection scheduling for new residential and commercial construction, including fences, pools and modular buildings.",
+    "quote": "The Permitting Department is responsible for coordination of plan reviews, permitting and scheduling inspections for new construction and renovations for commercial and residential construction",
+    "url": "https://www.buildmobile.org/permitting/",
+    "source_name": "City of Mobile Build Mobile - Permitting"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Mobile County (outside city limits) requires one set of code-compliant building plans for a permit.",
+    "quote": "1. One set of Code compliant building plans.",
+    "url": "https://www.mobilecountyal.gov/uploads/BuildingPermitInfo.pdf",
+    "source_name": "Mobile County Building Inspections"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Mobile County requires a property diagram showing existing structures and where the new building will sit, with approximate distances to property lines.",
+    "quote": "Diagram of property to show: existing structure(s), addition(s), where will be on property. Distance",
+    "url": "https://www.mobilecountyal.gov/uploads/BuildingPermitInfo.pdf",
+    "source_name": "Mobile County Building Inspections"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Mobile County's permit exemption for one-story detached accessory structures applies only if they meet every listed condition.",
+    "quote": "One story detached accessory structures that meet all of the following conditions:",
+    "url": "https://www.mobilecountyal.gov/uploads/2018-ibc-irc-amended-with-2015-iecc-revised-4.pdf",
+    "source_name": "Mobile County Building Code Adoption and Amendments"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Under Mobile County rules the exempt structure must be a storage shed or playhouse not over 200 square feet under roof.",
+    "quote": "b. Do not exceed 200 square feet under roof; and",
+    "url": "https://www.mobilecountyal.gov/uploads/2018-ibc-irc-amended-with-2015-iecc-revised-4.pdf",
+    "source_name": "Mobile County Building Code Adoption and Amendments"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Mobile County adopted the 2018 International Residential Code and 2018 International Building Code with amendments.",
+    "quote": "2018 International Residential Code (IRC)",
+    "url": "https://www.mobilecountyal.gov/uploads/2018-ibc-irc-amended-with-2015-iecc-revised-4.pdf",
+    "source_name": "Mobile County Building Code Adoption and Amendments"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "Mobile County minimum ultimate design wind speed is 160 mph for Risk Category II structures (148 mph Category I, 174 mph Category III and IV).",
+    "quote": "Risk Category Category II: Ultimate Wind Speed = 160 mph",
+    "url": "https://www.mobilecountyal.gov/uploads/2018-ibc-irc-amended-with-2015-iecc-revised-4.pdf",
+    "source_name": "Mobile County Building Code Adoption and Amendments"
+   },
+   {
+    "topic": "frost_depth",
+    "claim": "Mobile County minimum footing depth is 12 inches below grade.",
+    "quote": "Minimum Depth of Footing: 12 Inches below grade",
+    "url": "https://www.mobilecountyal.gov/uploads/2018-ibc-irc-amended-with-2015-iecc-revised-4.pdf",
+    "source_name": "Mobile County Building Code Adoption and Amendments"
+   },
+   {
+    "topic": "other",
+    "claim": "In Mobile County, property in a flood zone needs a current Flood Elevation Certificate or a waiver from the county Flood Plain Administrator.",
+    "quote": "If property is found to be in a Flood Zone, please provide a current Flood Elevation Certificate or a",
+    "url": "https://www.mobilecountyal.gov/uploads/BuildingPermitInfo.pdf",
+    "source_name": "Mobile County Building Inspections"
+   }
+  ]
+ },
+ "alabama/tuscaloosa": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 5,
+  "snowElev": 0,
+  "office": {
+   "name": "City of Tuscaloosa Building and Inspections",
+   "phone": "205-248-5110",
+   "address": "",
+   "url": "https://www.tuscaloosa.com/building"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "A building permit is required before starting construction of a new building or structure in Tuscaloosa.",
+    "quote": "Before starting construction of a new building or structure",
+    "url": "https://www.tuscaloosa.com/doineedapermit",
+    "source_name": "City of Tuscaloosa Building & Inspections"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Tuscaloosa requires plans sealed by the appropriate licensed professional for certain project categories.",
+    "quote": "Plans that have been sealed by the appropriate discipline as required by Alabama law are required if the project is in any of the following categories:",
+    "url": "https://www.tuscaloosa.com/doineedapermit",
+    "source_name": "City of Tuscaloosa Building & Inspections"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Tuscaloosa's list of project categories requiring sealed plans includes pre-engineered buildings and their foundations.",
+    "quote": "Pre-engineered buildings and their foundations",
+    "url": "https://www.tuscaloosa.com/doineedapermit",
+    "source_name": "City of Tuscaloosa Building & Inspections"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Tuscaloosa reviews all permits against the 2021 ICC codes.",
+    "quote": "All permits are reviewed for compliance with the",
+    "url": "https://www.tuscaloosa.com/buildingpermit",
+    "source_name": "City of Tuscaloosa Building & Inspections"
+   },
+   {
+    "topic": "fee",
+    "claim": "The residential building permit fee is the building valuation divided by 1,000, times $3.50.",
+    "quote": "Building Permit Fee = (Building Valuation /1000) x $3.50",
+    "url": "https://www.tuscaloosa.com/buildingpermit",
+    "source_name": "City of Tuscaloosa Building & Inspections"
+   },
+   {
+    "topic": "other",
+    "claim": "Residential projects valued at $10,000 or more need a State Homebuilders License unless the contractor qualifies for an exception.",
+    "quote": "Any project valued at $10,000 or more will require a State Homebuilders",
+    "url": "https://www.tuscaloosa.com/doineedapermit",
+    "source_name": "City of Tuscaloosa Building & Inspections"
+   },
+   {
+    "topic": "other",
+    "claim": "A Tuscaloosa city general contractor's license number is required on residential permit applications unless an exception applies.",
+    "quote": "A city general contractor’s license number is required on all applications unless the contractor qualifies for an exception",
+    "url": "https://www.tuscaloosa.com/doineedapermit",
+    "source_name": "City of Tuscaloosa Building & Inspections"
+   },
+   {
+    "topic": "other",
+    "claim": "Most residential permits in Tuscaloosa are processed within 24 to 48 hours.",
+    "quote": "Review times vary but most residential permits are processed within 24 to 48 hours.",
+    "url": "https://www.tuscaloosa.com/buildingpermit",
+    "source_name": "City of Tuscaloosa Building & Inspections"
+   }
+  ]
+ },
+ "georgia/atlanta": {
+  "wind": 107,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "georgia/athens": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 5,
+  "snowElev": 0,
+  "office": {
+   "name": "Athens-Clarke County Building Permits & Inspections",
+   "phone": "706-613-3520",
+   "address": "120 W Dougherty St, Athens, GA 30601",
+   "url": "https://www.accgov.com/135/Building-Permits-Inspections"
+  },
+  "portal": "https://www.accgov.com/135/Building-Permits-Inspections",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "A zoning permit from the Planning Department is required before building or installing an accessory structure such as a detached garage.",
+    "quote": "Approval of a Zoning Permit from the Planning Department is required prior to construction or installation of an accessory structure",
+    "url": "https://www.accgov.com/Faq.aspx?QID=223",
+    "source_name": "Athens-Clarke County FAQ"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "A building permit may also be required from the Building Permits and Inspections Department, depending on the structure.",
+    "quote": "A Building Permit may be required from the Building Permits and Inspections Department, depending on the structure.",
+    "url": "https://www.accgov.com/Faq.aspx?QID=223",
+    "source_name": "Athens-Clarke County FAQ"
+   }
+  ]
+ },
+ "georgia/augusta": {
+  "wind": 113,
+  "windI": 104,
+  "snow": 5,
+  "snowElev": 0,
+  "office": {
+   "name": "Augusta License and Inspection Department",
+   "phone": "(706) 312-5050",
+   "address": "",
+   "url": "https://www.augustaga.gov/1105/Permit-Information"
+  },
+  "facts": [
+   {
+    "topic": "permit_exempt",
+    "claim": "A one-story detached tool or storage shed of 120 square feet or less does not need a permit.",
+    "quote": "One-story detached accessory structures used as tool and storage sheds not exceeding 120 square feet do not require a permit.",
+    "url": "https://www.augustaga.gov/222/Permit-FAQs",
+    "source_name": "Augusta License and Inspection FAQ"
+   }
+  ]
+ },
+ "georgia/columbus": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 5,
+  "snowElev": 0,
+  "office": {
+   "name": "Columbus Inspections & Code",
+   "phone": "(706) 225-4126",
+   "address": "420 10th Street, Columbus, GA 31902-1340",
+   "url": "https://resources.columbusga.gov/inscode/Forms/ResidentialNewAdditions.pdf"
+  },
+  "facts": [
+   {
+    "topic": "plans_required",
+    "claim": "Accessory structures totaling more than 400 square feet need two copies of construction drawings with the permit application.",
+    "quote": "IF ACCESSORY STRUCTURE TOTALS MORE THAN 400 SQ. FT. TWO (2) COPIES OF CONSTRUCTION DRAWINGS ARE REQUIRED",
+    "url": "https://resources.columbusga.gov/inscode/Forms/ResidentialNewAdditions.pdf",
+    "source_name": "Columbus Inspections & Code checklist (rev. 12/01/2020)"
+   }
+  ]
+ },
+ "georgia/macon": {
+  "wind": 109,
+  "windI": 101,
+  "snow": 5,
+  "snowElev": 0,
+  "office": {
+   "name": "Macon-Bibb County Building and Fire Safety",
+   "phone": "478-803-0466",
+   "address": "3661 Eisenhour Parkway, Suite MB105, Macon, GA, 31206",
+   "url": "https://www.maconbibb.us/buildingpermits/"
+  },
+  "portal": "https://www.maconbibb.us/buildingpermits/"
+ },
+ "georgia/savannah": {
+  "wind": 135,
+  "windI": 121,
+  "snow": 0,
+  "snowElev": 1000,
+  "office": {
+   "name": "Savannah Development Services Department",
+   "phone": "(912) 651-6510",
+   "address": "20 Interchange Drive, Savannah, GA 31415",
+   "url": "https://www.savannahga.gov/Directory/Home/DepartmentListing?DID=6"
+  },
+  "portal": "https://www.savannahga.gov/375/Development-Services-Department"
+ },
+ "florida/jacksonville": {
+  "wind": 126,
+  "windI": 115,
+  "snow": 0,
+  "snowElev": 1000,
+  "office": {
+   "name": "City of Jacksonville Building Inspection Division",
+   "phone": "(904) 255-8500",
+   "address": "214 N. Hogan St., Room 280, Jacksonville, FL 32202",
+   "url": "https://www.jacksonville.gov/departments/public-works/building-inspection-division/contact-us"
+  },
+  "portal": "https://www.jacksonville.gov/departments/public-works/building-inspection-division/faqs",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "A building permit is required for any construction that adds structures to your property, including new buildings.",
+    "quote": "A building permit is required for any construction that physically changes or adds structures to your property",
+    "url": "https://www.jacksonville.gov/departments/public-works/building-inspection-division/faqs",
+    "source_name": "City of Jacksonville Building Inspection Division FAQs"
+   },
+   {
+    "topic": "placement",
+    "claim": "In most residential districts a detached garage or shed may sit in the rear or side yard as close as 5 feet to the rear and side lot lines.",
+    "quote": "In most residentially zoned districts, accessory structures can be located in the rear or side yard of your property as close as 5 feet to the rear and/or side property lines.",
+    "url": "https://www.jacksonville.gov/departments/public-works/development-services-division/zoning-section/zoning-faqs-(frequently-asked-questions)",
+    "source_name": "City of Jacksonville Zoning FAQs"
+   },
+   {
+    "topic": "max_height",
+    "claim": "Accessory structures may be up to 15 feet tall; taller ones must meet the house's setback and not exceed the house's height.",
+    "quote": "These structures may have a maximum height of 15 feet. Accessory structures greater than 15 feet in height shall meet the same setback as the primary structure and shall not exceed the height of the primary structure.",
+    "url": "https://www.jacksonville.gov/departments/public-works/development-services-division/zoning-section/zoning-faqs-(frequently-asked-questions)",
+    "source_name": "City of Jacksonville Zoning FAQs"
+   },
+   {
+    "topic": "max_size",
+    "claim": "The maximum size of an accessory structure is 900 square feet, and it counts toward lot coverage.",
+    "quote": "The maximum size of the accessory structure is 900 square feet; however, this structure will count toward your maximum lot coverage.",
+    "url": "https://www.jacksonville.gov/departments/public-works/development-services-division/zoning-section/zoning-faqs-(frequently-asked-questions)",
+    "source_name": "City of Jacksonville Zoning FAQs"
+   },
+   {
+    "topic": "placement",
+    "claim": "An accessory structure must be at least 5 feet from the house.",
+    "quote": "The structure must also be 5 feet away from the house to be considered 'accessory'.",
+    "url": "https://www.jacksonville.gov/departments/public-works/development-services-division/zoning-section/zoning-faqs-(frequently-asked-questions)",
+    "source_name": "City of Jacksonville Zoning FAQs"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Drawings by a Florida-registered architect or engineer must be signed and sealed.",
+    "quote": "If the design professional is an architect or engineer registered in Florida, he/she shall sign and seal the drawings, specifications and accompanying data as required by Florida Statute.",
+    "url": "https://www.jacksonville.gov/departments/public-works/building-inspection-division/faqs",
+    "source_name": "City of Jacksonville Building Inspection Division FAQs"
+   },
+   {
+    "topic": "other",
+    "claim": "A homeowner may pull their own permit for their primary residence if it is not for sale or rent and their name is on the deed.",
+    "quote": "A homeowner may permit for construction of or renovations to their primary residence providing that it is not for sale or rent and their name is on the property deed.",
+    "url": "https://www.jacksonville.gov/departments/public-works/building-inspection-division/residential-permits",
+    "source_name": "City of Jacksonville Building Inspection Division"
+   }
+  ]
+ },
+ "florida/pensacola": {
+  "wind": 151,
+  "windI": 140,
+  "snow": 0,
+  "snowElev": 1000,
+  "office": {
+   "name": "City of Pensacola Building Inspections (Development Services Department)",
+   "phone": "(850) 436-5600",
+   "address": "222 W. Main St., Fifth Floor of City Hall, Pensacola, FL 32502",
+   "url": "https://www.cityofpensacola.com/131/DSD---Building-Inspections"
+  },
+  "county": {
+   "name": "Escambia County Building Services (unincorporated areas)",
+   "phone": "850-595-3550",
+   "address": "",
+   "url": "https://myescambia.com/our-services/building-services"
+  },
+  "portal": "https://www.cityofpensacola.com/131/DSD---Building-Inspections",
+  "facts": [
+   {
+    "topic": "plans_required",
+    "claim": "Permit applications that need plan review must be submitted electronically; paper plans are no longer accepted.",
+    "quote": "As of April 1st, 2020, paper plans are no longer being accepted. All documents must be uploaded into the permit application through the MGO portal.",
+    "url": "https://www.cityofpensacola.com/131/DSD---Building-Inspections",
+    "source_name": "City of Pensacola Building Inspections"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "The city says to e-mail the address and a brief project description to confirm whether a permit or contractor is needed; some projects need no permit.",
+    "quote": "Although some projects do not require permitting or contractors, we are here to assess your needs and provide service to ensure code compliance throughout the length of any potential permits.",
+    "url": "https://www.cityofpensacola.com/3339/Owner-Builder-Permitting",
+    "source_name": "City of Pensacola Owner-Builder Permitting"
+   },
+   {
+    "topic": "other",
+    "claim": "Owners may pull their own permit for a one- or two-family residence or outbuilding if they will live there at least one year and are not building for sale or lease.",
+    "quote": "owners may pull permits for their project as long as they meet the following requirements: For residential properties (one- and two-family buildings or outbuildings), you must intend to use the property as your personal residence for at least one year after completion of your project.",
+    "url": "https://www.cityofpensacola.com/3339/Owner-Builder-Permitting",
+    "source_name": "City of Pensacola Owner-Builder Permitting"
+   },
+   {
+    "topic": "other",
+    "claim": "Confirm the property is inside Pensacola city limits before applying with the city.",
+    "quote": "To confirm the project address lies within the City of Pensacola’s jurisdiction",
+    "url": "https://www.cityofpensacola.com/3339/Owner-Builder-Permitting",
+    "source_name": "City of Pensacola Owner-Builder Permitting"
+   }
+  ]
+ },
+ "florida/tallahassee": {
+  "wind": 114,
+  "windI": 108,
+  "snow": 0,
+  "snowElev": 1000,
+  "office": {
+   "name": "City of Tallahassee Growth Management, Building Inspection Division",
+   "phone": "850-891-7001",
+   "address": "435 North Macomb Street, Tallahassee, FL 32301 (first floor, Renaissance Center)",
+   "url": "https://www.talgov.com/growth/growth-apps-building"
+  },
+  "portal": "https://www.talgov.com/growth/gm_faqs/67",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "A shed built on site needs a building permit regardless of size; portable retail sheds over 100 square feet need one.",
+    "quote": "A shed built on site requires a building permit regardless of size. Portable sheds (as sold at commercial retailers) greater than 100 square feet require a permit.",
+    "url": "https://www.talgov.com/growth/gm_faqs/83",
+    "source_name": "City of Tallahassee Growth Management FAQ"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "A permit is required for new construction with labor and material cost over $7,500 or for structural work.",
+    "quote": "A permit is required for any new construction, addition, alteration, or repair with an estimated cost of labor and material greater than $7,500 or work that is structural",
+    "url": "https://www.talgov.com/growth/gm_faqs/62",
+    "source_name": "City of Tallahassee Growth Management FAQ"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "A canopy or carport requires a building permit.",
+    "quote": "Do I need a permit for a canopy or carport? Yes.",
+    "url": "https://www.talgov.com/growth/gm_faqs/88",
+    "source_name": "City of Tallahassee Growth Management FAQ"
+   },
+   {
+    "topic": "setback",
+    "claim": "Setbacks and maximum building height vary by zoning district and are listed in the city's zoning tables.",
+    "quote": "The required setbacks vary with each zoning district. Please review the zoning tables . Front, rear, side, and side corner setbacks are listed as one of the development standards for each zoning district.",
+    "url": "https://www.talgov.com/growth/gm_faqs/42",
+    "source_name": "City of Tallahassee Growth Management FAQ"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "The city applies the Florida Building Code, Building, 8th Edition (2023), effective January 1, 2024.",
+    "quote": "Effective January 1, 2024 Florida Building Code, Building (FBC-B) 8th Edition (2023)",
+    "url": "https://www.talgov.com/growth/gm_faqs/66",
+    "source_name": "City of Tallahassee Growth Management FAQ"
+   },
+   {
+    "topic": "inspection",
+    "claim": "A slab inspection is required before a concrete slab or monolithic slab/footing is poured.",
+    "quote": "Slab Inspections (105): Required when a concrete slab or a monolithic slab/footing is to be poured.",
+    "url": "https://www.talgov.com/growth/gm_faqs/81",
+    "source_name": "City of Tallahassee Growth Management FAQ"
+   },
+   {
+    "topic": "inspection",
+    "claim": "A footing inspection is required when separate concrete footings are poured, after trenches and reinforcing steel are in place.",
+    "quote": "Footing Inspection (100): Required when separate concrete footings are being poured.",
+    "url": "https://www.talgov.com/growth/gm_faqs/81",
+    "source_name": "City of Tallahassee Growth Management FAQ"
+   },
+   {
+    "topic": "other",
+    "claim": "A Florida licensed contractor is required for new buildings; owners may pull their own permit if the state owner-builder criteria are met.",
+    "quote": "A Florida licensed contractor is required for the construction of new buildings, alteration, repairs and additions to existing buildings.",
+    "url": "https://www.talgov.com/growth/gm_faqs/65",
+    "source_name": "City of Tallahassee Growth Management FAQ"
+   }
+  ]
+ },
+ "florida/orlando": {
+  "wind": 136,
+  "windI": 127,
+  "snow": 0,
+  "snowElev": 1000,
+  "office": {
+   "name": "City of Orlando Permitting Services Division",
+   "phone": "407.246.2271",
+   "address": "400 South Orange Avenue, 1st Floor, Orlando, FL 32801",
+   "url": "https://www.orlando.gov/Our-Government/Departments-Offices/Economic-Development/Permitting-Services"
+  },
+  "county": {
+   "name": "Orange County Division of Building Safety (unincorporated areas)",
+   "phone": "(407) 836-5550",
+   "address": "",
+   "url": "https://ocfl.net/PermitsLicenses/Permits/ResidentialAccessoryStructures.aspx"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "A building permit is required for a shed; electrical and plumbing permits are also required for that work.",
+    "quote": "Shed Permits Required Permits Required Permits Building Permit Electrical and plumbing permits are required for applicable work, including lights, outlets and sinks.",
+    "url": "https://www.orlando.gov/Building-Development/Permits-Inspections/Get-a-Permit/Permitting-Checklists/Residential-Permitting-Guide",
+    "source_name": "City of Orlando Residential Permitting Requirements"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "A custom-built (not prefabricated) shed needs signed and sealed engineered drawings.",
+    "quote": "If your shed is custom-built rather than prefabricated, your plans must include signed and sealed engineered drawings.",
+    "url": "https://www.orlando.gov/Building-Development/Permits-Inspections/Get-a-Permit/Permitting-Checklists/Residential-Permitting-Guide",
+    "source_name": "City of Orlando Residential Permitting Requirements"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "The site plan must show the shed's location, setbacks to rear and side lines, height and size, and lot and front-yard impervious surface ratio.",
+    "quote": "Your site plan must show: Location of the shed on the property Setbacks from the shed to the rear and side property lines Height and size of the shed Lot and front-yard Impervious Surface Ratio calculations",
+    "url": "https://www.orlando.gov/Building-Development/Permits-Inspections/Get-a-Permit/Permitting-Checklists/Residential-Permitting-Guide",
+    "source_name": "City of Orlando Residential Permitting Requirements"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "If a shed does not meet the city's wind speeds, anchors or straps are required.",
+    "quote": "If the shed does not meet City of Orlando wind speeds, anchors or straps will be required.",
+    "url": "https://www.orlando.gov/Building-Development/Permits-Inspections/Get-a-Permit/Permitting-Checklists/Residential-Permitting-Guide",
+    "source_name": "City of Orlando Residential Permitting Requirements"
+   },
+   {
+    "topic": "inspection",
+    "claim": "A custom, field-built shed needs slab or footer, strapping/sheathing, framing and final inspections.",
+    "quote": "Custom, field-built shed: Slab or Footer Inspection Exterior Strapping/Wall Sheathing Inspection Framing Inspection Final Inspection",
+    "url": "https://www.orlando.gov/Building-Development/Permits-Inspections/Get-a-Permit/Permitting-Checklists/Residential-Permitting-Guide",
+    "source_name": "City of Orlando Residential Permitting Requirements"
+   },
+   {
+    "topic": "placement",
+    "claim": "Sheds are accessory structures governed by the Land Development Code (Chapter 58, Part 5 of the City Code), which decides if and where one can be built.",
+    "quote": "The City's Land Development Code determines if and where a shed can be built. Sheds are considered accessory structures. Review Chapter 58, Part 5 of the City Code .",
+    "url": "https://www.orlando.gov/Building-Development/Permits-Inspections/Get-a-Permit/Permitting-Checklists/Residential-Permitting-Guide",
+    "source_name": "City of Orlando Residential Permitting Requirements"
+   },
+   {
+    "topic": "other",
+    "claim": "Projects over $5,000 need a recorded Notice of Commencement; homeowners acting as their own contractor sign an Owner/Builder Declaration in person at the office.",
+    "quote": "If the project value exceeds $5,000, provide the City with a recorded Notice of Commencement.",
+    "url": "https://www.orlando.gov/Building-Development/Permits-Inspections/Get-a-Permit/Permitting-Checklists/Residential-Permitting-Guide",
+    "source_name": "City of Orlando Residential Permitting Requirements"
+   },
+   {
+    "topic": "other",
+    "claim": "Properties in a floodplain need additional review for a shed.",
+    "quote": "Properties located within a floodplain require additional review.",
+    "url": "https://www.orlando.gov/Building-Development/Permits-Inspections/Get-a-Permit/Permitting-Checklists/Residential-Permitting-Guide",
+    "source_name": "City of Orlando Residential Permitting Requirements"
+   }
+  ]
+ },
+ "florida/tampa": {
+  "wind": 141,
+  "windI": 131,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "louisiana/shreveport": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "louisiana/monroe": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "louisiana/lafayette": {
+  "wind": 130,
+  "windI": 119,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "louisiana/baton-rouge": {
+  "wind": 124,
+  "windI": 115,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "louisiana/lake-charles": {
+  "wind": 131,
+  "windI": 121,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "north-carolina/charlotte": {
+  "wind": 111,
+  "windI": 103,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "north-carolina/raleigh": {
+  "wind": 115,
+  "windI": 107,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "north-carolina/greensboro": {
+  "wind": 111,
+  "windI": 104,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "north-carolina/fayetteville": {
+  "wind": 121,
+  "windI": 110,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "north-carolina/asheville": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 2600
+ },
+ "south-carolina/greenville": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "south-carolina/columbia": {
+  "wind": 116,
+  "windI": 107,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "south-carolina/charleston": {
+  "wind": 147,
+  "windI": 132,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "south-carolina/myrtle-beach": {
+  "wind": 148,
+  "windI": 135,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "south-carolina/spartanburg": {
+  "wind": 109,
+  "windI": 101,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "virginia/richmond": {
+  "wind": 113,
+  "windI": 105,
+  "snow": 20,
+  "snowElev": 0,
+  "office": {
+   "name": "City of Richmond Permits and Inspections Office",
+   "phone": "804-646-4169",
+   "address": "900 E. Broad St., Room 108, Richmond, VA 23219",
+   "url": "https://www.rva.gov/planning-development-review/permits-and-inspections"
+  },
+  "portal": "https://www.rva.gov/planning-development-review/permits-and-inspections",
+  "facts": [
+   {
+    "topic": "permit_exempt",
+    "claim": "Residential accessory buildings of 256 square feet or less of floor area do not need a building permit in Richmond, but must still meet setbacks.",
+    "quote": "Accessory buildings on residential property that do not exceed 256 square feet of floor area do not require a building permit. However, such buildings or structures still need to meet required setbacks.",
+    "url": "https://rva.gov/node/2055",
+    "source_name": "City of Richmond Permits and Inspections"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Richmond requires a building permit for certain accessory buildings, including garages, unless an exemption applies.",
+    "quote": "including additions and alterations and certain accessory buildings or structures, including garages, decks, swimming pools, signs, etc.",
+    "url": "https://rva.gov/node/2055",
+    "source_name": "City of Richmond Permits and Inspections"
+   },
+   {
+    "topic": "setback",
+    "claim": "Accessory buildings, including prefabricated ones, must be set back from property lines by a distance that varies by zoning district.",
+    "quote": "Accessory buildings (garages, tool and storage sheds, playhouses, etc.), including pre-fabricated buildings, typically must be set a minimum distance from a property line.",
+    "url": "https://rva.gov/node/2055",
+    "source_name": "City of Richmond Permits and Inspections"
+   },
+   {
+    "topic": "max_size",
+    "claim": "Total accessory building size cannot exceed the main building's footprint, and accessory buildings in residential districts cannot exceed 20 feet in height.",
+    "quote": "The maximum allowable size of any and/or all accessory building(s) cannot exceed the footprint size of the main building. In addition, no accessory building within a residential zoning district can exceed twenty feet (20’) in height.",
+    "url": "https://rva.gov/node/2055",
+    "source_name": "City of Richmond Permits and Inspections"
+   },
+   {
+    "topic": "placement",
+    "claim": "In certain districts an accessory building up to 12 feet high may be built to the side or rear property line within 30 feet of the rear line.",
+    "quote": "In certain districts, an accessory building not exceeding twelve feet (12’) in height may be built up to the rear and side yard property line provided it is within an area no more than thirty feet (30’) from the rear property line.",
+    "url": "https://rva.gov/node/2055",
+    "source_name": "City of Richmond Permits and Inspections"
+   },
+   {
+    "topic": "other",
+    "claim": "Accessory buildings in Richmond's historic areas also need Commission of Architectural Review approval.",
+    "quote": "Erecting or placing any accessory building or structure (fence or wall) on properties located within City historic areas also require Commission of Architectural Review (CAR) approval.",
+    "url": "https://rva.gov/node/2055",
+    "source_name": "City of Richmond Permits and Inspections"
+   }
+  ]
+ },
+ "virginia/virginia-beach": {
+  "wind": 123,
+  "windI": 112,
+  "snow": 10,
+  "snowElev": 0,
+  "office": {
+   "name": "City of Virginia Beach Permits & Inspections",
+   "phone": "757-385-4211",
+   "address": "2403 Courthouse Drive (Municipal Center, Building 3), Virginia Beach, VA 23456",
+   "url": "https://planning.virginiabeach.gov/permits/building/residential-building-permits"
+  },
+  "portal": "https://planning.virginiabeach.gov/permits/building/residential-building-permits",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Virginia Beach requires a building permit for attached or detached carports and garages, and for detached structures such as sheds over 256 square feet.",
+    "quote": "Carports and garages (attached / detached)",
+    "url": "https://planning.virginiabeach.gov/permits/building/residential-building-permits",
+    "source_name": "City of Virginia Beach Permits & Inspections"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Detached structures such as storage buildings and sheds greater than 256 square feet need a building permit.",
+    "quote": "Detached structures (gazebos, sheds greater than 256 square feet, storage buildings, trellises, etc.)",
+    "url": "https://planning.virginiabeach.gov/permits/building/residential-building-permits",
+    "source_name": "City of Virginia Beach Permits & Inspections"
+   },
+   {
+    "topic": "other",
+    "claim": "New structures in Chesapeake Bay Preservation Areas, flood zones or the Southern Rivers Watershed may need extra environmental approval before a building permit.",
+    "quote": "Any new structures on properties in the Chesapeake Bay Preservation Area (CBPA), Flood Zones, or Southern Rivers Watershed Area may require additional environmental approvals prior to obtaining a building permit.",
+    "url": "https://planning.virginiabeach.gov/permits/building/residential-building-permits",
+    "source_name": "City of Virginia Beach Permits & Inspections"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Accessory structures of 500 square feet or less can be submitted at the counter if the plan set is five pages or fewer.",
+    "quote": "Accessory structures 500 square feet or less, plan set shall not exceed five pages",
+    "url": "https://planning.virginiabeach.gov/permits/building",
+    "source_name": "City of Virginia Beach Permits & Inspections"
+   },
+   {
+    "topic": "fee",
+    "claim": "Permit fee for a non-heated new residential building is $50.00 plus $4.00 per 100 square feet.",
+    "quote": "Non-heated residential new and additions are assessed as follows: $50.00 plus $4.00 per 100 square feet of area or fraction thereof",
+    "url": "https://s3.us-east-1.amazonaws.com/virginia-beach-departments-docs/planning/Divisions-Offices/Permits_Inspections/Documents/Residential-Permit-Fees.pdf",
+    "source_name": "City of Virginia Beach Residential Building Permit Fees (rev. Jul-2025)"
+   },
+   {
+    "topic": "fee",
+    "claim": "Virginia Beach charges a $100 residential plan review fee, plus a 2 percent state levy and a $10 technology fee on permits.",
+    "quote": "Residential Plan Review Fee ............................................................................................$100.00",
+    "url": "https://s3.us-east-1.amazonaws.com/virginia-beach-departments-docs/planning/Divisions-Offices/Permits_Inspections/Documents/Residential-Permit-Fees.pdf",
+    "source_name": "City of Virginia Beach Residential Building Permit Fees (rev. Jul-2025)"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Garages and sheds over 256 square feet need setback/footing, framing/insulation and final inspections.",
+    "quote": "Garages / Sheds over 256 Square Feet Setback/Footing X Framing/Insulation X Final X",
+    "url": "https://planning.virginiabeach.gov/permits/building/residential-building-permits",
+    "source_name": "City of Virginia Beach Permits & Inspections"
+   }
+  ]
+ },
+ "virginia/roanoke": {
+  "wind": 109,
+  "windI": 102,
+  "snow": null,
+  "snowCase": true
+ },
+ "virginia/lynchburg": {
+  "wind": 110,
+  "windI": 103,
+  "snow": 25,
+  "snowElev": 0,
+  "office": {
+   "name": "City of Lynchburg Inspections Division (Community Development)",
+   "phone": "434-455-3910",
+   "address": "900 Church Street, 1st Floor Permitting Center, Lynchburg, VA 24504",
+   "url": "https://www.lynchburgva.gov/261/Obtain-a-Building-Permit"
+  },
+  "portal": "https://www.lynchburgva.gov/258/Building-Plans-Submittal-Procedure",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Lynchburg requires a building permit for detached structures, garages and storage buildings over 256 square feet.",
+    "quote": "Detached structures Garages Storage buildings (over 256 square feet)",
+    "url": "https://www.lynchburgva.gov/264/What-Requires-a-Building-Permit",
+    "source_name": "City of Lynchburg Inspections Division"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "A to-scale plot plan showing the new building and existing structures with setbacks and distances from property lines is submitted; zoning approval may be required.",
+    "quote": "A plot plan, drawn to scale or showing all dimensions, showing the proposed new construction and all existing structures on the property including setbacks and distances from property lines, should be submitted.",
+    "url": "https://www.lynchburgva.gov/258/Building-Plans-Submittal-Procedure",
+    "source_name": "City of Lynchburg Inspections Division"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Where moderate to high shrink-swell soil is found, engineered foundation plans are required.",
+    "quote": "Where moderate to high shrink-swell soil is found on the site, engineered foundation plans must be submitted detailing how the foundation is to be constructed to compensate for this condition.",
+    "url": "https://www.lynchburgva.gov/258/Building-Plans-Submittal-Procedure",
+    "source_name": "City of Lynchburg Inspections Division"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Lynchburg lists the 2021 ICC codes as its applicable residential building code, with Virginia amendments.",
+    "quote": "Residential Building 2021 ICC International Building Code",
+    "url": "https://www.lynchburgva.gov/DocumentCenter/View/262/Applicable-Codes-for-the-City-of-Lynchburg-PDF",
+    "source_name": "City of Lynchburg Applicable Codes"
+   },
+   {
+    "topic": "snow_load",
+    "claim": "Lynchburg's published ground snow load is 25 pounds per square foot.",
+    "quote": "Ground Snow Load 25 lbs. Wind Speed 90 mph RES/115 COM Seismic Design C Weathering Severe Frost Line Depth 18”",
+    "url": "https://www.lynchburgva.gov/DocumentCenter/View/262/Applicable-Codes-for-the-City-of-Lynchburg-PDF",
+    "source_name": "City of Lynchburg Applicable Codes"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "Lynchburg's published design wind speed is 90 mph for residential buildings.",
+    "quote": "Ground Snow Load 25 lbs. Wind Speed 90 mph RES/115 COM Seismic Design C Weathering Severe Frost Line Depth 18”",
+    "url": "https://www.lynchburgva.gov/DocumentCenter/View/262/Applicable-Codes-for-the-City-of-Lynchburg-PDF",
+    "source_name": "City of Lynchburg Applicable Codes"
+   },
+   {
+    "topic": "frost_depth",
+    "claim": "Lynchburg's published frost line depth is 18 inches.",
+    "quote": "Ground Snow Load 25 lbs. Wind Speed 90 mph RES/115 COM Seismic Design C Weathering Severe Frost Line Depth 18”",
+    "url": "https://www.lynchburgva.gov/DocumentCenter/View/262/Applicable-Codes-for-the-City-of-Lynchburg-PDF",
+    "source_name": "City of Lynchburg Applicable Codes"
+   },
+   {
+    "topic": "fee",
+    "claim": "Building permit fee is $40 for the first $1,000 of value plus $5 per additional $1,000 up to $50,000.",
+    "quote": "$1,001-$50,000 $40 for first $1,000 + $5 for each additional $1,000",
+    "url": "https://www.lynchburgva.gov/DocumentCenter/View/264/Permit-Fees-PDF",
+    "source_name": "City of Lynchburg Community Development Fee Schedule"
+   }
+  ]
+ },
+ "virginia/charlottesville": {
+  "wind": 110,
+  "windI": 103,
+  "snow": 30,
+  "snowElev": 900,
+  "office": {
+   "name": "City of Charlottesville Building Inspections (Neighborhood Development Services)",
+   "phone": "434-970-3008",
+   "address": "605 E Main Street (City Hall, first floor), Charlottesville, VA 22902",
+   "url": "https://www.charlottesville.gov/262"
+  },
+  "portal": "https://www.charlottesville.gov/262",
+  "facts": [
+   {
+    "topic": "code_edition",
+    "claim": "Since January 18, 2025, all new Charlottesville permits fall under the 2021 Virginia Statewide Building Code cycle.",
+    "quote": "Effective January 18, 2025, all new permits submitted will be under the current 2021 Virginia Statewide Building Code cycle",
+    "url": "https://www.charlottesville.gov/262",
+    "source_name": "City of Charlottesville Neighborhood Development Services, Building Inspections"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "The city's residential plan checklist, which covers associated accessory structures, asks for two complete plan sets or an upload to the permit portal.",
+    "quote": "2 sets of complete plans OR upload to website portal with permit",
+    "url": "https://www.charlottesville.gov/DocumentCenter/View/10267/Residential-Plan-Checklist-PDF",
+    "source_name": "City of Charlottesville Neighborhood Development Services, Building Inspections"
+   },
+   {
+    "topic": "snow_load",
+    "claim": "Charlottesville's published ground snow load is 30 pounds per square foot.",
+    "quote": "30 psf. 110 NO NO NO B SEVERE 18” 16OF YES",
+    "url": "https://www.charlottesville.gov/DocumentCenter/View/10082/City-of-Charlottesville-Climatic-and-Geographic-Design-Criteria-PDF",
+    "source_name": "City of Charlottesville Climatic and Geographic Design Criteria (Table R301.2(1))"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "Charlottesville's published design wind speed is 110 mph.",
+    "quote": "30 psf. 110 NO NO NO B SEVERE 18” 16OF YES",
+    "url": "https://www.charlottesville.gov/DocumentCenter/View/10082/City-of-Charlottesville-Climatic-and-Geographic-Design-Criteria-PDF",
+    "source_name": "City of Charlottesville Climatic and Geographic Design Criteria (Table R301.2(1))"
+   },
+   {
+    "topic": "frost_depth",
+    "claim": "Charlottesville's published frost line depth is 18 inches.",
+    "quote": "30 psf. 110 NO NO NO B SEVERE 18” 16OF YES",
+    "url": "https://www.charlottesville.gov/DocumentCenter/View/10082/City-of-Charlottesville-Climatic-and-Geographic-Design-Criteria-PDF",
+    "source_name": "City of Charlottesville Climatic and Geographic Design Criteria (Table R301.2(1))"
+   }
+  ]
+ },
+ "west-virginia/charleston": {
+  "wind": 107,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "west-virginia/huntington": {
+  "wind": 107,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "west-virginia/morgantown": {
+  "wind": 109,
+  "windI": 102,
+  "snow": null,
+  "snowCase": true
+ },
+ "west-virginia/parkersburg": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "west-virginia/beckley": {
+  "wind": 107,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 2500
+ },
+ "tennessee/nashville": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0,
+  "office": {
+   "name": "Metro Nashville Department of Codes and Building Safety",
+   "phone": "615-862-6500",
+   "address": "800 President Ronald Reagan Way, 1st Floor, Codes Department, Nashville, TN 37210",
+   "url": "https://www.nashville.gov/departments/codes/construction-and-permits/building-permits-central/accessory-structure-permitting-instructions"
+  },
+  "portal": "https://www.nashville.gov/departments/codes/construction-and-permits/building-permits-central/accessory-structure-permitting-instructions",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Building a new accessory structure such as a garage, carport or storage building needs a building permit; portable storage buildings need one at 100 square feet or more.",
+    "quote": "Construct a new accessory structure or addition thereto (accessory structures include garages, carports, patio covers, decks, porches and storage buildings including portable storage buildings of 100 square feet or more.)",
+    "url": "https://www.nashville.gov/departments/codes/construction-and-permits/residential-building-permits",
+    "source_name": "Metro Nashville Codes and Building Safety"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Applicants submit a residential permit application, a site plan with distances to property lines, and renderings showing height from the four corners.",
+    "quote": "Renderings showing elevations (height) from each of the four corners.",
+    "url": "https://www.nashville.gov/departments/codes/construction-and-permits/building-permits-central/accessory-structure-permitting-instructions",
+    "source_name": "Metro Nashville Codes and Building Safety"
+   },
+   {
+    "topic": "setback",
+    "claim": "Accessory buildings over 700 sq ft must meet the full setbacks of the zoning district.",
+    "quote": "Accessory buildings with a footprint of more than seven hundred square feet shall provide the full setbacks of the zoning district.",
+    "url": "https://www.nashville.gov/departments/codes/construction-and-permits/building-permits-central/accessory-structure-permitting-instructions",
+    "source_name": "Metro Nashville Zoning Code 17.12.040"
+   },
+   {
+    "topic": "setback",
+    "claim": "Accessory buildings of 700 sq ft or less behind the house may use reduced setbacks: half the side setback but not under 3 feet, and at least 3 feet at the rear.",
+    "quote": "Accessory buildings with a footprint of seven hundred square feet or less and located to the rear of a principal structure shall provide a minimum side setback equal to one-half of that required for the zoning district, but not less than three feet, and a minimum rear setback of at least three feet",
+    "url": "https://www.nashville.gov/departments/codes/construction-and-permits/building-permits-central/accessory-structure-permitting-instructions",
+    "source_name": "Metro Nashville Zoning Code 17.12.040"
+   },
+   {
+    "topic": "placement",
+    "claim": "Accessory structures cannot be built over platted setbacks, side street setbacks or utility easements.",
+    "quote": "Accessory structures cannot be over the platted setbacks, side street setbacks, or utility easements.",
+    "url": "https://www.nashville.gov/departments/codes/construction-and-permits/building-permits-central/accessory-structure-permitting-instructions",
+    "source_name": "Metro Nashville Codes and Building Safety"
+   }
+  ]
+ },
+ "tennessee/memphis": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0,
+  "portal": "https://memphistn.gov/buildings-and-zoning/"
+ },
+ "tennessee/knoxville": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 1800,
+  "facts": [
+   {
+    "topic": "max_height",
+    "claim": "Detached accessory structures are limited to 18 feet tall and cannot be taller than the house; structures for active agricultural use have no height limit.",
+    "quote": "The maximum height of any detached accessory structure is 18 feet, unless otherwise permitted or restricted by this Code. An accessory structure cannot exceed the height of the principal structure.",
+    "url": "https://knoxplanning.org/resources/zoning/ordinances/city/2025-06-26.pdf",
+    "source_name": "City of Knoxville Zoning Ordinance Sec. 10.3.A (amended through June 26, 2025)"
+   },
+   {
+    "topic": "setback",
+    "claim": "Detached accessory structures must be set back five feet from any lot line unless the code says otherwise.",
+    "quote": "Detached accessory structures, including those listed in this section and Section 10.4, must be setback five feet from any lot line, unless otherwise permitted or restricted by this Code.",
+    "url": "https://knoxplanning.org/resources/zoning/ordinances/city/2025-06-26.pdf",
+    "source_name": "City of Knoxville Zoning Ordinance Sec. 10.3.A (amended through June 26, 2025)"
+   },
+   {
+    "topic": "placement",
+    "claim": "An accessory structure may not be built before the principal building it serves, except for uses with no principal structure such as gardens.",
+    "quote": "No accessory structure may be constructed prior to construction of the principal building to which it is accessory.",
+    "url": "https://knoxplanning.org/resources/zoning/ordinances/city/2025-06-26.pdf",
+    "source_name": "City of Knoxville Zoning Ordinance Sec. 10.3.A.1"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "The zoning ordinance says a building permit may be required for an accessory structure under the Building Code.",
+    "quote": "A building permit may be required for the construction of an accessory structure, per the Building Code.",
+    "url": "https://knoxplanning.org/resources/zoning/ordinances/city/2025-06-26.pdf",
+    "source_name": "City of Knoxville Zoning Ordinance Sec. 10.3.A.2"
+   },
+   {
+    "topic": "other",
+    "claim": "Permanent structures and accessory structures are prohibited within utility and drainage easements.",
+    "quote": "Permanent structures and accessory structures are prohibited within utility and drainage easements.",
+    "url": "https://knoxplanning.org/resources/zoning/ordinances/city/2025-06-26.pdf",
+    "source_name": "City of Knoxville Zoning Ordinance"
+   }
+  ]
+ },
+ "tennessee/chattanooga": {
+  "wind": 105,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 1800
+ },
+ "tennessee/clarksville": {
+  "wind": 106,
+  "windI": 98,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/louisville": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/lexington": {
+  "wind": 105,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/bowling-green": {
+  "wind": 105,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/owensboro": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/paducah": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "ohio/columbus": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/cleveland": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/cincinnati": {
+  "wind": 106,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/dayton": {
+  "wind": 107,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/toledo": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "indiana/indianapolis": {
+  "wind": 106,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "indiana/fort-wayne": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "indiana/evansville": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "indiana/south-bend": {
+  "wind": 107,
+  "windI": 100,
+  "snow": null,
+  "snowCase": true
+ },
+ "indiana/bloomington": {
+  "wind": 106,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "texas/dallas": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "texas/fort-worth": {
+  "wind": 105,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "texas/houston": {
+  "wind": 136,
+  "windI": 128,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "texas/san-antonio": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "texas/austin": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "texas/tyler": {
+  "wind": 105,
+  "windI": 97,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "oklahoma/oklahoma-city": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "oklahoma/tulsa": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "oklahoma/norman": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "oklahoma/lawton": {
+  "wind": 108,
+  "windI": 101,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "oklahoma/stillwater": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "kansas/wichita": {
+  "wind": 110,
+  "windI": 104,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kansas/topeka": {
+  "wind": 110,
+  "windI": 104,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "kansas/overland-park": {
+  "wind": 110,
+  "windI": 103,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "kansas/lawrence": {
+  "wind": 110,
+  "windI": 103,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "kansas/manhattan": {
+  "wind": 110,
+  "windI": 104,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "missouri/kansas-city": {
+  "wind": 110,
+  "windI": 103,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "missouri/st-louis": {
+  "wind": 108,
+  "windI": 101,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "missouri/springfield": {
+  "wind": 108,
+  "windI": 101,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "missouri/columbia": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "missouri/joplin": {
+  "wind": 108,
+  "windI": 102,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "arkansas/little-rock": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "arkansas/conway": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "arkansas/hot-springs": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "arkansas/fayetteville": {
+  "wind": 107,
+  "windI": 100,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "arkansas/jonesboro": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 10,
+  "snowElev": 0
+ }
+}
