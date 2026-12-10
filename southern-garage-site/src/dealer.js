@@ -25,7 +25,7 @@ if(body){
   function hint(t){ return ' <span class="qhint">'+t+'</span>'; }
   function pick(q, key, opts, one){ return '<div class="qq">'+q+'</div><div class="qopts'+(one?' qopts--one':'')+'" data-key="'+key+'">'+opts.join('')+'</div>'; }
   var steps = [
-    { name:'Type', stamp:'The AI team', html:function(){ return pick('What do you run today?', 'business_type', [
+    { name:'Type', stamp:'The speed-to-lead system', html:function(){ return pick('What do you run today?', 'business_type', [
         opt('Building or carport dealer','Building or carport dealer'), opt('Contractor or builder','Contractor or builder'),
         opt('Concrete crew','Concrete crew'), opt('Sales or marketing team','Sales or marketing team'),
         opt('New to steel buildings','New to steel buildings',null,'wide')]); }},
@@ -34,10 +34,10 @@ if(body){
         opt('None yet','None yet',null,'wide')]); }},
     { name:'Today', stamp:'3D Builder connection', html:function(){ return pick('Who answers a new lead right now?', 'lead_handling', [
         opt('I do','I do'), opt('A sales team','A sales team'), opt('An office or call center','An office or call center'), opt('Whoever gets to it','Whoever gets to it')]); }},
-    { name:'CRM', stamp:'Orders sent for you', html:function(){ return pick('Which CRM do you run?'+hint('The AI team ties into any major CRM.'), 'crm', [
+    { name:'CRM', stamp:'Hands-off purchase orders', html:function(){ return pick('Which CRM do you run?'+hint('The system ties into any major CRM.'), 'crm', [
         opt('GoHighLevel','GoHighLevel'), opt('HubSpot','HubSpot'), opt('Salesforce','Salesforce'), opt('Another CRM','Another one'),
         opt('No CRM yet','None yet',null,'wide')]); }},
-    { name:'Budget', stamp:'Our crews, 10 states', html:function(){ return pick('The buy-in starts at $15,000. The technology is $35,000 up front. Where are you?', 'investment', [
+    { name:'Budget', stamp:'Our crews, 10 states', html:function(){ return pick('The buy-in starts at __BUYIN__. The technology is __TECH__. Where are you?', 'investment', [
         opt('Ready now','Ready now','I want the terms in writing'), opt('Ready within 90 days','Within 90 days','Planning for it'),
         opt('Need to talk first','I need to talk it through first','Questions before numbers')], true); }},
     { name:'You', stamp:'Terms in writing', kind:'contact', html:function(){
@@ -189,15 +189,26 @@ if(team){
 /* ══════════════ LEAD CHECK: their two numbers, plain arithmetic ══════════════ */
 var leak = $('[data-dlr-leak]');
 if(leak){
-  var a = $('#dlr-leads'), b = $('#dlr-fast'), oa = $('#dlr-leads-o'), ob = $('#dlr-fast-o'), big = $('#dlr-wait'), yr = $('#dlr-wait-yr');
+  var a = $('#dlr-leads'), m = $('#dlr-mins'), b = $('#dlr-fast');
   var fmt = function(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  var put = function(id, v){ var e = $(id); if(e) e.textContent = v; };
   var calc = function(){
-    var L = +a.value, F = +b.value, W = Math.round(L * (100 - F) / 100);
-    oa.textContent = fmt(L); ob.textContent = F + '%'; big.textContent = fmt(W); yr.textContent = fmt(W * 12);
-    a.style.setProperty('--v', (L - a.min) / (a.max - a.min) * 100 + '%'); b.style.setProperty('--v', F + '%');
+    var L = +a.value, M = +m.value, F = +b.value, W = Math.round(L * (100 - F) / 100), H = Math.round(L * M / 60);
+    put('#dlr-leads-o', fmt(L)); put('#dlr-mins-o', M); put('#dlr-fast-o', F + '%');
+    put('#dlr-hours', fmt(H)); put('#dlr-days', fmt(Math.round(H * 12 / 8)));   /* a working day counted as eight hours */
+    put('#dlr-wait', fmt(W)); put('#dlr-wait-yr', fmt(W * 12));
+    [a, m, b].forEach(function(r){ r.style.setProperty('--v', (r.value - r.min) / (r.max - r.min) * 100 + '%'); });
   };
-  a.addEventListener('input', calc); b.addEventListener('input', calc); calc();
+  [a, m, b].forEach(function(r){ r.addEventListener('input', calc); }); calc();
   var go = $('[data-dlr-go]', leak); if(go) go.addEventListener('click', function(){ if(window.DLR) window.DLR.leads(+a.value); });
+}
+
+/* ══════════════ how long this visitor has been on the page ══════════════ */
+var clock = $('#dlr-clock');
+if(clock){
+  var t0 = Date.now();
+  var beat = function(){ var s = Math.floor((Date.now() - t0) / 1000); clock.textContent = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+  beat(); setInterval(beat, 1000);
 }
 }
 })();
