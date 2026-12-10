@@ -22,8 +22,11 @@ export const SITE = {
   rtoUrl: 'https://ezpaybuildings.net/DealerContractForm.aspx?d=6941',
   designToolUrl: 'https://southerngarageco.sensei3d.com',
   facebook: 'https://www.facebook.com/profile.php?id=61576593310422',
-  // Your Hearth contractor link. Blank = the calculator button falls back to financingUrl.
-  hearthUrl: '',
+  // Your Hearth contractor link: the "Get monthly payments" buttons go here.
+  hearthUrl: 'https://app.gethearth.com/financing/66973/117920/prequalify?utm_campaign=66973&utm_content=general&utm_medium=custom-lp&utm_source=contractor&utm_term=117920',
+  // Payment estimate rules, kept in step with the customer quote page. apr = APR per credit band. The estimate runs
+  // `short` months under `longAt` dollars and `long` months from there up. `example` is the amount the calculator opens on.
+  fin: { apr: { excellent: 9.9, good: 14.99, fair: 19.99, building: 24.99 }, min: 1000, max: 100000, longAt: 20100, short: 60, long: 84, example: 25000 },
   // Popup extras render ONLY when real: set rating/ratingCount from your Google profile, and installs to real job-photo URLs.
   popup: { rating: null, ratingCount: null, installs: [], autoOpenMs: 7000 },
   // SALE CAMPAIGN for the popup and the bottom banner. Leave `on: false` until every field is real.

@@ -6,12 +6,15 @@ import { SITE, REDIRECTS, STATES, BUNDLES } from './src/data.mjs';
 import { page, abs, sharpX } from './src/lib.mjs';
 import { pages, notFound } from './src/pages.mjs';
 import { clientData } from './src/local.mjs';
+import { cssGuard } from './tools/css-guard.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url)), dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true }); mkdirSync(join(dist, 'assets'), { recursive: true });
 cpSync(join(root, 'public'), dist, { recursive: true });
 
-const css = readFileSync(join(root, 'src/site.css'), 'utf8').replace('/*QUIZ_CSS*/', readFileSync(join(root, 'src/quiz.css'), 'utf8'));
+const cssSrc = readFileSync(join(root, 'src/site.css'), 'utf8');
+cssGuard(cssSrc);   // fails the build if a component reuses a class name another component already styles
+const css = cssSrc.replace('/*QUIZ_CSS*/', readFileSync(join(root, 'src/quiz.css'), 'utf8'));
 writeFileSync(join(dist, 'assets/site.css'), css);
 writeFileSync(join(dist, 'assets/site.js'), readFileSync(join(root, 'src/site.js'), 'utf8'));
 writeFileSync(join(dist, 'assets/quiz.js'), readFileSync(join(root, 'src/quiz.js'), 'utf8'));

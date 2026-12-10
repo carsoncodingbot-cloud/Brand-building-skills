@@ -150,18 +150,48 @@ const threeD = () => {
 <div class="phero__cta"><a class="btn btn--lg" href="${SITE.designToolUrl}" rel="noopener" target="_blank">Open the 3D designer ${ARROW}</a><a class="btn btn--ghost btn--lg" href="/#sg-quote">Just get my price</a></div></div></section>`;
 };
 /*END_D3*/
-// Payment calculator. The APR is an example the visitor can move; the real rate comes from the lender.
-const financeCalc = () => `<section class="sec sec--dark2 fin" id="payment"><div class="wrap fin__grid"><div class="${rv.trim()}"><div class="eyebrow">Financing</div><h2>See what it runs a month.</h2>
-<p class="lead" style="margin-top:18px">Move the sliders to estimate a monthly payment, then check your real rate with our financing partner. The whole number always comes first.</p>
-<ul class="checks"><li><span><b>Whole number first.</b> You get the full price in writing before any monthly figure.</span></li><li><span><b>Your rate comes from the lender.</b> It depends on approved credit, not on this calculator.</span></li><li><span><b>Rent-to-own is available too.</b> <a href="/financing/" class="o" style="font-weight:800">See both options →</a></span></li></ul></div>
-<div class="calc${rv}" data-calc>
-<div class="calc__row"><label class="calc__lab" for="calc-cost">Building cost <b data-o="cost">$20,000</b></label><input id="calc-cost" type="range" min="5000" max="80000" step="500" value="20000" data-i="cost"></div>
-<div class="calc__row"><label class="calc__lab" for="calc-down">Down payment <b data-o="down">10% ($2,000)</b></label><input id="calc-down" type="range" min="0" max="50" step="1" value="10" data-i="down"></div>
-<div class="calc__row"><div class="calc__lab">Term <b data-o="term">120 months</b></div><div class="calc__terms" role="group" aria-label="Loan term">${[36, 60, 84, 120, 180].map((m) => `<button type="button" data-term="${m}" aria-pressed="${m === 120}">${m} mo</button>`).join('')}</div></div>
-<div class="calc__row"><label class="calc__lab" for="calc-apr">Example APR <b data-o="apr">${vf('12.00%')}</b></label><input id="calc-apr" type="range" min="5" max="25" step="0.25" value="12" data-i="apr"></div>
-<div class="calc__out"><small>Estimated monthly payment</small><div class="calc__pay"><sup>$</sup><b data-o="pay">258</b><span>/mo</span></div><p class="calc__sum" data-o="sum">Based on a $20,000 building, $2,000 down, 120 months at 12.00% APR.</p></div>
-<a class="btn btn--lg" href="${SITE.hearthUrl || SITE.financingUrl}" rel="noopener" target="_blank">See my rates ${ARROW}</a>
-<p class="calc__fine">Estimate only, before taxes. Not an offer of credit. The APR above is an example you can change. Your actual rate, term and payment come from the lender after you apply.</p></div></div></section>`;
+// Financing with Hearth: co-brand lockup, payment estimate, what checking gets you.
+// The rules live in SITE.fin (data.mjs) and ride to the script on the card's data-fin attribute, so the
+// numbers printed here at build time and the numbers the script draws always come from one place.
+const FIN_BANDS = [['excellent', 'Excellent'], ['good', 'Good'], ['fair', 'Fair'], ['building', 'Rebuilding']];
+const finPay = (P, apr, n) => { const r = apr / 1200; return '$' + Math.round((P * r) / (1 - (1 + r) ** -n)).toLocaleString('en-US'); };
+const finEms = (s) => { const c = (s.match(/,/g) || []).length; return 0.65 + c * 0.296 + (s.length - 1 - c) * 0.693; };   // figure width in ems, same sum as site.js
+const hearthLock = () => `<p class="hlock" role="img" aria-label="Southern Garage, financing with Hearth"><img class="hlock__sg" src="/brand/logo-wide.webp" width="660" height="150" alt="" loading="lazy" decoding="async"><i></i><img class="hlock__h" src="/brand/hearth.webp" width="312" height="102" alt="" loading="lazy" decoding="async"></p>`;
+const financeCalc = ({ steps = false } = {}) => {
+  const F = SITE.fin, P = F.example, n = P >= F.longAt ? F.long : F.short, usd = (v) => '$' + v.toLocaleString('en-US');
+  const lo = finPay(P, F.apr.excellent, n), hi = finPay(P, F.apr.good, n);
+  const fine = `*Estimated with Hearth over ${n} months at ${F.apr.excellent}% to ${F.apr.good}% APR. Not an offer of credit. Your rate comes from Hearth’s lenders.`;
+  return `<section class="sec sec--dark2 fin" id="payment" aria-labelledby="fin-h"><div class="wrap fin__grid">
+<div class="fin__intro${rv}">${hearthLock()}<div class="eyebrow">Financing with Hearth</div><h2 id="fin-h">Pay monthly,<br><span class="o">not all at once.</span></h2></div>
+<p class="lead fin__lead${rv}">We partner with Hearth so you can pay monthly. You still work with us. Hearth only helps arrange the financing.</p>
+<div class="fin__card${rv}" data-fin='${JSON.stringify(F)}' data-kind="building" data-tier="">
+<div class="fin__f"><div class="fin__lab"><span class="fin__k" id="fin-kind-l">What are you financing?</span></div>
+<div class="fin__seg" role="group" aria-labelledby="fin-kind-l"><button type="button" data-fin-kind="building" aria-pressed="true">Building</button><button type="button" data-fin-kind="bundle" aria-pressed="false">Building + slab</button></div>
+<p class="fin__note"><span class="fin__b">The building on its own</span><span class="fin__s">Slab and building on one invoice</span></p></div>
+<div class="fin__f"><div class="fin__lab"><label class="fin__k" for="fin-amt">Project amount</label><span class="fin__hint" id="fin-amt-h"><span class="fin__ex">Example amount</span><span class="fin__yr">From your quote</span></span></div>
+<label class="fin__amt" for="fin-amt"><span aria-hidden="true">$</span><input class="n" id="fin-amt" data-fin-amt inputmode="decimal" autocomplete="off" aria-describedby="fin-amt-h fin-bad" value="${P.toLocaleString('en-US')}"></label>
+<input class="fin__range" type="range" data-fin-range min="${F.min}" max="${F.max}" step="250" value="${P}" aria-label="Project amount" style="--p:${(((P - F.min) / (F.max - F.min)) * 100).toFixed(2)}%">
+<div class="fin__ends n" aria-hidden="true"><span>${usd(F.min)}</span><span>${usd(F.max)}</span></div></div>
+<div class="fin__out"><div class="fin__res"><p class="fin__olead" data-fin-o="lead">Estimated monthly payment</p>
+<p class="fin__pay n"><span class="sr" data-fin-o="say">${lo} to ${hi} a month</span><span class="fin__row" aria-hidden="true"><span class="fin__num" data-fin-num style="--ch:${(finEms(lo) + 0.63 + finEms(hi)).toFixed(3)}"><span data-fin-o="lo">${lo}</span><i></i><span data-fin-o="hi">${hi}</span></span><span class="fin__per">/mo*</span></span></p>
+<p class="fin__bad n" id="fin-bad" data-fin-bad hidden>Enter an amount from ${usd(F.min)} to ${usd(F.max)}</p>
+<p class="fin__sub n"><span data-fin-o="sub1">${n} months,</span> <span data-fin-o="sub2">excellent to good credit</span></p>
+<p class="fin__for n"><span>on <span data-fin-o="amt">${usd(P)}</span></span> <span>for your <span data-fin-o="what">building</span></span></p>
+<p class="fin__fine n" data-fin-o="fine">${fine}</p></div>
+<a class="btn btn--lg fin__go" href="${SITE.hearthUrl}" target="_blank" rel="noopener">Get monthly payments ${ARROW}<span class="sr"> on Hearth, opens in a new tab</span></a>
+<p class="fin__safe"><span>No impact to your credit score.</span> <span>About 60 seconds.</span></p>
+<p class="sr" aria-live="polite" data-fin-live></p></div>
+<div class="fin__f"><div class="fin__lab"><span class="fin__k" id="fin-tier-l">Your credit</span><span class="fin__hint">Optional. Tap yours.</span></div>
+<div class="fin__chips" role="group" aria-labelledby="fin-tier-l">${FIN_BANDS.map(([k, label]) => `<button type="button" data-fin-tier="${k}" aria-pressed="false"><b>${label}</b><span class="n"><span data-fin-o="pay-${k}">${finPay(P, F.apr[k], n)}</span>/mo</span><small class="n">${F.apr[k]}% APR</small></button>`).join('')}</div>
+<p class="fin__term n"><b>Term used: <span data-fin-o="term">${n} months</span></b><span>${F.short} months under ${usd(F.longAt)}, then ${F.long}</span></p></div>
+<div class="fin__alt"><span>No number yet?</span><a class="btn btn--ghost btn--sm fin__b" href="/#sg-quote">Get my price ${ARROW}</a><a class="btn btn--ghost btn--sm fin__s" href="/bundles/">Get my price ${ARROW}</a></div></div>
+<div class="fin__more${rv}"><h3 class="fin__kick">What checking gets you</h3>
+<ul class="checks fin__ck">${[['About 60 seconds', ' to see your options'], ['No impact', ' to your credit score'], ['One application,', ' and lenders compete'], ['0% promotional financing', ' on approved credit'], ['Terms from 2 to 12 years', ''], ['Pick the offer you like,', ' or walk away']].map(([b, t]) => `<li><span class="n"><b>${b}</b>${t ? ` <i>${t.trim()}</i>` : ''}</span></li>`).join('')}</ul>
+<p class="fin__zero"><span>What it costs to check</span><b class="n">$0</b></p>
+<div class="fin__trust"><a class="gchip" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Rated ${RATING.value} on Google from ${RATING.count} reviews">${GLOGO}<b class="n">${RATING.value}</b><span class="stars">${STAR.repeat(5)}</span><small>${RATING.count} Google reviews</small></a><p class="fin__call">Questions? <a class="n" href="${SITE.phoneHref}">Call ${SITE.phone}</a></p></div>
+<p class="fin__hr n"><span>Hearth’s ratings, as shown on Hearth:</span> <span>4.6 out of 5 from 1K reviews. A+ with the BBB.</span></p></div></div>${steps ? `
+<div class="wrap"><ol class="fin__steps${rv}"><li><b>Check your options on Hearth</b><p class="n">About 60 seconds, $0 to check and no impact to your credit score.</p></li><li><b>Pick the offer you like</b><p>One application and lenders compete. Take the offer you like or walk away.</p></li><li><b>We get your building started</b><p>Your price is in writing and locked for ${SITE.priceLockMonths} months. You still work with us.</p></li></ol></div>` : ''}</section>`;
+};
 
 // "Ask every builder", six questions; our answers only (no claims about anyone else)
 const quoteCheck = () => `<section class="sec sec--paper" id="quote-check"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">The quote check</div><h2>Ask every builder these six questions.</h2></div><p class="lead">Compare any steel building quote on the same page. Here are our answers.</p></div>
@@ -302,9 +332,9 @@ add({ path: '/how-its-built/', quiz: true, ld: [crumbLD([['Home', '/'], ['How it
   body: `${interiorHero({ trail: [['Home', '/'], ['How it’s built', '/how-its-built/']], h1: 'How it’s built.', lead: 'From the footing up: slab, frame, trusses, panels and doors, and exactly what is inside your number.', quiz: true, shot: 's30x40' })}${insideNumber(true)}${processSection(false)}${faqSection(specs, false, 'The specs, in plain English.')}${ctaBand()}` });
 
 // ---- Financing ----
-add({ path: '/financing/', ld: [crumbLD([['Home', '/'], ['Financing', '/financing/']])], title: 'Steel Building Financing & Rent-to-Own | Southern Garage Co.', desc: 'Finance or rent-to-own your steel building with approved credit. Whole number first, monthly beside it.',
+add({ path: '/financing/', ld: [crumbLD([['Home', '/'], ['Financing', '/financing/']])], title: 'Steel Building Financing & Rent-to-Own | Southern Garage Co.', desc: 'Pay monthly for your steel building with Hearth, or rent-to-own. Estimate your payment, then check your options in about 60 seconds.',
   body: `${interiorHero({ trail: [['Home', '/'], ['Financing', '/financing/']], h1: 'Financing &amp; rent-to-own.', lead: 'You get the full price first, then the monthly payment. Programs below are subject to approved credit.', cta: `<a class="btn" href="/#sg-quote">Get my price ${ARROW}</a>` })}
-${financeCalc()}<section class="sec"><div class="wrap split"><div class="panel${rv}"><div class="eyebrow">Financing</div><h3>Finance your building</h3><p>Spread the cost with monthly payments through our financing partner.</p><p>Use the calculator above to estimate a payment. Your rate depends on approved credit.</p><a class="btn" style="margin-top:22px" href="${SITE.financingUrl}" rel="noopener">Check my financing ${ARROW}</a></div>
+${financeCalc({ steps: true })}<section class="sec"><div class="wrap split"><div class="panel${rv}"><div class="eyebrow">Financing</div><h3>Monthly payments with Hearth</h3><p>Checking your options takes about 60 seconds on Hearth and has no impact to your credit score.</p><p>The estimate above is a rough number. Your real rate comes from Hearth’s lenders, on approved credit.</p><a class="btn" style="margin-top:22px" href="${SITE.hearthUrl}" rel="noopener" target="_blank">Check my options ${ARROW}<span class="sr"> on Hearth, opens in a new tab</span></a></div>
 <div class="panel${rv}"><div class="eyebrow">Rent-to-own</div><h3>Rent-to-own</h3><p>No-credit-needed style options may be available. Terms are set by the program provider.</p>${todo('[Confirm RTO terms before publishing any claim about credit requirements.]', (x) => `<p>${x}</p>`)}<a class="btn btn--ghost" style="margin-top:22px" href="${SITE.rtoUrl}" rel="noopener">See rent-to-own ${ARROW}</a></div></div></section>
 <section class="sec sec--dark2"><div class="wrap"><div class="sh"><div><div class="eyebrow">How payment works</div><h2>When you pay.</h2></div></div><dl class="kv"><div><dt>To order</dt><dd>${vf('10–17% deposit')}</dd></div><div><dt>After install</dt><dd>${vf('Final payment once installed')}</dd></div><div><dt>Price lock</dt><dd>${SITE.priceLockMonths} months, in writing</dd></div></dl>${todo('Deposit and payment-timing terms are from the current site’s contact page, confirm before publishing.', (x) => `<p class="note">${x}</p>`)}</div></section>${ctaBand()}` });
 

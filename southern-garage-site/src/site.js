@@ -133,23 +133,48 @@
     }
   });
 
-  /* ---- Payment calculator (estimate only; the APR is an example the visitor controls) ---- */
-  $$('[data-calc]').forEach(function (root) {
-    var term = 120, money = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
-    var I = function (k) { return $('[data-i=' + k + ']', root); }, O = function (k) { return $('[data-o=' + k + ']', root); };
-    function fill(el) { el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min)) * 100 + '%'); }
-    function calc() {
-      var cost = +I('cost').value, downPct = +I('down').value, apr = +I('apr').value, down = (cost * downPct) / 100, P = cost - down, r = apr / 1200;
-      var pay = r ? (P * r) / (1 - Math.pow(1 + r, -term)) : P / term;
-      O('cost').textContent = money(cost); O('down').textContent = downPct + '% (' + money(down) + ')'; O('term').textContent = term + ' months';
-      var a = O('apr'), tgt = a.querySelector('.vf') || a; tgt.textContent = apr.toFixed(2) + '%';
-      O('pay').textContent = Math.round(pay).toLocaleString('en-US');
-      O('sum').textContent = 'Based on a ' + money(cost) + ' building, ' + money(down) + ' down, ' + term + ' months at ' + apr.toFixed(2) + '% APR.';
-      ['cost', 'down', 'apr'].forEach(function (k) { fill(I(k)); });
+  /* ---- Payment estimate with Hearth (an estimate, never an offer). The rules arrive on the card's data-fin
+          attribute from SITE.fin in data.mjs: APR per credit band, the dollar range, and the amount where the
+          term steps from the short one to the long one. They match the customer quote page. ---- */
+  $$('[data-fin]').forEach(function (root) {
+    var R; try { R = JSON.parse(root.getAttribute('data-fin')); } catch (e) { return; }
+    var APR = R.apr, LABEL = { excellent: 'Excellent', good: 'Good', fair: 'Fair', building: 'Rebuilding' };
+    var money = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
+    var pay = function (P, apr, n) { var r = apr / 1200; return money((P * r) / (1 - Math.pow(1 + r, -n))); };
+    var amtEl = $('[data-fin-amt]', root), rng = $('[data-fin-range]', root), num = $('[data-fin-num]', root), live = $('[data-fin-live]', root);
+    var tier = '', kind = 'building', spoke, set = false, talk = false;   /* set: they changed the amount; talk: they touched anything */
+    var amount = function () { return Math.round(parseFloat(String(amtEl.value).replace(/[^0-9.]/g, '')) || 0); };
+    var out = function (k, v) { $$('[data-fin-o="' + k + '"]', root).forEach(function (e) { e.textContent = v; }); };
+    /* Width of a figure in ems (tabular Montserrat 900), so the stylesheet can set it as large as the panel allows. */
+    var ems = function (s) { var c = (s.match(/,/g) || []).length; return 0.65 + c * 0.296 + (s.length - 1 - c) * 0.693; };
+    function draw(from) {
+      var P = amount(), low = P < R.min, ok = !low && P <= R.max;
+      if (low && from === 'typing') return;                 /* mid-number: keep the last estimate until they finish */
+      var n = P >= R.longAt ? R.long : R.short, what = kind === 'bundle' ? 'building and slab' : 'building';
+      root.classList.toggle('is-bad', !ok); root.classList.toggle('is-set', set); $$('[data-fin-bad]', root).forEach(function (e) { e.hidden = ok; });
+      amtEl.setAttribute('aria-invalid', !ok); root.setAttribute('data-tier', tier); root.setAttribute('data-kind', kind);
+      if (from !== 'range') rng.value = Math.min(R.max, Math.max(R.min, P || R.min));
+      rng.style.setProperty('--p', ((rng.value - rng.min) / (rng.max - rng.min)) * 100 + '%'); rng.setAttribute('aria-valuetext', money(+rng.value));
+      var say = 'Enter an amount from ' + money(R.min) + ' to ' + money(R.max);
+      if (ok) {
+        var lo = pay(P, APR[tier || 'excellent'], n), hi = tier ? '' : pay(P, APR.good, n), rate = tier ? APR[tier] + '%' : APR.excellent + '% to ' + APR.good + '%';
+        out('lo', lo); out('hi', hi); num.style.setProperty('--ch', (ems(lo) + (hi ? 0.63 + ems(hi) : 0)).toFixed(3));
+        out('lead', tier ? LABEL[tier] + ' credit, about' : 'Estimated monthly payment');
+        out('sub1', n + ' months' + (tier ? '' : ',')); out('sub2', tier ? 'at ' + APR[tier] + '% APR' : 'excellent to good credit');
+        out('amt', money(P)); out('what', what); out('term', n + ' months');
+        out('fine', '*Estimated with Hearth over ' + n + ' months at ' + rate + ' APR. Not an offer of credit. Your rate comes from Hearth’s lenders.');
+        Object.keys(APR).forEach(function (k) { out('pay-' + k, pay(P, APR[k], n)); });
+        say = (hi ? lo + ' to ' + hi : lo) + ' a month over ' + n + ' months, on ' + money(P) + ' for your ' + what;
+        out('say', hi ? lo + ' to ' + hi + ' a month' : lo + ' a month');
+      }
+      if (talk && live) { clearTimeout(spoke); spoke = setTimeout(function () { live.textContent = say; }, 700); }
     }
-    ['cost', 'down', 'apr'].forEach(function (k) { I(k).addEventListener('input', calc); });
-    $$('[data-term]', root).forEach(function (b) { b.addEventListener('click', function () { term = +b.getAttribute('data-term'); $$('[data-term]', root).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); calc(); }); });
-    calc();
+    amtEl.addEventListener('input', function () { set = talk = true; amtEl.value = amtEl.value.replace(/[^0-9.,]/g, '').slice(0, 9); draw('typing'); });
+    amtEl.addEventListener('blur', function () { var P = amount(); if (P) amtEl.value = P.toLocaleString('en-US'); draw(); });
+    rng.addEventListener('input', function () { set = talk = true; amtEl.value = (+rng.value).toLocaleString('en-US'); draw('range'); });
+    $$('[data-fin-tier]', root).forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-fin-tier'); tier = tier === k ? '' : k; talk = true; $$('[data-fin-tier]', root).forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-fin-tier') === tier); }); draw(); }); });
+    $$('[data-fin-kind]', root).forEach(function (b) { b.addEventListener('click', function () { kind = b.getAttribute('data-fin-kind'); $$('[data-fin-kind]', root).forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-fin-kind') === kind); }); talk = true; draw(); }); });
+    draw();
   });
 
   /* ---- Page preset for the quiz (type / size pages) ---- */
