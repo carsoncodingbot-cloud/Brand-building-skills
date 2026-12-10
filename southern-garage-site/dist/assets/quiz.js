@@ -10,8 +10,8 @@ var SG_PHONE_HREF = CFG.phoneHref || 'tel:+12059416115';
 var answers = {building_type:'', size:'', timeline:'', zip:'', name:'', phone:'', email:''};
 var step = 0;
 var BUNDLE = CFG.bundle || null;   /* bundle pages: size and type are already chosen, so the funnel is three steps */
-var PICK = BUNDLE && BUNDLE.pick;   /* the Concrete page: the same bundle funnel, with one step in front to pick which slab-and-building size */
-if(BUNDLE){ answers.building_type = BUNDLE.type || 'Garage'; answers.size = BUNDLE.size || ''; }
+var PICK = BUNDLE && BUNDLE.pick;   /* the Concrete page: the full five steps (Residential or Commercial, then a size), sent as a slab-and-building request */
+if(BUNDLE && !PICK){ answers.building_type = BUNDLE.type || 'Garage'; answers.size = BUNDLE.size; }
 
 var body = document.getElementById('sgq-body');
 var bar  = document.getElementById('sgq-bar');
@@ -49,7 +49,7 @@ function hint(t){ return ' <span class="qhint">'+t+'</span>'; }
    every written quote already includes), and its markup. */
 var S_TYPE = { name:'Type', stamp:'Free 3D design', html:function(){
   var tpl = document.getElementById('sgq-types');
-  return '<div class="qq">What are you building?</div>'+
+  return '<div class="qq">What are you building?'+(PICK?hint('Slab and building, priced together.'):'')+'</div>'+
     (tpl ? tpl.innerHTML :
     '<div class="qopts" data-key="building_type">'+
       optBtn('Residential Garage','Residential Garage',ic.garage)+
@@ -68,9 +68,11 @@ var S_SIZE = { name:'Size', stamp:'Slab in the price', html:function(){
     '</div>';
 }};
 var S_BSIZE = { name:'Size', stamp:'Slab in the price', html:function(){
-  return '<div class="qq">Which slab and building?'+hint('Close is fine. We’ll dial it in.')+'</div>'+
+  var com = /commercial/i.test(answers.building_type);
+  var list = com ? SIZES_COM.map(function(s){ return [s[0]+' Bundle',s[1],s[2],s[3]]; }) : PICK;
+  return '<div class="qq">'+(com?'Pick a commercial size.':'Pick a size.')+hint(com?'Slab and building, all with 14′ walls. Close is fine.':'Slab and building. Close is fine, we’ll dial it in.')+'</div>'+
     '<div class="qopts" data-key="size">'+
-      PICK.map(function(s){ return sizeBtn(s[0],s[1],s[2],s[3]); }).join('')+
+      list.map(function(s){ return sizeBtn(s[0],s[1],s[2],s[3]); }).join('')+
       optBtn('Slab + building, size not decided','Another size, help me decide',null,'wide')+
     '</div>';
 }};
@@ -102,7 +104,7 @@ var S_YOU = { name:'Price', stamp:'6-month price lock', kind:'contact', html:fun
     '<button type="button" class="qnext" id="sgq-next">'+(BUNDLE?'SEND MY BUNDLE PRICE ':'SEND ME MY PRICE ')+ic.arrow+'</button>'+
     '<p class="qconsent">By submitting, you agree Southern Garage may contact you by phone, text, or email about your quote, including via automated technology. Consent is not a condition of purchase. Msg &amp; data rates may apply. Reply STOP to opt out.</p>';
 }};
-var steps = PICK ? [S_BSIZE, S_WHEN, S_ZIP, S_YOU] : BUNDLE ? [S_WHEN, S_ZIP, S_YOU] : [S_TYPE, S_SIZE, S_WHEN, S_ZIP, S_YOU];
+var steps = PICK ? [S_TYPE, S_BSIZE, S_WHEN, S_ZIP, S_YOU] : BUNDLE ? [S_WHEN, S_ZIP, S_YOU] : [S_TYPE, S_SIZE, S_WHEN, S_ZIP, S_YOU];
 var TOTAL = steps.length;
 
 /* progress track + stamps: built once, then only classes change */
@@ -294,6 +296,7 @@ if('IntersectionObserver' in window){
 
 /* preset hook: size cards and type pages pre-answer the first questions */
 window.SGQ={preset:function(o){for(var k in o) if(!(PICK && k==='size')) answers[k]=o[k];
+  if(PICK){ if(o.building_type && step===0) step=1; render(); return; }
   if(BUNDLE){ render(); return; }
   if(o.size){if(!answers.building_type)answers.building_type='Garage';step=2;}
   else if(o.building_type){step=1;}

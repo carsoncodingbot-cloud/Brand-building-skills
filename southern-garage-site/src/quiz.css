@@ -129,6 +129,8 @@
 .sgq .qpick__go{position:absolute;right:10px;bottom:-17px;display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--t1);border-radius:50%;background:var(--orange);box-shadow:0 2px 0 var(--t1);transition:transform .15s}
 .sgq .qopt--pick .qpick__go svg{width:16px;height:16px;color:var(--t1)}
 .sgq .qpick__t{display:block;padding:20px 14px 13px;font-size:max(10.5px,min(5.4cqi,12.5px));font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);line-height:1.2}
+/* bundle version ("Garage + slab"): the longer line stays on one line down to a 320px screen */
+.sgq--bundle .qpick__t{white-space:nowrap;letter-spacing:.07em;padding-left:min(14px,6cqi);padding-right:min(14px,5cqi)}
 .sgq .qpick__t b{display:block;margin-bottom:3px;font-size:min(11.6cqi,25px);font-weight:900;letter-spacing:-.025em;text-transform:none;color:var(--t1);line-height:1.05}
 .sgq .qopt--pick:hover .qpick__go{transform:translateX(3px)}
 .sgq .qopt--pick.picked .qpick__go,.sgq .qopt--pick.was .qpick__go{background:var(--t1)}
