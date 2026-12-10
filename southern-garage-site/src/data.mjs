@@ -87,7 +87,7 @@ export const PHOTOS = {
 export const TYPES = [
   { slug: 'steel-garages', name: 'Steel garages', short: 'Garages', blurb: 'Single, double and triple-bay garages', photo: 'garage', quiz: 'Garage',
     h1: 'Custom Steel Garages', lead: 'One-, two- and three-bay steel garages with your choice of doors, windows, roof style and colors: slab, steel, delivery and install on one invoice.',
-    why: ['Roll-up or carriage-style garage doors, walk-in doors and windows placed where you want them.', 'Regular, A-frame or vertical roof styles in your choice of colors.', 'Delivered and installed by our crew, with engineered plans for your site.'],
+    why: ['Roll-up or carriage-style garage doors, walk-in doors and windows placed where you want them.', 'Regular, A-frame or vertical roof styles in your choice of colors.', 'Delivered and installed by our crew.'],
     sizes: ['30x35', '30x40', '30x50'],
     faq: [['How wide is a two-car steel garage?', 'Most two-car garages are 20–24 feet wide; a triple-bay is typically 26–30 feet wide. Length depends on whether you want workshop or storage space behind the vehicles.'], ['Can I add a workshop area to a garage?', 'Yes. Many owners choose a longer building, for example 30 by 50, so the vehicles park in front and the back third works as a shop.']] },
   { slug: 'steel-workshops', name: 'Steel workshops', short: 'Workshops', blurb: 'Clear-span, work-ready shops', photo: 'workshop', quiz: 'Workshop / Shop',
@@ -112,7 +112,7 @@ export const TYPES = [
     faq: [['How tall does an RV cover need to be?', 'Measure the highest point of your RV including roof units, then add at least a foot of clearance. Class A motorhomes often need 14 feet or more of door height.']] },
   { slug: 'commercial-steel-buildings', name: 'Commercial steel buildings', short: 'Commercial', blurb: '40′-and-wider steel buildings', photo: 'commercial', quiz: 'Commercial Garage',
     h1: 'Commercial Steel Buildings', lead: 'Steel buildings 40 feet wide and up for shops, warehouses, equipment storage and light industrial use.',
-    why: ['Wider clear spans and taller walls.', 'Heavier-gauge framing options for commercial loads.', 'Engineered plans for your site and local code.'],
+    why: ['Wider clear spans and taller walls.', 'Heavier-gauge framing options for commercial loads.', 'Engineered, stamped plans available for your site and local code.'],
     sizes: ['40x60', '30x100'],
     faq: [['Do commercial buildings need heavier steel?', 'Often, yes. 12-gauge framing and 26-gauge panels are the heavier options, and your engineered plans will state what your site and use require.']] },
 ];
@@ -133,10 +133,10 @@ export const SIZES = [
 ];
 
 // ---------- Bundle packages: one size, everything in it, one number ----------
-// Door and window counts for 30x30 are the ones on the live size page; 30x35 and 30x50 are from owner notes.
+// Doors per the owner's Dec 10 2026 price list: two 10x10 garage doors and one walk-in on each of these.
 // 30x60: 14 ft walls with two 10x10 doors and one walk-in (owner, Dec 2026), the same building its picture shows.
 export const BUNDLES = [
-  { slug: '30x30', w: 30, l: 30, h: 12, kicker: 'The square one', photo: 's30x30', pitch: 'Two doors up front and a deep, square bay behind them.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door', 'One window'] },
+  { slug: '30x30', w: 30, l: 30, h: 12, kicker: 'The square one', photo: 's30x30', pitch: 'Two doors up front and a deep, square bay behind them.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door'] },
   { slug: '30x35', w: 30, l: 35, h: 12, kicker: 'The front-entry', photo: 's30x35', pitch: 'Our front-entry garage, with five more feet for a workbench.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door'] },
   { slug: '30x50', w: 30, l: 50, h: 12, kicker: 'Garage plus shop', photo: 's30x50', pitch: 'Garage up front, shop in the back, on one slab.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door'] },
   { slug: '30x60', w: 30, l: 60, h: 14, kicker: 'The tall one', photo: 's30x60x14', pitch: 'Fourteen-foot walls, so there is headroom for a lift.', doors: ['Two 10′ × 10′ roll-up doors', 'One walk-in door'] },
@@ -146,7 +146,6 @@ export const BUNDLE_STACK = [
   ['slab', 'Concrete slab', '4″ slab with an 8″ × 8″ turn-down footing, poured by our crew.'],
   ['steel', 'Steel building', '14-gauge American steel frame and 29-gauge panels, made to order.'],
   ['doors', 'Doors and windows', 'The doors and windows listed for the size, placed where you want them.'],
-  ['plans', 'Engineered plans', 'Drawn for your site and rated for your local wind and snow load.'],
   ['truck', 'Delivery and install', 'Brought to your property and put up by our own crew.'],
   ['cube', 'Free 3D design', 'Move the doors, pick the colors and see it before you order.'],
   ['lock', '6-month price lock', 'Your number in writing, good for 6 months.'],
@@ -166,7 +165,8 @@ export const PRICES = {
   '40x60': { only: 31499, slab: 49899 },
 };
 // effective: the date the prices took effect. line: the typical-price line, approved word for word by the owner (Dec 10 2026).
-export const PRICE_INFO = { effective: '2026-12-10', line: 'These are typical prices, not a quote. Your exact price depends on where the building goes.' };
+// Owner, Dec 10 2026: both prices include delivery and install. Permits and engineered plans are extra; stamped plans typically $300 to $500.
+export const PRICE_INFO = { effective: '2026-12-10', line: 'These are typical prices, not a quote. Your exact price depends on where the building goes.', extras: 'Permits and engineered, stamped plans are extra. Stamped plans are typically $300 to $500.' };
 export const BARN = { slug: '30x20-raised-center-barn', name: '30×20 raised-center barn', photo: 'barn30x20' };
 
 // Old live URLs -> new URLs (emit as _redirects for Cloudflare Pages / Netlify; keeps any existing ranking)
@@ -235,7 +235,7 @@ export const POSTS = [
   { slug: 'how-much-does-a-steel-garage-cost', data: 'cost', short: '', photo: 's30x50', seo: 'How Much Does a Steel Garage Cost? Prices for 9 Sizes', title: 'How much does a steel garage cost? Typical prices for 9 sizes', date: '2026-12-10', read: 7,
     desc: 'Typical steel garage prices for nine sizes, from 24x30 to 40x60, building only and with the concrete slab. Plus what moves a quote up or down.',
     body: `<h2>What moves your quote up or down</h2><p>The table shows the typical price of each building as listed. Your quote starts there and moves with these seven things.</p>
-<h3 class="prose__h3">1. Where the building goes</h3><p>Wind and snow loads depend on where you build, and the plans are engineered for your address. A building rated for a coastal wind zone is not the same building as one rated for an inland county. <a href="/blog/metal-building-wind-and-snow-loads/">See the wind speed and snow load for 88 towns.</a></p>
+<h3 class="prose__h3">1. Where the building goes</h3><p>Wind and snow loads depend on where you build, so the building is quoted for your address. A building rated for a coastal wind zone is not the same building as one rated for an inland county. <a href="/blog/metal-building-wind-and-snow-loads/">See the wind speed and snow load for 88 towns.</a></p>
 <h3 class="prose__h3">2. Size and wall height</h3><p>Floor area is the biggest driver: more square feet means more steel, more panels and more concrete. Wall height matters too: a 14-foot wall costs more than a 12-foot wall, and it is worth it if you plan on a lift, a tall truck or an RV.</p>
 <h3 class="prose__h3">3. Steel gauge</h3><p>Gauge is thickness, and a lower number is thicker. A 12-gauge frame costs more than a 14-gauge frame because there is more steel in it. Heavier gauge is worth considering for heavy snow, high wind and commercial use. <a href="/blog/steel-gauge-explained/">Here is how to decide.</a></p>
 <h3 class="prose__h3">4. Roof style</h3><p>Regular and A-frame roofs are the standard styles. A vertical roof (panels running peak to eave) sheds water and debris faster and costs more.</p>
@@ -286,7 +286,7 @@ export const POSTS = [
 <h2>Questions to ask your county or city</h2><ul><li>Do I need a permit for a building this size?</li><li>What are the setback rules from property lines, roads and septic?</li><li>Do you require engineered, stamped plans? Which wind and snow loads?</li><li>Is a foundation inspection required before the building goes up?</li><li>Are there size limits on accessory buildings on my lot?</li></ul>
 <h2>Check the private rules too</h2><p>HOA covenants and deed restrictions can limit size, height, color and placement even when the county says yes.</p>
 <h2>Call 811 before anyone digs</h2><p>Utility lines need to be marked before slab work or anchors go in. It is free, and it is the law in most places.</p>
-<h2>What engineered plans cover</h2><p>Plans for your site should state the wind and snow loads they are designed for and include foundation details. Ask your building company whether plans are included, and whether they are designed for your exact ZIP code.</p>
+<h2>What engineered plans cover</h2><p>Plans for your site should state the wind and snow loads they are designed for and include foundation details. Ask your building company whether plans are included, and whether they are designed for your exact ZIP code. Ours are an add-on: engineered, stamped plans are typically $300 to $500.</p>
 <p>We can tell you what to ask for your area. <a href="/contact/">Call or text us</a> with your ZIP.</p>` },
   { slug: 'metal-building-wind-and-snow-loads', photo: 's30x60', seo: 'Metal Building Wind and Snow Load Ratings, Town by Town', title: 'Metal building wind and snow loads, town by town', date: '2026-12-10', read: 8, data: 'loads',
     desc: 'The design wind speed and ground snow load that metal building plans have to meet in 88 towns across 17 states, read from the ASCE 7-16 hazard maps.',

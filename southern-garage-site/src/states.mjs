@@ -8,7 +8,7 @@ export const STATE_INFO = {
   alabama: {
     blurb: 'Our home state. The yard is in Clanton, between Birmingham and Montgomery.',
     lead: 'Alabama is home. Our yard is in Clanton, right off I-65 between Birmingham and Montgomery, and the same crew pours your slab and stands up your building.',
-    intro: 'A building in Baldwin County sees different weather than one in Madison County. We ask for your ZIP first so the engineered plans carry the wind rating your county calls for.',
+    intro: 'A building in Baldwin County sees different weather than one in Madison County. We ask for your ZIP first so the building carries the wind rating your county calls for.',
     conds: [
       ['Wind', 'Gulf Coast and tornado country', 'Mobile and Baldwin counties are designed for hurricane wind. The rest of the state sits in a stretch of the South that sees strong spring and fall storms. The wind rating on your plans is set for your county, and the frame is anchored to the slab with wedge anchors at regular spacing.'],
       ['Ground', 'Red clay and Black Belt soil', 'Much of central and north Alabama is red clay, and the Black Belt prairie soil swells when wet and shrinks when dry. Both need a properly graded, compacted pad before concrete. Our slabs are poured with an 8″ × 8″ turn-down footing around the edge.'],
@@ -17,7 +17,7 @@ export const STATE_INFO = {
     ],
     code: 'Alabama leaves most building permits to counties and cities. Inside city limits you will almost always need one. In unincorporated areas the rules range from a simple form to none at all, and they change, so call your county or city office before you order.',
     metros: ['Birmingham', 'Huntsville', 'Montgomery', 'Mobile', 'Tuscaloosa', 'Auburn', 'Opelika', 'Dothan', 'Decatur', 'Florence', 'Gadsden', 'Clanton', 'Cullman', 'Prattville'],
-    faq: [['Where is Southern Garage located in Alabama?', 'Our office and yard are at 707 Newport Ave in Clanton, Chilton County, just off I-65 about halfway between Birmingham and Montgomery.'], ['Do buildings near the Alabama coast need a higher wind rating?', 'Yes. Mobile and Baldwin counties use higher design wind speeds than inland counties. Give us your ZIP and the engineered plans are drawn for the rating your county requires.']],
+    faq: [['Where is Southern Garage located in Alabama?', 'Our office and yard are at 707 Newport Ave in Clanton, Chilton County, just off I-65 about halfway between Birmingham and Montgomery.'], ['Do buildings near the Alabama coast need a higher wind rating?', 'Yes. Mobile and Baldwin counties use higher design wind speeds than inland counties. Give us your ZIP and the building is quoted for the rating your county requires.']],
   },
   georgia: {
     blurb: 'From the north Georgia mountains to the coast, on Piedmont red clay.',
@@ -91,7 +91,7 @@ export const STATE_INFO = {
   },
   virginia: {
     blurb: 'One statewide code, with snow in the mountains and wind at Hampton Roads.',
-    lead: 'Steel garages, shops and barns delivered and installed across Virginia, with engineered plans for your county.',
+    lead: 'Steel garages, shops and barns delivered and installed across Virginia, from the Blue Ridge to Hampton Roads.',
     intro: 'Virginia runs one building code for the whole state, which makes the paperwork predictable. The loads still change from the Blue Ridge to the Bay.',
     conds: [
       ['Snow', 'Mountains and the Valley', 'The Blue Ridge, the Shenandoah Valley and Southwest Virginia carry higher snow loads than the Tidewater. A vertical roof sheds snow faster, and the 12-gauge frame is the upgrade for heavier loads.'],
@@ -133,7 +133,7 @@ export const STATE_INFO = {
   },
   kentucky: {
     blurb: 'Ice storms, karst ground and a statewide code.',
-    lead: 'Steel garages, shops and barns delivered and installed across Kentucky, with engineered plans for your county.',
+    lead: 'Steel garages, shops and barns delivered and installed across Kentucky, slab to finished building.',
     intro: 'Kentucky winters and Kentucky ground both deserve a conversation before you settle on a building.',
     conds: [
       ['Snow', 'Snow and ice storms', 'Kentucky gets heavy, wet snow and the occasional serious ice storm. A vertical roof sheds both faster than a regular roof, and the 12-gauge frame is the upgrade for more strength.'],

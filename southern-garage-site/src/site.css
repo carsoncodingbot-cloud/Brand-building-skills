@@ -1104,7 +1104,8 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .cprice dt{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 .cprice dd{margin-top:3px;font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.05;color:var(--t1);white-space:nowrap}
 .cprice__tax{margin-top:7px;font-size:12px;font-weight:700;color:var(--mute)}
-.note.cards__price{max-width:86ch;margin-top:24px}.note.cards__price+.note{margin-top:8px}
+.note.cards__price{max-width:86ch;margin-top:24px}
+.bcard__pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:12px}.bcard__pr b{font-size:28px;font-weight:900;letter-spacing:-.025em;line-height:1;color:var(--t1)}.bcard__pr span{font-size:12.5px;font-weight:700;color:var(--mute);white-space:nowrap}.note.cards__price+.note{margin-top:8px}
 .prc__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:920px}
 .prc__card{display:flex;flex-direction:column;gap:10px;background:#fff;border:2px solid var(--t1);border-radius:16px;padding:24px 24px 6px;box-shadow:0 5px 0 var(--t1)}
 .prc__n{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-weight:900;font-size:clamp(40px,4.6vw,58px);letter-spacing:-.04em;line-height:1;color:var(--t1)}
