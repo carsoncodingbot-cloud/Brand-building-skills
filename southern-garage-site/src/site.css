@@ -914,7 +914,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .fin__seg button{min-height:44px;padding:0 8px;border:0;border-radius:8px;background:transparent;font:800 15px/1 Montserrat,sans-serif;color:var(--t1);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .fin__seg button:hover{background:#fff}.fin__seg button[aria-pressed=true]{background:var(--t1);color:#fff}
 .fin__sz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.fin__sz button{min-height:42px;padding:0 4px;border:2px solid var(--t1);border-radius:12px;background:#fff;font:800 14px/1 Montserrat,sans-serif;letter-spacing:-.01em;color:var(--t1);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.fin__sz button{min-height:44px;padding:0 4px;border:2px solid var(--t1);border-radius:12px;background:#fff;font:800 14px/1 Montserrat,sans-serif;letter-spacing:-.01em;color:var(--t1);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .fin__sz button:hover{background:#FFF1EA}.fin__sz button[aria-pressed=true]{background:var(--t1);color:#fff}
 
 .fin__amt{display:flex;align-items:center;gap:6px;height:58px;padding:0 18px;background:#fff;border:2px solid var(--t1);border-radius:14px;cursor:text;transition:background .15s}
