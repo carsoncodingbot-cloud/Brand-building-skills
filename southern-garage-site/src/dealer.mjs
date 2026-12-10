@@ -8,6 +8,8 @@
 //   - Buy-in from $15,000 and $65,000 for the technology: the owner's numbers. Never reworded as a deal.
 //   - "Costs about what one employee does, does the work of 25", "not a chatbot", "hands off, with a text to the dealer when a
 //     customer needs a call or something changed before the final purchase order": the owner's statements about his system.
+//   - Price-checks every order, emails the manufacturer the moment the purchase order is signed, site photos onto the
+//     order's thread with one tap: the owner's statements about his system.
 //   - No income figures anywhere. None were given, and none may be invented.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -32,7 +34,18 @@ const AGENTS = [
   ['Follow-up', 'Stays on the lead until it is a yes or a no.', 'Follow-up running', `<svg ${S}><path d="M4 12a8 8 0 0113.7-5.7L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 01-13.7 5.7L4 16"/><path d="M4 20v-4h4"/></svg>`],
   ['3D Builder', 'Tied straight into the 3D Builder your buyers design in.', '3D Builder connected', `<svg ${S}><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>`],
   ['Heads-up', 'Texts you when a customer needs a call, or when something changed before the final purchase order.', 'Customer needs a call: you get a text', `<svg ${S}><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18h4"/><path d="M9.5 8h5M9.5 11h3"/></svg>`],
+  ['Price check', 'Checks the price on every order before it goes out.', 'Order price checked', `<svg ${S}><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15 10"/></svg>`],
   ['Purchase order', 'Sends the final purchase order when the customer moves forward.', 'Final purchase order sent', `<svg ${S}><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg>`],
+  ['Manufacturer', 'Emails the manufacturer the moment the purchase order is signed, so no order is missed.', 'Signed: manufacturer emailed', `<svg ${S}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>`],
+];
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const NAG = NUM[AGENTS.length], NAGC = NAG[0].toUpperCase() + NAG.slice(1);
+
+// After the signature: the three things the owner described.
+const GLOVE = [
+  ['Every order price-checked', 'The system checks the price on every order before it goes out, so the manufacturer gets a clean one from you.', `<svg ${S}><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15 10"/></svg>`],
+  ['Manufacturer emailed at signing', 'The moment the purchase order is signed, the manufacturer gets the email. No order is missed.', `<svg ${S}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>`],
+  ['Site photos in one tap', 'Upload site photos to the order’s thread with one tap.', `<svg ${S}><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8z"/><circle cx="12" cy="13" r="3.5"/></svg>`],
 ];
 
 const VS = [
@@ -40,6 +53,8 @@ const VS = [
   ['Questions', 'Answered on a callback', 'Answered right then'],
   ['Follow-up', 'Happens if someone remembers', 'Every lead worked to a yes or a no'],
   ['The purchase order', 'Typed up by hand', 'Sent when the customer moves forward'],
+  ['Order prices', 'Checked when someone has time', 'Checked on every order'],
+  ['After the signature', 'Someone has to remember the manufacturer', 'Manufacturer emailed the moment it is signed'],
   ['Your part', 'Every call, every text, every order', 'A text when a customer needs a call'],
   ['The cost', 'A payroll of closers', 'About what one employee costs'],
 ];
@@ -52,12 +67,12 @@ const BOT = [
 ];
 
 const GET = [
-  ['The whole speed-to-lead system', 'Our own software, six agents deep. It closes the customer from the moment they come in. It is not a chatbot.'],
+  ['The whole speed-to-lead system', `Our own software, ${NAG} agents deep. It closes the customer from the moment they come in. It is not a chatbot.`],
   ['Hands off', 'You get a text when a customer needs a call, or when something changed before the final purchase order. The rest runs without you.'],
   ['Your CRM and the 3D Builder, connected', 'The system ties straight into any major CRM and into the 3D Builder. Tell us which CRM you run when you apply.'],
   [`Our crews in ${DEALER.bundleStates} states`, `Slab-and-building bundles in ${DEALER.bundleStates} states, all run by our own crews. One company pours the concrete and puts up the steel.`],
-  ['The whole product line', `Steel garages, workshops, barns and carports, made to order. Nothing sits on your lot or your books. Typical prices are public on our <a href="/sizes-and-prices/">sizes and prices</a> page.`],
-  ['Engineering, delivery and install', `We engineer, deliver and install. Buildings go up in ${STATES.length} states.`],
+  ['White glove on every order', 'Every order is price-checked, the manufacturer is emailed the moment the purchase order is signed, and site photos go onto the thread with one tap.'],
+  ['The whole product line', `Steel garages, workshops, barns and carports, made to order. We engineer, deliver and install, in ${STATES.length} states. Typical prices are public on our <a href="/sizes-and-prices/">sizes and prices</a> page.`],
 ];
 
 const STEPS = [
@@ -70,9 +85,10 @@ const STEPS = [
 
 export const DEALER_FAQ = [
   ['What does the dealer program cost?', `The buy-in starts at ${usd(DEALER.buyIn)}. The technology is ${usd(DEALER.tech)}. Both are written into the dealer agreement before you pay anything.`],
-  ['Is this a chatbot?', 'No. A chatbot waits for a question and answers it. This is our own speed-to-lead system: it replies the moment a lead comes in, answers the buyer’s questions, follows up until it is a yes or a no, and sends the final purchase order when the customer moves forward.'],
+  ['Is this a chatbot?', 'No. A chatbot waits for a question and answers it. This is our own speed-to-lead system: it replies the moment a lead comes in, answers the buyer’s questions, follows up until it is a yes or a no, price-checks the order, sends the final purchase order and emails the manufacturer the moment it is signed.'],
+  ['What happens after the customer signs?', 'The system emails the manufacturer the moment the purchase order is signed, so no order is missed. Every order is price-checked before it goes out, and site photos go onto the order’s thread with one tap.'],
   ['What do I have to do on a deal?', 'It is hands off. You get a text message when a customer needs a call, or when something changed before the final purchase order goes out.'],
-  ['Does it really replace a sales team?', `It costs about what one employee does, and it does the work of ${DEALER.workOf}: the first reply, the answers, the follow-up and the purchase order. How you staff around it is your call.`],
+  ['Does it really replace a sales team?', `It costs about what one employee does, and it does the work of ${DEALER.workOf}: the first reply, the answers, the follow-up, the price check, the purchase order and the email to the manufacturer. How you staff around it is your call.`],
   ['Does it work with my CRM?', 'It ties straight into any major CRM, and into the 3D Builder. Tell us which CRM you run on the application.'],
   ['Where do your crews build?', `Slab-and-building bundles run in ${DEALER.bundleStates} states, all with our own crews. We deliver and install buildings in ${STATES.length} states. On the fit call we tell you what applies to your market.`],
   ['Do I have to stock buildings?', 'No. Every building is made to order, so nothing sits on your lot.'],
@@ -88,7 +104,7 @@ export const dealerBody = ({ GLOGO }) => `<style>${CSS}</style>
 <div>${breadcrumbs(TRAIL)}<span class="dlr-tag">Dealer program · By application</span>
 <h1>It closes the customer. <span class="o">You get a text.</span></h1>
 <p class="dlr-lead">This is not a chatbot. It is our own speed-to-lead system, and it works every customer <b>from the moment they come in to the final purchase order</b>. Hands off. It costs about what one employee does, and it does the work of ${DEALER.workOf}.</p>
-<ul class="dlr-pts"><li>You get a text when a customer needs a call, or when something changed</li><li>Tied straight into any major CRM and the 3D Builder</li><li>Slab and building in ${DEALER.bundleStates} states, all run by our own crews</li><li>Buy-in from ${usd(DEALER.buyIn)}. Technology ${usd(DEALER.tech)}.</li></ul>
+<ul class="dlr-pts"><li>You get a text when a customer needs a call, or when something changed</li><li>Every order price-checked. The manufacturer emailed the moment it is signed.</li><li>Slab and building in ${DEALER.bundleStates} states, all run by our own crews</li><li>Buy-in from ${usd(DEALER.buyIn)}. Technology ${usd(DEALER.tech)}.</li></ul>
 <div class="dlr-hero__cta"><a class="btn btn--lg" href="#dlr-apply">Apply now ${ARROW}</a><a class="dlr-link" href="#dlr-team">See it work a lead</a></div></div>
 <div class="sgq dlr-card" id="dlr-apply"><div class="qcard">
 <div class="qhead"><div><h2>Apply for the dealer program</h2><p class="qsub">Six questions · about two minutes · we call you to talk fit and terms</p></div><span class="qmeter" id="dlr-meter" aria-hidden="true"></span></div>
@@ -111,21 +127,24 @@ export const dealerBody = ({ GLOGO }) => `<style>${CSS}</style>
 <section class="sec"><div class="wrap"><div class="sh rv"><div><div class="eyebrow">The difference</div><h2>A sales floor, or a system that closes.</h2></div><p class="lead">If you sell buildings against this, read the right-hand column twice.</p></div>
 <div class="dlr-vs__t rv"><div class="dlr-vs__r dlr-vs__r--h"><span class="dlr-vs__k"></span><span class="dlr-vs__a">The sales floor</span><span class="dlr-vs__b">Our system</span></div>${VS.map(([k, a, b]) => `<div class="dlr-vs__r"><span class="dlr-vs__k">${k}</span><span class="dlr-vs__a">${a}</span><span class="dlr-vs__b">${b}</span></div>`).join('')}</div></div></section>
 
-<section class="dlr-dark dlr-team" id="dlr-team" data-dlr-team><div class="wrap"><div class="sh rv"><div><div class="eyebrow">The speed-to-lead train</div><h2>Six agents, coupled together.</h2></div><p class="lead">Our own software. It closes the customer from the moment they come in. Tap an agent, or run one lead down the line.</p></div>
+<section class="dlr-dark dlr-team" id="dlr-team" data-dlr-team><div class="wrap"><div class="sh rv"><div><div class="eyebrow">The speed-to-lead train</div><h2>${NAGC} agents, coupled together.</h2></div><p class="lead">Our own software. It closes the customer from the moment they come in. Tap an agent, or run one lead down the line.</p></div>
 <div class="dlr-team__grid"><ol class="dlr-ags">${AGENTS.map(([h, p, , ic], i) => `<li><button type="button" class="dlr-ag" aria-pressed="false"><span class="dlr-ag__ic">${ic}</span><span class="dlr-ag__n">Agent 0${i + 1}</span><span class="dlr-ag__h">${h}</span><span class="dlr-ag__p">${p}</span><span class="dlr-ag__st" aria-hidden="true">Done</span></button></li>`).join('')}</ol>
 <div class="dlr-run"><div class="dlr-run__hd"><b>One lead, start to finish</b><span class="dlr-run__tag">Example</span></div><div class="dlr-run__bar" aria-hidden="true"><i></i></div>
 <ol class="dlr-run__log"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>A new lead lands</li>${AGENTS.map(([, , log]) => `<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>${log}</li>`).join('')}</ol>
-<p class="dlr-run__end">Purchase order sent. Hands off.</p>
+<p class="dlr-run__end">The manufacturer has the order. Hands off.</p>
 <button type="button" class="dlr-run__btn">Run a lead <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
 <ul class="dlr-plug rv"><li>Runs inside any major CRM</li><li>Tied into the 3D Builder</li><li>Texts you when it needs you</li></ul>
-<p class="dlr-team__foot rv"><b>It costs about what one employee does. It does the work of ${DEALER.workOf}.</b> The first reply, the answers, the follow-up and the purchase order.</p></div></section>
+<p class="dlr-team__foot rv"><b>It costs about what one employee does. It does the work of ${DEALER.workOf}.</b> The first reply, the answers, the follow-up, the price check, the purchase order and the email to the manufacturer.</p></div></section>
+
+<section class="sec dlr-glove-sec"><div class="wrap"><div class="sh rv"><div><div class="eyebrow">White glove</div><h2>After the signature, it keeps working.</h2></div><p class="lead">On every order, the manufacturer sees a dealer who is on point.</p></div>
+<ol class="dlr-glove">${GLOVE.map(([h, p, ic]) => `<li class="rv"><span class="dlr-glove__ic">${ic}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div></section>
 
 <section class="sec dlr-leak" data-dlr-leak><div class="wrap"><div class="sh rv"><div><div class="eyebrow">Your hours</div><h2>How much of your month goes to working leads by hand?</h2></div><p class="lead">Move the sliders. These are your numbers, not ours.</p></div>
 <div class="dlr-leak__card rv"><div class="dlr-leak__in"><div class="dlr-leak__f"><label for="dlr-leads">Leads you get a month <output id="dlr-leads-o" for="dlr-leads">120</output></label><input class="dlr-rg" id="dlr-leads" type="range" min="10" max="500" step="10" value="120"></div>
 <div class="dlr-leak__f"><label for="dlr-mins">Minutes of calls, texts, follow-up and paperwork on each one <output id="dlr-mins-o" for="dlr-mins">45</output></label><input class="dlr-rg" id="dlr-mins" type="range" min="5" max="180" step="5" value="45"></div>
-<div class="dlr-leak__f"><label for="dlr-fast">Answered in the first five minutes <output id="dlr-fast-o" for="dlr-fast">30%</output></label><input class="dlr-rg" id="dlr-fast" type="range" min="0" max="100" step="5" value="30"></div></div>
+<div class="dlr-leak__f"><label for="dlr-fast">Answered in the first hour <output id="dlr-fast-o" for="dlr-fast">30%</output></label><input class="dlr-rg" id="dlr-fast" type="range" min="0" max="100" step="5" value="30"></div></div>
 <div class="dlr-leak__out" aria-live="polite"><div class="dlr-leak__two"><p><span class="dlr-leak__big n" id="dlr-hours">90</span><span>hours a month working leads by hand. That is <b class="n" id="dlr-days">135</b> working days a year.</span></p>
-<p><span class="dlr-leak__big n" id="dlr-wait">84</span><span>leads a month wait more than five minutes for a person. That is <b class="n" id="dlr-wait-yr">1,008</b> a year.</span></p></div>
+<p><span class="dlr-leak__big n" id="dlr-wait">84</span><span>leads a month wait more than an hour for a person. That is <b class="n" id="dlr-wait-yr">1,008</b> a year.</span></p></div>
 <small>Your numbers, plain arithmetic. A working day is counted as eight hours. Nothing here is an estimate from us.</small><a class="btn" href="#dlr-apply" data-dlr-go>Get those hours back ${ARROW}</a></div></div></div></section>
 
 <section class="sec"><div class="wrap"><div class="sh rv"><div><div class="eyebrow">What you get</div><h2>The whole machine, not a login.</h2></div><p class="lead">The system, the product line and the crews behind it.</p></div>
@@ -153,7 +172,7 @@ ${ctaBand('Put the whole system on your leads.', 'Six questions, about two minut
 
 export const dealerPage = (parts) => ({
   path: '/dealer-program/', quiz: false, popup: false,
-  bar: { href: '#dlr-apply', label: 'Apply Now', items: [`${AGENTS.length} AI agents on every lead`, `Slab + building in ${DEALER.bundleStates} states, our own crews`, 'Not a chatbot', `The cost of one employee, the work of ${DEALER.workOf}`, 'You get a text when a customer needs a call', 'Ties into your CRM and the 3D Builder', `Buy-in from ${usd(DEALER.buyIn)}`] },
+  bar: { href: '#dlr-apply', label: 'Apply Now', items: [`${AGENTS.length} AI agents on every lead`, `Slab + building in ${DEALER.bundleStates} states, our own crews`, 'Not a chatbot', `The cost of one employee, the work of ${DEALER.workOf}`, 'Every order price-checked', 'Manufacturer emailed the moment it is signed', 'You get a text when a customer needs a call', 'Ties into your CRM and the 3D Builder', `Buy-in from ${usd(DEALER.buyIn)}`] },
   ld: [crumbLD(TRAIL), faqLD(DEALER_FAQ)],
   title: 'Dealer Program With an AI Sales Team | Southern Garage Co.',
   desc: `Not a chatbot. Our own speed-to-lead system works steel building customers from first reply to purchase order. Buy-in from ${usd(DEALER.buyIn)}, technology ${usd(DEALER.tech)}.`,

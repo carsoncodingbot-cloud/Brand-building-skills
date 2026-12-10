@@ -176,7 +176,7 @@ if(team){
   var finish = function(){ rows.forEach(function(r){ r.classList.add('is-done'); r.classList.remove('is-on'); }); cards.forEach(function(c){ c.classList.remove('is-on'); c.classList.add('is-done'); label(c, 'Done'); }); if(fill) fill.style.width = '100%'; if(end) end.classList.add('is-on'); if(runBtn) runBtn.firstChild.textContent = 'Run it again '; };
   var run = function(){
     reset(); ran = true; var i = -1;
-    (function tick(){ if(i >= cards.length){ finish(); return; } show(i); i++; timer = setTimeout(tick, calm ? 0 : (i === 0 ? 650 : 1050)); })();
+    (function tick(){ if(i >= cards.length){ finish(); return; } show(i); i++; timer = setTimeout(tick, calm ? 0 : (i === 0 ? 600 : 850)); })();
   };
   if(runBtn) runBtn.addEventListener('click', run);
   cards.forEach(function(c, k){ c.addEventListener('click', function(){ clearTimeout(timer); ran = true; if(end) end.classList.remove('is-on'); show(k); rows.forEach(function(r, j){ r.classList.toggle('is-on', j === k + 1); }); c.setAttribute('aria-pressed','true'); cards.forEach(function(o){ if(o !== c) o.setAttribute('aria-pressed','false'); }); }); });
