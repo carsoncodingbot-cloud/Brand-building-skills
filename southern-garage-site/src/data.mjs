@@ -68,8 +68,8 @@ export const PHOTOS = {
   s30x50:      C('s30x50', '50% 58%', '30 by 50 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, beside a farm pond'),
   s30x60:      C('s30x60', '50% 60%', '30 by 60 steel workshop in Pewter Gray with 14-foot walls and two white roll-up doors, on a hilltop above blue foothills'),
   s30x60x14:   C('s30x60x14', '50% 58%', '30 by 60 steel workshop in Pewter Gray with 14-foot walls, two white roll-up doors and a walk-in door, on a wooded lot'),
-  s30x70:      C('s30x70', '50% 58%', '30 by 70 steel building in Pewter Gray with a black roof and two white roll-up doors on the front, on a farm with a white board fence'),
-  s30x100:     C('s30x100', '50% 60%', '30 by 100 steel building in Pewter Gray running deep behind two white roll-up doors, beside a cotton field at sunset'),
+  s30x70x14:   C('s30x70x14', '50% 58%', '30 by 70 steel building in Pewter Gray with 14-foot walls, a black roof and two white roll-up doors on the front, on a farm with a white board fence'),
+  s30x100x14:  C('s30x100x14', '50% 60%', '30 by 100 steel building in Pewter Gray with 14-foot walls, running deep behind two white roll-up doors, beside a cotton field at sunset'),
   s40x60:      C('s40x60', '50% 58%', '40 by 60 steel workshop in Pewter Gray with vertical siding, two tall white roll-up doors and a walk-in door between them'),
   barn30x20:   P('69646cfa98efbd0448039ee4.png', '50% 55%', 'Raised-center steel barn', { ar: '1200/800' }),
   'post-questions-to-ask-before-buying-a-steel-building': B('questions-to-ask-before-buying-a-steel-building', 'Pewter gray steel garage with two white roll-up doors at the end of a gravel drive in pine woods'),
@@ -118,18 +118,18 @@ export const TYPES = [
 ];
 
 // ---------- Sizes ----------
-// doors: what's in the package. Verified for 30x35 / 30x50 / 40x60 from owner notes; others vf.
+// doors: what's in the package. gd = garage door size. Wall heights and door sizes are the ones on the owner's price list (Dec 10 2026).
 export const SIZES = [
-  { slug: '24x30', label: 'Compact garage', w: 24, l: 30, h: 10, doors: '(2) roll-up + walk-in', photo: 's24x30', use: 'Our smallest standard garage: two roll-up doors, a walk-in door and 720 square feet of clear floor.' },
-  { slug: '30x30', label: 'Front-entry garage', w: 30, l: 30, h: 12, doors: '(2) 10′×10′ + walk-in + window', photo: 's30x30', use: 'A square front-entry garage with two roll-up doors, a walk-in door and a window.', okDoors: true },
-  { slug: '30x35', label: 'Front-entry garage', w: 30, l: 35, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x35', use: 'A front-entry garage with two roll-up doors and a walk-in door. Room for vehicles, a workbench and storage.', okDoors: true },
-  { slug: '30x40', label: 'Front-entry garage', w: 30, l: 40, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x40', use: 'A front-entry garage with two roll-up doors. Parking up front and space behind it for tools and storage.' },
-  { slug: '30x50', label: 'Garage plus shop', w: 30, l: 50, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x50', use: 'A front-entry garage with room behind the doors for a shop area, equipment or a trailer.', okDoors: true },
-  { slug: '30x60', label: 'Steel workshop', w: 30, l: 60, h: 14, doors: '(2) 10′×10′ + walk-in', photo: 's30x60x14', use: 'A 60-foot workshop with 14-foot walls, so there is headroom inside for a lift, behind two 10-foot roll-up doors.', okDoors: true },
-  { slug: '30x70', label: 'Long garage and shop', w: 30, l: 70, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x70', use: 'A long building with two roll-up doors on the front and 70 feet of floor behind them for vehicles, equipment and storage.' },
-  { slug: '30x100', label: 'Vertical-roof steel building', w: 30, l: 100, h: 12, doors: '(2) 10′×10′ + walk-in', photo: 's30x100', use: 'A long vertical-roof building for equipment, storage rows and light commercial use.' },
+  { slug: '24x30', label: 'Compact garage', w: 24, l: 30, h: 10, gd: '8′ × 8′', doors: '(2) 8′×8′ + walk-in', photo: 's24x30', use: 'Our smallest standard garage: two roll-up doors, a walk-in door and 720 square feet of clear floor.', okDoors: true },
+  { slug: '30x30', label: 'Front-entry garage', w: 30, l: 30, h: 12, gd: '10′ × 10′', doors: '(2) 10′×10′ + walk-in', photo: 's30x30', use: 'A square front-entry garage with two roll-up doors and a walk-in door.', okDoors: true },
+  { slug: '30x35', label: 'Front-entry garage', w: 30, l: 35, h: 12, gd: '10′ × 10′', doors: '(2) 10′×10′ + walk-in', photo: 's30x35', use: 'A front-entry garage with two roll-up doors and a walk-in door. Room for vehicles, a workbench and storage.', okDoors: true },
+  { slug: '30x40', label: 'Front-entry garage', w: 30, l: 40, h: 12, gd: '10′ × 10′', doors: '(2) 10′×10′ + walk-in', photo: 's30x40', use: 'A front-entry garage with two roll-up doors. Parking up front and space behind it for tools and storage.', okDoors: true },
+  { slug: '30x50', label: 'Garage plus shop', w: 30, l: 50, h: 12, gd: '10′ × 10′', doors: '(2) 10′×10′ + walk-in', photo: 's30x50', use: 'A front-entry garage with room behind the doors for a shop area, equipment or a trailer.', okDoors: true },
+  { slug: '30x60', label: 'Steel workshop', w: 30, l: 60, h: 14, gd: '10′ × 10′', doors: '(2) 10′×10′ + walk-in', photo: 's30x60x14', use: 'A 60-foot workshop with 14-foot walls, so there is headroom inside for a lift, behind two 10-foot roll-up doors.', okDoors: true },
+  { slug: '30x70', label: 'Long garage and shop', w: 30, l: 70, h: 14, gd: '10′ × 10′', doors: '(2) 10′×10′ + walk-in', photo: 's30x70x14', use: 'A long building with 14-foot walls, two roll-up doors on the front and 70 feet of floor behind them for vehicles, equipment and storage.', okDoors: true },
+  { slug: '30x100', label: 'Vertical-roof steel building', w: 30, l: 100, h: 14, gd: '10′ × 10′', doors: '(2) 10′×10′ + walk-in', photo: 's30x100x14', use: 'A long vertical-roof building with 14-foot walls for equipment, storage rows and light commercial use.', okDoors: true },
   // Every 40-wide building is built with vertical siding (owner, Dec 2026).
-  { slug: '40x60', label: 'Steel workshop garage', w: 40, l: 60, h: 14, doors: '(2) 12′×12′ + walk-in', photo: 's40x60', siding: 'Vertical', use: 'A 40-foot-wide workshop with 14-foot walls and vertical siding. Room for lifts, equipment and taller doors.', okDoors: true },
+  { slug: '40x60', label: 'Steel workshop garage', w: 40, l: 60, h: 14, gd: '12′ × 12′', doors: '(2) 12′×12′ + walk-in', photo: 's40x60', siding: 'Vertical', use: 'A 40-foot-wide workshop with 14-foot walls and vertical siding. Room for lifts, equipment and taller doors.', okDoors: true },
 ];
 
 // ---------- Bundle packages: one size, everything in it, one number ----------
@@ -151,9 +151,22 @@ export const BUNDLE_STACK = [
   ['cube', 'Free 3D design', 'Move the doors, pick the colors and see it before you order.'],
   ['lock', '6-month price lock', 'Your number in writing, good for 6 months.'],
 ];
-// REAL PRICES ONLY. Empty = the site shows no price and sends people to the quiz instead of a placeholder.
-// Example: '30x50': { price: 14789, monthly: 189, effective: '2026-12-01' }
-export const PRICES = {};
+// REAL PRICES ONLY, exactly as the owner confirmed them on Dec 10 2026. Never round, recompute or derive a number from them.
+// only = the building as listed (size, two garage doors, one walk-in door). slab = the same building with the concrete slab. Both plus tax, all states.
+// These are his middle-ground typical prices on purpose: never present one as a sale, a lowest price or a limited-time offer.
+export const PRICES = {
+  '24x30': { only: 7995, slab: 14795 },
+  '30x30': { only: 10595, slab: 18699 },
+  '30x35': { only: 10999, slab: 19999 },
+  '30x40': { only: 12299, slab: 22999 },
+  '30x50': { only: 13699, slab: 24499 },
+  '30x60': { only: 16599, slab: 27949 },
+  '30x70': { only: 17899, slab: 32899 },
+  '30x100': { only: 24699, slab: 45599 },
+  '40x60': { only: 31499, slab: 49899 },
+};
+// effective: the date the prices took effect. line: the typical-price line, approved word for word by the owner (Dec 10 2026).
+export const PRICE_INFO = { effective: '2026-12-10', line: 'These are typical prices, not a quote. Your exact price depends on where the building goes.' };
 export const BARN = { slug: '30x20-raised-center-barn', name: '30×20 raised-center barn', photo: 'barn30x20' };
 
 // Old live URLs -> new URLs (emit as _redirects for Cloudflare Pages / Netlify; keeps any existing ranking)
@@ -203,7 +216,7 @@ export const FAQ_CORE = [
   ['What if I am just looking?', 'Good. Ask for the number and keep it. No harm if it just sits in a drawer.'],
 ];
 
-// ---------- Blog (real, defensible content only — no prices, no invented stats) ----------
+// ---------- Blog (real, defensible content only. No invented stats. The only prices are the owner's, read from PRICES by the cost guide builder) ----------
 export const POSTS = [
   { slug: 'questions-to-ask-before-buying-a-steel-building', short: 'Ask whether the slab is in the number, whether delivery to your exact address is included, who installs it and what gauge the steel is, then work down the rest of the list. Get every answer in writing.', photo: 'garage', seo: '10 Questions to Ask Before You Buy a Steel Building', title: '10 questions to ask before you buy a steel building', date: '2026-11-16', read: 6,
     desc: 'A checklist for comparing steel building quotes: what is included, who installs, when you pay. And what a straight answer sounds like.',
@@ -219,18 +232,18 @@ export const POSTS = [
 <h2>9. What is not included?</h2><p>Permits, site prep, electrical and gravel are common exclusions. Ask directly and get the answer in writing.</p>
 <h2>10. What is the real lead time, and who do I call?</h2><p>Ask for a date range and a person’s name and number — not a ticket queue.</p>
 <p>Want to see ours? <a href="/#sg-quote">Get your whole number in about 30 seconds</a>, or <a href="/sizes-and-prices/">browse sizes and prices</a>.</p>` },
-  { slug: 'how-much-does-a-steel-garage-cost', short: 'There is no single price. Size and wall height move it most, then steel gauge, roof style, the slab, doors, delivery and the loads your county requires. Compare quotes line by line and check the concrete is in the number.', photo: 's30x50', seo: 'How Much Does a Steel Garage Cost? What Moves the Price', title: 'How much does a steel garage cost? What actually moves the price', date: '2026-11-16', read: 6,
-    desc: 'What really drives the price of a steel garage. Size, gauge, roof, slab, doors, delivery and code. And the questions that expose an incomplete quote.',
-    body: `<p>Two quotes for the “same” steel garage can be thousands of dollars apart, and the cheaper one is often the more expensive one by the time it is built. The price of a steel building is not one number. It is a stack of decisions. Here is what actually moves it.</p>
-<h2>1. Size and height</h2><p>Floor area is the biggest driver: more square feet means more steel, more panels and more concrete. Wall height matters too: a 14-foot wall costs more than a 12-foot wall, and it is worth it if you plan on a lift, a tall truck or an RV.</p>
-<h2>2. Steel gauge</h2><p>Gauge is thickness, and a lower number is thicker. A 12-gauge frame costs more than a 14-gauge frame because there is more steel in it. Heavier gauge is worth considering for heavy snow, high wind and commercial use. <a href="/blog/steel-gauge-explained/">Here is how to decide.</a></p>
-<h2>3. Roof style</h2><p>Regular and A-frame roofs are the standard styles. A vertical roof (panels running peak to eave) sheds water and debris faster and costs more.</p>
-<h2>4. Doors, windows and options</h2><p>Garage doors, walk-in doors, windows, insulation and trim all add up. Ask what is in the base price and what is an add-on.</p>
-<h2>5. The slab</h2><p>A concrete slab with a turn-down footing is a major part of the total cost of a finished building, and it is the line most quotes leave out. <a href="/blog/slab-footing-or-gravel/">See what goes under a steel building.</a></p>
-<h2>6. Delivery, site access and install</h2><p>Distance, terrain and how easily a truck can reach your site all affect cost. So does whether the install is done by the company that sold you the building or by someone you have to find.</p>
-<h2>7. Local code</h2><p>Wind and snow loads depend on where you build. Engineered plans for your site cost something, and a building built without them may not pass inspection.</p>
+  { slug: 'how-much-does-a-steel-garage-cost', data: 'cost', short: '', photo: 's30x50', seo: 'How Much Does a Steel Garage Cost? Prices for 9 Sizes', title: 'How much does a steel garage cost? Typical prices for 9 sizes', date: '2026-12-10', read: 7,
+    desc: 'Typical steel garage prices for nine sizes, from 24x30 to 40x60, building only and with the concrete slab. Plus what moves a quote up or down.',
+    body: `<h2>What moves your quote up or down</h2><p>The table shows the typical price of each building as listed. Your quote starts there and moves with these seven things.</p>
+<h3 class="prose__h3">1. Where the building goes</h3><p>Wind and snow loads depend on where you build, and the plans are engineered for your address. A building rated for a coastal wind zone is not the same building as one rated for an inland county. <a href="/blog/metal-building-wind-and-snow-loads/">See the wind speed and snow load for 88 towns.</a></p>
+<h3 class="prose__h3">2. Size and wall height</h3><p>Floor area is the biggest driver: more square feet means more steel, more panels and more concrete. Wall height matters too: a 14-foot wall costs more than a 12-foot wall, and it is worth it if you plan on a lift, a tall truck or an RV.</p>
+<h3 class="prose__h3">3. Steel gauge</h3><p>Gauge is thickness, and a lower number is thicker. A 12-gauge frame costs more than a 14-gauge frame because there is more steel in it. Heavier gauge is worth considering for heavy snow, high wind and commercial use. <a href="/blog/steel-gauge-explained/">Here is how to decide.</a></p>
+<h3 class="prose__h3">4. Roof style</h3><p>Regular and A-frame roofs are the standard styles. A vertical roof (panels running peak to eave) sheds water and debris faster and costs more.</p>
+<h3 class="prose__h3">5. Doors, windows and options</h3><p>Each typical price covers two garage doors and one walk-in door. More doors, taller doors, windows, insulation and trim are added to the same quote, so ask for each one as its own line.</p>
+<h3 class="prose__h3">6. The slab</h3><p>The second price in the table is the same building with its concrete slab. If you are comparing against another quote, check whether that quote has the concrete in it at all. It is the line most quotes leave out. <a href="/blog/slab-footing-or-gravel/">See what goes under a steel building.</a></p>
+<h3 class="prose__h3">7. Site access</h3><p>Distance, terrain and how easily a truck can reach your site all affect cost. So does whether the install is done by the company that sold you the building or by someone you have to find.</p>
 <h2>How to compare quotes honestly</h2><ul><li>Ask for one whole number that includes the slab, steel, doors, delivery, installation and sales tax.</li><li>Ask what is <em>not</em> included.</li><li>Ask how long the price is locked and whether that is in writing.</li><li>Ask when you pay: a small deposit to order and the balance after install is very different from paying most of it up front.</li></ul>
-<p>Want to see what a particular size includes? <a href="/sizes-and-prices/">Browse sizes and prices</a>, or <a href="/#sg-quote">get your whole number in about 30 seconds</a>.</p>` },
+<p>Want the exact price for your address? <a href="/#sg-quote">Get your whole number in about 30 seconds</a>, or <a href="/sizes-and-prices/">see every size with its price</a>.</p>` },
   { slug: 'steel-gauge-explained', short: 'The lower the gauge number, the thicker the steel. Our standard frame is 14-gauge with 12-gauge as the upgrade. Standard panels are 29-gauge, with 26-gauge as the heavier option.', photo: 'workshop', seo: 'Steel Gauge Explained: 14 vs 12 Frames, 29 vs 26 Panels', title: 'Steel gauge explained: 14-gauge vs 12-gauge frames, 29-gauge vs 26-gauge panels', date: '2026-11-16', read: 4,
     desc: 'What steel gauge means, why a lower number is thicker, and when upgrading the frame or panels on a steel building is worth the money.',
     body: `<p>Steel gauge is one of the first specs on any steel building quote, and it is one of the least understood. The rule is simple and backwards: <strong>the lower the gauge number, the thicker the steel.</strong></p>

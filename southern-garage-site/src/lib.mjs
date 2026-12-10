@@ -1,4 +1,4 @@
-import { SITE, LOGO, LOGO_ASPECT, LOGO_LIGHT, LOGO_LIGHT_ASPECT, PHOTOS, TYPES, SIZES, STATES, STATES_INDEXABLE, REGIONS, PRICES } from './data.mjs';
+import { SITE, LOGO, LOGO_ASPECT, LOGO_LIGHT, LOGO_LIGHT_ASPECT, PHOTOS, TYPES, SIZES, STATES, STATES_INDEXABLE, REGIONS, PRICES, PRICE_INFO } from './data.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const vf = (t) => (SITE.preview ? `<span class="vf">${t}</span>` : t);
@@ -111,7 +111,10 @@ export const quizCard = (bundle = null) => `<div class="sgq${bundle ? ' sgq--bun
 export const ctaBand = (h = 'Get your whole number in writing.', p = `Four taps, a ZIP and your contact. About 30 seconds. Your price is locked for ${SITE.priceLockMonths} months.`) =>
   `<section class="band"><div class="wrap band__in"><div><h2>${h}</h2><p>${p}</p></div><div class="band__btns"><a class="btn btn--lg" href="/#sg-quote" data-preset="">See What My Building Costs ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div></div></section>`;
 
-export const priceOf = (slug) => { const p = PRICES[slug]; return p ? { whole: `$${num(p.price)} + tax`, monthly: p.monthly ? `as low as $${num(p.monthly)}/mo*` : null, effective: p.effective } : null; };
+export const usd = (n) => `$${num(n)}`;
+// The two prices of a size, formatted. Always shown with "plus tax" beside them; never reworded as a sale or a lowest price.
+export const priceOf = (slug) => { const p = PRICES[slug]; return p ? { only: usd(p.only), slab: usd(p.slab), raw: p } : null; };
+export const PRICE_DATE = new Date(PRICE_INFO.effective + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 export const anyPrices = Object.keys(PRICES).length > 0;
 
 // ---------- "Building Experts" popup (markup; behavior in /assets/popup.js) ----------
