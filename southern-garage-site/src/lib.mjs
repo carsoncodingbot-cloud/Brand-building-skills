@@ -143,11 +143,12 @@ export const popupMarkup = () => `<div class="pop" id="sg-pop" role="dialog" ari
 // ---------- Offer bar: thin black strip pinned to the bottom of every page, with a moving line of the things we put in writing ----------
 // On quiz pages it carries the ids the funnel script expects (it hides the bar while the quiz itself is on screen).
 const OBAR = [`Price locked ${SITE.priceLockMonths} months, in writing`, 'Slab, steel, delivery &amp; install on one invoice', `Installed in ${STATES.length} states`, 'Financing on approved credit', 'Design yours free in 3D', 'One crew, start to finish'];
-const offerBar = (quiz) => { const run = OBAR.map((t) => `<span>${t}</span>`).join('');
-  return `<div class="obar" id="${quiz ? 'sgq-sticky' : 'sg-obar'}"><a class="obar__btn" href="/#sg-quote"${quiz ? ' id="sgq-stickybtn"' : ''}>Get My Price</a><div class="obar__mq"><div class="obar__run">${run}</div><div class="obar__run" aria-hidden="true">${run}</div></div><a class="obar__tel" href="${SITE.phoneHref}">${SITE.phone}</a></div>`; };
+// `bar` (the dealer page) swaps the button and the moving line for that page's own.
+const offerBar = (quiz, bar = null) => { const run = (bar ? bar.items : OBAR).map((t) => `<span>${t}</span>`).join('');
+  return `<div class="obar" id="${quiz ? 'sgq-sticky' : 'sg-obar'}"><a class="obar__btn" href="${bar ? bar.href : '/#sg-quote'}"${quiz ? ' id="sgq-stickybtn"' : ''}>${bar ? bar.label : 'Get My Price'}</a><div class="obar__mq"><div class="obar__run">${run}</div><div class="obar__run" aria-hidden="true">${run}</div></div><a class="obar__tel" href="${SITE.phoneHref}">${SITE.phone}</a></div>`; };
 
 // ---------- Page shell ----------
-export function page({ path, title, desc, body, ld = [], noindex = false, quiz = false, ogImage = null, bodyClass = '', preset = null, states = {}, popup = true, bundle = null }) {
+export function page({ path, title, desc, body, ld = [], noindex = false, quiz = false, ogImage = null, bodyClass = '', preset = null, states = {}, popup = true, bundle = null, bar = null }) {
   const url = abs(path);
   const robots = noindex ? '<meta name="robots" content="noindex,follow">' : '';
   const ldFull = ld.some((o) => o['@id'] === abs('/#business')) ? ld : [...ld, localBusinessLD()];
@@ -167,7 +168,7 @@ ${header(path)}
 <main id="top">${body}</main>
 ${footer()}
 ${popup ? popupMarkup() : ''}
-${offerBar(quiz)}
+${offerBar(quiz, bar)}
 <script>window.SG_CONFIG=${JSON.stringify({ webhook: SITE.ghlWebhook, phone: SITE.phone, phoneHref: SITE.phoneHref, preset, states, popup: SITE.popup, ...(bundle ? { bundle: bundle.pick ? { pick: bundle.pick } : { label: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, size: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, type: 'Garage' } } : {}), ...(SITE.offer && SITE.offer.on ? { offer: SITE.offer } : {}), ...(SITE.xmas ? { xmas: SITE.xmas } : {}) })}</script>
 ${quiz ? `<script src="/assets/quiz.js" defer></script>` : ''}
 ${popup ? `<script src="/assets/popup.js" defer></script>` : ''}

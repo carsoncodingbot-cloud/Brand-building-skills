@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { SITE, PHOTOS, TYPES, SIZES, STATES, REGIONS, STATES_INDEXABLE, STEPS, FAQ_CORE, POSTS, DESIGNER, BUNDLES, BUNDLE_STACK, PRICES, PRICE_INFO } from './data.mjs';
 import { REVIEWS, RATING, BUILDS, JOBS } from './proof.mjs';
+import { dealerPage } from './dealer.mjs';
 import { STATE_INFO, CITY_INFO } from './states.mjs';
 const XG = '<abbr class="x">×</abbr>';   // for strings that script writes into the page; static HTML is wrapped by sharpX
 import { esc, vf, todo, abs, num, ARROW, photo, planSVG, page, breadcrumbs, crumbLD, faqLD, faqBlock, quizCard, ctaBand, priceOf, anyPrices, usd, PRICE_DATE, localBusinessLD } from './lib.mjs';
@@ -579,11 +580,8 @@ add({ path: '/contact/', quiz: true, popup: false, ld: [crumbLD([['Home', '/'], 
 <section class="sec"><div class="wrap split"><div class="${rv.trim()}"><div class="eyebrow">Reach us</div><dl class="kv"><div><dt>Phone</dt><dd><a href="${SITE.phoneHref}">${SITE.phone}</a></dd></div><div><dt>Text</dt><dd><a href="${SITE.smsHref}">${SITE.phone}</a></dd></div><div><dt>Address</dt><dd><a href="${SITE.mapUrl}" rel="noopener">${SITE.street}, ${SITE.city}, ${SITE.region}</a></dd></div><div><dt>Hours</dt><dd>${vf(SITE.hours)}</dd></div></dl></div>
 <div class="${rv.trim()}"><div class="panel"><h3>What happens next</h3><p>A specialist reaches out ${vf('within 1 business day')} with your custom price, locked in writing for ${SITE.priceLockMonths} months. No harm if it just sits in a drawer.</p></div></div></div></section>` });
 
-// ---- Dealer program ----
-add({ path: '/dealer-program/', quiz: false, ld: [crumbLD([['Home', '/'], ['Dealer program', '/dealer-program/']])], title: 'Steel Building Dealer Program | Southern Garage Co.', desc: 'Sell custom steel buildings with no inventory and no franchise fee. We engineer, deliver and install. Apply to become a Southern Garage dealer.',
-  body: `${interiorHero({ trail: [['Home', '/'], ['Dealer program', '/dealer-program/']], h1: 'Become a Southern Garage dealer.', lead: 'Sell a full catalog of custom steel buildings with zero inventory. You sell. We engineer, deliver and install.', cta: `<a class="btn" href="/contact/">Apply in 2 minutes ${ARROW}</a>` })}
-<section class="sec"><div class="wrap split"><div class="${rv.trim()}"><div class="eyebrow">Why it works</div><h2>A second revenue line, without the stock.</h2></div><ul class="checks${rv}"><li><span><b>Zero inventory.</b> Every building is fabricated to order. Nothing sits on your books.</span></li><li><span><b>We handle the hard part.</b> Engineered drawings, delivery and professional install crews are handled by us.</span></li><li><span><b>Financing</b> to close buyers who can’t write a check today.</span></li><li><span><b>A direct line to our team.</b> Dealers don’t wait in a customer-service queue.</span></li></ul></div></section>
-<section class="sec sec--dark2"><div class="wrap"><div class="sh"><div><div class="eyebrow">The process</div><h2>From application to your first sale.</h2></div></div><div class="steps">${[['Apply', 'Four quick questions, about two minutes. No documents, no commitment.'], ['Review call', 'If the area and fit look right, we schedule a call within two business days.'], ['Onboard & train', 'Pricing, quoting, the product line, and how orders flow from sale to install.'], ['Sell with backup', 'Your first deals aren’t alone. We work them with you.']].map(([h, p]) => `<div class="step"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>${todo('No franchise fee and no inventory purchase, per the current dealer page, confirm terms in writing.', (x) => `<p class="note">${x}</p>`)}</div></section>${ctaBand('Ready to talk dealer terms?', 'Tell us where you’d sell and we’ll take it from there.')}` });
+// ---- Dealer program ---- (its own module: src/dealer.mjs)
+add(dealerPage({ GLOGO }));
 
 // ---- Blog ----
 add({ path: '/blog/', ld: [crumbLD([['Home', '/'], ['Blog', '/blog/']])], title: 'Steel Building Guides & Advice | Southern Garage Co.', desc: 'Plain-English guides on steel garage costs, gauge, slabs, permits and sizing, from the crew that builds them.',

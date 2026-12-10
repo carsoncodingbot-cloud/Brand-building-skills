@@ -24,6 +24,8 @@ const OUT = process.env.GHL_OUT || join(ROOT, 'ghl-out');
 const WEBHOOK = process.env.GHL_WEBHOOK || '';
 const POPUP_WEBHOOK = process.env.GHL_POPUP_WEBHOOK || '';
 const POPUP_SOURCE = process.env.GHL_POPUP_SOURCE || '';
+// Optional: a separate webhook for dealer applications. Without it they go to GHL_WEBHOOK, marked source "Southern Garage Dealer Application".
+const DEALER_WEBHOOK = process.env.GHL_DEALER_WEBHOOK || '';
 const ONLY = process.env.GHL_ONLY ? process.env.GHL_ONLY.split(',').map((s) => s.trim()) : null;
 
 const sha = () => execSync('git log -1 --format=%H -- dist', { cwd: ROOT }).toString().trim();
@@ -103,6 +105,7 @@ function convert(file) {
   body = body.replace(/<script>window\.SG_CONFIG=(\{[\s\S]*?\})<\/script>/, (m, json) => {
     const cfg = JSON.parse(json);
     cfg.webhook = WEBHOOK;
+    if (DEALER_WEBHOOK && path === '/dealer-program') cfg.dealerWebhook = DEALER_WEBHOOK;
     if (POPUP_WEBHOOK) cfg.popup = { ...cfg.popup, webhook: POPUP_WEBHOOK, ...(POPUP_SOURCE ? { source: POPUP_SOURCE } : {}) };
     return `<script>window.SG_CONFIG=${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>`;
   });
