@@ -1006,7 +1006,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
   .fin__go{font-size:14px;letter-spacing:.03em;padding:0 8px}
   .fin__alt>span{font-size:14.5px}.fin__alt .btn{padding:0 14px}
   .fin__zero span,.fin__ck li{font-size:14.5px}
-  .fin__steps b{font-size:16.5px}.fin__steps p{font-size:15px}
+  .fin__steps b{font-size:15px}.fin__steps p{font-size:15px}
 }
 @media(max-width:340px){
   .fin__olead{letter-spacing:.02em}.fin__go svg,.fin__alt .btn svg{display:none}
