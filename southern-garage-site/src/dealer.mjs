@@ -5,7 +5,7 @@
 //   - What the software does (answers every lead, answers questions, works the lead, sends the order when the customer
 //     moves forward, ties into any major CRM and the 3D Builder): the owner's own description of his system.
 //   - Slab-and-building bundles in 10 states, run by our own crews: the owner's statement.
-//   - Buy-in from $15,000 and $65,000 for the technology: the owner's numbers. Never reworded as a deal.
+//   - Buy-in from $15,000 and $65,000 one time for the technology: the owner's numbers. Never reworded as a deal.
 //   - "Costs about what one employee does, does the work of 25", "not a chatbot", "hands off, with a text to the dealer when a
 //     customer needs a call or something changed before the final purchase order": the owner's statements about his system.
 //   - Price-checks every order, emails the manufacturer the moment the purchase order is signed, site photos onto the
@@ -84,7 +84,7 @@ const STEPS = [
 ];
 
 export const DEALER_FAQ = [
-  ['What does the dealer program cost?', `The buy-in starts at ${usd(DEALER.buyIn)}. The technology is ${usd(DEALER.tech)}. Both are written into the dealer agreement before you pay anything.`],
+  ['What does the dealer program cost?', `The buy-in starts at ${usd(DEALER.buyIn)}. The technology is ${usd(DEALER.tech)}, one time. Both are written into the dealer agreement before you pay anything.`],
   ['Is this a chatbot?', 'No. A chatbot waits for a question and answers it. This is our own speed-to-lead system: it replies the moment a lead comes in, answers the buyer’s questions, follows up until it is a yes or a no, price-checks the order, sends the final purchase order and emails the manufacturer the moment it is signed.'],
   ['What happens after the customer signs?', 'The system emails the manufacturer the moment the purchase order is signed, so no order is missed. Every order is price-checked before it goes out, and site photos go onto the order’s thread with one tap.'],
   ['What do I have to do on a deal?', 'It is hands off. You get a text message when a customer needs a call, or when something changed before the final purchase order goes out.'],
@@ -153,8 +153,8 @@ export const dealerBody = ({ GLOGO }) => `<style>${CSS}</style>
 
 <section class="dlr-dark dlr-cost" id="dlr-cost"><div class="wrap"><div class="sh rv"><div><div class="eyebrow">The investment</div><h2>Two numbers. Said out loud.</h2></div><p class="lead">No “call for pricing”. You know where it starts before you apply.</p></div>
 <div class="dlr-cost__row rv"><div class="dlr-cost__t"><span class="dlr-cost__k">Dealer buy-in</span><span class="dlr-cost__n n">${usd(DEALER.buyIn)}<small>To start</small></span><p>Your place in the program: the product line and our crews behind you.</p></div>
-<span class="dlr-cost__plus" aria-hidden="true">+</span>
-<div class="dlr-cost__t"><span class="dlr-cost__k">Technology</span><span class="dlr-cost__n n">${usd(DEALER.tech)}</span><p>The whole speed-to-lead system, tied into your CRM and the 3D Builder.</p></div></div>
+<span class="dlr-cost__plus" aria-hidden="true"><b>+</b></span>
+<div class="dlr-cost__t"><span class="dlr-cost__k">Technology</span><span class="dlr-cost__n n">${usd(DEALER.tech)}<small>One time</small></span><p>The whole speed-to-lead system, tied into your CRM and the 3D Builder.</p></div></div>
 <p class="dlr-cost__big rv">The cost of one employee. <span class="o">The work of ${DEALER.workOf}.</span></p>
 <ul class="dlr-cost__fine rv"><li><b>In writing first</b>Both numbers and what they cover are in the dealer agreement before you pay anything.</li><li><b>No income promised</b>What you make depends on your market and your work.</li><li><b>By application</b>We talk through your market with you before anyone signs.</li></ul>
 <div class="dlr-cost__cta"><a class="btn btn--lg" href="#dlr-apply">Apply now ${ARROW}</a><a class="dlr-link" href="${SITE.phoneHref}">Or call ${SITE.phone}</a></div></div></section>

@@ -37,7 +37,7 @@ if(body){
     { name:'CRM', stamp:'Hands-off purchase orders', html:function(){ return pick('Which CRM do you run?'+hint('The system ties into any major CRM.'), 'crm', [
         opt('GoHighLevel','GoHighLevel'), opt('HubSpot','HubSpot'), opt('Salesforce','Salesforce'), opt('Another CRM','Another one'),
         opt('No CRM yet','None yet',null,'wide')]); }},
-    { name:'Budget', stamp:'Our crews, 10 states', html:function(){ return pick('The buy-in starts at __BUYIN__. The technology is __TECH__. Where are you?', 'investment', [
+    { name:'Budget', stamp:'Our crews, 10 states', html:function(){ return pick('The buy-in starts at __BUYIN__. The technology is __TECH__, one time. Where are you?', 'investment', [
         opt('Ready now','Ready now','I want the terms in writing'), opt('Ready within 90 days','Within 90 days','Planning for it'),
         opt('Need to talk first','I need to talk it through first','Questions before numbers')], true); }},
     { name:'You', stamp:'Terms in writing', kind:'contact', html:function(){
