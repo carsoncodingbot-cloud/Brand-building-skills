@@ -153,7 +153,7 @@ export const dealerBody = ({ GLOGO }) => `<style>${CSS}</style>
 
 <section class="dlr-dark dlr-cost" id="dlr-cost"><div class="wrap"><div class="sh rv"><div><div class="eyebrow">The investment</div><h2>Two numbers. Said out loud.</h2></div><p class="lead">No “call for pricing”. You know where it starts before you apply.</p></div>
 <div class="dlr-cost__row rv"><div class="dlr-cost__t"><span class="dlr-cost__k">Dealer buy-in</span><span class="dlr-cost__n n">${usd(DEALER.buyIn)}<small>To start</small></span><p>Your place in the program: the product line and our crews behind you.</p></div>
-<span class="dlr-cost__plus" aria-hidden="true"><b>+</b></span>
+<span class="dlr-cost__plus" aria-hidden="true"><b><i>+</i></b></span>
 <div class="dlr-cost__t"><span class="dlr-cost__k">Technology</span><span class="dlr-cost__n n">${usd(DEALER.tech)}<small>One time</small></span><p>The whole speed-to-lead system, tied into your CRM and the 3D Builder.</p></div></div>
 <p class="dlr-cost__big rv">The cost of one employee. <span class="o">The work of ${DEALER.workOf}.</span></p>
 <ul class="dlr-cost__fine rv"><li><b>In writing first</b>Both numbers and what they cover are in the dealer agreement before you pay anything.</li><li><b>No income promised</b>What you make depends on your market and your work.</li><li><b>By application</b>We talk through your market with you before anyone signs.</li></ul>
