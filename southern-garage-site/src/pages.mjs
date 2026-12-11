@@ -590,8 +590,8 @@ add({ path: '/contact/', quiz: true, popup: false, ld: [crumbLD([['Home', '/'], 
 // ---- Dealer program ---- (its own module: src/dealer.mjs)
 add(dealerPage({ GLOGO }));
 
-// ---- Welcome pages for Facebook form leads ---- (their own module: src/welcome.mjs)
-welcomePages({ GLOGO, STAR, BI, cardPrice, priceFoot, bundleFoot, reviewsSection, financeCalc, threeD, buildsSection, coverageMap }).forEach(add);
+// ---- Welcome page for Facebook form leads ---- (its own module: src/welcome.mjs)
+welcomePages({ GLOGO, STAR, cardPrice, priceFoot, bundleFoot, reviewsSection, financeCalc, coverageMap }).forEach(add);
 
 // ---- Blog ----
 add({ path: '/blog/', ld: [crumbLD([['Home', '/'], ['Blog', '/blog/']])], title: 'Steel Building Guides & Advice | Southern Garage Co.', desc: 'Plain-English guides on steel garage costs, gauge, slabs, permits and sizing, from the crew that builds them.',

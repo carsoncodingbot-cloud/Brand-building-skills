@@ -1,4 +1,4 @@
-/* Welcome pages (Facebook form leads). Nothing here sends a lead anywhere: the visitor already gave their details on Facebook.
+/* Welcome page (Facebook form leads). Nothing here sends a lead anywhere: the visitor already gave their details on Facebook.
    The "text us" buttons open the visitor's own Messages app with a message already written, so their pick lands in the
    same text thread as their phone number. */
 (function () {
@@ -8,11 +8,8 @@
 
   function words(el) {
     var own = el.getAttribute('data-wl-msg'); if (own) return BASE + ' ' + own;
-    var root = el.closest('[data-wl-root]'); if (!root) return BASE;
-    var size = el.getAttribute('data-wl-size') || root.getAttribute('data-wl-size'), kind = el.getAttribute('data-wl-kind') || root.getAttribute('data-wl-kind'), note = root.getAttribute('data-wl-note'), t = BASE;
-    if (size) t += ' I am looking at the ' + size + (kind === 'slab' ? ', building + slab.' : kind === 'only' ? ', building only.' : '.');
-    if (note) t += ' ' + note;
-    return t;
+    var root = el.closest('[data-wl-root]'), note = root && root.getAttribute('data-wl-note');
+    return note ? BASE + ' ' + note : BASE;
   }
   function wire(el) { el.setAttribute('href', SMS + '?&body=' + encodeURIComponent(words(el))); }
   function rewire(scope) { $$('[data-wl-sms]', scope || document).forEach(wire); }
@@ -33,21 +30,6 @@
         a.setAttribute('data-wl-sms', ''); a.setAttribute('data-wl-msg', 'My ZIP is ' + z + '.'); a.textContent = 'Text us my ZIP \u2192'; wire(a);
       }, 0);
     });
-  });
-
-  /* Tabs: one panel on screen at a time (the price board and the bundle choice). */
-  $$('[data-wl-tabs]').forEach(function (root) {
-    var tabs = $$('[data-wl-tab]', root), pans = $$('[data-wl-panel]', root);
-    function show(slug, focus) {
-      tabs.forEach(function (t) { var on = t.getAttribute('data-wl-tab') === slug; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); if (on && t.scrollIntoView && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.parentNode.scrollTo({ left: t.offsetLeft - 16, behavior: 'smooth' }); });
-      pans.forEach(function (p) { var on = p.getAttribute('data-wl-panel') === slug; p.hidden = !on; if (on) root.setAttribute('data-wl-size', p.getAttribute('data-wl-name')); });
-      rewire(root);
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { show(t.getAttribute('data-wl-tab')); });
-      t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return; e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].getAttribute('data-wl-tab'), true); });
-    });
-    $$('[data-wl-opt]', root).forEach(function (o) { o.addEventListener('click', function () { var k = o.getAttribute('data-wl-opt'); root.setAttribute('data-wl-kind', k); $$('[data-wl-opt]', root).forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-wl-opt') === k ? 'true' : 'false'); }); rewire(root); }); });
   });
 
   /* Three questions. The answers stay on this page until the visitor chooses to text them. */
