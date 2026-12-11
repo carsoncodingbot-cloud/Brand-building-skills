@@ -59,7 +59,11 @@ export const PHOTOS = {
   workshop:    P('68c762f213643f23b5a6a458.jpeg', '50% 38%', 'Large clear-span steel workshop with a roll-up door', { ar: '1360/1020' }),
   barn:        P('6a2a23f961b1ee5d8875bb05.png', '50% 55%', 'Red steel barn with two roll-up doors', { ar: '1200/628' }),
   carport:     P('6a2b36489bdda92b22da3e1f.webp', '50% 55%', 'Steel carport covering two vehicles', { lowres: true, ar: '400/209' }),
-  commercial:  P('6964c69402f1bee1e8d4f065.png', '50% 55%', 'Wide steel commercial building with a large door', { ar: '2400/1200' }),
+  // Commercial layouts: four pictures of one 40 by 60 footprint, each drawn to exact scale first (40 ft gable, real door sizes and positions).
+  commercial:  C('c40x60x16-charcoal', '50% 46%', 'Charcoal 40 by 60 commercial steel building with 16-foot walls, a black roof, one 14-foot white roll-up door and a walk-in door, on a gravel pad after rain with wooded ridges behind'),
+  comPewter:   C('c40x60-pewter', '50% 50%', 'Pewter Gray 40 by 60 commercial steel building with 14-foot walls, a black roof, a walk-in door, a window and one 12-foot white roll-up door, on a gravel yard in front of pines on a misty morning'),
+  comLeanto:   C('c40x60-leanto', '50% 50%', 'White 40 by 60 commercial steel building with a black roof, two 12-foot white roll-up doors, a walk-in door and an open lean-to on bright galvanized steel legs down the full left side, on a hay farm under a blue sky'),
+  comRed:      C('c40x60-red', '50% 50%', 'Barn Red 40 by 60 commercial steel building with a black roof, one 12-foot roll-up door on the front and two more on the long side wall, on a gravel lot among tall pines'),
   rv:          null,   // no real RV-cover photo yet. Nothing is shown in its place: no drawing, no stand-in image.
   s24x30:      C('s24x30', '50% 58%', '24 by 30 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, in a pasture with old oak trees'),
   s30x30:      C('s30x30', '50% 58%', '30 by 30 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, in a clearing among tall pines'),
@@ -110,10 +114,16 @@ export const TYPES = [
     why: ['Clearance sized to your rig, not a generic default.', 'Open-front or fully enclosed.', 'Steel construction that stands up to sun, rain and hail.'],
     sizes: [],
     faq: [['How tall does an RV cover need to be?', 'Measure the highest point of your RV including roof units, then add at least a foot of clearance. Class A motorhomes often need 14 feet or more of door height.']] },
-  { slug: 'commercial-steel-buildings', name: 'Commercial steel buildings', short: 'Commercial', blurb: '40′-and-wider steel buildings', photo: 'commercial', quiz: 'Commercial Garage',
-    h1: 'Commercial Steel Buildings', lead: 'Steel buildings 40 feet wide and up for shops, warehouses, equipment storage and light industrial use.',
+  { slug: 'commercial-steel-buildings', name: 'Commercial steel buildings', short: 'Commercial', blurb: '32′-and-wider steel buildings', photo: 'commercial', quiz: 'Commercial Garage',
+    h1: 'Commercial Steel Buildings', lead: 'Steel buildings 32 feet wide and up for shops, warehouses, equipment storage and light industrial use.',
     why: ['Wider clear spans and taller walls.', 'Heavier-gauge framing options for commercial loads.', 'Engineered, stamped plans available for your site and local code.'],
-    sizes: ['40x60', '30x100'],
+    sizes: ['40x60'], og: '/covers/og-commercial.jpg',
+    shown: ['40×60×16', 'Charcoal, black roof and trim', '14′×14′ roll-up door and a walk-in door'],
+    layouts: [
+      { photo: 'comPewter', tag: 'Door and window', size: '40×60×14', color: 'Pewter Gray, black roof and trim', list: ['12′×12′ roll-up door', 'Walk-in door', '30″×36″ window'] },
+      { photo: 'comLeanto', tag: 'Full-length lean-to', size: '40×60×14', color: 'White, black roof and trim', list: ['(2) 12′×12′ roll-up doors', 'Walk-in door', '12′×60′ lean-to, galvanized legs'] },
+      { photo: 'comRed', tag: 'Side-wall doors', size: '40×60×14', color: 'Barn Red, black roof and trim', list: ['(3) 12′×12′ roll-up doors', 'One on the front, two on the side', '(2) walk-in doors'] },
+    ],
     faq: [['Do commercial buildings need heavier steel?', 'Often, yes. 12-gauge framing and 26-gauge panels are the heavier options, and your engineered plans will state what your site and use require.']] },
 ];
 
