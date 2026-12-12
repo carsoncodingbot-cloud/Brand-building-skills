@@ -7581,7 +7581,64 @@
   "windI": 97,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 999
+  "elev": 999,
+  "office": {
+   "name": "City of Athens Building Codes Division",
+   "phone": "423.744.2753",
+   "address": "815 N. Jackson Street, Athens, TN 37303",
+   "url": "https://cityofathenstn.com/building-codes/"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "In Athens, a storage building needs a permit so an inspection can confirm it meets the setback required by the zoning ordinance.",
+    "quote": "Yes, they must be permitted so that an inspection can be completed to assure the building meets the required setback per the Zoning Ordinance.",
+    "url": "https://cityofathenstn.com/building-inspection-faqs/",
+    "source_name": "City of Athens, Building Inspection FAQs"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "In Athens's R-E, R-1, R-2 and R-3 districts, an accessory building smaller than 12x12 needs no permit, but it must still be 15 feet from the side and rear property lines. Ask the office which rule covers your lot.",
+    "quote": "Accessory building 15 feet from the side and rear property lines. If Accessory building is smaller than 12x12 no permit is required. However, setback requirements must still be met.",
+    "url": "https://cityofathenstn.com/wp-content/uploads/2026/10/Application-for-Residential-Building-Packet-2026.pdf",
+    "source_name": "City of Athens, Application for Residential Building Packet 2026 (Required Setbacks)"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Athens, carports and storage sheds must be set back fifteen feet from the side and rear property lines, and storage buildings cannot be in the front yard.",
+    "quote": "Carports and storage sheds must meet the setback requirements per the Zoning Ordinance which is fifteen feet from the side and rear property line, Storage buildings cannot be in the front yard of a property",
+    "url": "https://cityofathenstn.com/building-inspection-faqs/",
+    "source_name": "City of Athens, Building Inspection FAQs"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "An Athens residential building permit needs a plat of the property that shows where the new structure will go and its setbacks.",
+    "quote": "Plat of the property that shows the location of the proposed structure. (must show setback for the structure).",
+    "url": "https://cityofathenstn.com/wp-content/uploads/2026/10/Application-for-Residential-Building-Packet-2026.pdf",
+    "source_name": "City of Athens, Permit Requirement Checklist (Residential Building Packet 2026)"
+   },
+   {
+    "topic": "inspection",
+    "claim": "For an Athens residential building permit, the property line must be marked with a visible string so setbacks can be checked.",
+    "quote": "The property line must be marked with a visible string to verify setbacks.",
+    "url": "https://cityofathenstn.com/wp-content/uploads/2026/10/Application-for-Residential-Building-Packet-2026.pdf",
+    "source_name": "City of Athens, Permit Requirement Checklist (Residential Building Packet 2026)"
+   },
+   {
+    "topic": "fee",
+    "claim": "Athens building permit fees are $15 for work valued up to $1,000, and $15 base plus $5 per $1,000 of construction value for work valued $1,000.01 to $50,000.",
+    "quote": "Building Permit Fees $15, $0.01 to $1,000 $15 base + $5 per $1,000 value of construction, $1,000.01 to $50,000",
+    "url": "https://cityofathenstn.com/wp-content/uploads/2026/04/2026-Fee-Schedules.pdf",
+    "source_name": "City of Athens, Community Development Department Building Fee Schedule (2026)"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "In Athens, a homeowner can pull the permit for a project, but the homeowner or an immediate family member must then do the work.",
+    "quote": "Yes, the homeowner can pull the permit for a project; however, only the homeowner or an immediate family member must do the work.",
+    "url": "https://cityofathenstn.com/building-inspection-faqs/",
+    "source_name": "City of Athens, Building Inspection FAQs"
+   }
+  ]
  },
  "tennessee/cookeville": {
   "wind": 105,
@@ -7658,41 +7715,385 @@
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 453
+  "elev": 453,
+  "office": {
+   "name": "City of Jackson Building and Codes Department",
+   "phone": "731-425-8262",
+   "address": "119 East Main St. Suite 208, Jackson, TN 38301",
+   "url": "https://www.jacksontn.gov/government/planninggrowthanddevelopment/buildingandcodes"
+  },
+  "county": {
+   "name": "Madison County Building Department",
+   "phone": "(731) 423-6014",
+   "address": "100 E. Main St. Suite 100, Jackson, TN 38301",
+   "url": "https://madisoncountytn.gov/76/Building-Department"
+  },
+  "portal": "https://jacksontn.viewpointcloud.com/categories/1071",
+  "facts": [
+   {
+    "topic": "snow_load",
+    "claim": "Jackson's construction guide lists a roof snow load of 10 pounds per square foot in its design criteria for residential buildings.",
+    "quote": "ROOF SNOW LOAD = 10 LBS. PSF Figure R301.2(5)",
+    "url": "https://www.jacksontn.gov/Userfiles/DBFiles/server_16361603/202302/19330599/construction_guide_revised_january_2023.pdf",
+    "source_name": "City of Jackson, Construction Guide (revised January 2023), Design Criteria"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Jackson's construction guide lists the 2018 International Residential Code with local amendments among the codes the city uses.",
+    "quote": "2018 INTERNATIONAL RESIDENTIAL CODE WITH LOCAL AMENDMENTS*",
+    "url": "https://www.jacksontn.gov/Userfiles/DBFiles/server_16361603/202302/19330599/construction_guide_revised_january_2023.pdf",
+    "source_name": "City of Jackson, Construction Guide (revised January 2023)"
+   },
+   {
+    "topic": "other",
+    "claim": "Jackson's building department covers construction inside Jackson's corporate limits, except buildings owned by the federal government.",
+    "quote": "corporate limits of Jackson with the exception of Federally-owned buildings.",
+    "url": "https://www.jacksontn.gov/Userfiles/DBFiles/server_16361603/202302/19330599/construction_guide_revised_january_2023.pdf",
+    "source_name": "City of Jackson, Construction Guide (revised January 2023)"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Inside Jackson, a residential building permit is required for construction, repairs, fences and accessory buildings when the total value of the work is $100.00 or more.",
+    "quote": "Residential Building Permits are required for all construction, alteration or repairs, fences, accessory buildings, etc. when the total value is $100.00 (one hundred dollars) or more.",
+    "url": "https://www.jacksontn.gov/Userfiles/DBFiles/server_16361603/202302/19330599/construction_guide_revised_january_2023.pdf",
+    "source_name": "City of Jackson, Construction Guide (revised January 2023)"
+   },
+   {
+    "topic": "fee",
+    "claim": "Jackson's residential permit fees are based on the square feet of heated area plus one-third of the square feet of unheated area and area under roof, such as garages and carports.",
+    "quote": "The above fees shall be based on square feet of heated areas (all levels) plus one-third of the square feet of unheated areas and areas under roof",
+    "url": "https://www.jacksontn.gov/Userfiles/DBFiles/server_16361603/202302/19330599/construction_guide_revised_january_2023.pdf",
+    "source_name": "City of Jackson, Construction Guide (revised January 2023)"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "Jackson's construction guide lists a design wind speed of 90 mph for residential buildings.",
+    "quote": "ROOF SNOW LOAD = 10 LBS. PSF Figure R301.2(5) WIND SPEED = 90 MPH Figure R301.2(4)",
+    "url": "https://www.jacksontn.gov/Userfiles/DBFiles/server_16361603/202302/19330599/construction_guide_revised_january_2023.pdf",
+    "source_name": "City of Jackson, Construction Guide (revised January 2023), Design Criteria"
+   },
+   {
+    "topic": "frost_depth",
+    "claim": "Jackson's construction guide lists a frost line depth of 13 inches for residential buildings.",
+    "quote": "WIND SPEED = 90 MPH Figure R301.2(4) A FROST LINE DEPTH = 13 INCHES",
+    "url": "https://www.jacksontn.gov/Userfiles/DBFiles/server_16361603/202302/19330599/construction_guide_revised_january_2023.pdf",
+    "source_name": "City of Jackson, Construction Guide (revised January 2023), Design Criteria"
+   }
+  ]
  },
  "tennessee/dickson": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 836
+  "elev": 836,
+  "office": {
+   "name": "City of Dickson Planning and Zoning Department",
+   "phone": "615-441-9508",
+   "address": "600 East Walnut Street, Dickson, TN 37055",
+   "url": "https://www.cityofdickson.com/planing-and-zoning"
+  },
+  "portal": "https://citisenportal.com/Forms/City%20of%20Dickson/13cf0ef0-e72c-4145-ad36-969ece983b19",
+  "facts": [
+   {
+    "topic": "other",
+    "claim": "Inside Dickson, building permits and construction inspections are handled by the city's Planning and Zoning Department.",
+    "quote": "Issuance of building permits, inspections of construction projects, and enforcement of all municipal codes pertaining to health and safety are also handled by the Planning and Zoning Department.",
+    "url": "https://www.cityofdickson.com/planing-and-zoning",
+    "source_name": "City of Dickson, Planning and Zoning page"
+   },
+   {
+    "topic": "other",
+    "claim": "Dickson's zoning ordinance gives freestanding garages, carports and premanufactured storage buildings as examples of accessory structures.",
+    "quote": "Examples of an accessory structure are freestanding garages, carports, or premanufactured storage buildings used to contain lawnmowers or other household items.",
+    "url": "https://irp.cdn-website.com/fc32ce20/files/uploaded/%28UPDATED+VERSION%29+%28March+-+2026%29+CityofDickson+Zoning+Ordinance.pdf",
+    "source_name": "City of Dickson Zoning Ordinance (updated March 2026), Article II definitions"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Dickson's A-1 Agricultural-Estate Residential district, accessory structures shall be at least 15 feet from any side lot line, the rear lot line and any building on the same lot. Ask the office which rule covers your lot.",
+    "quote": "Accessory structures shall be located at least fifteen (15) feet from any side lot line, from the rear lot line, and from any building on the same lot.",
+    "url": "https://irp.cdn-website.com/fc32ce20/files/uploaded/%28UPDATED+VERSION%29+%28March+-+2026%29+CityofDickson+Zoning+Ordinance.pdf",
+    "source_name": "City of Dickson Zoning Ordinance (updated March 2026), Section 5.031 A-1 district"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Dickson's R-1A Low-Density Residential Estate district, accessory structures shall be at least 5 feet from any rear lot line and from any building on the same lot. Ask the office which rule covers your lot.",
+    "quote": "Accessory structures shall be located at least five (5) feet from any rear lot line and from any building on the same lot.",
+    "url": "https://irp.cdn-website.com/fc32ce20/files/uploaded/%28UPDATED+VERSION%29+%28March+-+2026%29+CityofDickson+Zoning+Ordinance.pdf",
+    "source_name": "City of Dickson Zoning Ordinance (updated March 2026), Section 5.032 R-1A district"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Dickson's A-1 and R-1A residential districts, all accessory structures shall be located behind the front building line of the main building. Ask the office which rule covers your lot.",
+    "quote": "All accessory structures shall be located behind the front building line of the primary structure.",
+    "url": "https://irp.cdn-website.com/fc32ce20/files/uploaded/%28UPDATED+VERSION%29+%28March+-+2026%29+CityofDickson+Zoning+Ordinance.pdf",
+    "source_name": "City of Dickson Zoning Ordinance (updated March 2026), Article V residential districts"
+   },
+   {
+    "topic": "max_height",
+    "claim": "In Dickson's A-1 and R-1A residential districts, a main building may be up to 35 feet tall and an accessory structure may be up to two stories. Ask the office which rule covers your lot.",
+    "quote": "No principal building shall exceed thirty-five (35) feet in height, and no accessory structure shall exceed two (2) stories in height.",
+    "url": "https://irp.cdn-website.com/fc32ce20/files/uploaded/%28UPDATED+VERSION%29+%28March+-+2026%29+CityofDickson+Zoning+Ordinance.pdf",
+    "source_name": "City of Dickson Zoning Ordinance (updated March 2026), Article V residential districts"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In Dickson's R-1A and R-1 districts, all structures on a lot, including accessory structures, may cover no more than 30 percent of the lot. Ask the office which rule covers your lot.",
+    "quote": "the area occupied by all structures, including accessory structures, shall not exceed thirty (30) percent of the total area.",
+    "url": "https://irp.cdn-website.com/fc32ce20/files/uploaded/%28UPDATED+VERSION%29+%28March+-+2026%29+CityofDickson+Zoning+Ordinance.pdf",
+    "source_name": "City of Dickson Zoning Ordinance (updated March 2026), Article V residential districts"
+   }
+  ]
  },
  "tennessee/columbia": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 656
+  "elev": 656,
+  "office": {
+   "name": "City of Columbia Development Services",
+   "phone": "931-560-1560",
+   "address": "700 N Garden Street, Columbia, TN 38401",
+   "url": "https://www.columbiatn.gov/215/Development-Services"
+  },
+  "county": {
+   "name": "Maury County Building & Zoning Office",
+   "phone": "931-375-3002",
+   "address": "5 Public Square (First Floor), Columbia, TN 38401",
+   "url": "https://www.maurycounty-tn.gov/473/Building-Zoning-Office"
+  },
+  "portal": "https://columbia.onlama.com/",
+  "facts": [
+   {
+    "topic": "fee",
+    "claim": "In Columbia, a small accessory permit for an accessory building under 200 square feet costs $25.",
+    "quote": "Permits for accessory buildings being less than 200 sqft. in size $25.",
+    "url": "https://www.columbiatn.gov/DocumentCenter/View/1391/Fees---Building-Permits-PDF",
+    "source_name": "City of Columbia, Schedule of Building Permits and Fees"
+   },
+   {
+    "topic": "placement",
+    "claim": "Columbia's accessory structure form says accessory structures are not permitted in front yards.",
+    "quote": "ACCESSORY STRUCTURES ARE NOT PERMITTED IN FRONT YARDS.",
+    "url": "https://www.columbiatn.gov/DocumentCenter/View/265/Accessory-Structure-Questionnaire-PDF",
+    "source_name": "City of Columbia, Accessory Structure Questionnaire"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Columbia's accessory structure questionnaire asks you to attach a basic site plan or draw one on the form's second page.",
+    "quote": "PLEASE ATTACH A BASIC SITE PLAN OR DRAW ONE IN THE SPACE PROVIDED ON THE SECOND PAGE",
+    "url": "https://www.columbiatn.gov/DocumentCenter/View/265/Accessory-Structure-Questionnaire-PDF",
+    "source_name": "City of Columbia, Accessory Structure Questionnaire"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In Columbia, an accessory structure under 200 square feet needs a small accessory permit, and one of 200 square feet or more needs an accessory structure building permit.",
+    "quote": "Accessory structures under 200 sq. ft. require a small accessory permit. Accessory structures 200 sq. ft. or greater require an accessory structure building permit.",
+    "url": "https://www.columbiatn.gov/Faq.aspx?QID=164",
+    "source_name": "City of Columbia, Development Services FAQ"
+   },
+   {
+    "topic": "max_size",
+    "claim": "Outside Civic districts and CD-2, Columbia's zoning ordinance says a detached accessory building's footprint shall not exceed 60% of the main building's footprint. Ask the office which rule covers your lot.",
+    "quote": "Except within Civic Districts and CD-2, the footprint of a detached Accessory Building shall not exceed 60% of the building footprint of the Principal Building on the Lot",
+    "url": "https://www.columbiatn.gov/DocumentCenter/View/3246/Zoning-Ordinance-4400-April-2025",
+    "source_name": "City of Columbia Zoning Ordinance 4400 (April 2025), Section 4.3.4"
+   },
+   {
+    "topic": "placement",
+    "claim": "Columbia says no building is allowed within an easement. Most lots have a 10 foot wide easement on front and rear lot lines and a 5 foot wide easement on side lot lines.",
+    "quote": "NO BUILDING IS ALLOWED WITHIN AN EASEMENT. MOST LOTS HAVE A 10 FT. WIDE EASEMENT ON ALL FRONT AND REAR LOT LINES AND A 5 FT. WIDE EASEMENT ON SIDE LOT LINES FOR PUBLIC UTILITIES AND DRAINAGE.",
+    "url": "https://www.columbiatn.gov/DocumentCenter/View/265/Accessory-Structure-Questionnaire-PDF",
+    "source_name": "City of Columbia, Accessory Structure Questionnaire"
+   },
+   {
+    "topic": "other",
+    "claim": "Except in Civic districts and for agricultural uses, Columbia's zoning ordinance says an accessory building may not be built on a lot that has no main building.",
+    "quote": "Except within Civic Districts and Agricultural uses, Accessory Buildings or other Structures may not be erected on a Lot or Building Site on which there is no Principal Building.",
+    "url": "https://www.columbiatn.gov/DocumentCenter/View/3246/Zoning-Ordinance-4400-April-2025",
+    "source_name": "City of Columbia Zoning Ordinance 4400 (April 2025), Section 4.3.4"
+   }
+  ]
  },
  "tennessee/franklin": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 671
+  "elev": 671,
+  "county": {
+   "name": "Williamson County Department of Building Codes",
+   "phone": "(615) 790-5718",
+   "address": "1320 West Main Street, Franklin, TN 37064",
+   "url": "https://www.williamsoncounty-tn.gov/46/Build-a-House"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "In the City of Franklin, the zoning ordinance says minor accessory structures such as sheds, workshops and greenhouses are subject to building permit requirements per the Municipal Code.",
+    "quote": "Be subject to building permit requirements per the Municipal Code.",
+    "url": "https://web.franklintn.gov/flippingbook/FranklinZoningOrdinance/102/",
+    "source_name": "Franklin Zoning Ordinance (effective January 13, 2026), Section 5.2.4 Minor Accessory Structures, page 102"
+   },
+   {
+    "topic": "setback",
+    "claim": "In the City of Franklin's R1 district, an accessory structure shall be at least 5 feet behind the main building and at least 5 feet from any lot line. Ask the office which rule covers your lot.",
+    "quote": "Accessory Structure Setbacks Location At least 5 feet behind the principal building At least 5 feet from any lot line",
+    "url": "https://web.franklintn.gov/flippingbook/FranklinZoningOrdinance/27/",
+    "source_name": "Franklin Zoning Ordinance, Section 3.4.5 R1 Dimensional Standards, page 27"
+   },
+   {
+    "topic": "max_height",
+    "claim": "In the City of Franklin's R1 district, an accessory structure may not be taller than the main building, and a minor accessory structure is limited to 1 story. Ask the office which rule covers your lot.",
+    "quote": "Accessory Structure Shall not exceed the height of the principal building Minor Accessory Structure 1 Story",
+    "url": "https://web.franklintn.gov/flippingbook/FranklinZoningOrdinance/27/",
+    "source_name": "Franklin Zoning Ordinance, Section 3.4.5 R1 Dimensional Standards, page 27"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In the City of Franklin, the footprint of an accessory structure serving a home shall not exceed 50 percent of the main building's footprint.",
+    "quote": "The accessory structure footprint shall not exceed 50 percent of the building footprint of the principal building.",
+    "url": "https://web.franklintn.gov/flippingbook/FranklinZoningOrdinance/106/",
+    "source_name": "Franklin Zoning Ordinance, Section 5.2.7.B Accessory Structures Serving a Dwelling, page 106"
+   },
+   {
+    "topic": "materials",
+    "claim": "In the City of Franklin, accessory structures of 200 square feet or more that serve a home shall follow the main building type's standards for materials, roof elements and colors.",
+    "quote": "Accessory structures of 200 square feet or greater shall comply with the principal building type standards for materials, material changes, roof elements, and colors.",
+    "url": "https://web.franklintn.gov/flippingbook/FranklinZoningOrdinance/106/",
+    "source_name": "Franklin Zoning Ordinance, Section 5.2.7.B Accessory Structures Serving a Dwelling, page 106"
+   },
+   {
+    "topic": "placement",
+    "claim": "In the City of Franklin, accessory structures may not be placed within platted or recorded easements or over underground utilities.",
+    "quote": "Not be located within platted or recorded easements or over underground utilities;",
+    "url": "https://web.franklintn.gov/flippingbook/FranklinZoningOrdinance/102/",
+    "source_name": "Franklin Zoning Ordinance, Section 5.2.3 Accessory Structures, page 102"
+   },
+   {
+    "topic": "materials",
+    "claim": "In the City of Franklin, the House building type standards list aluminum siding and corrugated metal siding as prohibited materials, unless finished with brick, stone or authentic stucco. Ask the office which rule covers your lot.",
+    "quote": "Prohibited Materials Aluminum siding, corrugated metal siding, EIFS, vinyl cladding, or exposed smoothfaced concrete block, unless finished with brick, stone, or authentic stucco",
+    "url": "https://web.franklintn.gov/flippingbook/FranklinZoningOrdinance/125/",
+    "source_name": "Franklin Zoning Ordinance, Section 6.3 House building type, page 125"
+   }
+  ]
  },
  "tennessee/gallatin": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 543
+  "elev": 543,
+  "office": {
+   "name": "City of Gallatin Building Codes Department",
+   "phone": "615-451-5968",
+   "address": "132 W Main Street, Room 202, Gallatin, TN 37066",
+   "url": "https://www.gallatintn.gov/159/Building-Codes"
+  },
+  "portal": "https://cityofgallatintn-energovweb.tylerhost.net/apps/selfservice#/home",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Gallatin's residential guidelines say no work is to start until a building permit has been issued for the property.",
+    "quote": "Absolutely no work is to commence until a Building Permit has been issued for the subject property.",
+    "url": "https://www.gallatintn.gov/DocumentCenter/View/5279/Residential-Project-Guide-PDF",
+    "source_name": "City of Gallatin, Residential Project Guidelines"
+   },
+   {
+    "topic": "fee",
+    "claim": "Gallatin's minimum building permit fee is $50.00.",
+    "quote": "Minimum building permit fee will be $50.00.",
+    "url": "https://www.gallatintn.gov/DocumentCenter/View/10250/2025-Permit-Fee-Schedule",
+    "source_name": "City of Gallatin, Building Permit Fee Schedule"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "In Gallatin, homeowner permits can only be issued to owners doing work on the single-family home they live in.",
+    "quote": "homeowner permits can only be issued to property owners doing work on the single-family homes in which they live.",
+    "url": "https://www.gallatintn.gov/176/Do-it-Yourself-VS-Contractor",
+    "source_name": "City of Gallatin, Do it Yourself vs. Contractor"
+   },
+   {
+    "topic": "max_height",
+    "claim": "In many of Gallatin's zoning districts, the district tables limit an accessory building to 2 stories and no taller than the main building. Ask the office which rule covers your lot.",
+    "quote": "2 Stories max; shall not exceed Principal Building Height",
+    "url": "https://www.gallatintn.gov/DocumentCenter/View/12028/Approved-Gallatin-ZOCO---Adopted-Sept-1-2026",
+    "source_name": "City of Gallatin Zoning Ordinance (adopted Sept 1, 2026), District Standards tables"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Gallatin's residential guidelines say accessory structures need their own separate review and permit.",
+    "quote": "Accessory structures, swimming pools, irrigation systems, and retaining walls greater than 48 inches require separate review and permitting.",
+    "url": "https://www.gallatintn.gov/DocumentCenter/View/5279/Residential-Project-Guide-PDF",
+    "source_name": "City of Gallatin, Residential Project Guidelines"
+   },
+   {
+    "topic": "fee",
+    "claim": "On Gallatin's fee schedule for one and two family homes, a detached non-living structure is charged $0.10 per square foot.",
+    "quote": "Other Remodel Valuation x 1.0 % Detached Non-Living** $0.10 per sq ft Deck** $50.00",
+    "url": "https://www.gallatintn.gov/DocumentCenter/View/10250/2025-Permit-Fee-Schedule",
+    "source_name": "City of Gallatin, Building Permit Fee Schedule"
+   },
+   {
+    "topic": "placement",
+    "claim": "Gallatin's zoning ordinance says no accessory structure may be placed in a public utility and drainage easement unless it can be removed at the owner's expense.",
+    "quote": "No Accessory Structure or projection shall be placed in a public utility and drainage Easement except where such Structure or projections can be removed at the property owner's expense",
+    "url": "https://www.gallatintn.gov/DocumentCenter/View/12028/Approved-Gallatin-ZOCO---Adopted-Sept-1-2026",
+    "source_name": "City of Gallatin Zoning Ordinance (adopted Sept 1, 2026)"
+   }
+  ]
  },
  "tennessee/lebanon": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 576
+  "elev": 576,
+  "office": {
+   "name": "City of Lebanon Building Inspection & Permitting",
+   "phone": "615-443-2839",
+   "address": "200 North Castle Heights Avenue, Lebanon, TN 37087",
+   "url": "https://www.lebanontn.org/149/Building-Inspection"
+  },
+  "county": {
+   "name": "Wilson County Building Codes Department",
+   "phone": "615-444-3025",
+   "address": "233 E Gay Street, Courthouse Annex, Lebanon, TN 37087",
+   "url": "https://www.wilsoncountytn.gov/160/Building-Codes-Division"
+  },
+  "portal": "https://lebanon.geocivix.com/secure/",
+  "facts": [
+   {
+    "topic": "inspection",
+    "claim": "Electrical inspections are not done by the City of Lebanon Building Inspection Department.",
+    "quote": "Electrical inspections are not performed by the City of Lebanon Building Inspection Department.",
+    "url": "https://www.lebanontn.org/149/Building-Inspection",
+    "source_name": "City of Lebanon, Building Inspection & Permitting page"
+   },
+   {
+    "topic": "fee",
+    "claim": "Lebanon's fee schedule lists accessory structures such as decks, porches, picnic shelters and carports at $50.00 for 1,000 square feet or less and $75.00 for 1,001 square feet or more.",
+    "quote": "Accessory Structures (including $50.00 (1,000 sq. ft. or less) decks, patios, porches, picnic $75.00 (1,001 sq. ft. or more) shelters, carports)",
+    "url": "https://www.lebanontn.org/DocumentCenter/View/100/Building-Permit-Fee-Schedule-PDF-",
+    "source_name": "City of Lebanon, Building Permit Fee Schedule"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Wilson County's Building Codes Department says no building permit is needed for a residential accessory structure of 200 square feet or less, but a zoning permit is still required.",
+    "quote": "No building permit is needed for an accessory structure of 200 square feet or less. A zoning permit is still required.",
+    "url": "https://www.wilsoncountytn.gov/160/Building-Codes-Division",
+    "source_name": "Wilson County Building Codes Division"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Wilson County says only the property owner of record or a state licensed contractor can apply for building permits in Wilson County.",
+    "quote": "The property owner of record or a state licensed contractor are the only individuals who can apply for building permits in Wilson County.",
+    "url": "https://www.wilsoncountytn.gov/160/Building-Codes-Division",
+    "source_name": "Wilson County Building Codes Division"
+   }
+  ]
  }
 }
