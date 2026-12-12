@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { SITE, PHOTOS, TYPES, SIZES, STATES, REGIONS, STATES_INDEXABLE, STEPS, FAQ_CORE, POSTS, DESIGNER, BUNDLES, BUNDLE_STACK, PRICES, PRICE_INFO } from './data.mjs';
+import { SITE, PHOTOS, TYPES, SIZES, STATES, REGIONS, STATES_INDEXABLE, STEPS, FAQ_CORE, POSTS, DESIGNER, BUNDLES, BUNDLE_STACK, PRICES, PRICE_INFO, LAYOUTS } from './data.mjs';
 import { REVIEWS, RATING, BUILDS, JOBS } from './proof.mjs';
 import { dealerPage } from './dealer.mjs';
 import { guideData } from './guides.mjs';
@@ -386,6 +386,22 @@ ${insideNumber(true)}${faqSection([...t.faq, ...FAQ_CORE.slice(0, 3)], false, `$
 ${faqSection(KIT_FAQ, true, 'Kit questions, answered.')}${ctaBand()}` });
 }
 
+// ---- Layouts: real sizes and door counts, pictures are labelled illustrations, no price until the owner sends one ----
+const hexOf = (n) => (DESIGNER.colors.find((c) => c.name === n) || {}).hex || '#857B78';
+const layName = (t) => `${t.walls} walls, ${t.trim} roof and trim`;
+const layFig = (lay) => { const t0 = lay.takes[0];
+  const sw = lay.takes.length > 1 ? `<div class="lay__sw" role="group" aria-label="See this layout in another color">${lay.takes.map((t, i) => `<button type="button" class="lay__c" aria-pressed="${i ? 'false' : 'true'}" data-lay-src="${t.src}" data-lay-small="${t.small}" data-lay-alt="${esc(t.alt)}" data-lay-name="${esc(layName(t))}"><i style="--c:${hexOf(t.walls)};--k:${hexOf(t.trim)}" aria-hidden="true"></i><span>${t.walls}<small>${t.trim} roof &amp; trim</small></span></button>`).join('')}</div>` : '';
+  return `<div class="lay__media" data-lay><figure class="lay__fig"><img data-lay-img src="${t0.src}" srcset="${t0.small} 640w, ${t0.src} 1280w" sizes="(max-width:900px) 100vw, 760px" width="1280" height="720" alt="${esc(t0.alt)}" loading="lazy" decoding="async"><figcaption><b>Illustration</b> drawn to this layout’s real sizes, not a photo of a customer’s job. Shown: <span data-lay-name>${layName(t0)}</span>.</figcaption></figure>${sw}</div>`; };
+const layoutBlock = (lay, i = 0, tag = 'h3') => `<article class="lay${i % 2 ? ' lay--flip' : ''}${rv}" id="${lay.id}">${layFig(lay)}<div class="lay__bd"><p class="lay__k">${lay.kicker}</p><${tag} class="n">${lay.name.replace(/(\d+(?:×\d+)+)/g, '<span style="white-space:nowrap">$1</span>')}</${tag}><p class="lead">${lay.pitch}</p>
+<dl class="kv">${lay.spec.map(([k, v]) => `<div><dt>${k}</dt><dd class="n">${v}</dd></div>`).join('')}<div><dt>Frame / panels</dt><dd>14-gauge / 29-gauge</dd></div><div><dt>Price</dt><dd>${lay.price || 'On your written quote'}</dd></div></dl>
+<div class="phero__cta"><button type="button" class="btn" data-quote-size="${lay.w}x${lay.l}x${lay.h}">Price this layout ${ARROW}</button></div><p class="note lay__note">Pick ${lay.w}×${lay.l}×${lay.h} in the quote form, then tell us you want this layout.</p></div></article>`;
+const layoutsFor = (slug) => LAYOUTS.filter((l) => l.size === slug);
+const sizeLayouts = (s) => { const ls = layoutsFor(s.slug); if (!ls.length) return '';
+  return `<section class="sec sec--paper" id="layouts"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Other layouts</div><h2>The ${s.w}×${s.l}, laid out another way.</h2></div><p class="lead">Same building, different doors. Sizes and door counts are real. The pictures are illustrations.</p></div><div class="lays">${ls.map((l, i) => layoutBlock(l, i)).join('')}</div><p class="lays__all${rv}"><a class="btn btn--ghost" href="/metal-garage-layouts/">See every layout ${ARROW}</a></p></div></section>`; };
+const DOOR_RULES = [['Two on the end wall, at most', 'We put no more than two roll-up doors on an end wall. Two doors on the end, with a walk-in door on the side, is the layout on our price list.'],
+  ['Three or more go on the long wall', 'A 50-foot side wall takes three 10-foot doors. A 60-foot side wall takes three 12-foot doors. Both leave room for a walk-in door and a window on the same wall.'],
+  ['Door height plus 2 feet is the wall', 'A 10-foot door needs a 12-foot wall. A 12-foot door needs a 14-foot wall. The 2 feet above the opening is where the door rolls up.']];
+
 // ---- Size pages ----
 // Exact-size studio renders captured from the 3D designer (public/designer/size-<slug>.webp). Only sizes listed here show one.
 const SIZE_RENDER = { '30x40': [1000, 500], '30x100': [1000, 500] };
@@ -402,6 +418,7 @@ for (const s of SIZES) {
     [`Are there posts inside a ${s.w} by ${s.l} steel building?`, `No. It is a clear-span building: the trusses carry the roof across the full ${s.w}-foot width, so all ${num(s.w * s.l)} square feet of floor are open.`],
     [`What size doors come with a ${s.w}×${s.l} building?`, `${s.doors}${s.okDoors ? '' : ' (confirm for this size)'}. More doors, taller doors and different placements are quoted on the same sheet.`],
     ['Is the slab included?', 'You can bundle a 4″ concrete slab with an 8″ × 8″ turn-down footing into the same invoice, so one crew handles the concrete and the steel.'],
+    ...(LAYOUTS.some((l) => l.size === s.slug && l.id.startsWith('three-door')) ? [[`Can a ${s.w}x${s.l} metal building have three garage doors?`, `Yes. Three ${s.h === 14 ? '12′ × 12′' : '10′ × 10′'} roll-up doors go on the ${s.l}-foot side wall, with a walk-in door and a window on the same wall. We put no more than two roll-up doors on the ${s.w}-foot end wall. The three-door layout is quoted in writing; it is not the layout in the typical price.`]] : []),
   ];
   add({ path: `/steel-buildings/${s.slug}/`, quiz: true, preset: { size: widthPreset(s) }, ld: [crumbLD([['Home', '/'], ['Steel buildings', '/steel-buildings/'], [`${s.w}×${s.l}`, `/steel-buildings/${s.slug}/`]]), faqLD(faq), ...(pr ? [productLD(s)] : [])],
     title: pr ? `${s.w}x${s.l} Metal Building With Slab Cost | Southern Garage Co.` : `${s.w}x${s.l} Steel Garage: Price & Specs | Southern Garage Co.`, ogImage: PHOTOS[s.photo].src,
@@ -411,9 +428,36 @@ ${priceSection(s)}<section class="sec"><div class="wrap split split--top"><div c
 <div class="phero__cta"><button type="button" class="btn" data-quote-size="${esc(widthPreset(s))}">Price this building ${ARROW}</button></div></div><div class="${rv.trim()}">
 <dl class="kv"><div><dt>Floor area</dt><dd class="n">${num(s.w * s.l)} sq ft</dd></div><div><dt>Clear span</dt><dd class="n">${s.w}′, no interior posts</dd></div><div><dt>Doors in package</dt><dd>${s.okDoors ? s.doors : vf(s.doors)}</dd></div><div><dt>Frame / panels</dt><dd>14-gauge / 29-gauge</dd></div>${s.siding ? `<div><dt>Siding</dt><dd>${s.siding} panels</dd></div>` : ''}<div><dt>Wall height</dt><dd class="n">${s.h}′</dd></div><div><dt>Roof load</dt><dd>${vf('35 PSF standard')}</dd></div></dl>
 </div></div></section>
-${bundleUpsell(s)}${sizeRender(s)}${reviewsSection()}${s.slug === '30x40' ? insideNumber(false) : ''}
+${sizeLayouts(s)}${bundleUpsell(s)}${sizeRender(s)}${reviewsSection()}${s.slug === '30x40' ? insideNumber(false) : ''}
 ${rel.length ? `<section class="sec sec--dark2"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Compare</div><h2>Next sizes.</h2></div><a class="btn btn--ghost" href="/sizes-and-prices/">All sizes ${ARROW}</a></div><div class="cards cards--3">${rel.map(sizeCard).join('')}</div>${priceFoot('note cards__price')}<p class="note">Shown in Pewter Gray with a black roof and trim. The images are illustrations of each size.</p></div></section>` : ''}
 ${faqSection(faq, true, `${s.w}×${s.l}: your questions.`)}${ctaBand()}` });
+}
+
+// ---- Layouts ----
+{
+  const s50 = SIZES.find((s) => s.slug === '30x50'), s60 = SIZES.find((s) => s.slug === '30x60');
+  const inside = { src: '/layouts/inside-3-door-30x50-1280.webp', small: '/layouts/inside-3-door-30x50-640.webp', alt: 'Illustration of the inside of a 30 by 50 steel garage: three roll-up doors, a window and a walk-in door on one long wall, white insulation on the walls and roof, and an open concrete floor with no posts' };
+  const LAY_FAQ = [
+    ['Can a 30x50 metal building have three garage doors?', 'Yes. Three 10′ × 10′ roll-up doors go on the 50-foot side wall, with a walk-in door and a window on the same wall. We put no more than two roll-up doors on the 30-foot end wall.'],
+    ['Is a 30x50 metal building big enough for a 3 car garage?', 'Yes. With three 10-foot doors on the long wall, three vehicles each get their own door, and all 1,500 square feet of floor are open because there are no posts inside.'],
+    ['How much does a 3 door 30x50 metal garage cost?', `We do not publish a typical price for the three-door layout. It is quoted in writing for your site. The typical price on our list is for the two-door layout: ${priceSay(s50)} ${PRICE_LINE}`],
+    ['What size garage doors fit a 30x60x14 metal building?', 'Up to 12′ × 12′. A 12-foot door needs a 14-foot wall, which leaves 2 feet above the opening for the door to roll up. Three of them fit on the 60-foot side wall.'],
+    ['Can I get these layouts in a different color?', 'Yes. Walls, roof and trim are each picked from our color chart. The pictures on this page use real color names from that chart, with a Black or Burnished Slate roof and trim.'],
+    ['Are these photos of real buildings?', 'No. They are illustrations drawn to the real size, wall height, door sizes and door count of each layout. Photos of jobs we have built are in our guides and on our Facebook page.'],
+  ];
+  const trail = [['Home', '/'], ['Steel buildings', '/steel-buildings/'], ['Layouts', '/metal-garage-layouts/']];
+  add({ path: '/metal-garage-layouts/', quiz: true, preset: { size: widthPreset(s50) }, ld: [crumbLD(trail), faqLD(LAY_FAQ)], ogImage: LAYOUTS[0].takes[0].src,
+    title: '3 Car Metal Garage Layouts & Lean-Tos | Southern Garage Co.',
+    desc: 'Three roll-up doors on the long wall of a 30x50x12 or a 30x60x14, or an open lean-to down the side. Real sizes and real colors. Each layout is quoted in writing.',
+    body: `${interiorHero({ trail, h1: 'Metal garage layouts.', lead: 'Three doors on the long wall for a three-car garage, 12-foot doors under 14-foot walls, or an open lean-to down the side. Each layout below is drawn to its real sizes and quoted in writing.', quiz: true, shot: 's30x50' })}
+<section class="sec sec--paper" id="layouts"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Layouts</div><h2>Three ways to lay out a 30-foot-wide building.</h2></div><p class="lead">The sizes, wall heights, door sizes and door counts are real. The pictures are illustrations. Tap a color to see the same layout in it.</p></div>
+<div class="lays">${LAYOUTS.map((l, i) => layoutBlock(l, i)).join('')}</div></div></section>
+<section class="sec sec--dark2"><div class="wrap split split--top"><div class="${rv.trim()}"><div class="eyebrow">From the inside</div><h2>Three doors, and no posts behind them.</h2><p class="lead" style="margin-top:18px">This is the three-door 30×50 from the inside. The roof frames span the full 30 feet, so the floor behind all three doors is open from wall to wall.</p><p class="lead" style="margin-top:14px">It is shown with our insulation package: 2-inch fiberglass on the walls and the roof, put on by our own crew while the building goes up. Insulation is an add-on and a line on your written quote.</p><div class="phero__cta" style="margin-top:26px"><a class="btn btn--ghost" href="/blog/metal-building-insulation/">How insulation works ${ARROW}</a></div></div>
+<figure class="lay__fig${rv}"><img src="${inside.src}" srcset="${inside.small} 640w, ${inside.src} 1280w" sizes="(max-width:900px) 100vw, 620px" width="1280" height="720" alt="${esc(inside.alt)}" loading="lazy" decoding="async"><figcaption><b>Illustration</b>, not a photo of a customer’s job.</figcaption></figure></div></section>
+<section class="sec sec--paper"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Door rules</div><h2>How we place the doors.</h2></div><p class="lead">Three rules decide where roll-up doors can go. They are why the three-door layouts put the doors on the long wall.</p></div>
+<ol class="rules">${DOOR_RULES.map(([h, t], i) => `<li class="rule${rv}"><b class="n" aria-hidden="true">${i + 1}</b><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol><p class="note" style="margin-top:22px">Not sure how tall to go? <a href="/blog/how-tall-should-a-metal-garage-be/" class="o" style="font-weight:800">How tall should a metal garage be →</a></p></div></section>
+<section class="sec sec--dark2"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">On the price list</div><h2>The two-door layouts, with typical prices.</h2></div><a class="btn btn--ghost" href="/sizes-and-prices/">All sizes ${ARROW}</a></div><div class="cards cards--3">${[s50, s60, SIZES.find((s) => s.slug === '40x60')].map((s) => sizeCard(s)).join('')}</div>${priceFoot('note cards__price')}<p class="note">Shown in Pewter Gray with a black roof and trim. The images are illustrations of each size.</p></div></section>
+${faqSection(LAY_FAQ, true, 'Layouts: your questions.')}${ctaBand()}` });
 }
 
 // ---- Sizes & prices ----
@@ -426,7 +470,7 @@ add({ path: '/sizes-and-prices/', quiz: true, ld: [crumbLD([['Home', '/'], ['Siz
   title: 'Metal Building Prices & Sizes | Southern Garage Co.', desc: `${SIZES.length} steel building sizes with typical prices, from the 24×30 at ${priceOf('24x30').only} plus tax to the 40×60. Building only, or with the concrete slab.`,
   body: `${interiorHero({ trail: [['Home', '/'], ['Sizes & Prices', '/sizes-and-prices/']], h1: 'Sizes &amp; prices.', lead: `${SIZES.length} common sizes, each with two typical prices: the building only, or the building with the concrete slab. They run from ${priceOf(SIZES[0].slug).only} for a ${sName(SIZES[0])}, building only, to ${priceOf(SIZES[SIZES.length - 1].slug).slab} for a ${sName(SIZES[SIZES.length - 1])} with the slab. Plus tax.`, quiz: true, shot: 's30x50' })}
 <section class="sec sec--paper" id="prices"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Price list</div><h2>All ${SIZES.length} sizes, side by side.</h2></div><p class="lead">${PRICE_LINE}</p></div><div class="${rv.trim()}" style="max-width:860px">${priceTable()}${priceFoot('twn__src')}</div></div></section>
-<section class="sec sec--dark2"><div class="wrap"><div class="cards cards--3">${BY_AREA.map(sizeCard).join('')}<article class="card card--ask${rv}"><div><h3>Need a different size?</h3><p>Every building is built to order. Tell us the width and length and we’ll price it.</p></div><a class="btn" href="#sg-quote">Price my size ${ARROW}</a></article></div>${priceFoot('note cards__price')}<p class="note">Shown in Pewter Gray with a black roof and trim. The images are illustrations of each size. Your written quote is locked for ${SITE.priceLockMonths} months.</p><p class="note">Need another size, height, roof style or door setup? Every building is custom. <a href="/#sg-quote" class="o" style="font-weight:800">Get the whole number →</a></p></div></section>${threeD()}${insideNumber(true)}${quoteCheck()}${faqSection(SP_FAQ, true, 'Prices: your questions.')}${ctaBand()}` });
+<section class="sec sec--dark2"><div class="wrap"><div class="cards cards--3">${BY_AREA.map(sizeCard).join('')}<article class="card card--ask${rv}"><div><h3>Need a different size?</h3><p>Every building is built to order. Tell us the width and length and we’ll price it.</p></div><a class="btn" href="#sg-quote">Price my size ${ARROW}</a></article></div>${priceFoot('note cards__price')}<p class="note">Shown in Pewter Gray with a black roof and trim. The images are illustrations of each size. Your written quote is locked for ${SITE.priceLockMonths} months.</p><p class="note">Need another size, height, roof style or door setup? Every building is custom. <a href="/#sg-quote" class="o" style="font-weight:800">Get the whole number →</a></p><p class="note">Want three doors on the long wall, or an open lean-to down the side? <a href="/metal-garage-layouts/" class="o" style="font-weight:800">See the layouts →</a></p></div></section>${threeD()}${insideNumber(true)}${quoteCheck()}${faqSection(SP_FAQ, true, 'Prices: your questions.')}${ctaBand()}` });
 
 // ---- How it's built ----
 const specs = [['What does “gauge” mean?', FAQ_CORE[0][1]], ['What is a clear-span building?', FAQ_CORE[1][1]], ['What’s a turn-down footing?', FAQ_CORE[2][1]], ['Regular, A-frame or vertical roof?', FAQ_CORE[3][1]],

@@ -343,3 +343,39 @@ export const NAV_TYPES = TYPES;
 // (see README, "3D designer captures"). Do not hand-edit: the layer files in public/designer/c must match.
 import { readFileSync } from 'node:fs';
 export const DESIGNER = JSON.parse(readFileSync(new URL('./designer.json', import.meta.url), 'utf8'));
+
+// ---------- Layouts (pictures in public/layouts/) ----------
+// Sizes, door sizes and door counts are the owner's (Dec 12 2026). Color names are from the 3D designer palette.
+// The pictures are illustrations drawn to those sizes, not photos of a customer's job. No layout here has a typical price yet:
+// `price` stays empty until the owner sends one, and nothing may be derived from the two-door prices.
+const LP = (name, walls, trim, alt) => ({ src: `/layouts/${name}-1280.webp`, small: `/layouts/${name}-640.webp`, walls, trim, alt });
+export const LAYOUTS = [
+  { id: 'three-door-30x50', size: '30x50', w: 30, l: 50, h: 12, kicker: 'Three doors on the long wall', name: '30×50×12 with three 10×10 doors',
+    pitch: 'Three 10-foot roll-up doors along the 50-foot side, so three vehicles each get their own door. A walk-in door and a window sit on the same wall.',
+    spec: [['Building', '30′ × 50′ × 12′'], ['Floor area', '1,500 sq ft, no posts'], ['Roll-up doors', '(3) 10′ × 10′'], ['Door wall', 'The 50′ side wall'], ['Also on that wall', 'Walk-in door + window'], ['Wall above the doors', '2′']],
+    price: '',
+    takes: [
+      LP('3-door-30x50-pewter-gray', 'Pewter Gray', 'Black', 'Illustration of a 30 by 50 steel garage in Pewter Gray with a black roof and trim: three white 10 by 10 roll-up doors, a window and a walk-in door along the long side wall'),
+      LP('3-door-30x50-white', 'White', 'Black', 'Illustration of a 30 by 50 steel garage in White with a black roof and trim: a walk-in door, a window and three white 10 by 10 roll-up doors along the long side wall'),
+      LP('3-door-30x50-clay', 'Clay', 'Burnished Slate', 'Illustration of a 30 by 50 steel garage in Clay with a Burnished Slate roof and trim: a walk-in door, a window and three white 10 by 10 roll-up doors along the long side wall'),
+      LP('3-door-30x50-barn-red', 'Barn Red', 'Black', 'Illustration of a 30 by 50 steel garage in Barn Red with a black roof and trim: three white 10 by 10 roll-up doors, a window and a walk-in door along the long side wall'),
+    ] },
+  { id: 'three-door-30x60', size: '30x60', w: 30, l: 60, h: 14, kicker: 'Three 12-foot doors', name: '30×60×14 with three 12×12 doors',
+    pitch: 'Three 12-foot roll-up doors along the 60-foot side under 14-foot walls, for taller trucks, trailers and equipment. A walk-in door and a window sit on the same wall.',
+    spec: [['Building', '30′ × 60′ × 14′'], ['Floor area', '1,800 sq ft, no posts'], ['Roll-up doors', '(3) 12′ × 12′'], ['Door wall', 'The 60′ side wall'], ['Also on that wall', 'Walk-in door + window'], ['Wall above the doors', '2′']],
+    price: '',
+    takes: [
+      LP('3-door-30x60-charcoal', 'Charcoal', 'Black', 'Illustration of a 30 by 60 steel workshop with 14-foot walls in Charcoal with a black roof and trim: a walk-in door, a window and three white 12 by 12 roll-up doors along the long side wall'),
+      LP('3-door-30x60-white', 'White', 'Black', 'Illustration of a 30 by 60 steel workshop with 14-foot walls in White with a black roof and trim: three white 12 by 12 roll-up doors, a window and a walk-in door along the long side wall'),
+      LP('3-door-30x60-light-stone', 'Light Stone', 'Burnished Slate', 'Illustration of a 30 by 60 steel workshop with 14-foot walls in Light Stone with a Burnished Slate roof and trim: a walk-in door, a window and three white 12 by 12 roll-up doors along the long side wall'),
+      LP('3-door-30x60-tan', 'Tan', 'Burnished Slate', 'Illustration of a 30 by 60 steel workshop with 14-foot walls in Tan with a Burnished Slate roof and trim: three white 12 by 12 roll-up doors, a window and a walk-in door along the long side wall'),
+    ] },
+  { id: 'lean-to-30x50', size: '30x50', w: 30, l: 50, h: 12, kicker: 'Garage with an open lean-to', name: '30×50×12 with a 12×50 open lean-to',
+    pitch: 'Two 10-foot roll-up doors on the front, and a 12-foot-wide open lean-to down the full 50-foot side for a tractor, a boat or a trailer. The walk-in door opens under the lean-to roof.',
+    spec: [['Building', '30′ × 50′ × 12′'], ['Floor area', '1,500 sq ft, no posts'], ['Lean-to', '12′ × 50′, open'], ['Covered by the lean-to', '600 sq ft'], ['Roll-up doors', '(2) 10′ × 10′, front wall'], ['Lean-to roof', 'Starts below the main eave']],
+    price: '',
+    takes: [
+      LP('lean-to-30x50-pewter-gray', 'Pewter Gray', 'Black', 'Illustration of a 30 by 50 steel garage in Pewter Gray with a black roof and trim, two white roll-up doors on the front and an open lean-to on galvanized steel posts down the long side'),
+      LP('lean-to-30x50-tan', 'Tan', 'Burnished Slate', 'Illustration of a 30 by 50 steel garage in Tan with a Burnished Slate roof and trim, two white roll-up doors on the front and an open lean-to on galvanized steel posts down the long side'),
+    ] },
+];

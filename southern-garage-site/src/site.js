@@ -280,4 +280,22 @@
       bStep.focus({ preventScroll: true });
     });
   });
+  // Layout pictures: tap a color to see the same layout in it.
+  [].forEach.call(document.querySelectorAll('[data-lay]'), function (root) {
+    var img = root.querySelector('[data-lay-img]'), nm = root.querySelector('[data-lay-name]'), bs = root.querySelectorAll('.lay__c');
+    if (!img || !bs.length) return;
+    [].forEach.call(bs, function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true') return;
+        [].forEach.call(bs, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var src = b.getAttribute('data-lay-src'), sm = b.getAttribute('data-lay-small'), pre = new Image();
+        img.classList.add('is-swap');
+        pre.onload = pre.onerror = function () {
+          img.srcset = sm + ' 640w, ' + src + ' 1280w'; img.src = src; img.alt = b.getAttribute('data-lay-alt');
+          if (nm) nm.textContent = b.getAttribute('data-lay-name'); img.classList.remove('is-swap');
+        };
+        pre.src = window.innerWidth < 700 ? sm : src;
+      });
+    });
+  });
 })();

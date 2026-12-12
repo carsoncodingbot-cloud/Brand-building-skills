@@ -41,6 +41,7 @@ ${quote('“If you’ve ever stood in a metal building on a humid morning, you k
 <h2 id="types">Four ways to insulate a metal building</h2>
 <h3 class="prose__h3">1. Fiberglass blanket with a facing</h3>
 <p>This is the roll insulation you see in most insulated metal buildings, and it is what we install: 2 inches of fiberglass with a white facing on the inside. It goes on with the sheets, covers walls and roof, and leaves a clean white interior.</p>
+${ill('ill-insulated-interior', 'Inside an empty steel garage with white faced insulation covering the walls and the roof behind the steel frame, one roll-up door open and one closed', 'A faced fiberglass blanket covering the walls and the roof, seen from inside. The steel frame stands in front of it.')}
 <h3 class="prose__h3">2. Spray foam</h3>
 <p>Foam is sprayed onto the inside of the sheets after the building is standing. It sticks to the steel, so damp air cannot reach the metal. It is a separate trade with a separate bill, and it is the usual choice for a building that was put up bare.</p>
 <h3 class="prose__h3">3. Foam board</h3>
@@ -83,7 +84,9 @@ ${fig('10', 'White steel building with black trim and an open lean-to on steel p
 <p>An open lean-to can be closed in later more easily than a missing lean-to can be added, so if you are unsure, order it open.</p>
 <h2 id="size">How wide and how long</h2>
 <p>Both of the lean-tos above run the full length of the side wall, 50 feet and 40 feet. Running it the full length keeps one clean roof line. Width is the choice that matters. Twelve feet covers one vehicle or a tractor with room to walk around it. Fifteen feet gives you room to work beside it.</p>
+${ill('ill-open-lean-to-tan', 'Tan steel garage with a Burnished Slate roof and trim, two white roll-up doors on the front and an open lean-to on galvanized steel posts down the long side', 'A 12-foot open lean-to down the 50-foot side of a 30×50×12, in Tan with a Burnished Slate roof and trim. The lean-to roof starts below the eave of the main roof.')}
 <p>We also draw a <a href="/commercial-steel-buildings/">40×60×14 commercial layout with a 12×60 lean-to</a>, if you need covered loading or equipment space on a bigger building.</p>
+<p>The 30×50×12 with a 12×50 open lean-to is one of the <a href="/metal-garage-layouts/#lean-to-30x50">layouts we draw and quote</a>.</p>
 <h2 id="slab">What goes under it</h2>
 <p>If the lean-to is enclosed, pour it as one slab with the building, the way the Huntsville job was done. If it is open and only for parking, it can sit on a slab or on ground anchors. <a href="/blog/slab-footing-or-gravel/">Our floor guide compares the choices</a>, and <a href="/concrete-slabs/">our own crew pours the concrete</a> when you want one company to do both.</p>
 <h2 id="when">With the building, or later?</h2>
