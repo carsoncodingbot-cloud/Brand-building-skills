@@ -8966,5 +8966,405 @@
   "snowElev": 1000,
   "elev": 8,
   "drive": 398
+ },
+ "alabama/wetumpka": {
+  "wind": 111,
+  "windI": 104,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "alabama/robertsdale": {
+  "wind": 154,
+  "windI": 142,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "alabama/russellville": {
+  "wind": 106,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "alabama/valley": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "alabama/andalusia": {
+  "wind": 127,
+  "windI": 119,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "alabama/tuskegee": {
+  "wind": 110,
+  "windI": 104,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "alabama/bay-minette": {
+  "wind": 146,
+  "windI": 136,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "alabama/atmore": {
+  "wind": 138,
+  "windI": 128,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "alabama/oneonta": {
+  "wind": 107,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "alabama/greenville": {
+  "wind": 118,
+  "windI": 112,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "alabama/demopolis": {
+  "wind": 114,
+  "windI": 105,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "alabama/opp": {
+  "wind": 125,
+  "windI": 117,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "alabama/semmes": {
+  "wind": 151,
+  "windI": 140,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "kentucky/glasgow": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/bardstown": {
+  "wind": 105,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/lawrenceburg": {
+  "wind": 105,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/campbellsville": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/alexandria": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "kentucky/la-grange": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/franklin": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/paris": {
+  "wind": 105,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/mayfield": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/middlesborough": {
+  "wind": 105,
+  "windI": 98,
+  "snowEdge": [
+   10,
+   15
+  ],
+  "snow": 15,
+  "snowElev": 2600
+ },
+ "kentucky/maysville": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "kentucky/oak-grove": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/mount-sterling": {
+  "wind": 105,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/london": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 15,
+  "snowElev": 2600
+ },
+ "kentucky/russellville": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 0
+ },
+ "kentucky/pikeville": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 20,
+  "snowElev": 2500
+ },
+ "tennessee/paris": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "tennessee/pulaski": {
+  "wind": 105,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "tennessee/lenoir-city": {
+  "wind": 104,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 1800
+ },
+ "tennessee/collegedale": {
+  "wind": 105,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 1800
+ },
+ "tennessee/martin": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "tennessee/union-city": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "tennessee/atoka": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "tennessee/fairview": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "tennessee/clinton": {
+  "wind": 105,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 1800
+ },
+ "tennessee/brownsville": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "tennessee/jefferson-city": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 1800
+ },
+ "tennessee/covington": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "tennessee/milan": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0
+ },
+ "ohio/warren": {
+  "wind": 110,
+  "windI": 102,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/marion": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/lima": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/bowling-green": {
+  "wind": 109,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/marysville": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/troy": {
+  "wind": 107,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/wooster": {
+  "wind": 109,
+  "windI": 101,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/pickerington": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/medina": {
+  "wind": 109,
+  "windI": 101,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/zanesville": {
+  "wind": 108,
+  "windI": 101,
+  "snow": 25,
+  "snowElev": 0
+ },
+ "ohio/athens": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 25,
+  "snowElev": 0
+ },
+ "ohio/sandusky": {
+  "wind": 109,
+  "windI": 101,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/solon": {
+  "wind": 110,
+  "windI": 102,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/oxford": {
+  "wind": 106,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/chillicothe": {
+  "wind": 107,
+  "windI": 100,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "ohio/alliance": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 20,
+  "snowElev": 0
+ },
+ "texas/victoria": {
+  "wind": 134,
+  "windI": 125,
+  "snow": 0,
+  "snowElev": 1000
+ },
+ "texas/longview": {
+  "wind": 105,
+  "windI": 97,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "texas/texarkana": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "texas/lufkin": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "texas/burleson": {
+  "wind": 105,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "texas/san-marcos": {
+  "wind": 109,
+  "windI": 101,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "texas/rowlett": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 5,
+  "snowElev": 0
+ },
+ "texas/texas-city": {
+  "wind": 147,
+  "windI": 137,
+  "snow": 0,
+  "snowElev": 1000
  }
 }
