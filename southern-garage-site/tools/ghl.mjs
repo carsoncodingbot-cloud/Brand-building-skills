@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, rmSync }
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
+import { REDIRECTS } from '../src/data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -96,6 +97,10 @@ function convert(file) {
   const title = unesc(pick(/<title>([\s\S]*?)<\/title>/, head));
   const desc = unesc(pick(/<meta name="description" content="([^"]*)"/, head));
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(head);
+  // GoHighLevel pages carry no canonical tag of their own. The page's own address (one form, no trailing slash) is taken
+  // from the build and added to <head> when the page loads, unless a canonical is already there. Hidden pages get none.
+  const canonical = noindex ? '' : pick(/<link rel="canonical" href="([^"]*)"/, head);
+  const canonJS = canonical ? `<script>(function(){try{var d=document,h=d.head;if(h&&!h.querySelector('link[rel="canonical"]')){var l=d.createElement('link');l.rel='canonical';l.href=${JSON.stringify(canonical)};h.appendChild(l);}}catch(e){}})();</script>` : '';
   const ld = (head.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || []).map(absAssets);
   const bodyOpen = html.match(/<body([^>]*)>/);
   const bodyClass = pick(/class="([^"]*)"/, bodyOpen[1]).trim();
@@ -119,11 +124,12 @@ function convert(file) {
     `<div id="sg-site"${bodyClass ? ` class="${bodyClass}"` : ''}>`,
     `<style>\n${SHIM_PRE}\n${css}\n${SHIM_CSS}\n</style>`,
     `<script>${SHIM_JS}</script>`,
+    ...(canonJS ? [canonJS] : []),
     body.trim(),
     ...ld,
     `</div>`,
   ].join('\n');
-  return { path, slug, title, desc, noindex, block };
+  return { path, slug, title, desc, noindex, canonical, block };
 }
 
 rmSync(OUT, { recursive: true, force: true });
@@ -138,15 +144,22 @@ for (const f of pages()) {
 const depth = (p) => (p.path === '/' ? 0 : p.path.split('/').length - 1);
 rows.sort((a, b) => depth(a) - depth(b) || a.path.localeCompare(b.path));
 const q = (s) => `"${String(s).replace(/"/g, '""')}"`;
-writeFileSync(join(OUT, 'pages.csv'), ['GHL page path,Paste file,SEO title,SEO description,Hide from search',
-  ...rows.map((p) => [p.path, `pages/${p.slug}.txt`, p.title, p.desc, p.noindex ? 'yes' : 'no'].map(q).join(','))].join('\n') + '\n');
+writeFileSync(join(OUT, 'pages.csv'), ['GHL page path,Paste file,SEO title,SEO description,Hide from search,Canonical',
+  ...rows.map((p) => [p.path, `pages/${p.slug}.txt`, p.title, p.desc, p.noindex ? 'yes' : 'no', p.canonical].map(q).join(','))].join('\n') + '\n');
+// Old addresses that must forward (301) to their new page, for GoHighLevel's Settings > URL Redirects. An old path that
+// keeps its address on the new site (for example /about) needs no redirect and is left out.
+const noSlash = (u) => (u.length > 1 && u.endsWith('/') ? u.slice(0, -1) : u);
+const live = new Set(rows.map((p) => p.path));
+writeFileSync(join(OUT, 'redirects.csv'), ['Old path,New path,Type', ...REDIRECTS.filter(([a]) => !live.has(noSlash(a))).map(([a, b]) => [a, noSlash(b), '301'].map(q).join(','))].join('\n') + '\n');
 writeFileSync(join(OUT, 'START-HERE.txt'), `SOUTHERN GARAGE CO. - GOHIGHLEVEL PASTE FILES
 
 What is in this folder
   pages/      one .txt file per page. Each file is the whole page: design (CSS),
               content and behaviour (JavaScript) are all inside it. One paste per page.
   pages.csv   the list: which file goes on which page path, with the SEO title and
-              description to type into that page's settings.
+              description to type into that page's settings, whether it is hidden
+              from search, and its canonical address (already inside the paste file).
+  redirects.csv   old page addresses and the new page each one forwards to (301).
 
 Put a page live (do the home page first: pages/home.txt)
   1. In GoHighLevel open your website and add a NEW blank page. Give it a test

@@ -17,7 +17,7 @@ export const STATE_INFO = {
     ],
     code: 'Alabama leaves most building permits to counties and cities. Inside city limits you will almost always need one. In unincorporated areas the rules range from a simple form to none at all, and they change, so call your county or city office before you order.',
     metros: ['Birmingham', 'Huntsville', 'Montgomery', 'Mobile', 'Tuscaloosa', 'Auburn', 'Opelika', 'Dothan', 'Decatur', 'Florence', 'Gadsden', 'Clanton', 'Cullman', 'Prattville'],
-    faq: [['Where is Southern Garage located in Alabama?', 'Our office and yard are at 707 Newport Ave in Clanton, Chilton County, just off I-65 about halfway between Birmingham and Montgomery.'], ['Do buildings near the Alabama coast need a higher wind rating?', 'Yes. Mobile and Baldwin counties use higher design wind speeds than inland counties. Give us your ZIP and the building is quoted for the rating your county requires.']],
+    faq: [['Where is Southern Garage located in Alabama?', 'Our office and yard are at 707 Newport Avenue, Clanton, AL 35045, in Chilton County, just off I-65 about halfway between Birmingham and Montgomery.'], ['Do buildings near the Alabama coast need a higher wind rating?', 'Yes. Mobile and Baldwin counties use higher design wind speeds than inland counties. Give us your ZIP and the building is quoted for the rating your county requires.']],
   },
   georgia: {
     blurb: 'From the north Georgia mountains to the coast, on Piedmont red clay.',

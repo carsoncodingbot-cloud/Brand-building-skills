@@ -9,9 +9,10 @@ export const SITE = {
   phone: '(205) 941-6115',
   phoneHref: 'tel:+12059416115',
   smsHref: 'sms:+12059416115',
-  street: '707 Newport Ave',
+  street: '707 Newport Avenue',
   city: 'Clanton',
   region: 'AL',
+  zip: '35045',
   mapUrl: 'https://maps.app.goo.gl/v5Nz87bbi7nioU128',
   hours: 'Mon–Fri, 8am–6pm',                // from live contact page — vf
   priceLockMonths: 6,
@@ -165,8 +166,8 @@ export const BUNDLE_STACK = [
 // These are his middle-ground typical prices on purpose: never present one as a sale, a lowest price or a limited-time offer.
 export const PRICES = {
   '24x30': { only: 7995, slab: 14795 },
-  '30x30': { only: 10595, slab: 18699 },
-  '30x35': { only: 10999, slab: 19999 },
+  '30x30': { only: 10595, slab: 17899 },
+  '30x35': { only: 10999, slab: 18999 },
   '30x40': { only: 12299, slab: 22999 },
   '30x50': { only: 13699, slab: 24499 },
   '30x60': { only: 16599, slab: 27949 },

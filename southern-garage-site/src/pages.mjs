@@ -451,8 +451,10 @@ const townSay = (p, t) => {
 };
 const TOPIC = { permit_required: 'Permit', permit_exempt: 'Exempt size', plans_required: 'Plans', setback: 'Setbacks', placement: 'Placement', max_size: 'Size limit', max_height: 'Height limit', materials: 'Materials', code_edition: 'Code', wind_speed: 'Wind', snow_load: 'Snow', frost_depth: 'Frost depth', fee: 'Fee', inspection: 'Inspections', sales_tax: 'Sales tax', contractor_license: 'Licensing', state_code: 'State code', farm_exemption: 'Farm use', homeowner_permit: 'Owner-built', other: 'Good to know' };
 const TOPIC_ORDER = Object.keys(TOPIC);
-const telHref = (ph) => `tel:+1${ph.replace(/\D/g, '').slice(-10)}`;
-const telFmt = (ph) => { const d = ph.replace(/\D/g, '').slice(-10); return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : ph; };
+// A permit-office number can carry "option 1" or "ext. 1521". The number is the FIRST ten digits; whatever follows is kept as words and never dialled.
+const telParts = (ph) => { const m = ph.match(/^\s*(?:\+?1[\s.-]*)?\(?(\d{3})\)?[\s.-]*(\d{3})[\s.-]*(\d{4})(.*)$/); if (m) return { d: m[1] + m[2] + m[3], rest: m[4].replace(/^[\s,;]+/, '').trim() }; const a = ph.replace(/\D/g, ''), d = a.length === 11 && a[0] === '1' ? a.slice(1) : a; return d.length === 10 ? { d, rest: '' } : null; };
+const telHref = (ph) => { const t = telParts(ph); return t ? `tel:+1${t.d}` : `tel:${ph.replace(/[^\d+]/g, '')}`; };
+const telFmt = (ph) => { const t = telParts(ph); return t ? `(${t.d.slice(0, 3)}) ${t.d.slice(3, 6)}-${t.d.slice(6)}${t.rest ? `, ${t.rest}` : ''}` : ph; };
 const curl = (x) => x.replace(/(\w)(?:'|&#39;|&#x27;)(\w)/g, '$1’$2').replace(/(\d)\s?x\s?(\d)/g, '$1 × $2');
 for (const v of [...Object.values(TOWN).filter((x) => x && x.facts), ...Object.values(TOWN._states).map((facts) => ({ facts }))]) for (const f of v.facts) f.claim = curl(f.claim);
 const dot = (x) => (/[.!?]$/.test(x.trim()) ? x.trim() : `${x.trim()}.`);
@@ -582,9 +584,9 @@ ${SITE.preview ? `<section class="sec sec--dark2"><div class="wrap split"><div c
 <section class="sec"><div class="wrap split"><div class="${rv.trim()}"><div class="eyebrow">Our promise</div><h2>If it’s on this site, it’s true.</h2></div><div class="${rv.trim()}"><p class="lead">Size pictures are illustrations made from our 3D designer, and they say so. Job and slab photos are our own jobs. Reviews come from our Google listing. If we can’t put it in writing, we don’t say it.</p></div></div></section>${ctaBand()}` });
 
 // ---- Contact ----
-add({ path: '/contact/', quiz: true, popup: false, ld: [crumbLD([['Home', '/'], ['Contact', '/contact/']]), localBusinessLD()], title: 'Contact Southern Garage Co. | Get Your Price', desc: `Call ${SITE.phone}, text us, or get your whole number online. ${SITE.street}, ${SITE.city}, ${SITE.region}.`,
+add({ path: '/contact/', quiz: true, popup: false, ld: [crumbLD([['Home', '/'], ['Contact', '/contact/']]), localBusinessLD()], title: 'Contact Southern Garage Co. | Get Your Price', desc: `Call ${SITE.phone}, text us, or get your whole number online. ${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.zip}.`,
   body: `${interiorHero({ trail: [['Home', '/'], ['Contact', '/contact/']], h1: 'Talk to a builder.', lead: 'Get your whole number online in about 30 seconds, or call or text. You’ll reach a person.', quiz: true, shot: 's30x30' })}
-<section class="sec"><div class="wrap split"><div class="${rv.trim()}"><div class="eyebrow">Reach us</div><dl class="kv"><div><dt>Phone</dt><dd><a href="${SITE.phoneHref}">${SITE.phone}</a></dd></div><div><dt>Text</dt><dd><a href="${SITE.smsHref}">${SITE.phone}</a></dd></div><div><dt>Address</dt><dd><a href="${SITE.mapUrl}" rel="noopener">${SITE.street}, ${SITE.city}, ${SITE.region}</a></dd></div><div><dt>Hours</dt><dd>${vf(SITE.hours)}</dd></div></dl></div>
+<section class="sec"><div class="wrap split"><div class="${rv.trim()}"><div class="eyebrow">Reach us</div><dl class="kv"><div><dt>Phone</dt><dd><a href="${SITE.phoneHref}">${SITE.phone}</a></dd></div><div><dt>Text</dt><dd><a href="${SITE.smsHref}">${SITE.phone}</a></dd></div><div><dt>Address</dt><dd><a href="${SITE.mapUrl}" rel="noopener">${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.zip}</a></dd></div><div><dt>Hours</dt><dd>${vf(SITE.hours)}</dd></div></dl></div>
 <div class="${rv.trim()}"><div class="panel"><h3>What happens next</h3><p>A specialist reaches out ${vf('within 1 business day')} with your custom price, locked in writing for ${SITE.priceLockMonths} months. No harm if it just sits in a drawer.</p></div></div></div></section>` });
 
 // ---- Dealer program ---- (its own module: src/dealer.mjs)

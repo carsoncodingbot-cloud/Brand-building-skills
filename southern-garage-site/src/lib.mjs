@@ -4,7 +4,8 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 export const vf = (t) => (SITE.preview ? `<span class="vf">${t}</span>` : t);
 // Internal notes to the owner (things to confirm before launch). They render ONLY in preview mode; a customer never sees one.
 export const todo = (t, wrap = (x) => x) => (SITE.preview ? wrap(`<span class="vf">${t}</span>`) : '');
-export const abs = (p) => SITE.domain + p;
+// One URL form everywhere (canonical, og:url, sitemap, breadcrumbs): no trailing slash, the way GoHighLevel serves pages. The home page stays "/".
+export const abs = (p) => SITE.domain + (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);
 export const num = (n) => n.toLocaleString('en-US');
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 export { ARROW };
@@ -82,7 +83,7 @@ function footer() {
   const col = (h, links) => `<div><h4>${h}</h4>${links.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div>`;
   return `<footer class="ftr"><div class="wrap">
 <div class="ftr__grid">
-<div class="ftr__brand"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)}, ${esc(SITE.tagline)}" width="${Math.round(54 * LOGO_LIGHT_ASPECT)}" height="54" loading="lazy"><a class="ftr__tel" href="${SITE.phoneHref}">${SITE.phone}</a><address>${SITE.street}<br>${SITE.city}, ${SITE.region}<br>${vf(SITE.hours)}</address></div>
+<div class="ftr__brand"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)}, ${esc(SITE.tagline)}" width="${Math.round(54 * LOGO_LIGHT_ASPECT)}" height="54" loading="lazy"><a class="ftr__tel" href="${SITE.phoneHref}">${SITE.phone}</a><address>${SITE.street}<br>${SITE.city}, ${SITE.region} ${SITE.zip}<br>${vf(SITE.hours)}</address></div>
 ${col('Buildings', TYPES.map((t) => [t.short, `/${t.slug}/`]))}
 ${col('Sizes', [...SIZES.map((s) => [`${s.w}′ × ${s.l}′`, `/steel-buildings/${s.slug}/`]), ['All sizes & prices', '/sizes-and-prices/']])}
 ${col('Company', [['About', '/about/'], ['Concrete slabs', '/concrete-slabs/'], ['How it’s built', '/how-its-built/'], ['Financing', '/financing/'], ['Service areas', '/service-areas/'], ['Blog', '/blog/'], ['Dealer program', '/dealer-program/'], ['Contact', '/contact/']])}
@@ -179,7 +180,7 @@ ${popup ? `<script src="/assets/popup.js" defer></script>` : ''}
 
 export const localBusinessLD = () => ({ '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': abs('/#business'), name: SITE.name, alternateName: `${SITE.name} — ${SITE.tagline}`, url: abs('/'), logo: abs(LOGO), image: abs('/og.png'), telephone: '+1-205-941-6115',
   description: 'Custom steel garages, workshops, barns and carports. Slab, steel, delivery and install on one invoice.',
-  address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'US' }, areaServed: STATES.map((s) => ({ '@type': 'State', name: s.name })), sameAs: [SITE.facebook, SITE.mapUrl] });
+  address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.zip, addressCountry: 'US' }, areaServed: STATES.map((s) => ({ '@type': 'State', name: s.name })), sameAs: [SITE.facebook, SITE.mapUrl] });
 
 // The font's own multiplication sign is blunt. Every visible "×" is wrapped so CSS can draw a sharp, pointed one in its place
 // (see .x in site.css). The character itself stays in the HTML, so search engines and screen readers still read "30×100".
