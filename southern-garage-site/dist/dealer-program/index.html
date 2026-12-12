@@ -453,6 +453,7 @@ if(body){
     var payload = Object.assign({}, answers, tracking(), {lead_type:'dealer', source:'Southern Garage Dealer Application'});
     function done(){
       paint(true); burst();
+      try{ if(window.SG_TRACK) SG_TRACK.lead('dealer'); }catch(e){}
       body.innerHTML = '<div class="qpane qdone"><div class="ok">'+CHECK+'</div><h3>Application in, '+esc(answers.name.split(' ')[0]||'')+'.</h3>'+
         '<p>We will call you to talk about your market, fit and terms.</p><a href="'+PHONE_HREF+'">Want to talk now? Call '+PHONE+'</a></div>';
     }
@@ -540,7 +541,8 @@ if(clock){
 </div></footer>
 
 <div class="obar" id="sg-obar"><a class="obar__btn" href="#dlr-apply">Apply Now</a><div class="obar__mq"><div class="obar__run"><span>8 AI agents on every lead</span><span>Slab + building in 10 states, our own crews</span><span>Not a chatbot</span><span>The cost of one employee, the work of 25</span><span>Every order price-checked</span><span>Manufacturer emailed the moment it is signed</span><span>You get a text when a customer needs a call</span><span>Ties into your CRM and the 3D Builder</span><span>Buy-in from $15,000</span></div><div class="obar__run" aria-hidden="true"><span>8 AI agents on every lead</span><span>Slab + building in 10 states, our own crews</span><span>Not a chatbot</span><span>The cost of one employee, the work of 25</span><span>Every order price-checked</span><span>Manufacturer emailed the moment it is signed</span><span>You get a text when a customer needs a call</span><span>Ties into your CRM and the 3D Builder</span><span>Buy-in from $15,000</span></div></div><a class="obar__tel" href="tel:+12059416115">(205) 941-6115</a></div>
-<script>window.SG_CONFIG={"webhook":"","phone":"(205) 941-6115","phoneHref":"tel:+12059416115","preset":null,"states":{"AL":"Alabama","GA":"Georgia","FL":"Florida","LA":"Louisiana","NC":"North Carolina","SC":"South Carolina","VA":"Virginia","WV":"West Virginia","TN":"Tennessee","KY":"Kentucky","OH":"Ohio","IN":"Indiana","TX":"Texas","OK":"Oklahoma","KS":"Kansas","MO":"Missouri","AR":"Arkansas"},"popup":{"rating":null,"ratingCount":null,"installs":[],"autoOpenMs":7000},"xmas":["12-01","12-25"]}</script>
+<script>window.SG_CONFIG={"webhook":"","metaPixel":"1318345919555776","phone":"(205) 941-6115","phoneHref":"tel:+12059416115","preset":null,"states":{"AL":"Alabama","GA":"Georgia","FL":"Florida","LA":"Louisiana","NC":"North Carolina","SC":"South Carolina","VA":"Virginia","WV":"West Virginia","TN":"Tennessee","KY":"Kentucky","OH":"Ohio","IN":"Indiana","TX":"Texas","OK":"Oklahoma","KS":"Kansas","MO":"Missouri","AR":"Arkansas"},"popup":{"rating":null,"ratingCount":null,"installs":[],"autoOpenMs":7000},"xmas":["12-01","12-25"]}</script>
+<script src="/assets/track.js" defer></script>
 
 
 <script src="/assets/site.js" defer></script>

@@ -18,6 +18,8 @@ export const SITE = {
   priceLockMonths: 6,
   // Paste the GoHighLevel inbound webhook at deploy time (never commit it). Blank = nothing is sent.
   ghlWebhook: '',
+  // Meta pixel (dataset "Southern Garage"). Loaded by src/track.js on every page and nowhere else.
+  metaPixel: '1318345919555776',
   preview: false,                          // true outlines every unverified item for an internal fact-check pass; never ship or share with it on
   designToolUrl: 'https://southerngarageco.sensei3d.com',
   facebook: 'https://www.facebook.com/profile.php?id=61576593310422',

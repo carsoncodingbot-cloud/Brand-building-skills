@@ -247,7 +247,8 @@ function submit(btn){
   btn.innerHTML = 'Sending\u2026';
 
   lookupZip(answers.zip, function(geo){
-    var payload = Object.assign({}, answers, geo, tracking(), {source: BUNDLE ? 'Southern Garage Bundle Funnel' : 'Southern Garage Hero Quote Form'});
+    var tid = {}; try{ if(window.SG_TRACK) tid = SG_TRACK.ids(); }catch(e){}
+    var payload = Object.assign({}, answers, geo, tracking(), tid, {source: BUNDLE ? 'Southern Garage Bundle Funnel' : 'Southern Garage Hero Quote Form'});
     if(BUNDLE) payload.bundle = BUNDLE.label || answers.size;
 
     function done(){
@@ -259,7 +260,7 @@ function submit(btn){
           '<p>A building specialist will call or text you with your price in writing, locked for 6 months.</p>'+
           '<a href="'+SG_PHONE_HREF+'">Need it faster? Call '+SG_PHONE+'</a>'+
         '</div>';
-      try{ if(window.fbq) fbq('track','Lead'); }catch(e){}
+      try{ if(window.SG_TRACK) SG_TRACK.lead(BUNDLE ? 'bundle' : 'quiz', tid.event_id); else if(window.fbq) fbq('track','Lead'); }catch(e){}
     }
 
     function fail(){

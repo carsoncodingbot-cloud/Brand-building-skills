@@ -138,6 +138,7 @@ if(body){
     var payload = Object.assign({}, answers, tracking(), {lead_type:'dealer', source:'Southern Garage Dealer Application'});
     function done(){
       paint(true); burst();
+      try{ if(window.SG_TRACK) SG_TRACK.lead('dealer'); }catch(e){}
       body.innerHTML = '<div class="qpane qdone"><div class="ok">'+CHECK+'</div><h3>Application in, '+esc(answers.name.split(' ')[0]||'')+'.</h3>'+
         '<p>We will call you to talk about your market, fit and terms.</p><a href="'+PHONE_HREF+'">Want to talk now? Call '+PHONE+'</a></div>';
     }

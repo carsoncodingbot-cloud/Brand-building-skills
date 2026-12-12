@@ -90,9 +90,10 @@
          (full_name, postal_code…) match the fields the earlier popup sent, so a workflow
          already mapped to them keeps working. */
       var hook = PC.webhook || CFG.webhook, nm = v.name.split(' ');
-      var payload = Object.assign({}, v, geo, tracking(), { full_name: v.name, first_name: nm[0], last_name: nm.slice(1).join(' '), postal_code: v.zip, page: location.href, source: PC.source || 'Southern Garage Popup, Building Experts' });
+      var tid = {}; try { if (window.SG_TRACK) tid = SG_TRACK.ids(); } catch (e) {}
+      var payload = Object.assign({}, v, geo, tracking(), tid, { full_name: v.name, first_name: nm[0], last_name: nm.slice(1).join(' '), postal_code: v.zip, page: location.href, source: PC.source || 'Southern Garage Popup, Building Experts' });
       if (endsAt) payload.offer = OF.name + ': ' + OF.line;
-      function done() { $('.pop__main').hidden = true; $('.pop__done').hidden = false; try { if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
+      function done() { $('.pop__main').hidden = true; $('.pop__done').hidden = false; try { if (window.SG_TRACK) SG_TRACK.lead('popup', tid.event_id); else if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
       if (!hook) return done();
       fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(done).catch(done);
     });

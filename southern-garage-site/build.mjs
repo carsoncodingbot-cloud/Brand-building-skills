@@ -17,6 +17,7 @@ cssGuard(cssSrc);   // fails the build if a component reuses a class name anothe
 const css = cssSrc.replace('/*QUIZ_CSS*/', readFileSync(join(root, 'src/quiz.css'), 'utf8'));
 writeFileSync(join(dist, 'assets/site.css'), css);
 writeFileSync(join(dist, 'assets/site.js'), readFileSync(join(root, 'src/site.js'), 'utf8'));
+writeFileSync(join(dist, 'assets/track.js'), readFileSync(join(root, 'src/track.js'), 'utf8'));
 writeFileSync(join(dist, 'assets/quiz.js'), readFileSync(join(root, 'src/quiz.js'), 'utf8'));
 writeFileSync(join(dist, 'assets/popup.js'), readFileSync(join(root, 'src/popup.js'), 'utf8'));
 writeFileSync(join(dist, 'assets/local.js'), clientData() + '\n' + readFileSync(join(root, 'src/local.js'), 'utf8'));
