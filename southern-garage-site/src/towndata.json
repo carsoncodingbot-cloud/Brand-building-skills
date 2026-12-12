@@ -489,7 +489,8 @@
     "url": "https://www.clantonal.gov/DocumentCenter/View/101/Permit-Requirements-PDF",
     "source_name": "City of Clanton Building Department"
    }
-  ]
+  ],
+  "elev": 594
  },
  "alabama/birmingham": {
   "wind": 109,
@@ -532,7 +533,8 @@
     "url": "https://www.birminghamal.gov/government/city-departments/pep/divisions-pep/permitting-inspection-division",
     "source_name": "City of Birmingham Permitting & Inspection Division"
    }
-  ]
+  ],
+  "elev": 603
  },
  "alabama/huntsville": {
   "wind": 106,
@@ -574,13 +576,15 @@
     "url": "https://www.huntsvilleal.gov/development/building-construction/building-license-permits/permit-costs/",
     "source_name": "City of Huntsville Permit Costs"
    }
-  ]
+  ],
+  "elev": 640
  },
  "alabama/montgomery": {
   "wind": 112,
   "windI": 104,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 178
  },
  "alabama/mobile": {
   "wind": 154,
@@ -656,7 +660,8 @@
     "url": "https://www.mobilecountyal.gov/uploads/BuildingPermitInfo.pdf",
     "source_name": "Mobile County Building Inspections"
    }
-  ]
+  ],
+  "elev": 5
  },
  "alabama/tuscaloosa": {
   "wind": 109,
@@ -719,7 +724,8 @@
     "url": "https://www.tuscaloosa.com/doineedapermit",
     "source_name": "City of Tuscaloosa Building & Inspections"
    }
-  ]
+  ],
+  "elev": 225
  },
  "georgia/atlanta": {
   "wind": 107,
@@ -735,7 +741,8 @@
     "url": "https://dca.georgia.gov/community-assistance/construction-codes/current-state-minimum-codes-construction",
     "source_name": "Georgia Department of Community Affairs, Current State Minimum Codes for Construction"
    }
-  ]
+  ],
+  "elev": 1050
  },
  "georgia/athens": {
   "wind": 108,
@@ -764,7 +771,8 @@
     "url": "https://www.accgov.com/Faq.aspx?QID=223",
     "source_name": "Athens-Clarke County FAQ"
    }
-  ]
+  ],
+  "elev": 642
  },
  "georgia/augusta": {
   "wind": 113,
@@ -785,7 +793,8 @@
     "url": "https://www.augustaga.gov/222/Permit-FAQs",
     "source_name": "Augusta License and Inspection FAQ"
    }
-  ]
+  ],
+  "elev": 309
  },
  "georgia/columbus": {
   "wind": 109,
@@ -849,7 +858,8 @@
     "source_name": "Columbus Consolidated Government Inspections & Code, Residential Plan Review Permitting Process flow chart"
    }
   ],
-  "portal": "https://columbusga-energovpub.tylerhost.net/Apps/SelfService#/home"
+  "portal": "https://columbusga-energovpub.tylerhost.net/Apps/SelfService#/home",
+  "elev": 239
  },
  "georgia/macon": {
   "wind": 109,
@@ -862,7 +872,8 @@
    "address": "3661 Eisenhour Parkway, Suite MB105, Macon, GA, 31206",
    "url": "https://www.maconbibb.us/buildingpermits/"
   },
-  "portal": "https://www.maconbibb.us/buildingpermits/"
+  "portal": "https://www.maconbibb.us/buildingpermits/",
+  "elev": 370
  },
  "georgia/savannah": {
   "wind": 135,
@@ -875,7 +886,8 @@
    "address": "20 Interchange Drive, Savannah, GA 31415",
    "url": "https://www.savannahga.gov/Directory/Home/DepartmentListing?DID=6"
   },
-  "portal": "https://www.savannahga.gov/375/Development-Services-Department"
+  "portal": "https://www.savannahga.gov/375/Development-Services-Department",
+  "elev": 42
  },
  "florida/jacksonville": {
   "wind": 126,
@@ -939,7 +951,8 @@
     "url": "https://www.jacksonville.gov/departments/public-works/building-inspection-division/residential-permits",
     "source_name": "City of Jacksonville Building Inspection Division"
    }
-  ]
+  ],
+  "elev": 15
  },
  "florida/pensacola": {
   "wind": 151,
@@ -974,7 +987,8 @@
     "url": "https://www.cityofpensacola.com/3339/Owner-Builder-Permitting",
     "source_name": "City of Pensacola Owner-Builder Permitting"
    }
-  ]
+  ],
+  "elev": 62
  },
  "florida/tallahassee": {
   "wind": 114,
@@ -1038,7 +1052,8 @@
     "url": "https://www.talgov.com/growth/gm_faqs/65",
     "source_name": "City of Tallahassee Growth Management FAQ"
    }
-  ]
+  ],
+  "elev": 205
  },
  "florida/orlando": {
   "wind": 136,
@@ -1107,7 +1122,8 @@
     "url": "https://www.orlando.gov/Building-Development/Permits-Inspections/Get-a-Permit/Permitting-Checklists/Residential-Permitting-Guide",
     "source_name": "City of Orlando Residential Permitting Requirements"
    }
-  ]
+  ],
+  "elev": 103
  },
  "florida/tampa": {
   "wind": 141,
@@ -1143,7 +1159,8 @@
     "url": "https://www.tampa.gov/construction-services/residential-permits/accessory-structure/inspections",
     "source_name": "City of Tampa Residential Accessory Structure Inspections"
    }
-  ]
+  ],
+  "elev": 20
  },
  "louisiana/shreveport": {
   "wind": 105,
@@ -1207,13 +1224,15 @@
     "url": "https://www.shreveportla.gov/DocumentCenter/View/30216/Your-Guide-to-Permits-And-Inspections-MPC-2026",
     "source_name": "City of Shreveport Guide to Building Permits & Inspections (2026)"
    }
-  ]
+  ],
+  "elev": 152
  },
  "louisiana/monroe": {
   "wind": 106,
   "windI": 99,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 77
  },
  "louisiana/lafayette": {
   "wind": 130,
@@ -1284,7 +1303,8 @@
     "url": "https://media-002-us.cdn.govstack.com/lafayettela-us/media/2u5npq3j/master-ldc-combined-may-2026.pdf?sfvrsn=a3a2de26_2",
     "source_name": "Lafayette Development Code (May 2026), Sec. 89-73"
    }
-  ]
+  ],
+  "elev": 37
  },
  "louisiana/baton-rouge": {
   "wind": 124,
@@ -1334,7 +1354,8 @@
     "url": "https://www.brla.gov/DocumentCenter/View/21778/Residential-Plan-Review-Requirements-Information",
     "source_name": "City of Baton Rouge / Parish of East Baton Rouge, Residential Plan Review Requirements Information Sheet (PDF)"
    }
-  ]
+  ],
+  "elev": 53
  },
  "louisiana/lake-charles": {
   "wind": 131,
@@ -1377,7 +1398,8 @@
     "url": "https://www.cityoflakecharles.com/207/Permit-Center",
     "source_name": "City of Lake Charles, Permit Center"
    }
-  ]
+  ],
+  "elev": 14
  },
  "north-carolina/charlotte": {
   "wind": 111,
@@ -1405,7 +1427,8 @@
     "url": "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/current-sales-and-use-tax-rates",
     "source_name": "NC Department of Revenue"
    }
-  ]
+  ],
+  "elev": 763
  },
  "north-carolina/raleigh": {
   "wind": 115,
@@ -1468,7 +1491,8 @@
     "url": "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/current-sales-and-use-tax-rates",
     "source_name": "NC Department of Revenue"
    }
-  ]
+  ],
+  "elev": 347
  },
  "north-carolina/greensboro": {
   "wind": 111,
@@ -1518,7 +1542,8 @@
     "url": "https://www.guilfordcountync.gov/our-county/inspections/permits",
     "source_name": "Guilford County Inspections"
    }
-  ]
+  ],
+  "elev": 825
  },
  "north-carolina/fayetteville": {
   "wind": 121,
@@ -1547,7 +1572,8 @@
     "source_name": "Cumberland County Planning & Inspections"
    }
   ],
-  "portal": "https://fayetteville.idtplans.com/secure/"
+  "portal": "https://fayetteville.idtplans.com/secure/",
+  "elev": 102
  },
  "north-carolina/asheville": {
   "wind": 106,
@@ -1583,7 +1609,8 @@
     "url": "https://www.ashevillenc.gov/department/development-services/residential-permits-and-development/",
     "source_name": "City of Asheville Development Services"
    }
-  ]
+  ],
+  "elev": 2220
  },
  "south-carolina/greenville": {
   "wind": 108,
@@ -1632,7 +1659,8 @@
     "url": "https://www.greenvillecounty.org/Planning/pdf/OfficialZoningOrdinance.pdf",
     "source_name": "Greenville County Zoning Ordinance (amended through March 6, 2024), Section 3:6"
    }
-  ]
+  ],
+  "elev": 980
  },
  "south-carolina/columbia": {
   "wind": 116,
@@ -1689,7 +1717,8 @@
     "url": "https://planninganddevelopment.columbiasc.gov/wp-content/uploads/2025/09/AccStructure_25Sept.pdf",
     "source_name": "City of Columbia Accessory Structure Application and Checklist (Rev. Sept. 25)"
    }
-  ]
+  ],
+  "elev": 300
  },
  "south-carolina/charleston": {
   "wind": 147,
@@ -1780,7 +1809,8 @@
     "url": "https://www.charleston-sc.gov/DocumentCenter/View/40999",
     "source_name": "City of Charleston General Permitting Guidance: Accessory Structures (May 2026)"
    }
-  ]
+  ],
+  "elev": 10
  },
  "south-carolina/myrtle-beach": {
   "wind": 148,
@@ -1835,7 +1865,8 @@
     "url": "https://www.horrycountysc.gov/departments/code-enforcement/permits/building-permit/when-to-get-a-building-permit/",
     "source_name": "Horry County Code Enforcement, When to get a Building Permit"
    }
-  ]
+  ],
+  "elev": 25
  },
  "south-carolina/spartanburg": {
   "wind": 109,
@@ -1884,7 +1915,8 @@
     "url": "https://www.cityofspartanburg.org/250/Residential-Building",
     "source_name": "City of Spartanburg, Residential Building"
    }
-  ]
+  ],
+  "elev": 801
  },
  "virginia/richmond": {
   "wind": 113,
@@ -1941,7 +1973,8 @@
     "url": "https://rva.gov/node/2055",
     "source_name": "City of Richmond Permits and Inspections"
    }
-  ]
+  ],
+  "elev": 166
  },
  "virginia/virginia-beach": {
   "wind": 123,
@@ -2005,7 +2038,8 @@
     "url": "https://planning.virginiabeach.gov/permits/building/residential-building-permits",
     "source_name": "City of Virginia Beach Permits & Inspections"
    }
-  ]
+  ],
+  "elev": 10
  },
  "virginia/roanoke": {
   "wind": 109,
@@ -2021,7 +2055,8 @@
     "url": "https://trakit.roanokeva.gov/etrakit/",
     "source_name": "City of Roanoke, eTRAKiT home page"
    }
-  ]
+  ],
+  "elev": 923
  },
  "virginia/lynchburg": {
   "wind": 110,
@@ -2092,7 +2127,8 @@
     "url": "https://www.lynchburgva.gov/DocumentCenter/View/262/Applicable-Codes-for-the-City-of-Lynchburg-PDF",
     "source_name": "City of Lynchburg Applicable Codes"
    }
-  ]
+  ],
+  "elev": 632
  },
  "virginia/charlottesville": {
   "wind": 110,
@@ -2142,7 +2178,8 @@
     "url": "https://www.charlottesville.gov/262",
     "source_name": "City of Charlottesville Neighborhood Development Services, Building Inspections"
    }
-  ]
+  ],
+  "elev": 458
  },
  "west-virginia/charleston": {
   "wind": 107,
@@ -2212,7 +2249,8 @@
     "url": "https://www.charlestonwv.gov/node/1323",
     "source_name": "City of Charleston Building Commission"
    }
-  ]
+  ],
+  "elev": 596
  },
  "west-virginia/huntington": {
   "wind": 107,
@@ -2227,7 +2265,8 @@
     "url": "https://tax.wv.gov/business/salesandusetax/municipalsalesandusetax/pages/municipalsalesandusetax.aspx",
     "source_name": "WV State Tax Division, Municipal Sales and Use Tax"
    }
-  ]
+  ],
+  "elev": 566
  },
  "west-virginia/morgantown": {
   "wind": 109,
@@ -2284,7 +2323,8 @@
     "url": "https://www.morgantownwv.gov/DocumentCenter/View/6771/Accessory-Structure-Permit-Guidance",
     "source_name": "City of Morgantown Accessory Structure Permit Guidance"
    }
-  ]
+  ],
+  "elev": 887
  },
  "west-virginia/parkersburg": {
   "wind": 108,
@@ -2334,7 +2374,8 @@
     "url": "https://parkersburgwv.gov/departments/building_code_enforcement/building_permits.php",
     "source_name": "City of Parkersburg Building & Code Enforcement"
    }
-  ]
+  ],
+  "elev": 613
  },
  "west-virginia/beckley": {
   "wind": 107,
@@ -2418,7 +2459,8 @@
     "url": "https://beckley.gov/code-enforcement/building-permits-and-inspections/",
     "source_name": "City of Beckley Code Enforcement"
    }
-  ]
+  ],
+  "elev": 2420
  },
  "tennessee/nashville": {
   "wind": 105,
@@ -2468,7 +2510,8 @@
     "url": "https://www.nashville.gov/departments/codes/construction-and-permits/building-permits-central/accessory-structure-permitting-instructions",
     "source_name": "Metro Nashville Codes and Building Safety"
    }
-  ]
+  ],
+  "elev": 502
  },
  "tennessee/memphis": {
   "wind": 105,
@@ -2504,7 +2547,8 @@
     "url": "https://www.develop901.com/udc",
     "source_name": "Develop 901, Unified Development Code"
    }
-  ]
+  ],
+  "elev": 259
  },
  "tennessee/knoxville": {
   "wind": 105,
@@ -2547,7 +2591,8 @@
     "url": "https://knoxplanning.org/resources/zoning/ordinances/city/2025-06-26.pdf",
     "source_name": "City of Knoxville Zoning Ordinance"
    }
-  ]
+  ],
+  "elev": 900
  },
  "tennessee/chattanooga": {
   "wind": 105,
@@ -2589,7 +2634,8 @@
     "url": "https://chattanooga.gov/public-works/land-development-office/building-residential",
     "source_name": "City of Chattanooga Residential Building Permit"
    }
-  ]
+  ],
+  "elev": 676
  },
  "tennessee/clarksville": {
   "wind": 106,
@@ -2631,7 +2677,8 @@
     "url": "https://cityofclarksville.com/faq.aspx?TID=36",
     "source_name": "City of Clarksville Building & Codes FAQ"
    }
-  ]
+  ],
+  "elev": 474
  },
  "kentucky/louisville": {
   "wind": 106,
@@ -2666,7 +2713,8 @@
     "url": "https://apps.legislature.ky.gov/law/kar/titles/815/007/125/",
     "source_name": "Kentucky Legislative Research Commission, 815 KAR 7:125 Kentucky Residential Code"
    }
-  ]
+  ],
+  "elev": 462
  },
  "kentucky/lexington": {
   "wind": 105,
@@ -2687,7 +2735,8 @@
     "url": "https://content.lexingtonky.gov/sites/default/files/2024-11/2021%20Fee%20Schedule.pdf",
     "source_name": "Lexington Building Inspection fee schedule (revised 10/27/21)"
    }
-  ]
+  ],
+  "elev": 949
  },
  "kentucky/bowling-green": {
   "wind": 105,
@@ -2721,7 +2770,8 @@
     "url": "https://bgky.org/ncs/building/info-for-homeowners",
     "source_name": "City of Bowling Green Neighborhood & Community Services - Building Division"
    }
-  ]
+  ],
+  "elev": 523
  },
  "kentucky/owensboro": {
   "wind": 106,
@@ -2757,7 +2807,8 @@
     "url": "https://iompc.org/services/building_and_electrical.php",
     "source_name": "Owensboro Metropolitan Planning Commission - Building and Electrical"
    }
-  ]
+  ],
+  "elev": 398
  },
  "kentucky/paducah": {
   "wind": 106,
@@ -2806,7 +2857,8 @@
     "url": "https://mccrackencountyky.gov/inspection-department-2/",
     "source_name": "McCracken County Building and Electrical Inspection Department"
    }
-  ]
+  ],
+  "elev": 340
  },
  "ohio/columbus": {
   "wind": 108,
@@ -2828,7 +2880,8 @@
    "url": "https://www.columbus.gov/BZS",
    "address": "111 North Front Street, 1st Floor, Columbus, OH 43215"
   },
-  "portal": "https://portal.columbus.gov/permits/"
+  "portal": "https://portal.columbus.gov/permits/",
+  "elev": 780
  },
  "ohio/cleveland": {
   "wind": 109,
@@ -2892,7 +2945,8 @@
     "url": "https://www.clevelandohio.gov/sites/clevelandohio/files/permitreq.pdf",
     "source_name": "City of Cleveland Department of Building and Housing"
    }
-  ]
+  ],
+  "elev": 656
  },
  "ohio/cincinnati": {
   "wind": 106,
@@ -2956,7 +3010,8 @@
     "url": "https://vendorselfservice.cincinnati-oh.gov/buildings/building-permit-forms-applications/application-forms/all-forms-handouts-checklists-alphabetical-list/garage-residential-informational-handout/",
     "source_name": "City of Cincinnati Department of Buildings and Inspections"
    }
-  ]
+  ],
+  "elev": 551
  },
  "ohio/dayton": {
   "wind": 107,
@@ -3026,7 +3081,8 @@
     "url": "https://dam.assets.ohio.gov/image/upload/v1755101156/tax.ohio.gov/tax_analysis/tax_data_series/sales_and_use/Sales%20Tax%20Maps/October_2025_sales_tax_rate_map.pdf",
     "source_name": "Ohio Department of Taxation"
    }
-  ]
+  ],
+  "elev": 740
  },
  "ohio/toledo": {
   "wind": 108,
@@ -3104,7 +3160,8 @@
     "url": "https://toledo.oh.gov/business/how-to-build-in-the-city/garages-and-sheds",
     "source_name": "City of Toledo"
    }
-  ]
+  ],
+  "elev": 587
  },
  "indiana/indianapolis": {
   "wind": 106,
@@ -3133,7 +3190,8 @@
     "url": "https://xmaps.indy.gov/ODP/Download/DMD/Zoning/IRZ%20FINAL%20Footnoted%20w%20Sign%20Amendments.pdf",
     "source_name": "Indianapolis-Marion County Zoning Ordinance (effective April 1, 2016)"
    }
-  ]
+  ],
+  "elev": 731
  },
  "indiana/fort-wayne": {
   "wind": 108,
@@ -3156,7 +3214,8 @@
     "url": "https://secure.iot.in.gov/dhs/files/Adoption-and-Implementation-of-2020-Indiana-Residential-Code.pdf",
     "source_name": "Indiana Department of Homeland Security, General Information Circular on the 2020 Indiana Residential Code"
    }
-  ]
+  ],
+  "elev": 765
  },
  "indiana/evansville": {
   "wind": 106,
@@ -3185,7 +3244,8 @@
     "url": "https://www.evansvillegov.org/city/topic/subtopic.php?topicid=573&structureid=43",
     "source_name": "City of Evansville Building Commission"
    }
-  ]
+  ],
+  "elev": 387
  },
  "indiana/south-bend": {
   "wind": 107,
@@ -3234,7 +3294,8 @@
     "url": "https://311.southbendin.gov/knowledgecenter/article/?id=KA-04346",
     "source_name": "South Bend 311 Knowledge Center (City of South Bend)"
    }
-  ]
+  ],
+  "elev": 708
  },
  "indiana/bloomington": {
   "wind": 106,
@@ -3270,7 +3331,8 @@
     "url": "https://bloomington.in.gov/planning/permits/class2",
     "source_name": "City of Bloomington Planning and Transportation"
    }
-  ]
+  ],
+  "elev": 771
  },
  "texas/dallas": {
   "wind": 105,
@@ -3320,7 +3382,8 @@
     "url": "https://dallascityhall.com/departments/sustainabledevelopment/buildinginspection/Pages/building_inspection_faqs.aspx",
     "source_name": "City of Dallas Building Inspection FAQ"
    }
-  ]
+  ],
+  "elev": 451
  },
  "texas/fort-worth": {
   "wind": 105,
@@ -3336,7 +3399,8 @@
     "url": "https://www.fortworthtexas.gov/departments/development-services/permits/residential-information",
     "source_name": "City of Fort Worth, Development Services, Residential Permitting"
    }
-  ]
+  ],
+  "elev": 615
  },
  "texas/houston": {
   "wind": 136,
@@ -3386,7 +3450,8 @@
     "url": "https://www.houstonpermittingcenter.org/hpwcode1136",
     "source_name": "Houston Permitting Center"
    }
-  ]
+  ],
+  "elev": 47
  },
  "texas/san-antonio": {
   "wind": 108,
@@ -3398,7 +3463,8 @@
    "phone": "210-207-1111",
    "address": "Cliff Morton Development and Business Services Center (One Stop), 1901 S. Alamo St., San Antonio, TX 78204",
    "url": "https://docsonline.sanantonio.gov/DSDUploads/ResidentialBuildingPermitApplication2025.pdf"
-  }
+  },
+  "elev": 649
  },
  "texas/austin": {
   "wind": 108,
@@ -3441,7 +3507,8 @@
     "url": "https://www.austintexas.gov/development-services/work-exempt-building-permits",
     "source_name": "Austin Development Services, Work Exempt from Building Permits"
    }
-  ]
+  ],
+  "elev": 487
  },
  "texas/tyler": {
   "wind": 105,
@@ -3470,7 +3537,8 @@
     "url": "https://www.cityoftyler.org/City-Government/Development-Planning/Property-Owners",
     "source_name": "City of Tyler, Property Owners (Development & Planning)"
    }
-  ]
+  ],
+  "elev": 540
  },
  "oklahoma/oklahoma-city": {
   "wind": 109,
@@ -3483,7 +3551,8 @@
    "phone": "(405) 297-2525",
    "address": "420 W Main St, 1st Floor, Oklahoma City, OK 73102"
   },
-  "portal": "https://www.okc.gov/Infrastructure-Development/Development-Planning/Development-Center/Access-Portal"
+  "portal": "https://www.okc.gov/Infrastructure-Development/Development-Planning/Development-Center/Access-Portal",
+  "elev": 1196
  },
  "oklahoma/tulsa": {
   "wind": 109,
@@ -3526,7 +3595,8 @@
     "url": "https://www.cityoftulsa.org/media/26898/residential-site-plan-guidebook-january-2025.pdf",
     "source_name": "City of Tulsa Residential Building Guidelines (January 2025)"
    }
-  ]
+  ],
+  "elev": 721
  },
  "oklahoma/norman": {
   "wind": 109,
@@ -3555,7 +3625,8 @@
     "url": "https://www.normanok.gov/sites/default/files/documents/2020-06/Zoning%20Ordinance%2004-23-2020_0.pdf",
     "source_name": "City of Norman Zoning Ordinance, Sec. 421.1 R-1 (revised through 2018)"
    }
-  ]
+  ],
+  "elev": 1174
  },
  "oklahoma/lawton": {
   "wind": 108,
@@ -3583,7 +3654,8 @@
     "url": "https://www.lawtonok.gov/m/faq?cat=37",
     "source_name": "City of Lawton Building Permit FAQs"
    }
-  ]
+  ],
+  "elev": 1113
  },
  "oklahoma/stillwater": {
   "wind": 109,
@@ -3633,7 +3705,8 @@
     "url": "https://stillwaterok.gov/DocumentCenter/View/540/Residential-AccessoryAdditionFenceModularRemodel-Permit-PDF",
     "source_name": "City of Stillwater, Residential Accessory/Addition/Fence/Modular/Remodel Permit Application (Form Date 04.2025)"
    }
-  ]
+  ],
+  "elev": 895
  },
  "kansas/wichita": {
   "wind": 110,
@@ -3683,7 +3756,8 @@
     "url": "https://www.sedgwick.gov/mabcd/permits/",
     "source_name": "MABCD Permits page"
    }
-  ]
+  ],
+  "elev": 1316
  },
  "kansas/topeka": {
   "wind": 110,
@@ -3719,7 +3793,8 @@
     "url": "https://cot-wp-uploads.s3.amazonaws.com/wp-content/uploads/developmentservices/applications/WhatToExpect-RESAccessoryBldg.pdf",
     "source_name": "City of Topeka Development Services - Residential Accessory Structure guide"
    }
-  ]
+  ],
+  "elev": 948
  },
  "kansas/overland-park": {
   "wind": 110,
@@ -3804,7 +3879,8 @@
     "url": "https://www.opkansas.gov/permits-licenses-and-inspections",
     "source_name": "City of Overland Park - Permits, Licenses and Inspections"
    }
-  ]
+  ],
+  "elev": 1085
  },
  "kansas/lawrence": {
   "wind": 110,
@@ -3860,7 +3936,8 @@
     "url": "https://assets.lawrenceks.org/pds/devservices/bsd/ds-bsd-residential-accessory-dwelling-accessory-structures-room-additions-2023.pdf",
     "source_name": "City of Lawrence, Residential Accessory Dwelling Units, Accessory Structures & Room Additions (2023)"
    }
-  ]
+  ],
+  "elev": 866
  },
  "kansas/manhattan": {
   "wind": 110,
@@ -3889,13 +3966,15 @@
     "url": "https://www.manhattanks.gov/Faq.aspx?QID=721",
     "source_name": "City of Manhattan - Permitting and Licensing System FAQ"
    }
-  ]
+  ],
+  "elev": 1023
  },
  "missouri/kansas-city": {
   "wind": 110,
   "windI": 103,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 897
  },
  "missouri/st-louis": {
   "wind": 108,
@@ -3931,7 +4010,8 @@
     "url": "https://www.stlouis-mo.gov/government/departments/public-safety/building/permits/building-permits/residential-permit-criteria.cfm",
     "source_name": "City of St. Louis Building Division"
    }
-  ]
+  ],
+  "elev": 462
  },
  "missouri/springfield": {
   "wind": 108,
@@ -4022,7 +4102,8 @@
     "url": "https://greenecountymo.gov/files/PDF/file.pdf?id=1497",
     "source_name": "Greene County Resource Management, Appendix T Pole Barn and Accessory Buildings"
    }
-  ]
+  ],
+  "elev": 1307
  },
  "missouri/columbia": {
   "wind": 109,
@@ -4112,7 +4193,8 @@
     "url": "https://www.como.gov/archive/2023/01/Permitting-Process-Help-Document-September-2023.pdf",
     "source_name": "City of Columbia Building and Site Development, Permitting Process Help Document (Sept. 2023)"
    }
-  ]
+  ],
+  "elev": 707
  },
  "missouri/joplin": {
   "wind": 108,
@@ -4148,7 +4230,8 @@
     "url": "https://www.joplinmo.org/business-development/building-division",
     "source_name": "City of Joplin Building Division"
    }
-  ]
+  ],
+  "elev": 1004
  },
  "arkansas/little-rock": {
   "wind": 105,
@@ -4160,7 +4243,8 @@
    "phone": "(501) 371-4832",
    "address": "723 West Markham Street, Little Rock, AR 72201",
    "url": "https://littlerock.gov/business/planning-and-development"
-  }
+  },
+  "elev": 337
  },
  "arkansas/conway": {
   "wind": 106,
@@ -4245,7 +4329,8 @@
     "url": "https://conwayarkansas.gov/permits-inspections/accessory-and-prefabricated-building-permit-guidelines/",
     "source_name": "City of Conway Accessory and Prefabricated Building Permit Guidelines"
    }
-  ]
+  ],
+  "elev": 314
  },
  "arkansas/hot-springs": {
   "wind": 105,
@@ -4286,7 +4371,8 @@
     "url": "https://www.garlandcounty.org/245/Floodplain",
     "source_name": "Garland County Floodplain page"
    }
-  ]
+  ],
+  "elev": 590
  },
  "arkansas/fayetteville": {
   "wind": 107,
@@ -4336,7 +4422,8 @@
     "url": "https://www.fayetteville-ar.gov/DocumentCenter/View/39296/SDP---Checklist---Detached-Garage-or-Carport",
     "source_name": "City of Fayetteville Same Day Permit Checklist, Detached Garage or Carport"
    }
-  ]
+  ],
+  "elev": 1292
  },
  "arkansas/jonesboro": {
   "wind": 106,
@@ -4378,7 +4465,8 @@
     "url": "https://www.jonesboro.org/Faq.aspx?QID=268",
     "source_name": "City of Jonesboro Planning and Zoning FAQ"
    }
-  ]
+  ],
+  "elev": 325
  },
  "alabama/dothan": {
   "wind": 118,
@@ -4448,7 +4536,8 @@
     "url": "https://houstoncountyal.gov/road_bridge/building_permits/",
     "source_name": "Houston County Road & Bridge, Building Permits"
    }
-  ]
+  ],
+  "elev": 322
  },
  "georgia/dublin": {
   "wind": 110,
@@ -4489,7 +4578,8 @@
     "url": "https://www.laurenscoga.org/379/Building-Permit-Application",
     "source_name": "Laurens County, Building Permit Application"
    }
-  ]
+  ],
+  "elev": 228
  },
  "georgia/valdosta": {
   "wind": 113,
@@ -4552,7 +4642,8 @@
     "url": "https://www.valdostacity.com/node/107",
     "source_name": "City of Valdosta, Permitting"
    }
-  ]
+  ],
+  "elev": 221
  },
  "georgia/carrollton": {
   "wind": 108,
@@ -4594,7 +4685,8 @@
     "url": "https://carrollcountyga.gov/DocumentCenter/View/29/Accessory-Building-Packet-PDF",
     "source_name": "Carroll County, Accessory Building Packet"
    }
-  ]
+  ],
+  "elev": 1092
  },
  "georgia/jackson": {
   "wind": 108,
@@ -4656,7 +4748,8 @@
     "url": "https://www.cityofjacksonga.com/234/Building-Division",
     "source_name": "City of Jackson, Building Division"
    }
-  ]
+  ],
+  "elev": 717
  },
  "georgia/adel": {
   "wind": 111,
@@ -4678,7 +4771,8 @@
     "url": "https://www.cityofadelga.gov/building-zoning",
     "source_name": "City of Adel, GA, Building & Zoning"
    }
-  ]
+  ],
+  "elev": 238
  },
  "tennessee/murfreesboro": {
   "wind": 105,
@@ -4734,6 +4828,8 @@
     "url": "https://rutherfordcountytn.gov/building-faq",
     "source_name": "Rutherford County, TN, Building Code FAQ"
    }
-  ]
- }
+  ],
+  "elev": 613
+ },
+ "_elev": "USGS Elevation Point Query Service (3DEP)"
 }
