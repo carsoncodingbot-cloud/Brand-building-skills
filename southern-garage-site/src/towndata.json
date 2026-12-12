@@ -725,7 +725,17 @@
   "wind": 107,
   "windI": 99,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "portal": "https://aca-prod.accela.com/ATLANTA_GA/Default.aspx",
+  "facts": [
+   {
+    "topic": "code_edition",
+    "claim": "Georgia’s state minimum residential code is the 2024 International Residential Code with 2026 Georgia amendments.",
+    "quote": "International Residential Code, 2024 Edition, with Georgia Amendments 2026",
+    "url": "https://dca.georgia.gov/community-assistance/construction-codes/current-state-minimum-codes-construction",
+    "source_name": "Georgia Department of Community Affairs, Current State Minimum Codes for Construction"
+   }
+  ]
  },
  "georgia/athens": {
   "wind": 108,
@@ -795,8 +805,51 @@
     "quote": "IF ACCESSORY STRUCTURE TOTALS MORE THAN 400 SQ. FT. TWO (2) COPIES OF CONSTRUCTION DRAWINGS ARE REQUIRED",
     "url": "https://resources.columbusga.gov/inscode/Forms/ResidentialNewAdditions.pdf",
     "source_name": "Columbus Inspections & Code checklist (rev. 12/01/2020)"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "The accessory-structure section of the city's residential permit checklist requires a completed permit application and three copies of the site plan.",
+    "quote": "ACCESSORY STRUCTURES ITEM COMPLETED PERMIT APPLICATION THREE (3) COPIES OF THE SITE PLAN:",
+    "url": "https://resources.columbusga.gov/inscode/Forms/ResidentialNewAdditions.pdf",
+    "source_name": "Columbus Consolidated Government Inspections & Code, Required Items for Building Permit Reviews - Residential Construction (rev. 12/01/2020)"
+   },
+   {
+    "topic": "other",
+    "claim": "New residential plans must be submitted through the department’s online portal.",
+    "quote": "All other submissions, to include new Commercial and Residential plans, must be submitted through our online portal.",
+    "url": "https://www.columbusga.gov/INSCODE",
+    "source_name": "Columbus Consolidated Government, Inspections and Code home page"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "The department enforces the latest International Codes adopted by the State of Georgia.",
+    "quote": "responsible for enforcing the latest editions of the International Code for Buildings, Plumbing, Electrical, Mechanical and Property Maintenance adopted by the State of Georgia",
+    "url": "https://www.columbusga.gov/INSCODE",
+    "source_name": "Columbus Consolidated Government, Inspections and Code home page"
+   },
+   {
+    "topic": "fee",
+    "claim": "For all new construction the permit fee is calculated per square foot, based on occupancy.",
+    "quote": "For renovation projects over $75,000.00 and all new construction the permit fee shall be calculated per square foot based on occupancy:",
+    "url": "https://resources.columbusga.gov/inscode/Forms/ScheduleOfFees.pdf",
+    "source_name": "Columbus Consolidated Government Inspections & Code, Schedule of Permit Fees (effective July 1, 2024)"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "The city's owner disclosure statement says an owner may build or alter on property they own and occupy with their family, acting as their own contractor.",
+    "quote": "This does not preclude, however, any person from constructing or altering on real property which he owns, and which is occupied solely by that person and his or her family",
+    "url": "https://resources.columbusga.gov/inscode/Forms/OwnerAffidavit.pdf",
+    "source_name": "Columbus Consolidated Government Inspections & Code, Owner Disclosure Statement / Owner's Affidavit"
+   },
+   {
+    "topic": "inspection",
+    "claim": "In the residential permitting process, construction inspections are done at applicable phases and the building inspector finals the permit.",
+    "quote": "Construction inspections are conducted at various applicable phases The Building Inspector finals the permit",
+    "url": "https://resources.columbusga.gov/inscode/Forms/ResidentialFlowChart.pdf",
+    "source_name": "Columbus Consolidated Government Inspections & Code, Residential Plan Review Permitting Process flow chart"
    }
-  ]
+  ],
+  "portal": "https://columbusga-energovpub.tylerhost.net/Apps/SelfService#/home"
  },
  "georgia/macon": {
   "wind": 109,
@@ -1237,13 +1290,94 @@
   "wind": 124,
   "windI": 115,
   "snow": 0,
-  "snowElev": 1000
+  "snowElev": 1000,
+  "office": {
+   "name": "Baton Rouge Permits & Inspections",
+   "phone": "(225) 389-3205",
+   "url": "https://www.brla.gov/2688/Permits-Inspections",
+   "address": "300 N Tenth Street, Baton Rouge, LA 70802"
+  },
+  "portal": "https://permits.brla.gov/",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Baton Rouge lists any accessory structure over 200 square feet among the situations that require a permit.",
+    "quote": "Any accessory structure over 200 square feet.",
+    "url": "https://www.brla.gov/2691/Residential",
+    "source_name": "City of Baton Rouge / Parish of East Baton Rouge, Residential (Permits & Inspections)"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Applications submitted after January 1, 2026 are reviewed under the 2024 I-Codes and the 2023 NEC with Louisiana amendments.",
+    "quote": "Notice - For applications submitted after 1/1/2026 the applicable building codes will be the 2024 I Codes and the 2023 NEC with Louisiana Amendments.",
+    "url": "https://www.brla.gov/2688/Permits-Inspections",
+    "source_name": "City of Baton Rouge / Parish of East Baton Rouge, Permits & Inspections"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "A homeowner may apply for the permit and build their own home.",
+    "quote": "The homeowner may apply for the permit and construct their own home.",
+    "url": "https://www.brla.gov/2691/Residential",
+    "source_name": "City of Baton Rouge / Parish of East Baton Rouge, Residential (Permits & Inspections)"
+   },
+   {
+    "topic": "fee",
+    "claim": "The residential accessory permit fee is $0.80 per square foot plus $125, with electrical, mechanical and plumbing permits not included.",
+    "quote": "Residential Accessory $0.80/ square foot +125 ( EMP’s not included)",
+    "url": "https://www.brla.gov/2694/Permit-Inspection-Fees",
+    "source_name": "City of Baton Rouge / Parish of East Baton Rouge, Permit & Inspection Fees"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "The residential plan review sheet asks for a site plan showing property lines, setbacks and existing and proposed structures.",
+    "quote": "Show all property lines, setbacks, existing/proposed structures",
+    "url": "https://www.brla.gov/DocumentCenter/View/21778/Residential-Plan-Review-Requirements-Information",
+    "source_name": "City of Baton Rouge / Parish of East Baton Rouge, Residential Plan Review Requirements Information Sheet (PDF)"
+   }
+  ]
  },
  "louisiana/lake-charles": {
   "wind": 131,
   "windI": 121,
   "snow": 0,
-  "snowElev": 1000
+  "snowElev": 1000,
+  "office": {
+   "name": "Lake Charles Permit Center",
+   "phone": "(337) 491-1294",
+   "url": "https://www.cityoflakecharles.com/207/Permit-Center",
+   "address": "326 Pujo Street, 7th Floor, Lake Charles, LA 70601"
+  },
+  "portal": "https://www.mgoconnect.org/cp/portal",
+  "facts": [
+   {
+    "topic": "plans_required",
+    "claim": "Residential permit plans must include a scaled site plan showing all buildings on the site and their relationship to property lines and easements.",
+    "quote": "Drawn to scale, showing all buildings on site and their relationship to the property lines, and/or easements.",
+    "url": "https://www.cityoflakecharles.com/211/Residential-Construction",
+    "source_name": "City of Lake Charles, Residential Construction"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "All submitted plans must name the person responsible for the design, with address and phone number.",
+    "quote": "All plans must give the name, address, and phone number of the person responsible for the design.",
+    "url": "https://www.cityoflakecharles.com/211/Residential-Construction",
+    "source_name": "City of Lake Charles, Residential Construction"
+   },
+   {
+    "topic": "fee",
+    "claim": "Residential plan review starts when the required documents are presented with a $25 review fee.",
+    "quote": "Present all required documents as listed at the time of review, with a $25 review fee.",
+    "url": "https://www.cityoflakecharles.com/211/Residential-Construction",
+    "source_name": "City of Lake Charles, Residential Construction"
+   },
+   {
+    "topic": "other",
+    "claim": "Enclosed residential and commercial structures must be built at the city's minimum floor elevation.",
+    "quote": "All enclosed residential or commercial structures/buildings, and any substantial improvements related to the same, shall be constructed at the minimum floor elevation as established above.",
+    "url": "https://www.cityoflakecharles.com/207/Permit-Center",
+    "source_name": "City of Lake Charles, Permit Center"
+   }
+  ]
  },
  "north-carolina/charlotte": {
   "wind": 111,
@@ -1412,7 +1546,8 @@
     "url": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/requirements-for-licensed-contractors.pdf?sfvrsn=7dbb40c6_2",
     "source_name": "Cumberland County Planning & Inspections"
    }
-  ]
+  ],
+  "portal": "https://fayetteville.idtplans.com/secure/"
  },
  "north-carolina/asheville": {
   "wind": 106,
@@ -1876,7 +2011,17 @@
   "wind": 109,
   "windI": 102,
   "snow": null,
-  "snowCase": true
+  "snowCase": true,
+  "portal": "https://trakit.roanokeva.gov/etrakit/",
+  "facts": [
+   {
+    "topic": "homeowner_permit",
+    "claim": "Homeowners can open a public account on the city's eTRAKiT portal to apply for permits, schedule inspections, upload documents and pay fees.",
+    "quote": "Public User accounts (Homeowners) allow for scheduling inspections, applying for permits, uploading/downloading PDF documents, and paying fees.",
+    "url": "https://trakit.roanokeva.gov/etrakit/",
+    "source_name": "City of Roanoke, eTRAKiT home page"
+   }
+  ]
  },
  "virginia/lynchburg": {
   "wind": 110,
@@ -2330,7 +2475,36 @@
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "portal": "https://memphistn.gov/buildings-and-zoning/"
+  "portal": "https://memphistn.gov/buildings-and-zoning/",
+  "office": {
+   "name": "Memphis and Shelby County Construction Enforcement Office",
+   "phone": "(901) 222-8300",
+   "url": "https://www.develop901.com/contact",
+   "address": "6465 Mullins Station Rd, Memphis, TN 38134"
+  },
+  "facts": [
+   {
+    "topic": "other",
+    "claim": "The department reviews plans, issues construction permits and inspects new buildings in Memphis and in unincorporated Shelby County.",
+    "quote": "The department reviews plans, issues construction permits, and inspects new buildings and building components for projects in Memphis, Arlington, Germantown, Lakeland, Millington, and unincorporated Shelby County.",
+    "url": "https://www.develop901.com/construction-enforcement",
+    "source_name": "Memphis and Shelby County Division of Planning and Development, Construction Enforcement"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "From January 1, 2022 the office began enforcing the 2021 International Codes and the 2020 National Electrical Code.",
+    "quote": "Beginning January 1, 2022, we will begin enforcing the 2021 I-Codes and the 2020 National Electrical Code.",
+    "url": "https://www.develop901.com/news/new-codes-effective-january-1-2022",
+    "source_name": "Develop 901, New Codes Effective January 1, 2022"
+   },
+   {
+    "topic": "other",
+    "claim": "The Unified Development Code is the zoning code for the City of Memphis and unincorporated Shelby County.",
+    "quote": "The Unified Development Code (UDC) serves as the Zoning Code and Subdivision Regulations for the City of Memphis and unincorporated Shelby County.",
+    "url": "https://www.develop901.com/udc",
+    "source_name": "Develop 901, Unified Development Code"
+   }
+  ]
  },
  "tennessee/knoxville": {
   "wind": 105,
@@ -2463,7 +2637,36 @@
   "wind": 106,
   "windI": 99,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "office": {
+   "name": "Louisville Metro Construction Review",
+   "phone": "(502) 574-3321",
+   "url": "https://aca-prod.accela.com/LJCMG/Default.aspx"
+  },
+  "portal": "https://aca-prod.accela.com/LJCMG/Default.aspx",
+  "facts": [
+   {
+    "topic": "other",
+    "claim": "Louisville Metro's online business portal lists building permits under its Building tab.",
+    "quote": "Attention builders/contractors: Building permits are listed under the Building tab below.",
+    "url": "https://aca-prod.accela.com/LJCMG/Default.aspx",
+    "source_name": "Louisville Metro Business Portal (Accela Citizen Access), home page"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Kentucky’s mandatory residential code for single-family dwellings is built on the 2015 International Residential Code.",
+    "quote": "the 2015 International Residential Code for One (1) and Two (2) Family Dwellings (IRC) shall be the mandatory state residential building code for all single-family dwellings",
+    "url": "https://apps.legislature.ky.gov/law/kar/titles/815/007/125/",
+    "source_name": "Kentucky Legislative Research Commission, 815 KAR 7:125 Kentucky Residential Code"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "The regulation incorporates the 2018 Kentucky Residential Code, Third Edition, dated August 2024.",
+    "quote": "(b) \"2018 Kentucky Residential Code,\" Third Edition, August 2024.",
+    "url": "https://apps.legislature.ky.gov/law/kar/titles/815/007/125/",
+    "source_name": "Kentucky Legislative Research Commission, 815 KAR 7:125 Kentucky Residential Code"
+   }
+  ]
  },
  "kentucky/lexington": {
   "wind": 105,
@@ -2618,7 +2821,14 @@
     "url": "https://dam.assets.ohio.gov/image/upload/v1755101156/tax.ohio.gov/tax_analysis/tax_data_series/sales_and_use/Sales%20Tax%20Maps/October_2025_sales_tax_rate_map.pdf",
     "source_name": "Ohio Department of Taxation"
    }
-  ]
+  ],
+  "office": {
+   "name": "Columbus Building and Zoning Services",
+   "phone": "(614) 645-7433",
+   "url": "https://www.columbus.gov/BZS",
+   "address": "111 North Front Street, 1st Floor, Columbus, OH 43215"
+  },
+  "portal": "https://portal.columbus.gov/permits/"
  },
  "ohio/cleveland": {
   "wind": 109,
@@ -2930,7 +3140,23 @@
   "windI": 100,
   "snow": 20,
   "snowElev": 0,
-  "portal": "https://aca-prod.accela.com/ACFW/"
+  "portal": "https://aca-prod.accela.com/ACFW/",
+  "facts": [
+   {
+    "topic": "other",
+    "claim": "Allen County and the City of Fort Wayne share one online Citizen Access permit portal.",
+    "quote": "Welcome to the Allen County / City of Fort Wayne Citizen Access Portal",
+    "url": "https://aca-prod.accela.com/acfw/default.aspx",
+    "source_name": "Allen County / City of Fort Wayne Citizen Access Portal, home page"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "The Indiana Residential Code applies to one- and two-family (Class 2) structures and their accessory structures.",
+    "quote": "It applies to all construction on Class 2 structures and their accessory structures.",
+    "url": "https://secure.iot.in.gov/dhs/files/Adoption-and-Implementation-of-2020-Indiana-Residential-Code.pdf",
+    "source_name": "Indiana Department of Homeland Security, General Information Circular on the 2020 Indiana Residential Code"
+   }
+  ]
  },
  "indiana/evansville": {
   "wind": 106,
@@ -3100,7 +3326,17 @@
   "wind": 105,
   "windI": 99,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "portal": "https://aca-prod.accela.com/CFW/Default.aspx",
+  "facts": [
+   {
+    "topic": "homeowner_permit",
+    "claim": "Applicants must be registered building contractors or qualify for a homestead permit.",
+    "quote": "Permit applicants must be a registered building contractor or must meet the requirements for a homestead permit,",
+    "url": "https://www.fortworthtexas.gov/departments/development-services/permits/residential-information",
+    "source_name": "City of Fort Worth, Development Services, Residential Permitting"
+   }
+  ]
  },
  "texas/houston": {
   "wind": 136,
@@ -3211,13 +3447,43 @@
   "wind": 105,
   "windI": 97,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "office": {
+   "name": "Tyler Permits and Building Inspections",
+   "phone": "(903) 531-1151",
+   "url": "https://www.cityoftyler.org/City-Government/Development-Planning",
+   "address": "423 W. Ferguson St., Tyler, TX 75702"
+  },
+  "portal": "https://trakit.cityoftyler.net/etrakit/",
+  "facts": [
+   {
+    "topic": "code_edition",
+    "claim": "The city’s code reference list shows the 2021 International Residential Code, dated January 2024.",
+    "quote": "2021 International Residential Code, January 2024",
+    "url": "https://www.cityoftyler.org/City-Government/Development-Planning/Contractors-Developers/Current-Code-References",
+    "source_name": "City of Tyler, Current Code References"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Permits and inspections can be requested and plans submitted for review online through eTRAKiT and ProjectDox.",
+    "quote": "With eTRAKiT and ProjectDox, you can request permits and inspections, and submit your plans for review all online.",
+    "url": "https://www.cityoftyler.org/City-Government/Development-Planning/Property-Owners",
+    "source_name": "City of Tyler, Property Owners (Development & Planning)"
+   }
+  ]
  },
  "oklahoma/oklahoma-city": {
   "wind": 109,
   "windI": 102,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "office": {
+   "name": "Development Center",
+   "url": "https://www.okc.gov/Infrastructure-Development/Development-Planning/Development-Center",
+   "phone": "(405) 297-2525",
+   "address": "420 W Main St, 1st Floor, Oklahoma City, OK 73102"
+  },
+  "portal": "https://www.okc.gov/Infrastructure-Development/Development-Planning/Development-Center/Access-Portal"
  },
  "oklahoma/tulsa": {
   "wind": 109,
@@ -3323,7 +3589,51 @@
   "wind": 109,
   "windI": 102,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "office": {
+   "name": "Development Services",
+   "url": "https://stillwaterok.gov/401/Permits",
+   "phone": "(405) 742-8220",
+   "address": "723 S. Lewis St., Stillwater, OK 74074"
+  },
+  "portal": "https://trakit.stillwater.org/eTRAKiT",
+  "facts": [
+   {
+    "topic": "setback",
+    "claim": "Carports and other accessory structures must meet the setback requirements of the property's zoning district.",
+    "quote": "Any and all carports or accessory structures must comply with the setbacks requirements for your zoning district.",
+    "url": "https://stillwaterok.gov/FAQ.aspx?TID=33",
+    "source_name": "City of Stillwater, Residential FAQs for Development Services"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Once setbacks are met, an accessory structure such as a carport needs a residential permit application and a site plan.",
+    "quote": "When all setbacks requirements are met, a Application for Residential (1 and 2) Family Permit (PDF) is required along with a site plan.",
+    "url": "https://stillwaterok.gov/FAQ.aspx?TID=33",
+    "source_name": "City of Stillwater, Residential FAQs for Development Services"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "To get a building permit, an application form is completed and submitted to the Development Services office.",
+    "quote": "In order to obtain a building permit, it is necessary to complete an application form and submit it to the Development Services office.",
+    "url": "https://stillwaterok.gov/401/Permits",
+    "source_name": "City of Stillwater, Building Permits"
+   },
+   {
+    "topic": "inspection",
+    "claim": "The residential accessory permit requires final inspections and a Certificate of Occupancy or Certificate of Completion.",
+    "quote": "This permit requires final inspections and a Certificate of Occupancy or Certificate of Completion.",
+    "url": "https://stillwaterok.gov/DocumentCenter/View/540/Residential-AccessoryAdditionFenceModularRemodel-Permit-PDF",
+    "source_name": "City of Stillwater, Residential Accessory/Addition/Fence/Modular/Remodel Permit Application (Form Date 04.2025)"
+   },
+   {
+    "topic": "other",
+    "claim": "Electrical, plumbing and mechanical work under the permit must be done by contractors licensed by the State of Oklahoma, where that applies.",
+    "quote": "electrical, plumbing, mechanical, fence, sign and driveway construction shall be performed by contractors licensed by the State of Oklahoma (if applicable)",
+    "url": "https://stillwaterok.gov/DocumentCenter/View/540/Residential-AccessoryAdditionFenceModularRemodel-Permit-PDF",
+    "source_name": "City of Stillwater, Residential Accessory/Addition/Fence/Modular/Remodel Permit Application (Form Date 04.2025)"
+   }
+  ]
  },
  "kansas/wichita": {
   "wind": 110,
@@ -3500,7 +3810,57 @@
   "wind": 110,
   "windI": 103,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "office": {
+   "name": "Planning & Development Services",
+   "url": "https://assets.lawrenceks.org/pds/devservices/bsd/ds-bsd-residential-accessory-dwelling-accessory-structures-room-additions-2023.pdf",
+   "phone": "(785) 832-3103",
+   "address": "1 Riverfront Plaza, Suite 320, Lawrence, KS 66044"
+  },
+  "facts": [
+   {
+    "topic": "permit_exempt",
+    "claim": "A building permit is required for detached tool and storage sheds over 200 square feet (and for additions and accessory dwelling units).",
+    "quote": "A building permit is required for all additions to dwellings, accessory dwelling units and for detached tool and storage sheds exceeding 200 square feet.",
+    "url": "https://assets.lawrenceks.org/pds/devservices/bsd/ds-bsd-residential-accessory-dwelling-accessory-structures-room-additions-2023.pdf",
+    "source_name": "City of Lawrence, Residential Accessory Dwelling Units, Accessory Structures & Room Additions (2023)"
+   },
+   {
+    "topic": "setback",
+    "claim": "In residential districts, accessory structures must sit behind the front building line and may be as close as 5 feet to interior and rear lot lines.",
+    "quote": "Accessory structures in residential districts shall be located to the rear of the front building line and may be located as close as 5' to interior and rear lot lines.",
+    "url": "https://assets.lawrenceks.org/pds/devservices/bsd/ds-bsd-residential-accessory-dwelling-accessory-structures-room-additions-2023.pdf",
+    "source_name": "City of Lawrence, Residential Accessory Dwelling Units, Accessory Structures & Room Additions (2023)"
+   },
+   {
+    "topic": "max_height",
+    "claim": "Accessory structures may not be taller than 25 feet or the height of the main building on the lot, whichever is less.",
+    "quote": "accessory structures may not exceed 25 feet in height, or the height of the principal building on the same lot, whichever is less.",
+    "url": "https://assets.lawrenceks.org/pds/devservices/bsd/ds-bsd-residential-accessory-dwelling-accessory-structures-room-additions-2023.pdf",
+    "source_name": "City of Lawrence, Residential Accessory Dwelling Units, Accessory Structures & Room Additions (2023)"
+   },
+   {
+    "topic": "max_size",
+    "claim": "A detached accessory structure's footprint may not be larger than the footprint of the principal building.",
+    "quote": "A detached accessory structure may not have a larger footprint than the building footprint of the principal building.",
+    "url": "https://assets.lawrenceks.org/pds/devservices/bsd/ds-bsd-residential-accessory-dwelling-accessory-structures-room-additions-2023.pdf",
+    "source_name": "City of Lawrence, Residential Accessory Dwelling Units, Accessory Structures & Room Additions (2023)"
+   },
+   {
+    "topic": "frost_depth",
+    "claim": "Foundations must extend below the frost line to at least 30 inches below grade, measured to the bottom of the footing.",
+    "quote": "Foundations shall extend below the frost line to a minimum of 30 inches below grade measured to the bottom of the footing.",
+    "url": "https://assets.lawrenceks.org/pds/devservices/bsd/ds-bsd-residential-accessory-dwelling-accessory-structures-room-additions-2023.pdf",
+    "source_name": "City of Lawrence, Residential Accessory Dwelling Units, Accessory Structures & Room Additions (2023)"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "An owner may act as contractor or sub-contractor if they own and occupy the residence and sign the owner/occupant form.",
+    "quote": "An owner may perform as a contractor or sub-contractor provided they are the owner and occupant of the residence and complete and sign the owner/occupant form.",
+    "url": "https://assets.lawrenceks.org/pds/devservices/bsd/ds-bsd-residential-accessory-dwelling-accessory-structures-room-additions-2023.pdf",
+    "source_name": "City of Lawrence, Residential Accessory Dwelling Units, Accessory Structures & Room Additions (2023)"
+   }
+  ]
  },
  "kansas/manhattan": {
   "wind": 110,

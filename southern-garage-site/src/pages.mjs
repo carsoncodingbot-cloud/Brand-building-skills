@@ -424,14 +424,16 @@ const snowLine = (t) => (t.snowCase ? 'set locally' : `${t.snow} psf`);
 // Who issues the permit. Each half is said only when that office passed the check (town data): a city office we verified, a county building office we verified.
 // Where the county office is not verified, the page does not say the county issues permits: some counties have no permit office at all.
 const JOINT_OFFICE = /County|Metro|Consolidated|Vanderburgh|Lexington-Fayette/;
+// "Oklahoma City limits", not "Oklahoma City city limits".
+const cityLim = (p) => (/ City$/.test(p.name) ? `${p.name} limits` : `${p.name} city limits`);
 const countyBuilds = (t) => !!t.county && !/floodplain/i.test(t.county.name);
 const permitArea = (p, t) => {
   if (p.independent) return `${p.name} is an independent city, so the city runs its own permits.`;
   const ask = `ask ${p.countyShort} what applies to your address`;
   if (t.office && JOINT_OFFICE.test(t.office.name)) return `${p.name} permits go through the office named below. Outside city limits, ${ask}.`;
-  if (t.office) return `Inside ${p.name} city limits the city issues the permit. Outside them, ${countyBuilds(t) ? `${p.countyShort} does.` : `${ask}.`}`;
-  if (countyBuilds(t)) return `Outside ${p.name} city limits, ${p.countyShort} issues the permit. Inside them, check with the city.`;
-  return `The office depends on whether the address is inside ${p.name} city limits. Confirm it before you order.`; };
+  if (t.office) return `Inside ${cityLim(p)} the city issues the permit. Outside them, ${countyBuilds(t) ? `${p.countyShort} does.` : `${ask}.`}`;
+  if (countyBuilds(t)) return `Outside ${cityLim(p)}, ${p.countyShort} issues the permit. Inside them, check with the city.`;
+  return `The office depends on whether the address is inside ${cityLim(p)}. Confirm it before you order.`; };
 const townCards = (p, t) => `<div class="twn__grid${rv}"><div class="twn__card"><span class="twn__lab">Code wind speed</span><b class="twn__n n">${t.wind}<small>mph</small></b><p class="twn__sub">The ASCE 7-16 map value at ${p.name} for a standard building. Farm and storage-only buildings: ${t.windI} mph.</p></div>
 <div class="twn__card"><span class="twn__lab">Ground snow load</span>${t.snowCase ? `<b class="twn__n twn__n--txt">Set locally</b><p class="twn__sub">${p.name} is in a case-study area on the snow map, so the permit office gives the number.</p>` : `<b class="twn__n n">${t.snow}<small>psf</small></b><p class="twn__sub">${t.snow === 0 ? `No design snow load on the map at ${p.name}. Wind sizes the frame here.` : `Pounds of snow per square foot the roof is designed around in ${p.name}${t.snowElev ? `, up to ${num(t.snowElev)} ft of elevation` : ''}.`}</p>`}</div>
 <div class="twn__card"><span class="twn__lab">Permit area</span><b class="twn__n twn__n--txt">${p.independent ? `City of ${p.name}` : p.countyShort}</b><p class="twn__sub">${permitArea(p, t)}</p></div></div>
