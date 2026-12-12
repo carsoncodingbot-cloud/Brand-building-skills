@@ -13,7 +13,7 @@
 // GHL_ASSETS   absolute base URL that serves the files in dist/ (images, fonts,
 //              video). Default: this repository at the current commit.
 // GHL_ONLY     comma list of page paths to build, e.g. "/,/financing/"
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
@@ -48,7 +48,10 @@ const dirAlt = ASSET_DIRS.join('|');
 const absAssets = (s) => s
   .replace(new RegExp(`https://southerngarage\\.com/(?=(?:${dirAlt})/)`, 'g'), BASE + '/')
   .replace(new RegExp(`(^|["'(=,\\s])/(?=(?:${dirAlt})/)`, 'g'), `$1${BASE}/`)
-  .replace(new RegExp(`(["'(=])/(${ROOT_FILES.map((f) => f.replace(/\./g, '\\.')).join('|')})(?=["')?])`, 'g'), `$1${BASE}/$2`);
+  .replace(new RegExp(`(["'(=])/(${ROOT_FILES.map((f) => f.replace(/\./g, '\\.')).join('|')})(?=["')?])`, 'g'), `$1${BASE}/$2`)
+  // Picture files that sit in a folder that also holds pages (the guide covers in /blog/).
+  .replace(/(https:\/\/southerngarage\.com|(?<=^|["'(=,\s]))\/((?:[\w-]+\/)+[\w.-]+\.(?:webp|png|jpe?g|svg|gif|avif))(?=["')?\s,]|$)/g,
+    (m, host, rel) => (existsSync(join(DIST, rel)) ? `${BASE}/${rel}` : m));
 
 // GHL page paths have no trailing slash: "/financing/#calc" -> "/financing#calc".
 const ghlLinks = (html) => html.replace(/href="(\/[^"#?]*?)\/((?:[#?][^"]*)?)"/g, (m, p, tail) => `href="${p || '/'}${tail}"`.replace('href="/#', 'href="/#'));
