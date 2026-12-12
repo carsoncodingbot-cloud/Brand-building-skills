@@ -1,9 +1,16 @@
 {
  "_src": "Search Atlas keyword lookups, United States, monthly searches, pulled December 12, 2026. Blank means no measured volume.",
+ "alabama/albertville": {
+  "buildings": 10,
+  "storage": 10
+ },
  "alabama/athens": {
   "buildings": 17,
   "carports": 20,
   "storage": 40
+ },
+ "alabama/atmore": {
+  "storage": 10
  },
  "alabama/auburn": {
   "buildings": 10,
@@ -21,11 +28,27 @@
   "carports": 10,
   "storage": 20
  },
+ "alabama/demopolis": {},
+ "alabama/enterprise": {
+  "buildings": 21,
+  "storage": 20
+ },
+ "alabama/eufaula": {
+  "buildings": 10
+ },
  "alabama/florence": {
   "buildings": 27,
   "carports": 10,
   "garages": 10,
   "storage": 20
+ },
+ "alabama/foley": {
+  "buildings": 13,
+  "storage": 20
+ },
+ "alabama/fort-payne": {
+  "buildings": 10,
+  "storage": 10
  },
  "alabama/jasper": {
   "buildings": 13,
@@ -35,10 +58,14 @@
  "alabama/madison": {
   "storage": 10
  },
+ "alabama/oneonta": {},
  "alabama/opelika": {
   "buildings": 10,
   "carports": 10,
   "storage": 20
+ },
+ "alabama/opp": {
+  "storage": 10
  },
  "alabama/oxford": {
   "buildings": 16,
@@ -48,8 +75,32 @@
  "alabama/pelham": {
   "storage": 10
  },
+ "alabama/pell-city": {
+  "buildings": 5,
+  "carports": 10,
+  "storage": 10
+ },
+ "alabama/pike-road": {},
  "alabama/prattville": {
   "storage": 50
+ },
+ "alabama/saraland": {},
+ "alabama/scottsboro": {
+  "buildings": 10,
+  "storage": 10
+ },
+ "alabama/selma": {
+  "storage": 10
+ },
+ "alabama/semmes": {},
+ "alabama/troy": {
+  "storage": 40
+ },
+ "alabama/valley": {},
+ "alabama/wetumpka": {
+  "buildings": 10,
+  "carports": 10,
+  "storage": 10
  },
  "georgia/brunswick": {
   "buildings": 23
@@ -114,14 +165,114 @@
   "buildings": 31,
   "carports": 20
  },
+ "kentucky/alexandria": {},
+ "kentucky/ashland": {
+  "carports": 10
+ },
+ "kentucky/bardstown": {},
+ "kentucky/danville": {},
+ "kentucky/florence": {},
+ "kentucky/frankfort": {},
+ "kentucky/franklin": {},
+ "kentucky/glasgow": {},
+ "kentucky/jeffersontown": {},
+ "kentucky/la-grange": {},
+ "kentucky/lawrenceburg": {},
+ "kentucky/maysville": {},
+ "kentucky/mount-sterling": {},
+ "kentucky/mount-washington": {},
+ "kentucky/nicholasville": {
+  "buildings": 4
+ },
+ "kentucky/oak-grove": {},
+ "kentucky/paris": {},
+ "kentucky/richmond": {
+  "buildings": 13
+ },
+ "kentucky/russellville": {},
+ "kentucky/shelbyville": {},
+ "louisiana/abbeville": {
+  "buildings": 5
+ },
+ "louisiana/alexandria": {
+  "buildings": 55,
+  "carports": 20
+ },
+ "louisiana/bogalusa": {},
+ "louisiana/crowley": {},
+ "louisiana/gonzales": {
+  "buildings": 26,
+  "carports": 10
+ },
+ "louisiana/gretna": {},
+ "louisiana/mandeville": {},
+ "louisiana/new-iberia": {
+  "buildings": 20
+ },
+ "louisiana/new-orleans": {
+  "buildings": 42,
+  "carports": 10
+ },
+ "louisiana/oakdale": {},
+ "louisiana/opelousas": {
+  "buildings": 12,
+  "carports": 10
+ },
+ "louisiana/ruston": {
+  "buildings": 10,
+  "carports": 10
+ },
+ "louisiana/slidell": {
+  "buildings": 17,
+  "carports": 10
+ },
+ "louisiana/st-gabriel": {},
+ "louisiana/thibodaux": {
+  "buildings": 5
+ },
+ "louisiana/walker": {
+  "buildings": 7
+ },
+ "louisiana/zachary": {},
+ "ohio/akron": {},
+ "ohio/bowling-green": {},
+ "ohio/canton": {},
+ "ohio/hamilton": {},
+ "ohio/lancaster": {},
+ "ohio/lima": {},
+ "ohio/lorain": {},
+ "ohio/mansfield": {},
+ "ohio/marion": {},
+ "ohio/marysville": {},
+ "ohio/medina": {},
+ "ohio/mentor": {},
+ "ohio/middletown": {},
+ "ohio/newark": {
+  "buildings": 2
+ },
+ "ohio/oxford": {},
+ "ohio/pickerington": {},
+ "ohio/sandusky": {},
+ "ohio/solon": {},
+ "ohio/springfield": {},
+ "ohio/troy": {},
+ "ohio/warren": {},
+ "ohio/wooster": {},
+ "ohio/youngstown": {},
+ "ohio/zanesville": {},
  "tennessee/athens": {
   "buildings": 13,
   "carports": 10
  },
+ "tennessee/atoka": {},
+ "tennessee/bartlett": {},
+ "tennessee/brownsville": {},
  "tennessee/cleveland": {
   "buildings": 39,
   "carports": 30
  },
+ "tennessee/clinton": {},
+ "tennessee/collegedale": {},
  "tennessee/columbia": {
   "buildings": 13,
   "carports": 30
@@ -139,11 +290,17 @@
   "carports": 40,
   "garages": 10
  },
+ "tennessee/dyersburg": {
+  "carports": 10
+ },
+ "tennessee/fairview": {},
+ "tennessee/goodlettsville": {},
  "tennessee/jackson": {
   "barns": 10,
   "buildings": 52,
   "carports": 30
  },
+ "tennessee/jefferson-city": {},
  "tennessee/johnson-city": {
   "buildings": 40,
   "carports": 20,
@@ -158,14 +315,29 @@
   "buildings": 18,
   "carports": 30
  },
+ "tennessee/lenoir-city": {},
+ "tennessee/lewisburg": {},
+ "tennessee/martin": {},
  "tennessee/maryville": {
   "buildings": 28,
   "carports": 30,
   "garages": 10
  },
+ "tennessee/mcminnville": {},
+ "tennessee/milan": {},
  "tennessee/morristown": {
   "buildings": 22,
   "carports": 30
+ },
+ "tennessee/oak-ridge": {
+  "buildings": 13
+ },
+ "tennessee/paris": {
+  "buildings": 11,
+  "carports": 10
+ },
+ "tennessee/portland": {
+  "buildings": 9
  },
  "tennessee/sevierville": {
   "buildings": 9,
@@ -173,5 +345,64 @@
  },
  "tennessee/shelbyville": {
   "buildings": 10
+ },
+ "tennessee/smyrna": {},
+ "tennessee/soddy-daisy": {},
+ "tennessee/spring-hill": {},
+ "tennessee/union-city": {},
+ "texas/burleson": {
+  "buildings": 10
+ },
+ "texas/college-station": {},
+ "texas/conroe": {
+  "buildings": 55,
+  "carports": 10
+ },
+ "texas/corpus-christi": {
+  "buildings": 70,
+  "carports": 70
+ },
+ "texas/denton": {
+  "buildings": 22
+ },
+ "texas/fulshear": {},
+ "texas/galveston": {},
+ "texas/grapevine": {},
+ "texas/huntsville": {
+  "buildings": 25
+ },
+ "texas/lufkin": {
+  "buildings": 40,
+  "carports": 20
+ },
+ "texas/new-braunfels": {
+  "buildings": 50
+ },
+ "texas/pasadena": {},
+ "texas/plano": {},
+ "texas/port-arthur": {},
+ "texas/san-marcos": {
+  "buildings": 9
+ },
+ "texas/sherman": {
+  "buildings": 41
+ },
+ "texas/temple": {
+  "buildings": 32
+ },
+ "texas/texarkana": {
+  "buildings": 54,
+  "carports": 40
+ },
+ "texas/texas-city": {},
+ "texas/victoria": {
+  "buildings": 90
+ },
+ "texas/waxahachie": {
+  "buildings": 30
+ },
+ "texas/weatherford": {
+  "buildings": 70,
+  "carports": 10
  }
 }
