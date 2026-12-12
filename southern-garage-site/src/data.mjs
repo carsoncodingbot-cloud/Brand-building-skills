@@ -16,6 +16,7 @@ export const SITE = {
   mapUrl: 'https://maps.app.goo.gl/v5Nz87bbi7nioU128',
   hours: 'Mon–Fri, 8am–6pm',                // from live contact page — vf
   priceLockMonths: 6,
+  deliveryWeeks: '6 to 10',   // owner, Dec 12 2026: "Typical delivery is 6-10 weeks"
   // Paste the GoHighLevel inbound webhook at deploy time (never commit it). Blank = nothing is sent.
   ghlWebhook: '',
   // Meta pixel (dataset "Southern Garage"). Loaded by src/track.js on every page and nowhere else.

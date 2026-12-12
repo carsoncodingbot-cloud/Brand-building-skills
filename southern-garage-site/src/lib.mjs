@@ -70,7 +70,7 @@ ${nav.slice(2).map(([n, h]) => `<li class="nav__item"><a href="${h}"${path === h
 <div class="hdr__cta"><a class="hdr__tel" href="${SITE.phoneHref}"><small>Talk to a builder</small>${SITE.phone}</a><a class="btn btn--sm" href="/#sg-quote">Get My Price</a></div>
 <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 </div></header>
-<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer__top"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)}" width="${Math.round(42 * LOGO_LIGHT_ASPECT)}" height="42"><button type="button" id="closeDrawer" aria-label="Close menu"><i class="xg" aria-hidden="true"></i></button></div>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer__top"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)}" width="${Math.round(42 * LOGO_LIGHT_ASPECT)}" height="42"><button type="button" id="closeDrawer" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
 <details><summary>Buildings</summary>${TYPES.map((t) => `<a href="/${t.slug}/">${t.short}</a>`).join('')}</details>
 <a class="drawer__big" href="/bundles/">Bundles</a><a class="drawer__big" href="/sizes-and-prices/">Sizes &amp; Prices</a>
 <details><summary>Service Areas</summary>${STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('')}<a href="/service-areas/">All service areas</a></details>
@@ -124,7 +124,7 @@ export const anyPrices = Object.keys(PRICES).length > 0;
 // popup.js fills the .pop__offer block (name, offer line, countdown to the real end date) and the same form captures the lead.
 export const popupMarkup = () => `<div class="pop" id="sg-pop" role="dialog" aria-modal="true" aria-labelledby="pop-h" aria-hidden="true" hidden>
 <div class="pop__scrim" data-close></div>
-<div class="pop__card"><button type="button" class="pop__x" data-close aria-label="Close">×</button>
+<div class="pop__card"><button type="button" class="pop__x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
 <div class="pop__side">
 <div class="pop__sidein"><img class="pop__logo" src="${LOGO_LIGHT}" alt="${esc(SITE.name)}" width="${Math.round(46 * LOGO_LIGHT_ASPECT)}" height="46"><div class="pop__phw"><img class="pop__ph" src="${PHOTOS.s30x50.small}" srcset="${PHOTOS.s30x50.small} 640w, ${PHOTOS.s30x50.src} 1280w" sizes="(max-width:760px) 100vw, 340px" alt="${esc(PHOTOS.s30x50.alt)}" loading="lazy" decoding="async" width="640" height="425"><span class="pop__size n">30×50×12</span></div>
 <div class="pop__offer" hidden><span class="pop__tag"></span><b class="pop__big"></b><p class="pop__sub"></p>
