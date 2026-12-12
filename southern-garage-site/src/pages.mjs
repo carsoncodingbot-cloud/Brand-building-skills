@@ -456,6 +456,9 @@ const stat = (v, unit, label) => `<div class="stat"><b class="n"><span data-coun
 // ---- Town numbers: src/towndata.json. Wind and snow are the ASCE 7-16 map values at each town's coordinates (ASCE Hazard
 // Tool map services). Permit-office facts are added to that file only after each quote is found again on its official page. ----
 const TOWN = JSON.parse(readFileSync(new URL('./towndata.json', import.meta.url), 'utf8'));
+// What people in each town search for, by building type (src/demand.json, built from Search Atlas keyword lookups by tools
+// outside the repo). It only decides which extra questions a town page answers. No search number is shown on the site.
+const DEMAND = JSON.parse(readFileSync(new URL('./demand.json', import.meta.url), 'utf8'));
 const ASCE_URL = 'https://ascehazardtool.org/';
 // Our own delivered jobs, from the owner's order records (src/townjobs.json). Size, type, county and month only: never a name, address or price.
 // The section appears only where a real record exists. An empty file means no page shows it.
@@ -571,6 +574,8 @@ for (const p of PLACES) {
     ...(mf.length ? [[`Can I put a metal building on a residential lot in ${p.name}?`, `${mf.slice(0, 2).map((f) => dot(f.claim)).join(' ')}`]] : []),
     [`What wind speed does a metal building in ${p.name} have to be rated for?`, `The ASCE 7-16 wind map shows ${t.wind} mph at ${p.name} for a standard building (Risk Category II) and ${t.windI} mph for a low-risk building such as farm storage (Risk Category I). Your permit office confirms which one applies, and the building has to be engineered to it.${localLoads(p, t).filter((f) => f.topic === 'wind_speed').map((f) => ` ${dot(f.claim)}`).join('')}`],
     [`What is the snow load in ${p.name}?`, (t.snowCase ? `${p.name} is in a case-study area on the ASCE 7-16 snow map, so there is no single map number. Your permit office gives the ground snow load for your address.` : `The ASCE 7-16 map shows a ground snow load of ${t.snow} psf at ${p.name}${t.snowElev && t.snow ? `, for sites up to ${num(t.snowElev)} ft of elevation` : ''}. Your permit office confirms it for your address.`) + localLoads(p, t).filter((f) => f.topic === 'snow_load').map((f) => ` ${dot(f.claim)}`).join('')],
+    ...((DEMAND[p.key] || {}).carports ? [[`Do you build metal carports in ${p.name}?`, `Yes. Most carports fall under the same ${t.wind} mph wind map value as a garage in ${p.name}. Many are anchored to a prepared gravel or concrete pad, and we tell you which one fits your site when we quote it. See our <a href="/steel-carports/">steel carports</a>.`]] : []),
+    ...((DEMAND[p.key] || {}).storage ? [[`What is the smallest storage building you put up in ${p.name}?`, `The smallest of our ${SIZES.length} common sizes is ${SIZES[0].w}×${SIZES[0].l}×${SIZES[0].h}. Our crew puts it up on your lot, so it is not a portable shed.${factOf(t, 'permit_exempt').slice(0, 1).map((f) => ` ${dot(f.claim)}`).join('')}`]] : []),
     [`How much does a metal building cost in ${p.name}?`, `${priceSay(S3040)} All ${SIZES.length} sizes are on our sizes and prices page. ${PRICE_LINE} In ${p.name} the building is quoted for ${t.wind} mph on the wind map${t.snowCase || !t.snow ? '' : ` and a ${t.snow} psf ground snow load`}.`],
     [`Do you pour the concrete slab in ${p.name}, too?`, 'Yes. The same crew pours the slab and puts up the building, and it comes on one invoice.'],
     [`Do you deliver and install near ${p.name}?`, `Yes. We deliver and install across ${st.name}, including ${list(p.near.slice(0, 6))}. Type your ZIP on this page and we will confirm before you fill out anything.`],

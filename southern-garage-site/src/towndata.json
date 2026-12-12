@@ -4831,5 +4831,1114 @@
   ],
   "elev": 613
  },
- "_elev": "USGS Elevation Point Query Service (3DEP)"
+ "_elev": "USGS Elevation Point Query Service (3DEP)",
+ "georgia/rome": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 604
+ },
+ "georgia/dalton": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 1800,
+  "elev": 760
+ },
+ "georgia/cartersville": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 758
+ },
+ "georgia/marietta": {
+  "wind": 107,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 1101
+ },
+ "georgia/canton": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 971
+ },
+ "georgia/gainesville": {
+  "wind": 107,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 1219
+ },
+ "alabama/hoover": {
+  "wind": 109,
+  "windI": 101,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 480,
+  "office": {
+   "name": "City of Hoover Building Inspections",
+   "phone": "205-444-7522",
+   "address": "2020 Valleydale Rd Ste 103, Hoover, AL 35244",
+   "url": "https://www.hooveralabama.gov/325/Property-Development-Building-Permits"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Hoover requires a building permit for accessory structures.",
+    "quote": "Yes, a building permit is required for accessory structures.",
+    "url": "https://www.hooveralabama.gov/FAQ.aspx?TID=59",
+    "source_name": "City of Hoover, Building Inspections FAQs"
+   },
+   {
+    "topic": "placement",
+    "claim": "The Building Inspections department must verify where an accessory structure will sit and check its setbacks.",
+    "quote": "The Building Inspections department must verify the location of the accessory structure as well as setbacks.",
+    "url": "https://www.hooveralabama.gov/FAQ.aspx?TID=59",
+    "source_name": "City of Hoover, Building Inspections FAQs"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "For a residential addition, which in Hoover includes detached garages and storage structures, submit a survey of the property showing existing structures with the new structure drawn on it.",
+    "quote": "A survey of the property showing the location of existing structures - the location(s) of proposed addition(s) should be drawn or overlaid on this survey",
+    "url": "https://www.hooveralabama.gov/341/Residential-Permits",
+    "source_name": "City of Hoover, Residential Permits"
+   },
+   {
+    "topic": "fee",
+    "claim": "For work on an existing home, the permit fee is $9.00 per $1,000 of construction value plus $51.00. The minimum fee is $60.",
+    "quote": "For work on an existing home - $9.00 per $1,000 of the valuation of construction plus $51.00 Minimum fee = $60.",
+    "url": "https://www.hooveralabama.gov/336/Building-Subcontractor-Permits",
+    "source_name": "City of Hoover, Building & Subcontractor Permits"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Call the Building Inspections Department to schedule inspections. It asks for at least 24 and preferably 48 hours notice.",
+    "quote": "The Building Inspections Department requests at least 24 and preferably 48 hours notice for all inspections.",
+    "url": "https://www.hooveralabama.gov/348/Inspections",
+    "source_name": "City of Hoover, Inspections"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "Hoover says a State of Alabama homebuilders license is required for all residential jobs over $10,000.",
+    "quote": "A State of Alabama homebuilders license is required for all residential jobs over $10,000.",
+    "url": "https://www.hooveralabama.gov/FAQ.aspx?TID=59",
+    "source_name": "City of Hoover, Building Inspections FAQs"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In Hoover, a building permit is required for any construction with a total contract cost of $1,000 or more, or that needs an inspection.",
+    "quote": "A building permit is required for any construction that the total contract cost equals $1,000 or more and/or requires an inspection.",
+    "url": "https://www.hooveralabama.gov/FAQ.aspx?TID=59",
+    "source_name": "City of Hoover, Building Inspections FAQs"
+   }
+  ]
+ },
+ "alabama/alabaster": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 511,
+  "office": {
+   "name": "City of Alabaster Building and Engineering Services",
+   "phone": "(205) 664-6823",
+   "address": "1953 Municipal Way, Suite 102, Alabaster, AL 35007",
+   "url": "https://www.cityofalabaster.com/178/Building-and-Engineering-Services"
+  },
+  "county": {
+   "name": "Shelby County Development Services",
+   "phone": "(205) 620-6650",
+   "address": "1123 County Services Dr., Pelham, AL 35124-6128",
+   "url": "https://www.shelbyal.com/index.aspx?NID=227"
+  },
+  "portal": "https://alabaster.onlama.com",
+  "facts": [
+   {
+    "topic": "code_edition",
+    "claim": "Alabaster has adopted the 2021 International Building Code and its appendices.",
+    "quote": "The City of Alabaster adopted the 2021 International Building Code and Appendices to replace the Alabaster Code of Ordinances (2015).",
+    "url": "https://www.cityofalabaster.com/178/Building-and-Engineering-Services",
+    "source_name": "City of Alabaster, Building and Engineering Services"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Alabaster says the requirements for a building permit for an accessory building are similar to those for a single-family home.",
+    "quote": "The requirements for receiving a building permit to construct an accessory building or a single-family dwelling are similar in nature.",
+    "url": "https://www.cityofalabaster.com/DocumentCenter/View/5686/Permitting-Procedure-Handbook-v22-PDF",
+    "source_name": "City of Alabaster, Permitting Procedure Handbook v22"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "The permit needs an accurate plot plan showing the property lines, everything already built on the lot, and where the new accessory building will go.",
+    "quote": "An accurate plot (site) plan depicting the boundaries of the property and all existing improvements in relation to the boundaries, as well as the location of the proposed accessory building",
+    "url": "https://www.cityofalabaster.com/DocumentCenter/View/5686/Permitting-Procedure-Handbook-v22-PDF",
+    "source_name": "City of Alabaster, Permitting Procedure Handbook v22"
+   },
+   {
+    "topic": "fee",
+    "claim": "Alabaster figures the permit fee from the job's value or contract amount, using the city's adopted fee schedule.",
+    "quote": "A valuation or contract amount is required to calculate the permit amount as defined by the schedule of permit fees as adopted by the City of Alabaster.",
+    "url": "https://www.cityofalabaster.com/DocumentCenter/View/5686/Permitting-Procedure-Handbook-v22-PDF",
+    "source_name": "City of Alabaster, Permitting Procedure Handbook v22"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Applicants need a current City of Alabaster business license and State of Alabama Home License Board certification, unless the owner of the property acts as their own contractor.",
+    "quote": "A current City of Alabaster business license and State of Alabama Home License Board certification (unless you are the owner of the property and you will be acting as your own contractor).",
+    "url": "https://www.cityofalabaster.com/DocumentCenter/View/5686/Permitting-Procedure-Handbook-v22-PDF",
+    "source_name": "City of Alabaster, Permitting Procedure Handbook v22"
+   },
+   {
+    "topic": "inspection",
+    "claim": "No building inspections are done until the initial site inspection is approved.",
+    "quote": "No Building inspections will be performed until the initial site inspection has been approved.",
+    "url": "https://www.cityofalabaster.com/DocumentCenter/View/5686/Permitting-Procedure-Handbook-v22-PDF",
+    "source_name": "City of Alabaster, Permitting Procedure Handbook v22"
+   },
+   {
+    "topic": "inspection",
+    "claim": "The footing and foundation inspection is made after trenches are dug, forms are set, and all reinforcing, vapor barriers and termite treatment are done.",
+    "quote": "Footing / Foundation Inspection: To be made after trenches are excavated and forms erected and all reinforcing (including all grade beams), vapor barriers and termite prevention methods are completed.",
+    "url": "https://www.cityofalabaster.com/DocumentCenter/View/5686/Permitting-Procedure-Handbook-v22-PDF",
+    "source_name": "City of Alabaster, Permitting Procedure Handbook v22"
+   }
+  ]
+ },
+ "alabama/pelham": {
+  "wind": 109,
+  "windI": 101,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 1141,
+  "office": {
+   "name": "City of Pelham Development Services",
+   "phone": "205.620.6414",
+   "address": "3162 Pelham Parkway, Pelham, AL 35124",
+   "url": "https://www.pelhamalabama.gov/1010/Development-Services"
+  },
+  "county": {
+   "name": "Shelby County Development Services",
+   "phone": "(205) 620-6650",
+   "address": "1123 County Services Dr., Pelham, AL 35124-6128",
+   "url": "https://www.shelbyal.com/index.aspx?NID=227"
+  },
+  "portal": "https://cityofpelhamal-energovweb.tylerhost.net/apps/selfservice#/home",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "In Pelham, Development Services issues all building permits through its Building Department.",
+    "quote": "Development Services, through the Building Department, issues all building permits for property development within the City of Pelham.",
+    "url": "https://www.pelhamalabama.gov/165/Applications-Permits",
+    "source_name": "City of Pelham, Permit Procedures & Applications"
+   },
+   {
+    "topic": "inspection",
+    "claim": "All inspections must be set up by 4:00 p.m. the day before.",
+    "quote": "All inspections must be set up by 4:00 p.m. the preceding day.",
+    "url": "https://pelhamalabama.gov/DocumentCenter/View/22868/Building-Department-Residential-Packet-7",
+    "source_name": "City of Pelham, Permit Procedures Residential Handbook"
+   },
+   {
+    "topic": "setback",
+    "claim": "Pelham verifies each lot's setbacks under the city zoning ordinance before it issues a permit. The builder is responsible for meeting the setbacks. Ask the office which rule covers your lot.",
+    "quote": "Property setbacks must be verified for each lot through the city's zoning ordinance before a permit will be issued. The builder is responsible for meeting all requirements on property setbacks.",
+    "url": "https://pelhamalabama.gov/DocumentCenter/View/22868/Building-Department-Residential-Packet-7",
+    "source_name": "City of Pelham, Permit Procedures Residential Handbook"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Pelham's residential permit packet says a form board survey, stamped by an Alabama licensed land surveyor or engineer, must be given to the Building Department before a slab or footing inspection is scheduled.",
+    "quote": "A form board survey, stamped by a licensed land surveyor or engineer registered with the State of Alabama, must be furnished to the Building Department before a slab or footing inspection will be scheduled",
+    "url": "https://pelhamalabama.gov/DocumentCenter/View/22868/Building-Department-Residential-Packet-7",
+    "source_name": "City of Pelham, Permit Procedures Residential Handbook"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Permits go to contractors licensed to do business in Pelham, or to property owners acting as their own contractor and supervising the work themselves.",
+    "quote": "Applicants for permits must be contractors licensed to do business in the City of Pelham or owners of the property when acting as their own contractors providing material supervision themselves.",
+    "url": "https://pelhamalabama.gov/DocumentCenter/View/22868/Building-Department-Residential-Packet-7",
+    "source_name": "City of Pelham, Permit Procedures Residential Handbook"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Pelham asks for two sets of plans for residential construction.",
+    "quote": "How many sets of plans are required for construction? Residential - Two sets",
+    "url": "https://www.pelhamalabama.gov/FAQ.aspx",
+    "source_name": "City of Pelham, Building Department FAQs"
+   },
+   {
+    "topic": "other",
+    "claim": "Pelham says residential projects have a three to four business day turnaround from plan submittal to permit.",
+    "quote": "For all residential projects, Pelham has a three to four business day turn around period.",
+    "url": "https://www.pelhamalabama.gov/FAQ.aspx",
+    "source_name": "City of Pelham, Building Department FAQs"
+   }
+  ]
+ },
+ "alabama/bessemer": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 514,
+  "office": {
+   "name": "City of Bessemer Building Inspections",
+   "phone": "(205) 424-4060",
+   "address": "1700 Third Avenue North, Bessemer, AL 35020",
+   "url": "https://www.bessemeral.org/departments/building-inspections"
+  },
+  "portal": "https://cityofbessemeral-energovweb.tylerhost.net/apps/selfservice",
+  "facts": [
+   {
+    "topic": "plans_required",
+    "claim": "Bessemer requires plans to be submitted and reviewed before a building permit is issued.",
+    "quote": "Before a Building permit can be issued for construction, plans must be submitted and reviewed.",
+    "url": "https://www.bessemeral.org/departments/building-inspections",
+    "source_name": "City of Bessemer, Building Inspections"
+   },
+   {
+    "topic": "fee",
+    "claim": "The minimum fee for any Bessemer permit is $26.00.",
+    "quote": "The minimum fee for all permits is $26.00.",
+    "url": "https://www.bessemeral.org/departments/building-inspections",
+    "source_name": "City of Bessemer, Building Inspections"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "All contractors must have a current City of Bessemer business license before a permit is issued.",
+    "quote": "All contractors must obtain a current City of Bessemer business license before a permit is issued.",
+    "url": "https://www.bessemeral.org/departments/building-inspections",
+    "source_name": "City of Bessemer, Building Inspections"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Deliver three hard copies and one digital copy of the plans to the building department. Plans should be reviewed within ten business days.",
+    "quote": "Three (3) hard copies and one (1) digital copy of the plans should be delivered to the building department and plans should be reviewed within ten (10) business days.",
+    "url": "https://www.bessemeral.org/departments/building-inspections",
+    "source_name": "City of Bessemer, Building Inspections"
+   },
+   {
+    "topic": "fee",
+    "claim": "A Bessemer building permit costs 1% of the job cost plus a $1.00 issuance fee.",
+    "quote": "Building Permit costs are calculated by 1% of the job cost plus $1.00 issuance fee.",
+    "url": "https://www.bessemeral.org/departments/building-inspections",
+    "source_name": "City of Bessemer, Building Inspections"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Homeowners may buy a Building Day Labor Permit to act as their own general contractor, taking on liability for all structural work.",
+    "quote": "Homeowners may purchase a Building Day Labor Permit allowing them to operate as their own general contractor, holding themselves liable for all structural work being performed",
+    "url": "https://www.bessemeral.org/departments/building-inspections",
+    "source_name": "City of Bessemer, Building Inspections"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "Even with a Day Labor Permit, all electrical, mechanical, plumbing and gas work must be done by a licensed contractor and inspected by the city.",
+    "quote": "However, all electrical, mechanical, plumbing, & gas work must be performed by a licensed contractor and inspected by the Building & Inspections Department.",
+    "url": "https://www.bessemeral.org/departments/building-inspections",
+    "source_name": "City of Bessemer, Building Inspections"
+   }
+  ]
+ },
+ "alabama/trussville": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 907,
+  "office": {
+   "name": "City of Trussville Inspections Office",
+   "phone": "(205) 655-5483",
+   "address": "5540 Trussville Clay Road, Trussville, AL 35173",
+   "url": "https://trussville.org/business/licenses-permits/"
+  },
+  "facts": [
+   {
+    "topic": "plans_required",
+    "claim": "A permit for an accessory structure should include two sets of plans and a site plan showing where the structure will sit.",
+    "quote": "Permits for signs, accessory structures, fences, pools should include two sets of plans and a site plan showing the location of the structure",
+    "url": "https://trussville.org/business/licenses-permits/",
+    "source_name": "City of Trussville, Licenses & Permits"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Trussville reviews all plans before it issues a building permit.",
+    "quote": "All plans must be reviewed before a building permit will be issued.",
+    "url": "https://trussville.org/business/inspections/",
+    "source_name": "City of Trussville, Inspections"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "Anyone pulling a permit for electrical, plumbing, gas, or heating and air work must hold the proper certifications.",
+    "quote": "Persons permitting electrical, plumbing, gas, or heating and air work must hold proper certifications.",
+    "url": "https://trussville.org/business/licenses-permits/",
+    "source_name": "City of Trussville, Licenses & Permits"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Trussville lists accessory structures among the work that needs a permit, along with construction, additions and alterations to homes.",
+    "quote": "Permits must be obtained for the following: Construction, re-construction, or renovation, addition, alteration or repair to residential or commercial structures Fences Pools Accessory Structures",
+    "url": "https://trussville.org/business/licenses-permits/",
+    "source_name": "City of Trussville, Licenses & Permits"
+   },
+   {
+    "topic": "inspection",
+    "claim": "The Inspections Department handles all residential inspections in the city. Call for an appointment to have an inspector come to the site.",
+    "quote": "The Inspections Department handles all commercial and residential inspections for the city. Call for an appointment to have an inspector come to the site.",
+    "url": "https://trussville.org/business/inspections/",
+    "source_name": "City of Trussville, Inspections"
+   }
+  ]
+ },
+ "alabama/cullman": {
+  "wind": 107,
+  "windI": 99,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 816,
+  "office": {
+   "name": "City of Cullman Building Inspections",
+   "phone": "256-775-7203",
+   "address": "201 2nd Avenue NE, Cullman, AL 35055",
+   "url": "https://www.cullmanal.gov/184/Building-Inspections"
+  },
+  "portal": "https://cullmanal.portal.iworq.net/portalhome/cullmanal",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "The City of Cullman requires building permits for most construction, renovation and development work inside the city limits.",
+    "quote": "Municipal building permits in Cullman, Alabama, are required for most construction, renovation, and development activities within the city limits.",
+    "url": "https://www.cullmanal.gov/189/Planning-Zoning",
+    "source_name": "City of Cullman, Planning & Zoning page"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Cullman adopted the 2021 International Building Code effective January 1, 2023.",
+    "quote": "Effective January 1, 2023, the City of Cullman adopted the 2021 International Building Code.",
+    "url": "https://www.cullmanal.gov/184/Building-Inspections",
+    "source_name": "City of Cullman, Building Inspections page"
+   },
+   {
+    "topic": "inspection",
+    "claim": "The Building Inspection Department issues building permits inside the city limits and inspects all construction projects for code compliance.",
+    "quote": "The department issues and tracks all permits for building, plumbing, HVAC, electrical work, and signage within the city limits, and conducts inspections on all construction projects",
+    "url": "https://www.cullmanal.gov/184/Building-Inspections",
+    "source_name": "City of Cullman, Building Inspections page"
+   },
+   {
+    "topic": "other",
+    "claim": "The Building Inspection Department is also the main contact for zoning questions, including plan reviews, setbacks, property lines and easements.",
+    "quote": "the department serves as the primary point of contact for planning and zoning matters, including plan reviews, setbacks, property lines, easements, annexations, and related inquiries.",
+    "url": "https://www.cullmanal.gov/184/Building-Inspections",
+    "source_name": "City of Cullman, Building Inspections page"
+   },
+   {
+    "topic": "fee",
+    "claim": "Cullman's permit fee is $20 for a job valued at $1000 or less. From $1001 to $50,000 it is $20 for the first $1000 plus $6 for each additional $1000.",
+    "quote": "Total Valuation Fee $1000 & less $20 $1001 - $50,000 $20 for first $1000 + $6 each additional $1000",
+    "url": "https://www.cullmanal.gov/DocumentCenter/View/222/Building-Permit-Rates-and-Fees-PDF",
+    "source_name": "City of Cullman Building Inspection Department, Permit Fee Schedule (PDF)"
+   },
+   {
+    "topic": "fee",
+    "claim": "Cullman adds a $10 issuance fee to all permits, and each part of $1000 counts as a full $1000.",
+    "quote": "Add $10 Issuance fee to all permits. Each Fractional Amount Counts as $1000",
+    "url": "https://www.cullmanal.gov/DocumentCenter/View/222/Building-Permit-Rates-and-Fees-PDF",
+    "source_name": "City of Cullman Building Inspection Department, Permit Fee Schedule (PDF)"
+   },
+   {
+    "topic": "fee",
+    "claim": "If work that needs a permit starts before the permit is obtained, Cullman doubles the permit fee.",
+    "quote": "Where work for which a permit is required by this code is started or proceeded prior to obtaining said permit, the fee herein specified shall be doubled",
+    "url": "https://www.cullmanal.gov/DocumentCenter/View/222/Building-Permit-Rates-and-Fees-PDF",
+    "source_name": "City of Cullman Building Inspection Department, Permit Fee Schedule (PDF)"
+   }
+  ]
+ },
+ "alabama/madison": {
+  "wind": 106,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 693,
+  "office": {
+   "name": "City of Madison Building Department",
+   "phone": "256-772-5644",
+   "address": "100 Hughes Road, Madison, AL 35758",
+   "url": "https://www.madisonal.gov/DocumentCenter/View/15527"
+  },
+  "portal": "https://buildportal.madisonal.gov/esuite.permits/",
+  "facts": [
+   {
+    "topic": "plans_required",
+    "claim": "Madison requires digital copies of a plot plan and construction drawings for plan review.",
+    "quote": "Digital copies of a plot plan and construction drawings are required for plan review.",
+    "url": "https://www.madisonal.gov/DocumentCenter/View/15527",
+    "source_name": "City of Madison Building Department, Residential Building Permit Application (PDF)"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "An owner may act as general contractor. If the work is valued over $10,000.00, the owner must live in the house for at least 1 year after the work is done.",
+    "quote": "Owner Acting as GC - Owner must occupy house for no less than 1 year after completion of work if valuation exceeds $10,000.00",
+    "url": "https://www.madisonal.gov/DocumentCenter/View/15527",
+    "source_name": "City of Madison Building Department, Residential Building Permit Application (PDF)"
+   },
+   {
+    "topic": "setback",
+    "claim": "Madison's zoning ordinance sets these minimums for a detached accessory building over 200 square feet: 8 feet interior side setback, 20 feet exterior side setback, 10 feet rear setback, and 15 feet maximum height.",
+    "quote": "200 square feet in area shall comply with the following minimum standards. a. Interior Side Yard Setback: 8 feet b. Exterior Side Yard Setback: 20 feet c. Rear Yard Setback: 10 feet d. Maximum height: 15 feet",
+    "url": "https://www.madisonal.gov/DocumentCenter/View/11365",
+    "source_name": "City of Madison Zoning Ordinance, Section 5-7-2"
+   },
+   {
+    "topic": "placement",
+    "claim": "Minor accessory structures no taller than eight feet and no bigger than 200 square feet, placed in the rear two-thirds of the lot, are allowed in required setbacks and yards.",
+    "quote": "a. Minor accessory structures not exceeding eight feet in height, 200 square feet in area and located within the rear two-thirds of the lot.",
+    "url": "https://www.madisonal.gov/DocumentCenter/View/11365",
+    "source_name": "City of Madison Zoning Ordinance, Section 5-7-2"
+   },
+   {
+    "topic": "max_size",
+    "claim": "On residentially zoned property, an accessory structure may not exceed 500 gross square feet of floor area, or 25 percent of the main home's floor area, whichever is greater.",
+    "quote": "Structures on residentially-zoned property shall not exceed 500 gross square feet of floor area, or 25 percent of the floor area of the main dwelling, whichever is greater.",
+    "url": "https://www.madisonal.gov/DocumentCenter/View/11365",
+    "source_name": "City of Madison Zoning Ordinance, Section 5-7-2"
+   },
+   {
+    "topic": "max_size",
+    "claim": "The total roof area of the home and all accessory buildings may not cover more of the lot than the zoning district allows. Ask the office which rule covers your lot.",
+    "quote": "Main and accessory building(s) total roof area shall not cover more than the allowable Lot Coverage Percentage listed in the zoning district.",
+    "url": "https://www.madisonal.gov/DocumentCenter/View/15527",
+    "source_name": "City of Madison Building Department, Residential Building Permit Application (PDF)"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Before a foundation inspection can be scheduled, a foundation survey must be submitted to and approved by the Engineering Department.",
+    "quote": "A foundation survey must be submitted and approved by the Engineering Department before the inspection can be scheduled.",
+    "url": "https://www.madisonal.gov/DocumentCenter/View/15527",
+    "source_name": "City of Madison Building Department, Residential Building Permit Application (PDF)"
+   }
+  ]
+ },
+ "alabama/athens": {
+  "wind": 106,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 677,
+  "office": {
+   "name": "City of Athens Building Department",
+   "phone": "256-233-8715",
+   "address": "200 W Hobbs Street, Athens, AL 35611",
+   "url": "https://www.athensalabama.us/149/Building"
+  },
+  "facts": [
+   {
+    "topic": "max_height",
+    "claim": "In Athens, accessory structures on lots with a detached house may not be more than two floors tall.",
+    "quote": "Accessory structures on detached dwelling unit lots shall not exceed two (2) floors.",
+    "url": "https://www.athensalabama.us/DocumentCenter/View/3568/Zoning-Ordinance-2017-2016-Codified-through-Ord-No-2026-2403-20260402?bidId=",
+    "source_name": "City of Athens Zoning Ordinance 2017-2016 (codified through Ord. 2026-2403), Sec. 6.1.7"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Athens lists the 2018 International Residential Code among its adopted codes, effective July 1, 2021.",
+    "quote": "2018 International Residential Code (IRC), (including Appendix A, D, F, J and Q)",
+    "url": "https://www.athensalabama.us/150/Adopted-Codes",
+    "source_name": "City of Athens, Adopted Codes page"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Athens, rear yard accessory structures must be at least 5 feet from side and rear lot lines and other structures. Buildings of two or more floors need 10 feet from side and rear lot lines.",
+    "quote": "accessory structures shall not be closer than five (5) feet to any side or rear lot line or any structure, except that rear yard accessory structures of two (2) or more floors shall not be closer than ten (10) feet",
+    "url": "https://www.athensalabama.us/DocumentCenter/View/3568/Zoning-Ordinance-2017-2016-Codified-through-Ord-No-2026-2403-20260402?bidId=",
+    "source_name": "City of Athens Zoning Ordinance 2017-2016 (codified through Ord. 2026-2403), Sec. 6.1.7"
+   },
+   {
+    "topic": "placement",
+    "claim": "Athens does not allow accessory structures in front of the main building. Underground storm shelters are the only exception.",
+    "quote": "Accessory structures, except for underground storm shelters, are not allowed in front of the primary structure.",
+    "url": "https://www.athensalabama.us/DocumentCenter/View/3568/Zoning-Ordinance-2017-2016-Codified-through-Ord-No-2026-2403-20260402?bidId=",
+    "source_name": "City of Athens Zoning Ordinance 2017-2016 (codified through Ord. 2026-2403), Sec. 6.1.7"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Athens, a garage or carport may sit beside the house if it meets the side setbacks that apply to the house.",
+    "quote": "A garage or carport may be located beside a primary structure, but must meet the side setbacks applied to the house.",
+    "url": "https://www.athensalabama.us/DocumentCenter/View/3568/Zoning-Ordinance-2017-2016-Codified-through-Ord-No-2026-2403-20260402?bidId=",
+    "source_name": "City of Athens Zoning Ordinance 2017-2016 (codified through Ord. 2026-2403), Sec. 6.1.7"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In Athens, accessory structures may not cover more than 30 percent of the required rear yard.",
+    "quote": "Accessory structures shall not occupy more than thirty (30) percent of the required rear yard space.",
+    "url": "https://www.athensalabama.us/DocumentCenter/View/3568/Zoning-Ordinance-2017-2016-Codified-through-Ord-No-2026-2403-20260402?bidId=",
+    "source_name": "City of Athens Zoning Ordinance 2017-2016 (codified through Ord. 2026-2403), Sec. 6.1.7"
+   },
+   {
+    "topic": "fee",
+    "claim": "Athens' residential fee table charges $408 for the first $100,000 of valuation plus $2 per added $1,000. Minimum valuation is $95 per square foot heated and $35 per square foot unheated.",
+    "quote": "$408 for first $100k Valuation + $2 each add. $1K Valuation Note: Min. Valuation based on $95/sf heated and $35/sf unheated",
+    "url": "https://www.athensalabama.us/DocumentCenter/View/2703",
+    "source_name": "City of Athens, Residential Permit Fee Table (T108.2)"
+   }
+  ]
+ },
+ "alabama/decatur": {
+  "wind": 106,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 594,
+  "office": {
+   "name": "City of Decatur Building Department",
+   "phone": "(256) 341-4570",
+   "address": "402 Lee Street NE, Fourth Floor, Decatur, AL 35601",
+   "url": "https://www.decatur-al.gov/government/departments/building_department/index.php"
+  },
+  "portal": "https://cityview.decatur-al.gov/Portal",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Decatur's Building Department issues all construction permits in the city, including new construction and additions to existing structures.",
+    "quote": "The Building Department is responsible for issuing all construction permits for the City, including new construction, additions to existing structures",
+    "url": "https://www.decatur-al.gov/government/departments/building_department/index.php",
+    "source_name": "City of Decatur, Building Department page"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Decatur, accessory structures under 12 feet tall must be set back at least five feet from all side and rear lot lines.",
+    "quote": "Accessory structures less than 12 feet shall be set back a minimum of five feet from all side and rear lot lines.",
+    "url": "https://www.decatur-al.gov/Documents/Government/Departments/Building%20Department/Applications%20and%20Other%20Forms/Accessory%20Structure%20Permit%20Application%20-%202026.pdf",
+    "source_name": "City of Decatur, Accessory Structure Permit Application (2026, PDF)"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Decatur residential districts, an accessory structure in a front yard may not be taller than four feet.",
+    "quote": "In residential districts, accessory structures located in a front yard shall not exceed four feet in height.",
+    "url": "https://www.decatur-al.gov/Documents/Government/Departments/Building%20Department/Applications%20and%20Other%20Forms/Accessory%20Structure%20Permit%20Application%20-%202026.pdf",
+    "source_name": "City of Decatur, Accessory Structure Permit Application (2026, PDF)"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Decatur, an accessory structure may not be built before the main use of the lot is in place.",
+    "quote": "Accessory structures shall not be established prior to the establishment of the principal use on the lot.",
+    "url": "https://www.decatur-al.gov/Documents/Government/Departments/Building%20Department/Applications%20and%20Other%20Forms/Accessory%20Structure%20Permit%20Application%20-%202026.pdf",
+    "source_name": "City of Decatur, Accessory Structure Permit Application (2026, PDF)"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Decatur, accessory structures taller than 12 feet need a side and rear setback of ten feet or the district's setback for main buildings. Ask the office which rule covers your lot.",
+    "quote": "Accessory structures greater than 12 feet in height shall be set back from all side and rear lot lines a minimum distance of ten feet or the applicable minimum setback for principal structures",
+    "url": "https://www.decatur-al.gov/Documents/Government/Departments/Building%20Department/Applications%20and%20Other%20Forms/Accessory%20Structure%20Permit%20Application%20-%202026.pdf",
+    "source_name": "City of Decatur, Accessory Structure Permit Application (2026, PDF)"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "A Decatur accessory structure application must include a site plan showing property lines, existing structures with their dimensions, easements and where the new structure will go.",
+    "quote": "A site plan must be attached to this application which shows property lines, existing structures with linear and area dimensions, easements, proposed accessory structure location(s)",
+    "url": "https://www.decatur-al.gov/Documents/Government/Departments/Building%20Department/Applications%20and%20Other%20Forms/Accessory%20Structure%20Permit%20Application%20-%202026.pdf",
+    "source_name": "City of Decatur, Accessory Structure Permit Application (2026, PDF)"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Site built accessory structures in Decatur need footing, foundation and framing inspections, plus electrical and plumbing inspections if those apply.",
+    "quote": "Site built accessory structures require the following inspections: • Footing • Foundation • Framing • Electrical (if applicable) • Plumbing (if applicable)",
+    "url": "https://www.decatur-al.gov/Documents/Government/Departments/Building%20Department/Applications%20and%20Other%20Forms/Accessory%20Structure%20Permit%20Application%20-%202026.pdf",
+    "source_name": "City of Decatur, Accessory Structure Permit Application (2026, PDF)"
+   }
+  ]
+ },
+ "alabama/auburn": {
+  "wind": 109,
+  "windI": 103,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 671,
+  "office": {
+   "name": "City of Auburn Inspection Services",
+   "phone": "(334) 501-3170",
+   "address": "171 N Ross St, Auburn, AL",
+   "url": "https://www.auburnal.gov/inspection-services/"
+  },
+  "county": {
+   "name": "Lee County Building Inspections",
+   "phone": "(334) 737-7014",
+   "address": "2555 Society Hill Road, Opelika, AL 36804",
+   "url": "https://www.leecountyal.gov/departments/building_inspection/index.php"
+  },
+  "portal": "https://webgis.auburnalabama.org/permits",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Auburn's permit table says accessory structures, detached garages and carports, barns and gazebos need a permit.",
+    "quote": "Accessory Structures, Detached Garages and Carports, Barns and Gazebos",
+    "url": "https://www.auburnal.gov/inspection-services/do-i-need-a-permit/",
+    "source_name": "City of Auburn, Do I Need a Permit?"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "On Auburn's accessory building checklist, the state and city contractor license items do not apply if you are the property owner.",
+    "quote": "State Residential Contractor license is current (Not applicable if you are the property owner)",
+    "url": "https://static.auburnalabama.org/media/apps/www/inspection-services/services/applications/PDF%20Fillable%20Accessories%20Building%20Form.pdf",
+    "source_name": "City of Auburn, Accessory Buildings/Detached Garages/Barns/Storm Shelters permit application"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Auburn, an accessory structure may not sit in a required bufferyard or closer than five feet to a property line where no bufferyard is required.",
+    "quote": "No accessory structure shall be placed within a required bufferyard or located closer than five (5) feet to a property line where no bufferyard is required.",
+    "url": "https://static.auburnalabama.org/media/apps/www/planning/development-services/2025-November-ZO-Updated.pdf",
+    "source_name": "City of Auburn Zoning Ordinance (November 2025 update), Sec. 511.03"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Auburn, an accessory structure must be at least ten feet from the main building and five feet from any other accessory structure.",
+    "quote": "No accessory structure shall be closer than ten (10) feet to a principal structure or closer than five (5) feet to any other accessory structure",
+    "url": "https://static.auburnalabama.org/media/apps/www/planning/development-services/2025-November-ZO-Updated.pdf",
+    "source_name": "City of Auburn Zoning Ordinance (November 2025 update), Sec. 511.03"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Auburn, accessory structures for homes must sit at least ten feet behind the front building line.",
+    "quote": "Accessory structures relating to residential uses shall be placed no less than ten (10) feet to the rear of the front building line.",
+    "url": "https://static.auburnalabama.org/media/apps/www/planning/development-services/2025-November-ZO-Updated.pdf",
+    "source_name": "City of Auburn Zoning Ordinance (November 2025 update), Sec. 511.03"
+   },
+   {
+    "topic": "max_size",
+    "claim": "On an Auburn residential lot, all accessory buildings together are limited to 50 percent of the floor area of the main building. Open carports, gazebos and greenhouses count toward that limit.",
+    "quote": "the total accessory floor area of all structures shall be limited to 50 percent of the floor area of the principal structure. This shall include open carports, gazebos and greenhouses, but no swimming pools.",
+    "url": "https://static.auburnalabama.org/media/apps/www/planning/development-services/2025-November-ZO-Updated.pdf",
+    "source_name": "City of Auburn Zoning Ordinance (November 2025 update), Sec. 511.03"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Auburn's accessory building application asks for floor plans to scale, elevations, structural information and engineered component papers such as roof truss documents.",
+    "quote": "Floor plans to scale (all levels) Elevations Structural information (slab, floors, walls, ceilings, roof systems) Engineered component documentation (floor and roof trusses, etc.)",
+    "url": "https://static.auburnalabama.org/media/apps/www/inspection-services/services/applications/PDF%20Fillable%20Accessories%20Building%20Form.pdf",
+    "source_name": "City of Auburn, Accessory Buildings/Detached Garages/Barns/Storm Shelters permit application"
+   }
+  ]
+ },
+ "alabama/opelika": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 751,
+  "office": {
+   "name": "City of Opelika Building Inspection Division",
+   "phone": "334-705-5420",
+   "address": "710 Fox Trail, Opelika, AL 36803",
+   "url": "https://www.opelika-al.gov/193/Building-Inspection-Division"
+  },
+  "county": {
+   "name": "Lee County Building Inspections",
+   "phone": "(334) 737-7014",
+   "address": "2555 Society Hill Road, Opelika, AL 36804",
+   "url": "https://www.leecountyal.gov/departments/building_inspection/index.php"
+  },
+  "portal": "https://ss.opelika-al.gov/EnerGovProd/SelfService#/home",
+  "facts": [
+   {
+    "topic": "fee",
+    "claim": "Opelika bases residential permit fees on the heated square feet, covered porch and garage square feet shown on the plans.",
+    "quote": "All house plan need to reflect heated square feet, covered porches and garages square feet. Permit fees are based on this information.",
+    "url": "https://www.opelika-al.gov/665/Residential-Building-Permit-Process",
+    "source_name": "City of Opelika, Residential Building Permit Process"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In Opelika, a home accessory structure needs site plan approval from Planning Staff and building approval from the Building Inspection Department before it is built.",
+    "quote": "No accessory structure shall be established or constructed unless site plan approval is given by the Planning Staff and building approval is given by the Building Inspection Department",
+    "url": "https://www.opelika-al.gov/DocumentCenter/View/5639/ZONING-ORDINANCE----Updated-12062022",
+    "source_name": "City of Opelika Zoning Ordinance, Section 8.11 Accessory Structures for Residential Dwelling Units"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Opelika, a home accessory structure must be at least five feet from all lot lines and ten feet from other structures on the same lot.",
+    "quote": "shall be at least five (5) feet from all lot lines and ten (10) feet from any other structures on the same lot, except swimming pools",
+    "url": "https://www.opelika-al.gov/DocumentCenter/View/5639/ZONING-ORDINANCE----Updated-12062022",
+    "source_name": "City of Opelika Zoning Ordinance, Section 8.11 Accessory Structures for Residential Dwelling Units"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Opelika, accessory structures may only sit behind the house. Carports and garages may sit beside it if the side yard setback is met.",
+    "quote": "Accessory structures shall only be located to the rear of the principal structure, except for carports and garages, which may locate to the side of the principal structure if the side yard setback is met.",
+    "url": "https://www.opelika-al.gov/DocumentCenter/View/5639/ZONING-ORDINANCE----Updated-12062022",
+    "source_name": "City of Opelika Zoning Ordinance, Section 8.11 Accessory Structures for Residential Dwelling Units"
+   },
+   {
+    "topic": "max_size",
+    "claim": "On an Opelika residential lot, all accessory structures together are limited to 40 percent of the square footage of the house.",
+    "quote": "On any one (1) residential lot, the total square footage of all the accessory structures combined shall be limited to forty percent (40%) of the principal dwelling unit.",
+    "url": "https://www.opelika-al.gov/DocumentCenter/View/5639/ZONING-ORDINANCE----Updated-12062022",
+    "source_name": "City of Opelika Zoning Ordinance, Section 8.11 Accessory Structures for Residential Dwelling Units"
+   },
+   {
+    "topic": "max_height",
+    "claim": "In Opelika, home accessory structures may not be more than two stories, and may not be taller than the house as seen from the road.",
+    "quote": "they shall not exceed two (2) stories in height. In addition, the height of the accessory structure shall not exceed the height of the primary structure as viewed from the road",
+    "url": "https://www.opelika-al.gov/DocumentCenter/View/5639/ZONING-ORDINANCE----Updated-12062022",
+    "source_name": "City of Opelika Zoning Ordinance, Section 8.11 Accessory Structures for Residential Dwelling Units"
+   },
+   {
+    "topic": "other",
+    "claim": "An Opelika lot may have up to three detached accessory structures, such as a garage, carport or storage building, not counting pools.",
+    "quote": "Any one (1) lot may have up to three (3) detached accessory structures (i.e. garage, carport, storage building, etc.), not including swimming pools.",
+    "url": "https://www.opelika-al.gov/DocumentCenter/View/5639/ZONING-ORDINANCE----Updated-12062022",
+    "source_name": "City of Opelika Zoning Ordinance, Section 8.11 Accessory Structures for Residential Dwelling Units"
+   }
+  ]
+ },
+ "alabama/alexander-city": {
+  "wind": 109,
+  "windI": 102,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 677,
+  "county": {
+   "name": "Tallapoosa County Building Department",
+   "phone": "(256) 825-1002",
+   "address": "125 N Broadnax Street, Dadeville, AL 36853",
+   "url": "https://tallaco.com/departments/building/"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "The Tallapoosa County Building Department issues permits for residential and commercial construction, including new construction and additions.",
+    "quote": "The Building Department is responsible for issuing permits for both residential and commercial construction",
+    "url": "https://tallaco.com/departments/building/",
+    "source_name": "Tallapoosa County, Building Department page"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Tallapoosa County's residential permit checklist asks for at least a foundation plan, floor plan and elevation detail.",
+    "quote": "PLANS- MIN. FOUNDATION PLAN, FLOOR PLAN, ELEVATION DETAIL",
+    "url": "https://tallaco.com/wp-content/uploads/Tallaco-residential-packet.pdf",
+    "source_name": "Tallapoosa County Building Department, Residential Permit Packet"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Tallapoosa County's residential permit checklist asks for a site plan showing where utilities, septic and the driveway are.",
+    "quote": "SITE PLAN (DETAIL LOCATION OF UTILITIES, SEPTIC, DRIVEWAY, ETC.)",
+    "url": "https://tallaco.com/wp-content/uploads/Tallaco-residential-packet.pdf",
+    "source_name": "Tallapoosa County Building Department, Residential Permit Packet"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Tallapoosa County has a separate checklist for homeowners doing their own residential construction. It asks for an affidavit claiming exemption from the home builders licensure law.",
+    "quote": "CHECKLIST OF INFORMATION REQUIRED FOR HOMEOWNER PERFORMING RESIDENTIAL CONSTRUCTION: ATTACH COPY OF APPLICATION FOR PERMIT AFFIDAVIT CLAIMING EXEMPTION FROM THE HOME BUILDERS LICENSURE LAW.",
+    "url": "https://tallaco.com/wp-content/uploads/Tallaco-residential-packet.pdf",
+    "source_name": "Tallapoosa County Building Department, Residential Permit Packet"
+   },
+   {
+    "topic": "fee",
+    "claim": "In Tallapoosa County's residential packet, the permit fee is based on the greater of the contract amount or $85 per square foot of living space plus $25 per square foot of unoccupied space.",
+    "quote": "The Permit Fee shall be equal to the greater of the following: • Contract amount between Owner and Contractor • $85/sq ft of living space + $25/sq ft of unoccupied space.",
+    "url": "https://tallaco.com/wp-content/uploads/Tallaco-residential-packet.pdf",
+    "source_name": "Tallapoosa County Building Department, Residential Permit Packet"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Tallapoosa County lists the inspections required for a building permit. Call 256-825-1002 at least 24 hours ahead to schedule one.",
+    "quote": "INSPECTIONS INCLUDED & REQUIRED FOR BUILDING PERMIT Call 256-825-1002 -(24 hours in advance to schedule and inspection!)",
+    "url": "https://tallaco.com/wp-content/uploads/Tallaco-residential-packet.pdf",
+    "source_name": "Tallapoosa County Building Department, Residential Permit Packet"
+   }
+  ]
+ },
+ "alabama/talladega": {
+  "wind": 108,
+  "windI": 101,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 592,
+  "office": {
+   "name": "City of Talladega Building Inspection Department",
+   "phone": "256-362-8186 Ext. 1027",
+   "address": "255 South Street West, Talladega, AL 35160",
+   "url": "https://www.talladega.com/government/departments/building-inspector"
+  },
+  "facts": [
+   {
+    "topic": "inspection",
+    "claim": "Every permit Talladega issues requires inspections. You can call or email to request them.",
+    "quote": "ALL permits issued will require inspections, call or email to request inspections.",
+    "url": "https://assets.caboosecms.com/media/13285545_1_city-of-talladega---standard-permit-application-rev2-1.pdf?1659648428",
+    "source_name": "City of Talladega, Standard Permit Application"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Talladega's Building Inspector page lists an Accessory Structure Permit among the permits the city issues.",
+    "quote": "Sign/Banner Permit • Demolition Permit • Site Prep/Excavation Permit • Swimming Pool Permit • Accessory Structure Permit",
+    "url": "https://www.talladega.com/government/departments/building-inspector",
+    "source_name": "City of Talladega, Building Inspector page"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Talladega, accessory buildings follow the zoning yard rules, but may sit in rear yards as close as five feet to a rear or side lot line.",
+    "quote": "The minimum yard requirements of this Ordinance also apply to accessory buildings. However, accessory buildings may be located within rear yards to within five feet of a rear or side lot line.",
+    "url": "https://assets.caboosecms.com/media/13225467_ord-1882---zoning.pdf?1659132057",
+    "source_name": "City of Talladega, Ordinance 1882 (Zoning)"
+   },
+   {
+    "topic": "placement",
+    "claim": "Unless the ordinance says otherwise, a Talladega accessory building may not be closer than ten feet to the main building or another accessory building.",
+    "quote": "Except as herein provided, no accessory building shall be located closer than ten feet to a principal building or to any other accessory building.",
+    "url": "https://assets.caboosecms.com/media/13225467_ord-1882---zoning.pdf?1659132057",
+    "source_name": "City of Talladega, Ordinance 1882 (Zoning)"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Talladega's standard permit application is sent in with plans, and the city takes it by email.",
+    "quote": "Completed application with plans can be emailed to the following email: buildinginspector@talladega.com",
+    "url": "https://assets.caboosecms.com/media/13285545_1_city-of-talladega---standard-permit-application-rev2-1.pdf?1659648428",
+    "source_name": "City of Talladega, Standard Permit Application"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Talladega's Building Inspector page lists the 2015 International Building Code with amendments and the 2015 International Residential Code.",
+    "quote": "2015 International Building Code (with amendments) • 2015 International Residential Code",
+    "url": "https://www.talladega.com/government/departments/building-inspector",
+    "source_name": "City of Talladega, Building Inspector page"
+   }
+  ]
+ },
+ "alabama/florence": {
+  "wind": 105,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 613
+ },
+ "alabama/jasper": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 427
+ },
+ "alabama/gadsden": {
+  "wind": 107,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 562
+ },
+ "alabama/oxford": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 643
+ },
+ "alabama/prattville": {
+  "wind": 112,
+  "windI": 104,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 325
+ },
+ "georgia/newnan": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 885
+ },
+ "georgia/griffin": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 954
+ },
+ "georgia/mcdonough": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 852
+ },
+ "georgia/douglasville": {
+  "wind": 107,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 1022
+ },
+ "georgia/lagrange": {
+  "wind": 108,
+  "windI": 101,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 744
+ },
+ "georgia/warner-robins": {
+  "wind": 110,
+  "windI": 101,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 421
+ },
+ "tennessee/kingsport": {
+  "wind": 105,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 2600,
+  "elev": 1181
+ },
+ "tennessee/johnson-city": {
+  "wind": 105,
+  "windI": 99,
+  "snow": 15,
+  "snowElev": 2600,
+  "elev": 1637
+ },
+ "tennessee/crossville": {
+  "wind": 104,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 1800,
+  "elev": 1852
+ },
+ "tennessee/tullahoma": {
+  "wind": 105,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 1800,
+  "elev": 1061
+ },
+ "tennessee/shelbyville": {
+  "wind": 105,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 783
+ },
+ "georgia/tifton": {
+  "wind": 110,
+  "windI": 105,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 363
+ },
+ "georgia/waycross": {
+  "wind": 115,
+  "windI": 107,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 134
+ },
+ "georgia/statesboro": {
+  "wind": 119,
+  "windI": 109,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 216
+ },
+ "georgia/brunswick": {
+  "wind": 129,
+  "windI": 117,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": -2
+ },
+ "georgia/thomasville": {
+  "wind": 112,
+  "windI": 105,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 272
+ },
+ "tennessee/cleveland": {
+  "wind": 105,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 1800,
+  "elev": 823
+ },
+ "tennessee/maryville": {
+  "wind": 105,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 1800,
+  "elev": 999
+ },
+ "tennessee/sevierville": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 1800,
+  "elev": 891
+ },
+ "tennessee/morristown": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 1800,
+  "elev": 1337
+ },
+ "tennessee/athens": {
+  "wind": 104,
+  "windI": 97,
+  "snow": 10,
+  "snowElev": 1800,
+  "elev": 999
+ },
+ "tennessee/cookeville": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 1800,
+  "elev": 1106
+ },
+ "tennessee/jackson": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 453
+ },
+ "tennessee/dickson": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 836
+ },
+ "tennessee/columbia": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 656
+ },
+ "tennessee/franklin": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 671
+ },
+ "tennessee/gallatin": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 543
+ },
+ "tennessee/lebanon": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0,
+  "elev": 576
+ }
 }

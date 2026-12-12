@@ -1,0 +1,188 @@
+{
+ "_src": "Search Atlas keyword lookups, United States, monthly searches, pulled December 12, 2026. Blank means no measured volume.",
+ "alabama/alabaster": {},
+ "alabama/albertville": {
+  "buildings": 10,
+  "storage": 10
+ },
+ "alabama/alexander-city": {},
+ "alabama/anniston": {
+  "storage": 10
+ },
+ "alabama/athens": {
+  "buildings": 17,
+  "carports": 20,
+  "storage": 40
+ },
+ "alabama/auburn": {
+  "buildings": 10,
+  "storage": 10
+ },
+ "alabama/bessemer": {
+  "buildings": 7,
+  "storage": 10
+ },
+ "alabama/cullman": {
+  "buildings": 35
+ },
+ "alabama/decatur": {
+  "buildings": 14,
+  "carports": 10,
+  "storage": 20
+ },
+ "alabama/enterprise": {
+  "buildings": 21,
+  "storage": 20
+ },
+ "alabama/florence": {
+  "buildings": 27,
+  "carports": 10,
+  "garages": 10,
+  "storage": 20
+ },
+ "alabama/fort-payne": {
+  "buildings": 10,
+  "storage": 10
+ },
+ "alabama/gadsden": {
+  "buildings": 20,
+  "carports": 10,
+  "storage": 20
+ },
+ "alabama/gardendale": {
+  "storage": 10
+ },
+ "alabama/hoover": {},
+ "alabama/jasper": {
+  "buildings": 13,
+  "carports": 20,
+  "storage": 50
+ },
+ "alabama/madison": {
+  "storage": 10
+ },
+ "alabama/muscle-shoals": {
+  "buildings": 13,
+  "carports": 10,
+  "storage": 10
+ },
+ "alabama/opelika": {
+  "buildings": 10,
+  "carports": 10,
+  "storage": 20
+ },
+ "alabama/oxford": {
+  "buildings": 16,
+  "carports": 10,
+  "storage": 10
+ },
+ "alabama/pelham": {
+  "storage": 10
+ },
+ "alabama/prattville": {
+  "storage": 50
+ },
+ "alabama/scottsboro": {
+  "buildings": 10,
+  "storage": 10
+ },
+ "alabama/selma": {
+  "storage": 10
+ },
+ "alabama/sylacauga": {},
+ "alabama/talladega": {},
+ "alabama/troy": {
+  "storage": 40
+ },
+ "alabama/trussville": {},
+ "alabama/wetumpka": {
+  "buildings": 10,
+  "carports": 10,
+  "storage": 10
+ },
+ "georgia/albany": {
+  "buildings": 27,
+  "carports": 10
+ },
+ "georgia/americus": {},
+ "georgia/blairsville": {
+  "buildings": 16,
+  "carports": 10
+ },
+ "georgia/brunswick": {
+  "buildings": 23
+ },
+ "georgia/canton": {},
+ "georgia/cartersville": {
+  "buildings": 18,
+  "carports": 10
+ },
+ "georgia/cumming": {
+  "carports": 10
+ },
+ "georgia/dalton": {
+  "buildings": 33,
+  "carports": 20
+ },
+ "georgia/douglas": {
+  "buildings": 10
+ },
+ "georgia/douglasville": {
+  "buildings": 8
+ },
+ "georgia/gainesville": {
+  "buildings": 27,
+  "carports": 20
+ },
+ "georgia/griffin": {
+  "buildings": 18,
+  "carports": 10
+ },
+ "georgia/lagrange": {
+  "buildings": 13,
+  "carports": 10
+ },
+ "georgia/madison": {},
+ "georgia/marietta": {
+  "buildings": 13,
+  "carports": 10
+ },
+ "georgia/mcdonough": {
+  "carports": 10
+ },
+ "georgia/milledgeville": {
+  "buildings": 28,
+  "carports": 10
+ },
+ "georgia/newnan": {
+  "buildings": 24,
+  "carports": 10
+ },
+ "georgia/rome": {
+  "buildings": 27,
+  "carports": 20
+ },
+ "georgia/statesboro": {
+  "barns": 10,
+  "buildings": 20,
+  "carports": 10
+ },
+ "georgia/thomasville": {
+  "barns": 10,
+  "buildings": 15,
+  "carports": 10
+ },
+ "georgia/tifton": {
+  "buildings": 12,
+  "carports": 10
+ },
+ "georgia/vidalia": {},
+ "georgia/warner-robins": {
+  "buildings": 25,
+  "carports": 10
+ },
+ "georgia/waycross": {
+  "buildings": 31,
+  "carports": 20
+ }
+}
