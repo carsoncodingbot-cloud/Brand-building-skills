@@ -533,6 +533,55 @@
     "quote": "To schedule an inspection, please call 205-254-2211 .",
     "url": "https://www.birminghamal.gov/government/city-departments/pep/divisions-pep/permitting-inspection-division",
     "source_name": "City of Birmingham Permitting & Inspection Division"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Birmingham, no accessory structure may be built or moved onto a lot until work on the main building has actually started.",
+    "quote": "No accessory structure shall be constructed or moved upon a lot until the construction",
+    "url": "https://s3.us-east-2.amazonaws.com/assets.birminghamal.gov/s3fs-public/2026-06/Current%20Zoning%20Ordinance%202025.pdf",
+    "source_name": "City of Birmingham Zoning Ordinance (2025), Title 1, Chapter 1, Section 8"
+   },
+   {
+    "topic": "fee",
+    "claim": "Birmingham charges construction permit fees of $9.50 per $1,000 of the project's total cost.",
+    "quote": "Construction project permit fees are $9.50 per $1,000 of the",
+    "url": "https://s3.us-east-2.amazonaws.com/assets.birminghamal.gov/s3fs-public/2026-07/PEP_BR_BuildingPermits.pdf",
+    "source_name": "City of Birmingham, One Stop Permitting Building Permit brochure"
+   },
+   {
+    "topic": "fee",
+    "claim": "Birmingham's building permit brochure lists a $125.00 minimum permit fee.",
+    "quote": "$125.00 minimum fee. Valuation is based upon the latest",
+    "url": "https://s3.us-east-2.amazonaws.com/assets.birminghamal.gov/s3fs-public/2026-07/PEP_BR_BuildingPermits.pdf",
+    "source_name": "City of Birmingham, One Stop Permitting Building Permit brochure"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "For single-family residential work, Birmingham asks for two sets of plans.",
+    "quote": "Single Family Residential requires (2) sets.",
+    "url": "https://s3.us-east-2.amazonaws.com/assets.birminghamal.gov/s3fs-public/2026-07/PEP_BR_BuildingPermits.pdf",
+    "source_name": "City of Birmingham, One Stop Permitting Building Permit brochure"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "In Birmingham, a property owner who pulls the building permit without a contractor must sign an affidavit saying no building contractor is involved.",
+    "quote": "an affidavit affirming that no building contractor is",
+    "url": "https://s3.us-east-2.amazonaws.com/assets.birminghamal.gov/s3fs-public/2026-07/PEP_BR_BuildingPermits.pdf",
+    "source_name": "City of Birmingham, One Stop Permitting Building Permit brochure"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Birmingham, an accessory building behind the house on a lot whose rear line is on an alley needs a 3 foot rear setback, or 5 feet when garage doors open onto the alley.",
+    "quote": "shall provide a minimum rear setback of three feet, except when garage doors open directly to an alley, in which case the minimum rear setback shall be five feet.",
+    "url": "https://s3.us-east-2.amazonaws.com/assets.birminghamal.gov/s3fs-public/2026-06/Current%20Zoning%20Ordinance%202025.pdf",
+    "source_name": "City of Birmingham Zoning Ordinance"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Birmingham, an accessory building of 700 square feet or less behind the house may use a rear setback of half the district's normal rear setback, but not less than 3 feet.",
+    "quote": "of 700 square feet or less, when located to the rear of a principal structure, shall provide a minimum rear setback equal to one-half of that required for the district (but not less than three feet).",
+    "url": "https://s3.us-east-2.amazonaws.com/assets.birminghamal.gov/s3fs-public/2026-06/Current%20Zoning%20Ordinance%202025.pdf",
+    "source_name": "City of Birmingham Zoning Ordinance"
    }
   ],
   "elev": 603,
@@ -577,6 +626,48 @@
     "quote": "All other residential building permits are calculated using the total contracting price",
     "url": "https://www.huntsvilleal.gov/development/building-construction/building-license-permits/permit-costs/",
     "source_name": "City of Huntsville Permit Costs"
+   },
+   {
+    "topic": "max_height",
+    "claim": "In Huntsville, accessory structures must stay off any easements on the property and cannot be over two stories.",
+    "quote": "off any easements that may be on the property, and cannot be over two stories.",
+    "url": "https://www.huntsvilleal.gov/inspections-faqs/",
+    "source_name": "City of Huntsville, Inspections - FAQs"
+   },
+   {
+    "topic": "other",
+    "claim": "In Huntsville, plumbing in an accessory structure is limited to one commode and one lavatory.",
+    "quote": "Plumbing in accessory structures is limited to one commode and one lavatory.",
+    "url": "https://www.huntsvilleal.gov/inspections-faqs/",
+    "source_name": "City of Huntsville, Inspections - FAQs"
+   },
+   {
+    "topic": "setback",
+    "claim": "On Huntsville corner lots, accessory structures must meet the required secondary front yard setback.",
+    "quote": "On corner lots, accessory structures must meet the required secondary front yard setback.",
+    "url": "https://www.huntsvilleal.gov/inspections-faqs/",
+    "source_name": "City of Huntsville, Inspections - FAQs"
+   },
+   {
+    "topic": "setback",
+    "claim": "Huntsville measures setbacks straight out from the actual property line to the foundation of the structure.",
+    "quote": "Setback lines are measured perpendicularly from the actual property line to the foundation of the structure.",
+    "url": "https://www.huntsvilleal.gov/inspections-faqs/",
+    "source_name": "City of Huntsville, Inspections - FAQs"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "In Huntsville, anyone you pay to do contractor or subcontractor work must be licensed with the Inspection Department.",
+    "quote": "If you pay someone to do subcontractor or contractor work, they must be licensed with the Inspection Department.",
+    "url": "https://www.huntsvilleal.gov/inspections-faqs/",
+    "source_name": "City of Huntsville, Inspections - FAQs"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In Huntsville, a residential building permit that does not need plan review may still need Zoning Administration approval.",
+    "quote": "For residential building permit applications that do not require a plan review, applicants may still need Zoning Administration approval.",
+    "url": "https://www.huntsvilleal.gov/development/building-construction/building-license-permits/",
+    "source_name": "City of Huntsville, Building License & Permits"
    }
   ],
   "elev": 640,
@@ -1448,6 +1539,55 @@
     "quote": "McDowell 6.75% Mecklenburg 8.25%* Mitchell 6.75% Montgomery 7% Moore 7%",
     "url": "https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/current-sales-and-use-tax-rates",
     "source_name": "NC Department of Revenue"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Under Charlotte's Unified Development Ordinance, all permanent accessory structures need a zoning use permit, except those that need a building permit.",
+    "quote": "A zoning use permit is required for all permanent accessory structures, except for those permanent structures that require a building permit.",
+    "url": "https://admin.charlotteudo.org/assets/41d82731-39c9-4540-9df4-324858dc5e64",
+    "source_name": "City of Charlotte Unified Development Ordinance, Article 17 Accessory Structures"
+   },
+   {
+    "topic": "setback",
+    "claim": "Under Charlotte's Unified Development Ordinance, accessory structures in a side or rear setback must be at least 3 feet from the lot line.",
+    "quote": "Accessory structures in an established side or rear setback shall be located a minimum of three feet from a lot line",
+    "url": "https://admin.charlotteudo.org/assets/41d82731-39c9-4540-9df4-324858dc5e64",
+    "source_name": "City of Charlotte Unified Development Ordinance, Article 17 Accessory Structures"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Charlotte, accessory structures 24 feet or taller must be at least 15 feet from any rear lot line and meet the district's side setback.",
+    "quote": "Accessory structures with a height of 24 feet or more shall be setback from any rear lot line a minimum of 15 feet",
+    "url": "https://admin.charlotteudo.org/assets/41d82731-39c9-4540-9df4-324858dc5e64",
+    "source_name": "City of Charlotte Unified Development Ordinance, Article 17 Accessory Structures"
+   },
+   {
+    "topic": "placement",
+    "claim": "Charlotte does not allow accessory structures in the front or corner side setback along a street, apart from listed exceptions.",
+    "quote": "No accessory structure is permitted in the established front or corner side setback along a street or frontage",
+    "url": "https://admin.charlotteudo.org/assets/41d82731-39c9-4540-9df4-324858dc5e64",
+    "source_name": "City of Charlotte Unified Development Ordinance, Article 17 Accessory Structures"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Charlotte, detached garages must be set back at least 20 feet from the right-of-way or back of sidewalk, whichever is greater.",
+    "quote": "Detached garages shall be set back a minimum of 20 feet from the right-of-way or back of sidewalk, whichever is greater",
+    "url": "https://admin.charlotteudo.org/assets/41d82731-39c9-4540-9df4-324858dc5e64",
+    "source_name": "City of Charlotte Unified Development Ordinance, Article 17 Accessory Structures"
+   },
+   {
+    "topic": "max_size",
+    "claim": "On Charlotte residential lots, the total square footage of all accessory structures, not counting ADUs, may not exceed the heated first floor area of the house.",
+    "quote": "on a lot shall not exceed the total square footage of the heated area located on the first floor of the principal structure",
+    "url": "https://admin.charlotteudo.org/assets/41d82731-39c9-4540-9df4-324858dc5e64",
+    "source_name": "City of Charlotte Unified Development Ordinance, Article 17 Accessory Structures"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Mecklenburg County requires residential plan review for new multi-story detached garages or any garage with living space.",
+    "quote": "New multi-story detached garages or any garage that includes living space.",
+    "url": "https://code.mecknc.gov/service/residential-plan-review-services",
+    "source_name": "Mecklenburg County Code Enforcement, Residential Plan Review Services page"
    }
   ],
   "elev": 763,
@@ -1595,6 +1735,48 @@
     "quote": "THE TOTAL COST OF THE PROJECT (LABOR, MATERIAL, SUBCONTRACTED TRADE WORK) IS $40,000 OR MORE",
     "url": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/requirements-for-licensed-contractors.pdf?sfvrsn=7dbb40c6_2",
     "source_name": "Cumberland County Planning & Inspections"
+   },
+   {
+    "topic": "setback",
+    "claim": "In unincorporated Cumberland County (outside Fayetteville city limits), accessory structures may not sit in a required front or side yard, within 20 feet of a side street line, or within 5 feet of a non-street lot line.",
+    "quote": "Accessory structures shall not be erected in any required front or side yard or within 20 feet of any side street line, or within five feet of any lot line not a street line",
+    "url": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/ordinances/county/completed/cumberland-county-zoning-consolidated-ordinance-(adopted-1-16-24).pdf?sfvrsn=4014b76b_4",
+    "source_name": "Cumberland County Zoning Ordinance (amendments through December 15, 2025)"
+   },
+   {
+    "topic": "placement",
+    "claim": "In unincorporated Cumberland County (outside city limits), an accessory structure over 700 square feet must be located inside the building envelope.",
+    "quote": "Any accessory structure greater than 700 square feet in floor area must be located inside the building envelope.",
+    "url": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/ordinances/county/completed/cumberland-county-zoning-consolidated-ordinance-(adopted-1-16-24).pdf?sfvrsn=4014b76b_4",
+    "source_name": "Cumberland County Zoning Ordinance (amendments through December 15, 2025)"
+   },
+   {
+    "topic": "other",
+    "claim": "In unincorporated Cumberland County (outside city limits), an accessory building not meant for living quarters cannot be built until work on the main building has started.",
+    "quote": "Accessory buildings not intended to be used for living quarters shall not be constructed upon a lot until the construction of the principal building has commenced.",
+    "url": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/ordinances/county/completed/cumberland-county-zoning-consolidated-ordinance-(adopted-1-16-24).pdf?sfvrsn=4014b76b_4",
+    "source_name": "Cumberland County Zoning Ordinance (amendments through December 15, 2025)"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In unincorporated Cumberland County (outside city limits), work on any structure, including accessory structures, cannot start until the county issues a zoning permit.",
+    "quote": "including accessory structures, until the Coordinator has issued a zoning permit for such work or use.",
+    "url": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/ordinances/county/completed/cumberland-county-zoning-consolidated-ordinance-(adopted-1-16-24).pdf?sfvrsn=4014b76b_4",
+    "source_name": "Cumberland County Zoning Ordinance"
+   },
+   {
+    "topic": "placement",
+    "claim": "In unincorporated Cumberland County (outside city limits), accessory structures must be at least 5 feet from any other accessory building or other building.",
+    "quote": "or within five feet of any accessory building or other building.",
+    "url": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/ordinances/county/completed/cumberland-county-zoning-consolidated-ordinance-(adopted-1-16-24).pdf?sfvrsn=4014b76b_4",
+    "source_name": "Cumberland County Zoning Ordinance"
+   },
+   {
+    "topic": "setback",
+    "claim": "In unincorporated Cumberland County (outside city limits), an accessory building may never be closer to a street than the minimum setback for a main building.",
+    "quote": "In no case, however, shall an accessory building be placed closer to a street than the minimum setback requirements for a principal structure.",
+    "url": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/ordinances/county/completed/cumberland-county-zoning-consolidated-ordinance-(adopted-1-16-24).pdf?sfvrsn=4014b76b_4",
+    "source_name": "Cumberland County Zoning Ordinance"
    }
   ],
   "portal": "https://fayetteville.idtplans.com/secure/",
@@ -2213,6 +2395,48 @@
     "quote": "Effective January 18, 2025, all new permits submitted will be under the current 2021 Virginia Statewide Building Code cycle",
     "url": "https://www.charlottesville.gov/262",
     "source_name": "City of Charlottesville Neighborhood Development Services, Building Inspections"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Charlottesville residential (R-) districts with front or side driveway access, garages, attached or detached, must sit at least 10 feet behind the main street-facing facade.",
+    "quote": "Garages must be positioned at least 10 feet behind the primary street-facing building facade",
+    "url": "https://www.charlottesville.gov/DocumentCenter/View/11104/Development-Code-PDF?bidId=",
+    "source_name": "City of Charlottesville, Chapter 34 Development Code (adopted December 18, 2023), PDF"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Charlottesville residential (R-) districts with front or side driveway access, garage doors must be at least 20 feet from the edge of the sidewalk.",
+    "quote": "Garage doors must be at least 20 feet from the edge of the sidewalk.",
+    "url": "https://www.charlottesville.gov/DocumentCenter/View/11104/Development-Code-PDF?bidId=",
+    "source_name": "City of Charlottesville, Chapter 34 Development Code (adopted December 18, 2023), PDF"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Charlottesville residential (R-) districts with rear driveway access, garages must be placed entirely behind the building and be rear or side accessed.",
+    "quote": "Garages must be placed entirely to the rear of the building and be rear or side-accessed.",
+    "url": "https://www.charlottesville.gov/DocumentCenter/View/11104/Development-Code-PDF?bidId=",
+    "source_name": "City of Charlottesville, Chapter 34 Development Code (adopted December 18, 2023), PDF"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Under Charlottesville's Development Code, a permit is required for any accessory use or structure over 256 square feet of gross floor area.",
+    "quote": "A permit is required for any accessory use or structure exceeding 256 square feet of gross floor area.",
+    "url": "https://www.charlottesville.gov/DocumentCenter/View/11104/Development-Code-PDF?bidId=",
+    "source_name": "Charlottesville Development Code"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Charlottesville, accessory structures must meet the zoning district's dimensional rules, such as setbacks, unless listed as an allowed encroachment. Ask the office which rule covers your lot.",
+    "quote": "Accessory structures must comply with the dimensional requirements of the zoning district, unless listed as an allowed encroachment in 2.10.5. Building Setbacks.",
+    "url": "https://www.charlottesville.gov/DocumentCenter/View/11104/Development-Code-PDF?bidId=",
+    "source_name": "Charlottesville Development Code"
+   },
+   {
+    "topic": "other",
+    "claim": "In Charlottesville, no accessory structure is allowed on a lot until the main use or building has been approved.",
+    "quote": "No accessory use or structure is permitted on the lot until after the principal use or structure is approved.",
+    "url": "https://www.charlottesville.gov/DocumentCenter/View/11104/Development-Code-PDF?bidId=",
+    "source_name": "Charlottesville Development Code"
    }
   ],
   "elev": 458,
@@ -2413,6 +2637,13 @@
     "quote": "A Zoning Permit may be required before work can proceed.",
     "url": "https://parkersburgwv.gov/departments/building_code_enforcement/building_permits.php",
     "source_name": "City of Parkersburg Building & Code Enforcement"
+   },
+   {
+    "topic": "fee",
+    "claim": "In Parkersburg, each application to the Board of Zoning Appeals, such as for a zoning variance, costs $50.",
+    "quote": "A fee in the amount of $50.00 (Fifty-dollars) shall be charged for each application submitted to the Board of Zoning Appeals.",
+    "url": "https://www.parkersburgwv.gov/departments/building_code_enforcement/board_of_zoning_appeals.php",
+    "source_name": "City of Parkersburg, Board of Zoning Appeals page"
    }
   ],
   "elev": 613,
@@ -2589,6 +2820,20 @@
     "quote": "The Unified Development Code (UDC) serves as the Zoning Code and Subdivision Regulations for the City of Memphis and unincorporated Shelby County.",
     "url": "https://www.develop901.com/udc",
     "source_name": "Develop 901, Unified Development Code"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Memphis and Shelby County's Division of Planning and Development requires plans to be sent in as a vector (searchable) PDF file.",
+    "quote": "All Plans must be submitted as a vector (searchable) PDF file",
+    "url": "https://www.develop901.com/electronic-plan-review-submittal-standards",
+    "source_name": "Develop 901, Electronic Plan Review Submittal Standards"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Plans sent for electronic review in Memphis and Shelby County should be drawn to a fixed scale and include a scale bar.",
+    "quote": "Plans should be generated to a fixed scale and contain a scale bar",
+    "url": "https://www.develop901.com/electronic-plan-review-submittal-standards",
+    "source_name": "Develop 901, Electronic Plan Review Submittal Standards"
    }
   ],
   "elev": 259,
@@ -2678,6 +2923,48 @@
     "quote": "Any person that owns property and constructs on the property single residences, farm buildings, or other buildings for individual use, and not for resale, lease, or rent can pull a permit as long as they have not been issued a property owners permit in the last 24 months.",
     "url": "https://chattanooga.gov/public-works/land-development-office/building-residential",
     "source_name": "City of Chattanooga Residential Building Permit"
+   },
+   {
+    "topic": "fee",
+    "claim": "In Chattanooga, a residential building permit for work valued at $1,000 or less has no fee unless an inspection is needed, then each inspection costs $40.",
+    "quote": "No fee, unless inspection is required, in which case a $40.00 fee for each inspection shall be charged.",
+    "url": "https://chattanooga.gov/pay-and-apply/permits-applications/residential-building-permit",
+    "source_name": "City of Chattanooga, Residential Building Permit page"
+   },
+   {
+    "topic": "other",
+    "claim": "In Chattanooga, a Land Disturbing Permit may be required when 1,000 square feet or more of ground will be disturbed.",
+    "quote": "A Land Disturbing Permit may be required when 1,000 square feet or greater of land disturbing activity will be performed",
+    "url": "https://chattanooga.gov/pay-and-apply/permits-applications/land-disturbing-permit",
+    "source_name": "City of Chattanooga, Land Disturbing Permit page"
+   },
+   {
+    "topic": "fee",
+    "claim": "Chattanooga's Land Disturbing Permit costs $250 per acre or part of an acre, with a $250 minimum for projects up to 1 acre.",
+    "quote": "$250.00 per acre or part thereof, with a minimum of $250.00 for projects up to 1 acre.",
+    "url": "https://chattanooga.gov/pay-and-apply/permits-applications/land-disturbing-permit",
+    "source_name": "City of Chattanooga, Land Disturbing Permit page"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Outside city limits, Hamilton County's Building Inspection Department requires a building permit for any new structure, alteration, addition or repair.",
+    "quote": "A building permit is required for any new, alteration, addition or repair to a structure.",
+    "url": "https://www.hamiltontn.gov/Department_BuildingInspections.aspx",
+    "source_name": "Hamilton County Government, Building Inspection Department page"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Outside city limits, Hamilton County's Building Inspection Department does not require a permit for storage buildings 10 by 20 feet or smaller with no plumbing or electrical.",
+    "quote": "Storage buildings 10’ x 20’ or less that do not have plumbing or electrical installed.",
+    "url": "https://www.hamiltontn.gov/Department_BuildingInspections.aspx",
+    "source_name": "Hamilton County Government, Building Inspection Department page"
+   },
+   {
+    "topic": "fee",
+    "claim": "In Chattanooga, a residential building permit for work valued from $50,001 to $100,000 costs $306.75 for the first $50,000 plus $4.75 for each added thousand.",
+    "quote": "$50,001.00 to $100,000.00 $306.75 for the first $50,000.00 plus $4.75 for each additional thousand or fraction thereof",
+    "url": "https://chattanooga.gov/pay-and-apply/permits-applications/residential-building-permit",
+    "source_name": "City of Chattanooga Residential Building Permit"
    }
   ],
   "elev": 676,
@@ -2759,6 +3046,55 @@
     "quote": "(b) \"2018 Kentucky Residential Code,\" Third Edition, August 2024.",
     "url": "https://apps.legislature.ky.gov/law/kar/titles/815/007/125/",
     "source_name": "Kentucky Legislative Research Commission, 815 KAR 7:125 Kentucky Residential Code"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In Louisville Metro, building in a floodplain needs permits from both the Kentucky Division of Water and MSD.",
+    "quote": "To build, develop, or repair in a floodplain, both the Kentucky Division of Water (KDOW) and MSD require permits.",
+    "url": "https://louisvillemsd.org/programs/floodplain-management/flood-permitting",
+    "source_name": "Louisville and Jefferson County Metropolitan Sewer District (MSD), Flood Permitting page"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Louisville Metro's Floodplain Ordinance requires a permit for development in the floodplain and along intermittent and perennial streams.",
+    "quote": "requires development within the floodplain and along intermittent and perennial streams to be permitted.",
+    "url": "https://louisvillemsd.org/programs/floodplain-management/flood-permitting",
+    "source_name": "Louisville and Jefferson County Metropolitan Sewer District (MSD), Flood Permitting page"
+   },
+   {
+    "topic": "other",
+    "claim": "For floodplain permits, MSD counts detached garages, carports, storage sheds and pole barns as accessory structures.",
+    "quote": "Examples of accessory structures are detached garages, carports, storage sheds, pole barns, and hay sheds.",
+    "url": "https://louisvillemsd.org/programs/floodplain-management/flood-permitting",
+    "source_name": "Louisville and Jefferson County Metropolitan Sewer District (MSD), Flood Permitting page"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In the floodplain, MSD treats a building as an accessory structure only if it costs no more than 10% of the market value of the main building.",
+    "quote": "Accessory structures shall constitute a minimal initial investment of no more than 10% of the market value of the principal structure",
+    "url": "https://louisvillemsd.org/programs/floodplain-management/flood-permitting",
+    "source_name": "Louisville and Jefferson County Metropolitan Sewer District (MSD), Flood Permitting page"
+   },
+   {
+    "topic": "fee",
+    "claim": "In the floodplain, new buildings need a $1,000 elevation certificate bond before MSD issues the floodplain permit.",
+    "quote": "a $1,000 elevation certificate bond is required for new buildings and additions prior to floodplain permit issuance",
+    "url": "https://louisvillemsd.org/programs/floodplain-management/flood-permitting",
+    "source_name": "Louisville and Jefferson County Metropolitan Sewer District (MSD), Flood Permitting page"
+   },
+   {
+    "topic": "inspection",
+    "claim": "In the floodplain, new buildings first get foundation-only approval. Full approval follows a certified elevation certificate.",
+    "quote": "New buildings and additions will initially receive foundation only approval.",
+    "url": "https://louisvillemsd.org/programs/floodplain-management/flood-permitting",
+    "source_name": "Louisville and Jefferson County Metropolitan Sewer District (MSD), Flood Permitting page"
+   },
+   {
+    "topic": "other",
+    "claim": "In the floodplain, MSD says accessory structures may not be used for living in and must be designed for little flood damage.",
+    "quote": "shall not be used for human occupancy, and shall be designed to have minimal flood damage potential",
+    "url": "https://louisvillemsd.org/programs/floodplain-management/flood-permitting",
+    "source_name": "Louisville MSD, Flood Permitting"
    }
   ],
   "elev": 462,
@@ -2782,6 +3118,55 @@
     "quote": "Accessory Buildings, Residential (detached garages, sheds, etc) ................................. .10 X Sq. Ft. (Min. $150)",
     "url": "https://content.lexingtonky.gov/sites/default/files/2024-11/2021%20Fee%20Schedule.pdf",
     "source_name": "Lexington Building Inspection fee schedule (revised 10/27/21)"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "In Lexington-Fayette County, accessory structures under 200 square feet used only for storage do not need a permit.",
+    "quote": "Accessory structures less than 200 square feet and used solely for storage do not require a permit",
+    "url": "https://content.lexingtonky.gov/sites/default/files/2026-03/2026%20Permit%20Guide%20Residential%20Accessory%20structure.pdf",
+    "source_name": "Lexington-Fayette Urban County Government, 2026 Permit Guide for 1 & 2 Family Residential Accessory Structures"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In Lexington, a permit is required before building an accessory structure larger than 200 square feet, such as a detached garage.",
+    "quote": "Permits are required for accessory structures greater than 200 square feet and a permit must be obtained prior to construction",
+    "url": "https://content.lexingtonky.gov/sites/default/files/2026-03/2026%20Permit%20Guide%20Residential%20Accessory%20structure.pdf",
+    "source_name": "Lexington-Fayette Urban County Government, 2026 Permit Guide for 1 & 2 Family Residential Accessory Structures"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Lexington, permit-exempt storage structures cannot be placed in an easement and generally may only go in rear yards.",
+    "quote": "cannot be placed in an easement and generally may only be placed in rear yards",
+    "url": "https://content.lexingtonky.gov/sites/default/files/2026-03/2026%20Permit%20Guide%20Residential%20Accessory%20structure.pdf",
+    "source_name": "Lexington-Fayette Urban County Government, 2026 Permit Guide for 1 & 2 Family Residential Accessory Structures"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "A Lexington accessory structure application needs a site plan showing lot size, easements, the house, the new structure and its distances to property lines.",
+    "quote": "Site Plan which includes dimensions of lot, easements, dimensions of existing house and proposed acc. structure, and the distances from the structure to property lines",
+    "url": "https://content.lexingtonky.gov/sites/default/files/2026-03/2026%20Permit%20Guide%20Residential%20Accessory%20structure.pdf",
+    "source_name": "Lexington-Fayette Urban County Government, 2026 Permit Guide for 1 & 2 Family Residential Accessory Structures"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "A Lexington accessory structure application needs a framing plan and wall section listing framing materials with their size, spacing and span.",
+    "quote": "Framing Plan and Wall Section indicating all framing materials including size, spacing and span of materials",
+    "url": "https://content.lexingtonky.gov/sites/default/files/2026-03/2026%20Permit%20Guide%20Residential%20Accessory%20structure.pdf",
+    "source_name": "Lexington-Fayette Urban County Government, 2026 Permit Guide for 1 & 2 Family Residential Accessory Structures"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "A Lexington accessory structure application needs elevations showing door and window locations, the height of the structure and any required design features.",
+    "quote": "Elevations showing required design features (if applicable), location of doors and windows and height of structure",
+    "url": "https://content.lexingtonky.gov/sites/default/files/2026-03/2026%20Permit%20Guide%20Residential%20Accessory%20structure.pdf",
+    "source_name": "Lexington-Fayette Urban County Government, 2026 Permit Guide for 1 & 2 Family Residential Accessory Structures"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "In Lexington, an owner can apply as owner/builder. When a registered contractor is hired, the contractor applies for the owner.",
+    "quote": "If you are hiring a Registered Contractor, the Contractor will make the application on behalf of the property owner.",
+    "url": "https://content.lexingtonky.gov/sites/default/files/2026-03/2026%20Permit%20Guide%20Residential%20Accessory%20structure.pdf",
+    "source_name": "Lexington-Fayette Urban County Government, 2026 Permit Guide for 1 & 2 Family Residential Accessory Structures"
    }
   ],
   "elev": 949,
@@ -2818,6 +3203,55 @@
     "quote": "Additions of electricity to structures, storage units or garage require an",
     "url": "https://bgky.org/ncs/building/info-for-homeowners",
     "source_name": "City of Bowling Green Neighborhood & Community Services - Building Division"
+   },
+   {
+    "topic": "fee",
+    "claim": "Inside Bowling Green city limits, a building permit for work costing $3,000 to $500,000 is $20 plus $2.50 for every $1,000 over $3,000.",
+    "quote": "$20 plus $2.50 for every $1,000 over $3,000",
+    "url": "https://www.bgky.org/ncs/building/permits",
+    "source_name": "City of Bowling Green, Building Division Permit Applications page"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "In Bowling Green, an erosion and sediment control plan is required for projects that disturb 750 square feet or more of soil.",
+    "quote": "is required for projects involving 750 square feet or more of soil disturbance to ensure compliance with City stormwater ordinances",
+    "url": "https://www.bgky.org/ncs/building/permits",
+    "source_name": "City of Bowling Green, Building Division Permit Applications page"
+   },
+   {
+    "topic": "placement",
+    "claim": "In single family districts under the Warren County joint zoning ordinance, an accessory building may not extend past the front of the house unless it is on at least two acres in the RR district.",
+    "quote": "Unless located on a minimum of two acres in the RR zoning district, no accessory building or structure shall extend beyond the front of the principal structure",
+    "url": "https://www.warrenpc.org/wp-content/uploads/2021/03/Article-4_April2021.pdf",
+    "source_name": "Warren County/Joint Zoning Ordinance, Article 4"
+   },
+   {
+    "topic": "setback",
+    "claim": "Under the joint zoning ordinance, in single family districts on a corner lot, an accessory building may not be closer to the side street than the front yard depth required for a house on that street.",
+    "quote": "In the case of a corner lot, no accessory building or structure shall be located nearer to the side street than the depth of any required front yard for a dwelling along such side street",
+    "url": "https://www.warrenpc.org/wp-content/uploads/2021/03/Article-4_April2021.pdf",
+    "source_name": "Warren County/Joint Zoning Ordinance, Article 4"
+   },
+   {
+    "topic": "max_height",
+    "claim": "Under the joint zoning ordinance, in single family districts an accessory building may not be taller than the tallest point of the house, except on lots of one acre or more in AG, RR and R-E zones outside city limits.",
+    "quote": "shall not extend above the tallest point of the principal structure, unless located in the unincorporated areas of Warren County on a lot containing a minimum of one acre in the AG, RR and R-E zoning districts",
+    "url": "https://www.warrenpc.org/wp-content/uploads/2021/03/Article-4_April2021.pdf",
+    "source_name": "Warren County/Joint Zoning Ordinance, Article 4"
+   },
+   {
+    "topic": "max_size",
+    "claim": "Under the joint zoning ordinance, in single family districts all accessory buildings together may not exceed the floor area of the house, except on lots of one acre or more in AG, RR and R-E zones outside city limits.",
+    "quote": "shall not exceed the floor area of the principal building, unless located in the unincorporated areas of Warren County on a lot containing a minimum of one acre in the AG, RR and R-E zoning districts",
+    "url": "https://www.warrenpc.org/wp-content/uploads/2021/03/Article-4_April2021.pdf",
+    "source_name": "Warren County/Joint Zoning Ordinance, Article 4"
+   },
+   {
+    "topic": "materials",
+    "claim": "Under the joint zoning ordinance, in single family districts accessory buildings must be permanently fixed to the ground, and freight containers, trailers and vehicles do not count unless changed to meet building codes.",
+    "quote": "Accessory buildings/structures shall be permanently affixed to the ground and shall not include mobile home, bus, travel trailer, RV, trailer, cooler, vehicle or freight container unless modified",
+    "url": "https://www.warrenpc.org/wp-content/uploads/2021/03/Article-4_April2021.pdf",
+    "source_name": "Warren County/Joint Zoning Ordinance, Article 4"
    }
   ],
   "elev": 523,
@@ -2856,6 +3290,48 @@
     "quote": "If it is, the applicant must apply to the Division of Water in Frankfort for a Stream Construction Permit.",
     "url": "https://iompc.org/services/building_and_electrical.php",
     "source_name": "Owensboro Metropolitan Planning Commission - Building and Electrical"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "In Owensboro and Daviess County, the planning commission reviews a set of construction plan drawings for Kentucky Building Code compliance when it gets a permit application for new buildings or additions.",
+    "quote": "upon receipt of an application for a construction permit, review a set of construction plan drawings for compliance with the Kentucky Building Code",
+    "url": "https://iompc.org/services/building_and_electrical.php",
+    "source_name": "OMPC, Building and Electrical"
+   },
+   {
+    "topic": "setback",
+    "claim": "Under the Owensboro Metropolitan Zoning Ordinance, enclosed accessory buildings placed in a required rear yard must be no closer than 3 feet to lot lines.",
+    "quote": "shall be located no closer than three feet (3') to lot lines",
+    "url": "https://iompc.org/Documents/Documents/Zoning%20Ordinance/z03.pdf",
+    "source_name": "Owensboro Metropolitan Zoning Ordinance, Article 3 (Sec. 3-7)"
+   },
+   {
+    "topic": "placement",
+    "claim": "Under the Owensboro Metropolitan Zoning Ordinance, each enclosed accessory building must be at least 6 feet from the main building or any other enclosed accessory building on the lot.",
+    "quote": "than six feet (6') to a principal building or any other",
+    "url": "https://iompc.org/Documents/Documents/Zoning%20Ordinance/z03.pdf",
+    "source_name": "Owensboro Metropolitan Zoning Ordinance, Article 3 (Sec. 3-7(b)(3))"
+   },
+   {
+    "topic": "max_size",
+    "claim": "Under the Owensboro Metropolitan Zoning Ordinance, on lots under one-half acre, accessory structures may not exceed the square footage of the main building's ground floor unless a variance is granted.",
+    "quote": "square footage of the ground floor of the principal building",
+    "url": "https://iompc.org/Documents/Documents/Zoning%20Ordinance/z03.pdf",
+    "source_name": "Owensboro Metropolitan Zoning Ordinance, Article 3 (Sec. 3-6(c))"
+   },
+   {
+    "topic": "max_height",
+    "claim": "Under the Owensboro Metropolitan Zoning Ordinance, accessory buildings may not exceed the height limits for main buildings in their zone. Ask the office which rule covers your lot.",
+    "quote": "features shall not exceed the height limitations for",
+    "url": "https://iompc.org/Documents/Documents/Zoning%20Ordinance/z03.pdf",
+    "source_name": "Owensboro Metropolitan Zoning Ordinance, Article 3 (Sec. 3-6(b))"
+   },
+   {
+    "topic": "other",
+    "claim": "Under the Owensboro Metropolitan Zoning Ordinance, no accessory building may be used, in whole or in part, for people to live in, in any zone.",
+    "quote": "be used in whole or in part for human occupancy.",
+    "url": "https://iompc.org/Documents/Documents/Zoning%20Ordinance/z03.pdf",
+    "source_name": "Owensboro Metropolitan Zoning Ordinance, Article 3 (Sec. 3-6(a))"
    }
   ],
   "elev": 398,
@@ -2907,6 +3383,41 @@
     "quote": "McCracken County offers Cloudpermit, an online system to apply and track your building and electrical permits as well as pay for your permit and request an inspection.",
     "url": "https://mccrackencountyky.gov/inspection-department-2/",
     "source_name": "McCracken County Building and Electrical Inspection Department"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In Paducah, residential accessory structures over 200 square feet need a permit.",
+    "quote": "Residential accessory structures exceeding 200 sq.ft. in area require permits for installation.",
+    "url": "https://paducahky.gov/node/2815",
+    "source_name": "City of Paducah, Permits for Construction"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Paducah, accessory structures must meet zoning setbacks for side yard, rear yard and distance to other structures.",
+    "quote": "All installations must meet zoning setbacks for side yard, rear yard, and distance to other structures.",
+    "url": "https://paducahky.gov/node/2815",
+    "source_name": "City of Paducah, Permits for Construction"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In Paducah, an accessory structure may not be taller or larger in area than the main building.",
+    "quote": "Additionally, accessory structures cannot exceed the height or area of the primary structure.",
+    "url": "https://paducahky.gov/node/2815",
+    "source_name": "City of Paducah, Permits for Construction"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Paducah requires a rough frame inspection before wall finishes are put in.",
+    "quote": "An inspection is required prior to installation of wall finishes to verify",
+    "url": "https://paducahky.gov/node/2815",
+    "source_name": "City of Paducah, Permits for Construction"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Paducah, every accessory structure installation needs zoning approval for its location.",
+    "quote": "All installations are required to obtain zoning approval for location.",
+    "url": "https://paducahky.gov/node/2815",
+    "source_name": "City of Paducah Building Division"
    }
   ],
   "elev": 340,
@@ -2924,6 +3435,55 @@
     "quote": "The highest tax rate of 8.0 percent is found in Cuyahoga and Franklin Counties.",
     "url": "https://dam.assets.ohio.gov/image/upload/v1755101156/tax.ohio.gov/tax_analysis/tax_data_series/sales_and_use/Sales%20Tax%20Maps/October_2025_sales_tax_rate_map.pdf",
     "source_name": "Ohio Department of Taxation"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "In Columbus, one-story detached tool and storage sheds and similar accessory structures of 120 square feet or less do not need a building permit.",
+    "quote": "One-story detached accessory structures used as tool and storage sheds, playhouses and similar uses, provided the floor area does not exceed one hundred twenty square feet and playground structures.",
+    "url": "https://www.columbus.gov/Business-Development/Building-Zoning-Services/Frequently-Asked-Questions",
+    "source_name": "City of Columbus, BZS Frequently Asked Questions"
+   },
+   {
+    "topic": "max_size",
+    "claim": "A detached garage in Columbus may be at most 720 square feet, or one third of the living area of the house if that is greater.",
+    "quote": "Maximum Area = 720 sq. ft. or 1/3 of the living area of the house, whichever is greater, 3332.38(F)",
+    "url": "https://www.columbus.gov/Business-Development/Building-Zoning-Services/Frequently-Asked-Questions",
+    "source_name": "City of Columbus, BZS Frequently Asked Questions (Detached Garages)"
+   },
+   {
+    "topic": "max_height",
+    "claim": "In Columbus single-family districts, a detached garage may be at most 15 feet tall.",
+    "quote": "Maximum height for a detached garage is 15 ft (see 3303.08 and 3332.38 for additional info)",
+    "url": "https://www.columbus.gov/files/sharedassets/city/v/1/building-and-zoning/general-development-standards-for-single-family-residential-zoning-districts2026-1.pdf",
+    "source_name": "City of Columbus, General Development Standards for Single-Family Residential Zoning Districts"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Columbus, a detached garage may take up no more than 45 percent of the rear yard.",
+    "quote": "A detached garage can take up no more than 45% of the rear yard, refer to 3332.38(e)",
+    "url": "https://www.columbus.gov/files/sharedassets/city/v/3/building-and-zoning/document-library/detached-garage-information-2026.pdf",
+    "source_name": "City of Columbus, Detached Garage Information"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In Columbus single-family districts, no more than 50 percent of the lot may be covered by buildings and structures.",
+    "quote": "No more than 50% of the lot may be covered by buildings/structures (3332.18(D))",
+    "url": "https://www.columbus.gov/files/sharedassets/city/v/1/building-and-zoning/general-development-standards-for-single-family-residential-zoning-districts2026-1.pdf",
+    "source_name": "City of Columbus, General Development Standards for Single-Family Residential Zoning Districts"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In unincorporated Franklin County (outside city limits), the county requires a building permit for any accessory structure over 200 square feet, and lists detached garages and pole barns too.",
+    "quote": "Building any accessory structure greater than 200 sq.ft",
+    "url": "https://www.franklincountyohio.gov/Business-Development/Development-Planning/Building-Permits/Building-FAQs",
+    "source_name": "Franklin County, Building FAQs"
+   },
+   {
+    "topic": "frost_depth",
+    "claim": "The Franklin County Building Department gives a frost depth of 32 inches for normal construction in unincorporated Franklin County.",
+    "quote": "The frost depth is 32\" for Franklin County if you are building normal conventional construction.",
+    "url": "https://www.franklincountyohio.gov/Business-Development/Development-Planning/Building-Permits/Building-FAQs",
+    "source_name": "Franklin County, Building FAQs"
    }
   ],
   "office": {
@@ -3246,6 +3806,48 @@
     "quote": "c. The height of any accessory building or minor residential structure shall be less than the height of the primary building.",
     "url": "https://xmaps.indy.gov/ODP/Download/DMD/Zoning/IRZ%20FINAL%20Footnoted%20w%20Sign%20Amendments.pdf",
     "source_name": "Indianapolis-Marion County Zoning Ordinance (effective April 1, 2016)"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In Indianapolis dwelling districts, the ground covered by the house plus all accessory buildings must together still meet the district's open space requirement. Ask the office which rule covers your lot.",
+    "quote": "must cumulatively meet the required open space requirement of the district.",
+    "url": "https://xmaps.indy.gov/ODP/Download/DMD/Zoning/IRZ%20FINAL%20Footnoted%20w%20Sign%20Amendments.pdf",
+    "source_name": "Indianapolis-Marion County Zoning Ordinance (effective April 1, 2016, footnoted), Section 743-306.A"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In Indianapolis and Marion County, no structure may be put up until an Improvement Location Permit has been applied for and issued, unless it is exempt.",
+    "quote": "No structure shall be located, erected, altered or repaired upon any land within Marion County, Indiana, until an Improvement Location Permit has been applied for by the owner",
+    "url": "https://xmaps.indy.gov/ODP/Download/DMD/Zoning/IRZ%20FINAL%20Footnoted%20w%20Sign%20Amendments.pdf",
+    "source_name": "Indianapolis-Marion County Zoning Ordinance"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "An Indianapolis Improvement Location Permit application needs an accurate site plan in duplicate, drawn to scale, showing where buildings go and their dimensions.",
+    "quote": "An accurate site plan in duplicate, drawn to scale, showing major circulation; specific location and dimensions of buildings, structures, and parking areas",
+    "url": "https://xmaps.indy.gov/ODP/Download/DMD/Zoning/IRZ%20FINAL%20Footnoted%20w%20Sign%20Amendments.pdf",
+    "source_name": "Indianapolis-Marion County Zoning Ordinance"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "In Indianapolis, mini-barns or sheds of 200 square feet or less that are not on a permanent foundation do not need an Improvement Location Permit.",
+    "quote": "Mini-barns or sheds that are 200 square feet or less and are not on a permanent foundation",
+    "url": "https://xmaps.indy.gov/ODP/Download/DMD/Zoning/IRZ%20FINAL%20Footnoted%20w%20Sign%20Amendments.pdf",
+    "source_name": "Indianapolis-Marion County Zoning Ordinance"
+   },
+   {
+    "topic": "setback",
+    "claim": "In the D-S, D-1 to D-5, D-5II and D-8 districts, a detached garage that opens onto an alley may sit 5 feet or more from the alley lot line. Ask the office which rule covers your lot.",
+    "quote": "A detached garage giving access to an alley may be located with a setback from the lot line abutting the alley of 5 feet or greater",
+    "url": "https://xmaps.indy.gov/ODP/Download/DMD/Zoning/IRZ%20FINAL%20Footnoted%20w%20Sign%20Amendments.pdf",
+    "source_name": "Indianapolis-Marion County Zoning Ordinance"
+   },
+   {
+    "topic": "max_height",
+    "claim": "In the Indianapolis D-A district, on lots with an agricultural use, buildings used for farming such as barns and equipment sheds have no height limit.",
+    "quote": "In the D-A district on lots in which an agricultural use is being conducted, the height of buildings and structures, except for the primary dwelling unit, shall not be limited if used for agricultural purposes",
+    "url": "https://xmaps.indy.gov/ODP/Download/DMD/Zoning/IRZ%20FINAL%20Footnoted%20w%20Sign%20Amendments.pdf",
+    "source_name": "Indianapolis-Marion County Zoning Ordinance"
    }
   ],
   "elev": 731,
@@ -3302,6 +3904,48 @@
     "quote": "For most projects, the permit applicant must obtain an Improvement Location Permit (ILP) from the Area Plan Commission (APC) before the Building Commission can issue a Building Permit.",
     "url": "https://www.evansvillegov.org/city/topic/subtopic.php?topicid=573&structureid=43",
     "source_name": "City of Evansville Building Commission"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Evansville's Building Commission lists accessory buildings among the work that needs a building permit.",
+    "quote": "including but not limited to: electrical, plumbing, HVAC, accessory buildings, swimming pools, windows",
+    "url": "https://www.evansvillegov.org/city/department/division.php?structureid=146",
+    "source_name": "City of Evansville Building Commission, Building Permits"
+   },
+   {
+    "topic": "fee",
+    "claim": "Under Evansville Municipal Code 15.05.430(B), the permit fee is tripled when work needing a permit starts before the permit is obtained.",
+    "quote": "Where work requiring a permit is started before a permit is obtained, the fee shall be tripled",
+    "url": "https://www.evansvillegov.org/city/department/division.php?structureid=146",
+    "source_name": "City of Evansville Building Commission, Building Permits"
+   },
+   {
+    "topic": "fee",
+    "claim": "The Area Plan Commission's Improvement Location Permit fee is $100.00 for an accessory structure.",
+    "quote": "or $100.00 for accessory structure/addition to existing structure",
+    "url": "https://www.evansvillegov.org/egov/apps/document/center.egov?view=item&id=742",
+    "source_name": "Evansville-Vanderburgh County Area Plan Commission, Improvement Location Permit Application (residential / accessory structure)"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "The Improvement Location Permit site plan must show the height of all existing and proposed structures from ground level to the roof peak.",
+    "quote": "Indicate height of all existing/proposed structures measured from ground level to peak of roof.",
+    "url": "https://www.evansvillegov.org/egov/apps/document/center.egov?view=item&id=742",
+    "source_name": "Evansville-Vanderburgh County Area Plan Commission, Improvement Location Permit Application (residential / accessory structure)"
+   },
+   {
+    "topic": "inspection",
+    "claim": "In Evansville, a post-frame building gets a post hole footing inspection after the holes are dug and before concrete is placed.",
+    "quote": "Post hole footing inspections are made after excavations for post frame members are complete and before concrete is placed.",
+    "url": "https://www.evansvillegov.org/egov/apps/document/center.egov?view=item;id=1651",
+    "source_name": "City of Evansville, Building Inspection Requirements and Scheduling"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Evansville building inspections are scheduled by calling 812-436-7867 or by visiting the Building Commission office.",
+    "quote": "To Schedule an Inspection, call 812-436-7867 or visit the Building Commission office",
+    "url": "https://www.evansvillegov.org/egov/apps/document/center.egov?view=item;id=1651",
+    "source_name": "City of Evansville, Building Inspection Requirements and Scheduling"
    }
   ],
   "elev": 387,
@@ -3391,6 +4035,55 @@
     "quote": "the CZC process for all permits related to Class 2 structures must be complete before an applicant can apply at the Monroe County Building Department.",
     "url": "https://bloomington.in.gov/planning/permits/class2",
     "source_name": "City of Bloomington Planning and Transportation"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In Bloomington, an accessory structure on a lot with a house, duplex or townhouse that needs a Monroe County building permit also needs a city Class 2 Certificate of Zoning Compliance.",
+    "quote": "Any work requiring a building permit from the Monroe County Building Department on a property with a primary structure listed above, such as a remodel or accessory structure.",
+    "url": "https://bloomington.in.gov/planning/permits/class2",
+    "source_name": "City of Bloomington, Class 2 Structure Permitting Process"
+   },
+   {
+    "topic": "fee",
+    "claim": "Bloomington's Class 2 zoning compliance fee is $0.14 per square foot of construction, collected by the Monroe County Building Department when the building permit is issued.",
+    "quote": "The fee is $0.14 per square foot of construction.",
+    "url": "https://bloomington.in.gov/planning/permits/class2/requirements",
+    "source_name": "City of Bloomington, Schedule of Requirements for a Class 2 Structure CZC"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Where it applies, a Bloomington Class 2 zoning compliance application needs elevations that show height and materials.",
+    "quote": "Compliant Elevations with height and materials, if applicable",
+    "url": "https://bloomington.in.gov/planning/permits/class2/requirements",
+    "source_name": "City of Bloomington, Schedule of Requirements for a Class 2 Structure CZC"
+   },
+   {
+    "topic": "other",
+    "claim": "Bloomington staff must finish review of a complete Class 2 zoning compliance application within 7 business days of the 'complete' notice.",
+    "quote": "Staff must complete the review within 7 business days after the 'complete' notice is sent to applicant.",
+    "url": "https://bloomington.in.gov/planning/permits/class2/requirements",
+    "source_name": "City of Bloomington, Schedule of Requirements for a Class 2 Structure CZC"
+   },
+   {
+    "topic": "other",
+    "claim": "Bloomington lets a Class 2 applicant use a private provider, such as a registered architect, professional engineer or certified building inspector, for plan review or inspection.",
+    "quote": "An applicant may use a private provider (a registered architect, registered professional engineer, or certified building inspector) to perform the plan review and/or inspection.",
+    "url": "https://bloomington.in.gov/planning/permits/class2/requirements",
+    "source_name": "City of Bloomington, Schedule of Requirements for a Class 2 Structure CZC"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "A Bloomington Class 2 zoning compliance site plan must show where the work will go, property lines and easements, and setbacks marked.",
+    "quote": "Indication of where the proposed work will occur on the property Property lines and relevant easements Compliant setbacks marked",
+    "url": "https://bloomington.in.gov/planning/permits/class2/requirements",
+    "source_name": "City of Bloomington, Class 2 CZC Requirements"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Bloomington lists a detached garage or carport and a shed or storage building as accessory structures that go through Class 2 zoning review when the main use is Class 2.",
+    "quote": "Accessory Structure (if the main use is Class 2) Types of Accessory Structures (if the property main use is Class 2) Accessory Dwelling Unit (ADU) Deck Pergola Swimming Pool Fence Detached garage or carport",
+    "url": "https://bloomington.in.gov/planning/permits/class2",
+    "source_name": "City of Bloomington, Class 2 Structures"
    }
   ],
   "elev": 771,
@@ -3694,6 +4387,55 @@
     "quote": "Any accessory building shall not exceed a wall height of ten (10) feet unless the required side and rear yard setbacks are increased by one (1) foot for each additional foot of wall height above ten (10) feet.",
     "url": "https://www.normanok.gov/sites/default/files/documents/2020-06/Zoning%20Ordinance%2004-23-2020_0.pdf",
     "source_name": "City of Norman Zoning Ordinance, Sec. 421.1 R-1 (revised through 2018)"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In Norman, a carport needs a permit if it is 108 square feet or larger, and the carport FAQ lists the permit cost as $54.50.",
+    "quote": "A permit is required for a carport if it is 108 square feet or larger. The cost of the permit is $54.50",
+    "url": "https://www.normanok.gov/sites/default/files/documents/2026-04/260420_Carport%20FAQ%27s.pdf",
+    "source_name": "City of Norman Carport FAQ"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Norman, a carport must be 7 feet from the front property line and may be 0 feet from the side property line.",
+    "quote": "The carport needs to be seven (7) feet from the front property line and zero (0) feet from the side property line.",
+    "url": "https://www.normanok.gov/sites/default/files/documents/2026-04/260420_Carport%20FAQ%27s.pdf",
+    "source_name": "City of Norman Carport FAQ"
+   },
+   {
+    "topic": "materials",
+    "claim": "Norman allows metal, brick or wooden carports. Cloth or fabric carports are not allowed.",
+    "quote": "The City allows metal, brick, or wooden carports. Cloth or fabric of any kind prohibited.",
+    "url": "https://www.normanok.gov/sites/default/files/documents/2026-04/260420_Carport%20FAQ%27s.pdf",
+    "source_name": "City of Norman Carport FAQ"
+   },
+   {
+    "topic": "materials",
+    "claim": "In Norman, a metal carport roof must be 29 gauge metal.",
+    "quote": "If the roofing material for the carport is metal, it must be twenty-nine (29) gauge metal.",
+    "url": "https://www.normanok.gov/sites/default/files/documents/2026-04/260420_Carport%20FAQ%27s.pdf",
+    "source_name": "City of Norman Carport FAQ"
+   },
+   {
+    "topic": "placement",
+    "claim": "Norman allows only one carport per dwelling unit.",
+    "quote": "Only one (1) carport is allowed per dwelling unit.",
+    "url": "https://www.normanok.gov/sites/default/files/documents/2026-04/260420_Carport%20FAQ%27s.pdf",
+    "source_name": "City of Norman Carport FAQ"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "A Norman carport permit submission should show the carport tied to the earth or a foundation in 4 places.",
+    "quote": "Submission should indicate that the carport is connected to the earth or a foundation in four (4) locations.",
+    "url": "https://www.normanok.gov/sites/default/files/documents/2026-04/260420_Carport%20FAQ%27s.pdf",
+    "source_name": "City of Norman Carport FAQ"
+   },
+   {
+    "topic": "fee",
+    "claim": "Norman's residential fee list sets the building permit fee as the total project area times $0.14 per square foot.",
+    "quote": "BUILDING PERMIT FEE AND PLAN REVIEW FEE: Calculated by multiplying the total project area times $0.14 per square foot.",
+    "url": "https://www.normanok.gov/sites/default/files/documents/2026-04/260420_Res%20Permit%20fee%20list_0.pdf",
+    "source_name": "City of Norman Residential Permit Fee List"
    }
   ],
   "elev": 1174,
@@ -3724,6 +4466,34 @@
     "quote": "A smaller shed may be exempt if it has no permanent foundation and meets applicable requirements.",
     "url": "https://www.lawtonok.gov/m/faq?cat=37",
     "source_name": "City of Lawton Building Permit FAQs"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "In Lawton, a property owner can request inspections if they own the property and did the building work themselves under a building permit.",
+    "quote": "Property owners can request an inspection if they own the property and personally performed the building work under a building permit.",
+    "url": "https://www.lawtonok.gov/790/Building-Inspections",
+    "source_name": "City of Lawton, Building Inspections page"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "In Lawton, electrical, plumbing and mechanical work must be done by a contractor licensed in that trade.",
+    "quote": "Electrical, plumbing, and mechanical work must be performed by a contractor licensed in the applicable trade.",
+    "url": "https://www.lawtonok.gov/790/Building-Inspections",
+    "source_name": "City of Lawton, Building Inspections page"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Lawton says building and zoning rules still apply to work that is exempt from a permit.",
+    "quote": "Applicable building and zoning rules still apply to exempt work.",
+    "url": "https://www.lawtonok.gov/Faq.aspx?TID=37",
+    "source_name": "City of Lawton, Building Permit FAQs"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Lawton's site plan is a scaled drawing showing existing and proposed structures, property lines, driveways, setbacks, easements, fencing and how the lot meets adjoining streets, with dimensions.",
+    "quote": "A scaled drawing showing existing/current and proposed/completed structures, property lines, driveways, setbacks, easements, fencing, and the relationship of the lot to adjoining streets, with dimensions.",
+    "url": "https://www.lawtonok.gov/DocumentCenter/View/1430",
+    "source_name": "City of Lawton Required Documentation Checklist"
    }
   ],
   "elev": 1113,
@@ -3776,6 +4546,41 @@
     "quote": "electrical, plumbing, mechanical, fence, sign and driveway construction shall be performed by contractors licensed by the State of Oklahoma (if applicable)",
     "url": "https://stillwaterok.gov/DocumentCenter/View/540/Residential-AccessoryAdditionFenceModularRemodel-Permit-PDF",
     "source_name": "City of Stillwater, Residential Accessory/Addition/Fence/Modular/Remodel Permit Application (Form Date 04.2025)"
+   },
+   {
+    "topic": "setback",
+    "claim": "At Stillwater's footing and foundation inspection, property lines must be marked so the inspector can check setbacks.",
+    "quote": "Property lines must be identified at the time of inspection to verify setbacks.",
+    "url": "https://stillwaterok.gov/DocumentCenter/View/548/Residential-New-Construction-Permit-Packet-PDF",
+    "source_name": "City of Stillwater, Residential New Construction Permit Packet (PDF), required inspections sheet"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "Stillwater does not require general contractors to register with the city, but electrical, mechanical, plumbing and some other trade contractors must.",
+    "quote": "General contractors are not required to register.",
+    "url": "https://stillwaterok.gov/m/faq?cat=34",
+    "source_name": "City of Stillwater, Commercial FAQs for Development Services"
+   },
+   {
+    "topic": "fee",
+    "claim": "Stillwater's building permit fee schedule lists $37.31 for the accessory structure category, which includes garages, carports and storage sheds over 200 square feet.",
+    "quote": "Accessory Structure including but not limited to; garages, carports, storage sheds (>200 sf), decks (uncovered $37.31",
+    "url": "https://stillwaterok.gov/DocumentCenter/View/1188/Building-Permit-Fee-Schedule-PDF",
+    "source_name": "City of Stillwater Building Permit Fee Schedule"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Stillwater requires piers and post holes, including for pole-frame buildings, to be inspected before concrete or dirt backfill goes in.",
+    "quote": "Piers and/or post holes for deck posts, porch cover or patio cover posts and pole-frame construction structures are required to be inspected before placement of concrete or dirt backfill",
+    "url": "https://stillwaterok.gov/DocumentCenter/View/548/Residential-New-Construction-Permit-Packet-PDF",
+    "source_name": "City of Stillwater Residential Permit Packet"
+   },
+   {
+    "topic": "other",
+    "claim": "A Stillwater residential accessory permit becomes void if work does not start, stops after starting, or no inspections are done within 6 months.",
+    "quote": "this permit becomes null and void if the authorized work or construction is not commenced, is suspended or abandoned after work is commenced, or if no inspections are obtained within a 6 month period.",
+    "url": "https://stillwaterok.gov/DocumentCenter/View/540",
+    "source_name": "City of Stillwater Residential Accessory Permit Application"
    }
   ],
   "elev": 895,
@@ -3866,6 +4671,55 @@
     "quote": "I understand that I/the contractor am/is responsible to call for all required inspections",
     "url": "https://cot-wp-uploads.s3.amazonaws.com/wp-content/uploads/developmentservices/applications/WhatToExpect-RESAccessoryBldg.pdf",
     "source_name": "City of Topeka Development Services - Residential Accessory Structure guide"
+   },
+   {
+    "topic": "max_height",
+    "claim": "In unincorporated Shawnee County, accessory buildings are allowed a maximum sidewall height of 16 feet.",
+    "quote": "All accessory buildings shall be permitted a maximum sidewall height of 16 ft.",
+    "url": "https://cdn.snco.gov/ludev/document/zoning-regulations/zoning_regulation_20131205_art_29.pdf",
+    "source_name": "Shawnee County Zoning Regulations, Article XXIX Accessory Uses"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In unincorporated Shawnee County, a building permit is needed for an accessory building over 150 square feet that is attached or built on a permanent foundation.",
+    "quote": "A building permit shall be required for all accessory buildings or structures over 150 square feet in area which shall be attached to or constructed on a permanent foundation.",
+    "url": "https://cdn.snco.gov/ludev/document/zoning-regulations/zoning_regulation_20131205_art_29.pdf",
+    "source_name": "Shawnee County Zoning Regulations, Article 29"
+   },
+   {
+    "topic": "setback",
+    "claim": "In unincorporated Shawnee County, an accessory building must be at least 3 feet from a side lot line and 5 feet from a rear lot line.",
+    "quote": "An accessory building shall not be located closer than three feet from a side lot line and five feet from a rear lot line.",
+    "url": "https://cdn.snco.gov/ludev/document/zoning-regulations/zoning_regulation_20131205_art_29.pdf",
+    "source_name": "Shawnee County Zoning Regulations, Article 29"
+   },
+   {
+    "topic": "setback",
+    "claim": "In unincorporated Shawnee County, a garage or carport entered straight from an alley must be at least 10 feet from the alley right-of-way line.",
+    "quote": "When a garage or carport is entered directly from an alley, it shall not be located closer than ten feet from the alley right-of-way line.",
+    "url": "https://cdn.snco.gov/ludev/document/zoning-regulations/zoning_regulation_20131205_art_29.pdf",
+    "source_name": "Shawnee County Zoning Regulations, Article 29"
+   },
+   {
+    "topic": "placement",
+    "claim": "In unincorporated Shawnee County, no part of an accessory building may be closer than 6 feet to the house or another accessory building on the lot.",
+    "quote": "No portion of an accessory building shall be located closer than six feet to the principal building or another accessory building on the same lot.",
+    "url": "https://cdn.snco.gov/ludev/document/zoning-regulations/zoning_regulation_20131205_art_29.pdf",
+    "source_name": "Shawnee County Zoning Regulations, Article 29"
+   },
+   {
+    "topic": "placement",
+    "claim": "In unincorporated Shawnee County, accessory buildings may not cover more than 30 percent of the rear yard area.",
+    "quote": "Accessory buildings shall not occupy more than 30 percent of the rear yard area.",
+    "url": "https://cdn.snco.gov/ludev/document/zoning-regulations/zoning_regulation_20131205_art_29.pdf",
+    "source_name": "Shawnee County Zoning Regulations, Article 29"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In unincorporated Shawnee County, total accessory building area is capped at 3,920 square feet for the first three acres plus 1.5% per acre (653 square feet) for each added acre.",
+    "quote": "Maximum building area is 3,920 sq. ft. for the first three (3) acres and 1.5% per acre (653 sq. ft.) for each additional acre above three (3) acres.",
+    "url": "https://cdn.snco.gov/ludev/document/zoning-regulations/zoning_regulation_20131205_art_29.pdf",
+    "source_name": "Shawnee County Zoning Regulations, Article 29"
    }
   ],
   "elev": 948,
@@ -4042,6 +4896,55 @@
     "quote": "For projects in the Blue Township sewer district, you will need to apply for a permit through Pottawatomie County, and you will need to apply for a permit through the City permit and licensing portal.",
     "url": "https://www.manhattanks.gov/Faq.aspx?QID=721",
     "source_name": "City of Manhattan - Permitting and Licensing System FAQ"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "In Manhattan, a one-story detached accessory structure of 200 square feet or less does not need a building permit.",
+    "quote": "One-story detached accessory structures provided the floor area does not exceed 200 square feet.",
+    "url": "https://www.manhattanks.gov/DocumentCenter/View/28001",
+    "source_name": "City of Manhattan Risk Reduction, Work Exempt from Building Permit (PDF)"
+   },
+   {
+    "topic": "snow_load",
+    "claim": "Manhattan publishes a ground snow load of 20 pounds per square foot for design.",
+    "quote": "Ground Snow Load: 20 pounds per square foot",
+    "url": "https://www.manhattanks.gov/2256/Climate-Geographic-Design-Criteria",
+    "source_name": "City of Manhattan, Climate & Geographic Design Criteria page"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Manhattan's residential permit checklist asks for a site plan showing setback distances from the roof overhang to property lines.",
+    "quote": "Setback distances from roof overhang to property lines",
+    "url": "https://www.manhattanks.gov/DocumentCenter/View/24122/Residential-Building-Permit-Submittal-Checklist-PDF",
+    "source_name": "City of Manhattan, Residential Building Permit Submittal Checklist (PDF)"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Outside city limits in Riley County, a county building permit is not needed for a building under 49 square feet.",
+    "quote": "A building permit is not required for any building or structure less than 49 square feet in area",
+    "url": "https://www.rileycountyks.gov/2067/Building-Division",
+    "source_name": "Riley County Planning & Development, Building Division page"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Outside city limits, Riley County has not adopted building codes.",
+    "quote": "Riley County has not adopted building codes.",
+    "url": "https://www.rileycountyks.gov/2067/Building-Division",
+    "source_name": "Riley County Planning & Development, Building Division page"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "Manhattan publishes a wind design speed of 90 mph.",
+    "quote": "Ground Snow Load: 20 pounds per square foot Wind Design Speed: 90 miles per hour",
+    "url": "https://www.manhattanks.gov/2256/Climate-Geographic-Design-Criteria",
+    "source_name": "City of Manhattan, Climate & Geographic Design Criteria"
+   },
+   {
+    "topic": "frost_depth",
+    "claim": "Manhattan publishes a frost line depth of 34 inches.",
+    "quote": "Seismic Design Category: A Frost Line Depth: 34 inches",
+    "url": "https://www.manhattanks.gov/2256/Climate-Geographic-Design-Criteria",
+    "source_name": "City of Manhattan, Climate & Geographic Design Criteria"
    }
   ],
   "elev": 1023,
@@ -4311,6 +5214,48 @@
     "quote": "International Building Code (IBC) – 2024 Edition with local amendments.",
     "url": "https://www.joplinmo.org/business-development/building-division",
     "source_name": "City of Joplin Building Division"
+   },
+   {
+    "topic": "placement",
+    "claim": "Under the Joplin Development Code, accessory buildings must be at least 10 feet from the main building, though building codes may allow closer based on the fire rating of the walls.",
+    "quote": "All accessory buildings shall be at least 10 feet from the principal building, however a closer distance may be permitted subject to applicable building codes based on fire ratings of adjacent walls.",
+    "url": "https://www.joplinmo.org/sites/default/files/archive/Joplin%20Development%20Code%20-%202025%20Amendment.pdf",
+    "source_name": "Joplin Development Code"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Joplin, any accessory structure over 10 feet high must be set back from the property line at least one third of its height.",
+    "quote": "Any accessory structure over 10 feet high shall be set back from the property line a distance of at least 1/3 the height.",
+    "url": "https://www.joplinmo.org/sites/default/files/archive/Joplin%20Development%20Code%20-%202025%20Amendment.pdf",
+    "source_name": "Joplin Development Code"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Joplin, minor accessory structures of 120 square feet or less, under 8 feet high and not on a foundation or slab, have no required side or rear setback.",
+    "quote": "Minor accessory structures 120 square feet or less, less than 8 feet high, and not on a foundation or slab do not have a required side or rear setback",
+    "url": "https://www.joplinmo.org/sites/default/files/archive/Joplin%20Development%20Code%20-%202025%20Amendment.pdf",
+    "source_name": "Joplin Development Code"
+   },
+   {
+    "topic": "max_height",
+    "claim": "In Joplin residential districts, secondary buildings over 200 square feet or over 12 feet high may have walls no more than 9 feet above the finished floor, except gables, dormers or similar walls under a pitched roof.",
+    "quote": "The wall height shall be no more than 9 feet above the finished floor, except that gables, dormers, or other subordinate walls may support a pitched roof.",
+    "url": "https://www.joplinmo.org/sites/default/files/archive/Joplin%20Development%20Code%20-%202025%20Amendment.pdf",
+    "source_name": "Joplin Development Code"
+   },
+   {
+    "topic": "max_height",
+    "claim": "For those larger secondary buildings in Joplin residential districts, the roof peak may be at most 20 feet above the finished floor with a 6:12 or steeper pitch, and 16 feet for shed or lower pitch roofs.",
+    "quote": "The roof peak or other top of structure shall not exceed 20 feet above finished floor for pitched roofs with a 6:12 pitch or greater, and no more than 16 feet for shed roofs or pitched roofs below a 6:12 pitch.",
+    "url": "https://www.joplinmo.org/sites/default/files/archive/Joplin%20Development%20Code%20-%202025%20Amendment.pdf",
+    "source_name": "Joplin Development Code"
+   },
+   {
+    "topic": "materials",
+    "claim": "In Joplin residential districts, the design of those larger secondary buildings must be compatible with the main house, considering materials, details, style, windows, doors and roof forms.",
+    "quote": "The design shall be compatible with the principal building considering materials, architectural details and style, window and door details, and roof forms.",
+    "url": "https://www.joplinmo.org/sites/default/files/archive/Joplin%20Development%20Code%20-%202025%20Amendment.pdf",
+    "source_name": "Joplin Development Code"
    }
   ],
   "elev": 1004,
@@ -4666,6 +5611,55 @@
     "quote": "Residential - $0.25 * Square Footage (Heated Square Footage) Storage Buildings/Out Buildings - $25.00",
     "url": "https://www.laurenscoga.org/379/Building-Permit-Application",
     "source_name": "Laurens County, Building Permit Application"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Dublin's Zoning and Plan Review application, which covers accessory structures, needs digital PDF site plans with the application and three hard copies of the final approved plans.",
+    "quote": "Digital PDF site plans required to be submitted with application and three (3) hard copies of the final",
+    "url": "https://www.cityofdublin.org/content/userfiles/files/Zoning%20and%20Plan%20Review%20Form(fillable).pdf",
+    "source_name": "City of Dublin, Application for Zoning and Plan Review"
+   },
+   {
+    "topic": "other",
+    "claim": "Outside Dublin city limits, Laurens County building permits are filled out and paid for at the Laurens County E-911 Office.",
+    "quote": "Go to the Laurens County E-911 Office to fill out and pay for your building permit.",
+    "url": "https://www.laurenscoga.org/282/Building-Permits",
+    "source_name": "Laurens County, Building Permits"
+   },
+   {
+    "topic": "fee",
+    "claim": "Inside Dublin, the zoning review fee for accessory structures such as garages is $25.",
+    "quote": "Industrial/Manufacturing $150 Accessory Structures (decks, pools, garages, etc) $25",
+    "url": "https://www.cityofdublin.org/content/userfiles/files/Fee%20Schedule%20Final%201.pdf",
+    "source_name": "City of Dublin Building, Trades, and Zoning Fees"
+   },
+   {
+    "topic": "fee",
+    "claim": "Inside Dublin, the building permit fee for an accessory structure under 300 square feet with no trade work is $85.",
+    "quote": "Accessory Structures under 300sqft w/o trades $85",
+    "url": "https://www.cityofdublin.org/content/userfiles/files/Fee%20Schedule%20Final%201.pdf",
+    "source_name": "City of Dublin Building, Trades, and Zoning Fees"
+   },
+   {
+    "topic": "fee",
+    "claim": "Inside Dublin, a building permit has a $170 base fee that includes up to 2 inspections, with $85 for each added inspection.",
+    "quote": "requiring Base permit (includes up to 2 inspections) $170 Each additional inspection required $85",
+    "url": "https://www.cityofdublin.org/content/userfiles/files/Fee%20Schedule%20Final%201.pdf",
+    "source_name": "City of Dublin Building, Trades, and Zoning Fees"
+   },
+   {
+    "topic": "fee",
+    "claim": "Inside Dublin, trade permits for accessory structures under 300 square feet are $85.",
+    "quote": "Trade Permits for Accessory Structures under 300sqft and electrical signs $85",
+    "url": "https://www.cityofdublin.org/content/userfiles/files/Fee%20Schedule%20Final%201.pdf",
+    "source_name": "City of Dublin Building, Trades, and Zoning Fees"
+   },
+   {
+    "topic": "fee",
+    "claim": "Dublin's fee schedule lists a $25 fee for prefab storage sheds.",
+    "quote": "All Single-Family Homes $100 Prefab Storage Sheds $25",
+    "url": "https://www.cityofdublin.org/content/userfiles/files/Fee%20Schedule%20Final%201.pdf",
+    "source_name": "City of Dublin Building, Trades, and Zoning Fees"
    }
   ],
   "elev": 228,
@@ -4775,6 +5769,41 @@
     "quote": "Sketch showing all dimensions and setbacks",
     "url": "https://carrollcountyga.gov/DocumentCenter/View/29/Accessory-Building-Packet-PDF",
     "source_name": "Carroll County, Accessory Building Packet"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Outside city limits, Carroll County inspection requests must be phoned in before 4:30 PM the evening before to get on the next business day's list.",
+    "quote": "ALL INSPECTION REQUESTS MUST BE MADE CALLING (770)830-5867 PRIOR TO 4:30PM THE EVENING BEFORE TO GET ON THE INSPECTION LIST FOR THE NEXT BUSINESS DAY.",
+    "url": "https://www.carrollcountyga.gov/159/Building-Inspections",
+    "source_name": "Carroll County, Building Inspections"
+   },
+   {
+    "topic": "setback",
+    "claim": "Outside city limits, Carroll County measures the front setback for an accessory building from the centerline of the road in front of the lot.",
+    "quote": "The front setback shall always be measured from the centerline of the frontage road(s).",
+    "url": "https://www.carrollcountyga.gov/DocumentCenter/View/29/Accessory-Building-Packet-PDF",
+    "source_name": "Carroll County, Accessory Building Permit Packet (rev. 8/13/22), Sketch of Property"
+   },
+   {
+    "topic": "setback",
+    "claim": "Outside city limits, Carroll County requires a 25 foot setback from cemeteries for any land disturbance.",
+    "quote": "Please note there is a 25 ft setback from cemeteries for any land disturbance activities, per Chapter 27.4 of the",
+    "url": "https://www.carrollcountyga.gov/DocumentCenter/View/29/Accessory-Building-Packet-PDF",
+    "source_name": "Carroll County, Accessory Building Permit Packet (rev. 8/13/22)"
+   },
+   {
+    "topic": "other",
+    "claim": "Outside city limits, a Carroll County accessory building permit needs a sworn affidavit that the building will not be a place where people live.",
+    "quote": "I/We, agree and affirm under penalty of perjury that the building or structure will not be a place of human habitation",
+    "url": "https://www.carrollcountyga.gov/DocumentCenter/View/29/Accessory-Building-Packet-PDF",
+    "source_name": "Carroll County, Accessory Building Permit Packet (rev. 8/13/22), Accessory Building Affidavit"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Outside city limits, Carroll County says running a business or home occupation in an accessory building needs added land use and building permits first.",
+    "quote": "I/We further affirm and understand that a business or home occupation will require additional land use and building permits prior to operating.",
+    "url": "https://www.carrollcountyga.gov/DocumentCenter/View/29/Accessory-Building-Packet-PDF",
+    "source_name": "Carroll County Accessory Building Permit Packet"
    }
   ],
   "elev": 1092,
@@ -8971,133 +10000,177 @@
   "wind": 111,
   "windI": 104,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 170,
+  "drive": 41
  },
  "alabama/robertsdale": {
   "wind": 154,
   "windI": 142,
   "snow": 0,
-  "snowElev": 1000
+  "snowElev": 1000,
+  "elev": 124,
+  "drive": 202
  },
  "alabama/russellville": {
   "wind": 106,
   "windI": 97,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 751,
+  "drive": 163
  },
  "alabama/valley": {
   "wind": 109,
   "windI": 102,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 633,
+  "drive": 116
  },
  "alabama/andalusia": {
   "wind": 127,
   "windI": 119,
   "snow": 0,
-  "snowElev": 1000
+  "snowElev": 1000,
+  "elev": 349,
+  "drive": 127
  },
  "alabama/tuskegee": {
   "wind": 110,
   "windI": 104,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 370,
+  "drive": 80
  },
  "alabama/bay-minette": {
   "wind": 146,
   "windI": 136,
   "snow": 0,
-  "snowElev": 1000
+  "snowElev": 1000,
+  "elev": 271,
+  "drive": 176
  },
  "alabama/atmore": {
   "wind": 138,
   "windI": 128,
   "snow": 0,
-  "snowElev": 1000
+  "snowElev": 1000,
+  "elev": 217,
+  "drive": 149
  },
  "alabama/oneonta": {
   "wind": 107,
   "windI": 99,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 1047,
+  "drive": 94
  },
  "alabama/greenville": {
   "wind": 118,
   "windI": 112,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 452,
+  "drive": 79
  },
  "alabama/demopolis": {
   "wind": 114,
   "windI": 105,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 164,
+  "drive": 88
  },
  "alabama/opp": {
   "wind": 125,
   "windI": 117,
   "snow": 0,
-  "snowElev": 1000
+  "snowElev": 1000,
+  "elev": 291,
+  "drive": 142
  },
  "alabama/semmes": {
   "wind": 151,
   "windI": 140,
   "snow": 0,
-  "snowElev": 1000
+  "snowElev": 1000,
+  "elev": 186,
+  "drive": 207
  },
  "kentucky/glasgow": {
   "wind": 105,
   "windI": 98,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 779,
+  "drive": 337
  },
  "kentucky/bardstown": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 659,
+  "drive": 399
  },
  "kentucky/lawrenceburg": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 798,
+  "drive": 439
  },
  "kentucky/campbellsville": {
   "wind": 105,
   "windI": 98,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 823,
+  "drive": 388
  },
  "kentucky/alexandria": {
   "wind": 106,
   "windI": 99,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 855,
+  "drive": 521
  },
  "kentucky/la-grange": {
   "wind": 106,
   "windI": 99,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 759,
+  "drive": 439
  },
  "kentucky/franklin": {
   "wind": 105,
   "windI": 98,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 688,
+  "drive": 287
  },
  "kentucky/paris": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 848,
+  "drive": 472
  },
  "kentucky/mayfield": {
   "wind": 106,
   "windI": 99,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 486,
+  "drive": 390
  },
  "kentucky/middlesborough": {
   "wind": 105,
@@ -9107,264 +10180,504 @@
    15
   ],
   "snow": 15,
-  "snowElev": 2600
+  "snowElev": 2600,
+  "elev": 1201,
+  "drive": 359
  },
  "kentucky/maysville": {
   "wind": 106,
   "windI": 99,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 834,
+  "drive": 519
  },
  "kentucky/oak-grove": {
   "wind": 106,
   "windI": 99,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 528,
+  "drive": 299
  },
  "kentucky/mount-sterling": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 989,
+  "drive": 462
  },
  "kentucky/london": {
   "wind": 105,
   "windI": 98,
   "snow": 15,
-  "snowElev": 2600
+  "snowElev": 2600,
+  "elev": 1254,
+  "drive": 387
  },
  "kentucky/russellville": {
   "wind": 106,
   "windI": 99,
   "snow": 15,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 604,
+  "drive": 296
  },
  "kentucky/pikeville": {
   "wind": 106,
   "windI": 99,
   "snow": 20,
-  "snowElev": 2500
+  "snowElev": 2500,
+  "elev": 1056,
+  "drive": 499
  },
  "tennessee/paris": {
   "wind": 106,
   "windI": 99,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 444,
+  "drive": 320
  },
  "tennessee/pulaski": {
   "wind": 105,
   "windI": 97,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 694,
+  "drive": 177
  },
  "tennessee/lenoir-city": {
   "wind": 104,
   "windI": 97,
   "snow": 10,
-  "snowElev": 1800
+  "snowElev": 1800,
+  "elev": 921,
+  "drive": 283
  },
  "tennessee/collegedale": {
   "wind": 105,
   "windI": 97,
   "snow": 10,
-  "snowElev": 1800
+  "snowElev": 1800,
+  "elev": 791,
+  "drive": 214
  },
  "tennessee/martin": {
   "wind": 106,
   "windI": 99,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 397,
+  "drive": 315
  },
  "tennessee/union-city": {
   "wind": 106,
   "windI": 99,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 348,
+  "drive": 337
  },
  "tennessee/atoka": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 368,
+  "drive": 307
  },
  "tennessee/fairview": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 858,
+  "drive": 246
  },
  "tennessee/clinton": {
   "wind": 105,
   "windI": 97,
   "snow": 10,
-  "snowElev": 1800
+  "snowElev": 1800,
+  "elev": 804,
+  "drive": 310
  },
  "tennessee/brownsville": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 346,
+  "drive": 292
  },
  "tennessee/jefferson-city": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
-  "snowElev": 1800
+  "snowElev": 1800,
+  "elev": 1127,
+  "drive": 333
  },
  "tennessee/covington": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 293,
+  "drive": 317
  },
  "tennessee/milan": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 418,
+  "drive": 297
  },
  "ohio/warren": {
   "wind": 110,
   "windI": 102,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 892,
+  "drive": 794
  },
  "ohio/marion": {
   "wind": 108,
   "windI": 100,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 987,
+  "drive": 658
  },
  "ohio/lima": {
   "wind": 108,
   "windI": 100,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 881,
+  "drive": 638
  },
  "ohio/bowling-green": {
   "wind": 109,
   "windI": 100,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 688,
+  "drive": 696
  },
  "ohio/marysville": {
   "wind": 108,
   "windI": 100,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 1003,
+  "drive": 628
  },
  "ohio/troy": {
   "wind": 107,
   "windI": 100,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 860,
+  "drive": 588
  },
  "ohio/wooster": {
   "wind": 109,
   "windI": 101,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 1145,
+  "drive": 720
  },
  "ohio/pickerington": {
   "wind": 108,
   "windI": 100,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 838,
+  "drive": 636
  },
  "ohio/medina": {
   "wind": 109,
   "windI": 101,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 1084,
+  "drive": 734
  },
  "ohio/zanesville": {
   "wind": 108,
   "windI": 101,
   "snow": 25,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 776,
+  "drive": 675
  },
  "ohio/athens": {
   "wind": 108,
   "windI": 100,
   "snow": 25,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 724,
+  "drive": 639
  },
  "ohio/sandusky": {
   "wind": 109,
   "windI": 101,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 588,
+  "drive": 722
  },
  "ohio/solon": {
   "wind": 110,
   "windI": 102,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 1033,
+  "drive": 765
  },
  "ohio/oxford": {
   "wind": 106,
   "windI": 100,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 910,
+  "drive": 546
  },
  "ohio/chillicothe": {
   "wind": 107,
   "windI": 100,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 639,
+  "drive": 600
  },
  "ohio/alliance": {
   "wind": 109,
   "windI": 102,
   "snow": 20,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 1196,
+  "drive": 768
  },
  "texas/victoria": {
   "wind": 134,
   "windI": 125,
   "snow": 0,
-  "snowElev": 1000
+  "snowElev": 1000,
+  "elev": 100,
+  "drive": 793
  },
  "texas/longview": {
   "wind": 105,
   "windI": 97,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 285,
+  "drive": 514
  },
  "texas/texarkana": {
   "wind": 105,
   "windI": 98,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 330,
+  "drive": 493
  },
  "texas/lufkin": {
   "wind": 109,
   "windI": 102,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 283,
+  "drive": 565
  },
  "texas/burleson": {
   "wind": 105,
   "windI": 99,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 798,
+  "drive": 678
  },
  "texas/san-marcos": {
   "wind": 109,
   "windI": 101,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 575,
+  "drive": 833
  },
  "texas/rowlett": {
   "wind": 105,
   "windI": 98,
   "snow": 5,
-  "snowElev": 0
+  "snowElev": 0,
+  "elev": 459,
+  "drive": 633
  },
  "texas/texas-city": {
   "wind": 147,
   "windI": 137,
   "snow": 0,
-  "snowElev": 1000
+  "snowElev": 1000,
+  "elev": 4,
+  "drive": 679
+ },
+ "texas/port-arthur": {
+  "wind": 142,
+  "windI": 131,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 5,
+  "drive": 584
+ },
+ "texas/fulshear": {
+  "wind": 131,
+  "windI": 122,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 113,
+  "drive": 701
+ },
+ "texas/galveston": {
+  "wind": 150,
+  "windI": 139,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 5,
+  "drive": 690
+ },
+ "texas/grapevine": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 638,
+  "drive": 658
+ },
+ "texas/sherman": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 677,
+  "drive": 669
+ },
+ "texas/huntsville": {
+  "wind": 115,
+  "windI": 107,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 439,
+  "drive": 630
+ },
+ "texas/waxahachie": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 617,
+  "drive": 653
+ },
+ "texas/weatherford": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 1001,
+  "drive": 695
+ },
+ "texas/princeton": {
+  "wind": 106,
+  "windI": 99,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 579,
+  "drive": 638
+ },
+ "louisiana/walker": {
+  "wind": 123,
+  "windI": 115,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 43,
+  "drive": 382
+ },
+ "louisiana/abbeville": {
+  "wind": 136,
+  "windI": 125,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 8,
+  "drive": 478
+ },
+ "louisiana/mandeville": {
+  "wind": 133,
+  "windI": 124,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 4,
+  "drive": 339
+ },
+ "louisiana/crowley": {
+  "wind": 131,
+  "windI": 120,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 18,
+  "drive": 477
+ },
+ "louisiana/bogalusa": {
+  "wind": 132,
+  "windI": 122,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 104,
+  "drive": 289
+ },
+ "louisiana/jennings": {
+  "wind": 131,
+  "windI": 120,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 28,
+  "drive": 493
+ },
+ "louisiana/bastrop": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 123,
+  "drive": 359
+ },
+ "louisiana/st-gabriel": {
+  "wind": 129,
+  "windI": 119,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 18,
+  "drive": 409
+ },
+ "louisiana/oakdale": {
+  "wind": 115,
+  "windI": 106,
+  "snow": 5,
+  "snowElev": 0,
+  "elev": 117,
+  "drive": 461
+ },
+ "louisiana/franklin": {
+  "wind": 141,
+  "windI": 130,
+  "snow": 0,
+  "snowElev": 1000,
+  "elev": 3,
+  "drive": 447
  }
 }
