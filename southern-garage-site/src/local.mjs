@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { SITE, STATES, STEPS, PHOTOS } from './data.mjs';
 import { STATE_INFO } from './states.mjs';
 import { MAP } from './usmap.mjs';
-import { ARROW, esc } from './lib.mjs';
+import { ARROW, esc, moreList } from './lib.mjs';
 
 const RAW = JSON.parse(readFileSync(new URL('./localdata.json', import.meta.url), 'utf8'));
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -70,7 +70,7 @@ export function coverageMap({ h = 'Where we build.', lead = `${STATES.length} st
   const panels = STATES.map((s) => { const info = STATE_INFO[s.slug], cities = placesIn(s.slug);
     return `<article class="map__panel${s.ab === 'AL' ? ' on' : ''}" data-panel="${s.ab}"><p class="map__kick"><span class="n">${s.ab}</span>We install here</p><h3>${s.name}</h3><p class="map__blurb">${info.blurb}</p>
 <ul class="map__tags">${info.conds.slice(0, 3).map(([t, hh]) => `<li><b>${t}</b>${hh}</li>`).join('')}</ul>
-<p class="map__sub">Local pages</p><div class="chips">${cities.map((c) => `<a class="chip chip--go" href="${c.path}">${c.name}</a>`).join('')}</div>
+<p class="map__sub">Local pages</p>${moreList(cities.map((c) => `<a class="chip chip--go" href="${c.path}">${c.name}</a>`), { show: 9 })}
 <a class="btn" href="/steel-buildings/${s.slug}/">Steel buildings in ${s.name} ${ARROW}</a></article>`; }).join('');
   return `<section class="sec sec--dark2 cov" id="${id}"><div class="wrap"><div class="sh sh--pair rv"><div><div class="eyebrow">${eyebrow}</div><${tag}>${h}</${tag}></div><p class="lead">${lead}</p></div>
 <div class="cov__grid rv" data-map><div class="cov__map"><svg class="map" viewBox="0 0 ${MAP.w} ${MAP.h}" role="group" aria-label="Map of the ${STATES.length} states where Southern Garage delivers and installs">${paths}${labels}${dots}${hq}</svg>

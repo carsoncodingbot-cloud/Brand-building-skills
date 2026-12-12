@@ -1,5 +1,14 @@
 import { SITE, LOGO, LOGO_ASPECT, LOGO_LIGHT, LOGO_LIGHT_ASPECT, PHOTOS, TYPES, SIZES, STATES, STATES_INDEXABLE, REGIONS, PRICES, PRICE_INFO } from './data.mjs';
 
+// Long lists (town chips, town tables) open short and grow on a tap: five more, or all of them.
+// Every item stays in the HTML as a normal link. The extra ones are hidden only while JavaScript is running, so nothing is lost without it.
+const PLUS = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+export const moreList = (items, { show = 9, step = 5, noun = 'towns', wrap = 'chips', head = '', tail = '' } = {}) => {
+  if (items.length <= show + 3) return `<div class="${wrap}">${head}${items.join('')}${tail}</div>`;
+  const rest = items.length - show, hide = (h) => h.replace('class="', 'class="more__x ');
+  return `<div class="more" data-more data-step="${step}" data-total="${items.length}"><div class="${wrap}">${head}${items.slice(0, show).join('')}${items.slice(show).map(hide).join('')}${tail}</div>
+<div class="more__bar"><p class="more__count" aria-live="polite"><span><b data-more-n>${show}</b> of ${items.length} ${noun}</span><i class="more__track" aria-hidden="true"><i data-more-fill style="width:${Math.round((show / items.length) * 100)}%"></i></i></p><div class="more__btns"><button type="button" class="more__btn more__btn--go" data-more-step>${PLUS}<span>${Math.min(step, rest)} more</span></button><button type="button" class="more__btn" data-more-all>Show all ${items.length}</button><button type="button" class="more__btn more__btn--less" data-more-less hidden>Show fewer</button></div></div></div>`;
+};
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const vf = (t) => (SITE.preview ? `<span class="vf">${t}</span>` : t);
 // Internal notes to the owner (things to confirm before launch). They render ONLY in preview mode; a customer never sees one.

@@ -259,4 +259,25 @@
     var when = new Date(o.ends + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     [].forEach.call(document.querySelectorAll('.obar__run'), function (r) { var s = document.createElement('span'); s.className = 'obar__offer'; s.textContent = o.name + ': ' + o.line + ' · ends ' + when; r.insertBefore(s, r.firstChild); });
   })();
+  /* ---- Long lists (town chips, town tables): open short, then "5 more" or "show all" ---- */
+  [].forEach.call(document.querySelectorAll('[data-more]'), function (root) {
+    var xs = [].slice.call(root.querySelectorAll('.more__x')), total = +root.getAttribute('data-total') || xs.length, base = total - xs.length, step = +root.getAttribute('data-step') || 5, n = 0;
+    var q = function (sel) { return root.querySelector(sel); }, bStep = q('[data-more-step]'), bAll = q('[data-more-all]'), bLess = q('[data-more-less]'), num = q('[data-more-n]'), fill = q('[data-more-fill]');
+    if (!xs.length || !bStep || !bAll || !bLess) return;
+    function draw(from) {
+      xs.forEach(function (x, i) { var on = i < n; if (on && !x.classList.contains('is-on')) x.style.animationDelay = Math.min(i - from, 16) * 26 + 'ms'; x.classList.toggle('is-on', on); });
+      var left = xs.length - n;
+      if (num) num.textContent = base + n; if (fill) fill.style.width = Math.round((base + n) / total * 100) + '%';
+      bStep.hidden = !left; if (left) bStep.querySelector('span').textContent = Math.min(step, left) + ' more';
+      bAll.hidden = left <= step; bLess.hidden = !n; root.classList.toggle('is-all', !left);
+    }
+    function grow(to) { var from = n; n = Math.min(xs.length, to); draw(from); if (xs[from] && xs[from].focus) xs[from].focus({ preventScroll: true }); }
+    bStep.addEventListener('click', function () { grow(n + step); });
+    bAll.addEventListener('click', function () { grow(xs.length); });
+    bLess.addEventListener('click', function () {
+      n = 0; draw(0); var top = root.getBoundingClientRect().top;
+      if (top < 90) window.scrollTo({ top: window.pageYOffset + top - 120, behavior: 'smooth' });
+      bStep.focus({ preventScroll: true });
+    });
+  });
 })();
