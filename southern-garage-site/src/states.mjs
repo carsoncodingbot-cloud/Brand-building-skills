@@ -10,7 +10,7 @@ export const STATE_INFO = {
     lead: 'Alabama is home. Our yard is in Clanton, right off I-65 between Birmingham and Montgomery, and the same crew pours your slab and stands up your building.',
     intro: 'A building in Baldwin County sees different weather than one in Madison County. We ask for your ZIP first so the building carries the wind rating your county calls for.',
     conds: [
-      ['Wind', 'Gulf Coast and tornado country', 'Mobile and Baldwin counties are designed for hurricane wind. The rest of the state sits in a stretch of the South that sees strong spring and fall storms. The wind rating on your plans is set for your county, and the frame is anchored to the slab with wedge anchors at regular spacing.'],
+      ['Wind', 'Gulf Coast and tornado country', 'Mobile and Baldwin counties are designed for hurricane wind. The rest of the state sits in a stretch of the South that sees strong spring and fall storms. The wind rating has to match your county, and the frame is anchored to the slab with wedge anchors at regular spacing.'],
       ['Ground', 'Red clay and Black Belt soil', 'Much of central and north Alabama is red clay, and the Black Belt prairie soil swells when wet and shrinks when dry. Both need a properly graded, compacted pad before concrete. Our slabs are poured with an 8″ × 8″ turn-down footing around the edge.'],
       ['Moisture', 'Humidity under a metal roof', 'Warm, wet air meeting a cool roof panel makes condensation. If you plan to work or store anything that rusts inside, add insulation when the building goes up. It is far cheaper than adding it later.'],
       ['Terrain', 'Hills up north, flat down south', 'Lots around Huntsville, Gadsden and the Appalachian foothills often need cut-and-fill before a slab. Coastal plain lots are flatter but can hold water. Tell us about slope and drainage when you ask for your number.'],
@@ -22,9 +22,9 @@ export const STATE_INFO = {
   georgia: {
     blurb: 'From the north Georgia mountains to the coast, on Piedmont red clay.',
     lead: 'Steel garages, shops and barns delivered and installed across Georgia, with the slab, the steel and the install on one invoice from one crew.',
-    intro: 'North Georgia, the Piedmont and the coast are three different places to build. Your ZIP sets the wind and load ratings on your plans.',
+    intro: 'North Georgia, the Piedmont and the coast are three different places to build. Your ZIP sets the wind and load ratings your building has to meet.',
     conds: [
-      ['Wind', 'Higher ratings toward the coast', 'Chatham, Glynn and the other coastal counties are designed for hurricane wind, and ratings step down as you move inland. Your plans are drawn for the county the building stands in.'],
+      ['Wind', 'Higher ratings toward the coast', 'Chatham, Glynn and the other coastal counties are designed for hurricane wind, and ratings step down as you move inland. Tell us the county so the building is rated for it.'],
       ['Ground', 'Piedmont red clay', 'Clay holds water and moves with the seasons. A pad that is graded, compacted and drained before the pour is what keeps a slab flat for the long run.'],
       ['Snow', 'Ice and snow in the mountains', 'Counties along the Blue Ridge see ice and occasional heavy snow. A vertical roof sheds it faster than a regular roof, and a 12-gauge frame is the upgrade when you want more steel in the building.'],
       ['Moisture', 'Long, humid summers', 'Condensation under bare metal is the most common complaint in a Georgia shop. Insulation put in during the build takes care of most of it.'],
@@ -38,21 +38,21 @@ export const STATE_INFO = {
     lead: 'Steel garages, shops and carports delivered and installed in Florida, drawn to the Florida Building Code for the county you are building in.',
     intro: 'Florida is the strictest wind state we build in. That is not a problem, it just has to be handled on paper before any steel is ordered.',
     conds: [
-      ['Wind', 'Every county is hurricane country', 'The Florida Building Code applies statewide and sets a design wind speed for every location. Coastal and South Florida counties are the highest. Your plans state the rating, and your permit office will check it.'],
+      ['Wind', 'Every county is hurricane country', 'The Florida Building Code applies statewide and sets a design wind speed for every location. Coastal and South Florida counties are the highest. The drawings state the rating, and your permit office will check it.'],
       ['Ground', 'Sand and a high water table', 'Sandy soil drains well but has to be compacted, and in low areas the water table sits close to the surface. Pad height and drainage are worth settling before the pour.'],
       ['Moisture', 'Salt air and humidity', 'Near the coast, salt speeds up corrosion on any exposed steel. Keep panels rinsed and touch up scratches. Inland, insulation is what controls condensation under the roof.'],
       ['Flood', 'Flood zones set the floor height', 'Much of Florida is mapped flood zone. If your lot is in one, your county can require the floor at or above a set elevation. Check your flood zone before you choose where the building sits.'],
     ],
     code: 'Florida permits are issued by the county or city under the Florida Building Code, and they normally ask for signed and sealed engineered drawings. Miami-Dade and Broward counties have their own, stricter high-wind rules. Talk to your permit office early.',
     metros: ['Jacksonville', 'Pensacola', 'Tallahassee', 'Panama City', 'Gainesville', 'Ocala', 'Orlando', 'Tampa', 'Lakeland', 'Daytona Beach', 'Fort Myers', 'Sarasota', 'Lake City', 'Crestview'],
-    faq: [['Can you supply engineered drawings for a Florida permit?', 'Yes. We supply engineered plans for your site. Tell us your county when you ask for your number so the wind rating is right from the start.'], ['Will a steel building hold up to Florida wind?', 'A steel building is rated for a specific wind speed, the same as any other structure. What matters is that the rating on your plans matches what your county requires and that the frame is anchored to the slab the way the plans call for.']],
+    faq: [['Can you supply engineered drawings for a Florida permit?', 'Yes. We supply engineer-stamped drawings, and when your county wants drawings made for your exact site, we quote that set per job. Tell us your county when you ask for your number so the wind rating is right from the start.'], ['Will a steel building hold up to Florida wind?', 'A steel building is rated for a specific wind speed, the same as any other structure. What matters is that the rating on the drawings matches what your county requires and that the frame is anchored to the slab the way the drawings call for.']],
   },
   louisiana: {
     blurb: 'Gulf wind, soft ground and flood elevations, handled before the pour.',
     lead: 'Steel garages, shops and barns delivered and installed in Louisiana, with the slab and the building done by one crew on one invoice.',
     intro: 'In Louisiana the ground and the water matter as much as the wind. We ask about your parish and your lot before we draw anything.',
     conds: [
-      ['Wind', 'Gulf parishes rate higher', 'Parishes along the coast are designed for hurricane wind, and ratings ease as you go north toward Shreveport and Monroe. Your plans carry the rating for your parish.'],
+      ['Wind', 'Gulf parishes rate higher', 'Parishes along the coast are designed for hurricane wind, and ratings ease as you go north toward Shreveport and Monroe. Tell us the parish so the building is rated for it.'],
       ['Flood', 'Know your flood zone first', 'A large share of south Louisiana is mapped flood zone. Your parish can require the floor at or above a set elevation, which changes how the pad is built. Look up your zone before you pick the spot.'],
       ['Ground', 'Soft, wet soil', 'River and coastal soils hold water and settle. A well-built pad, good drainage and a turn-down footing around the slab edge are what keep the floor level.'],
       ['Moisture', 'Heat and humidity', 'Bare metal roofs sweat in this climate. Insulation installed with the building is the fix, and it also takes the edge off summer heat inside.'],
@@ -64,7 +64,7 @@ export const STATE_INFO = {
   'north-carolina': {
     blurb: 'Mountain snow in the west, coastal wind in the east, red clay in between.',
     lead: 'Steel garages, shops and barns delivered and installed across North Carolina, from the mountains to the coast.',
-    intro: 'Boone and Wilmington do not ask the same things of a building. Your ZIP decides the snow and wind ratings on your plans.',
+    intro: 'Boone and Wilmington do not ask the same things of a building. Your ZIP decides the snow and wind ratings your building has to meet.',
     conds: [
       ['Wind', 'Coastal counties rate highest', 'The Outer Banks and the southeast coast are designed for hurricane wind. Ratings step down through the coastal plain and Piedmont.'],
       ['Snow', 'Real snow load in the high country', 'Watauga, Avery, Ashe and the other mountain counties carry higher snow loads than the rest of the state. A vertical roof and a 12-gauge frame are the usual choices up there.'],
@@ -73,7 +73,7 @@ export const STATE_INFO = {
     ],
     code: 'North Carolina has a statewide building code enforced by county and city inspection departments. Most will want a permit for a garage-size building and many ask for engineered drawings. Your local inspections office can tell you exactly what applies.',
     metros: ['Charlotte', 'Raleigh', 'Greensboro', 'Winston-Salem', 'Durham', 'Fayetteville', 'Wilmington', 'Asheville', 'Greenville', 'Hickory', 'Concord', 'Gastonia', 'Jacksonville', 'Boone'],
-    faq: [['Do mountain counties need a heavier building?', 'They carry higher snow loads, so the plans call for more. A vertical roof and the 12-gauge frame upgrade are common there. Your ZIP tells us which rating applies.'], ['Do you deliver to the North Carolina coast?', 'Type your ZIP into the service-area check and we will tell you straight. Coastal buildings are drawn for the higher wind rating those counties require.']],
+    faq: [['Do mountain counties need a heavier building?', 'They carry higher snow loads, so the engineering calls for more. A vertical roof and the 12-gauge frame upgrade are common there. Your ZIP tells us which rating applies.'], ['Do you deliver to the North Carolina coast?', 'Type your ZIP into the service-area check and we will tell you straight. Coastal buildings are drawn for the higher wind rating those counties require.']],
   },
   'south-carolina': {
     blurb: 'Lowcountry wind and seismic rules, Upstate clay.',
@@ -81,13 +81,13 @@ export const STATE_INFO = {
     intro: 'South Carolina is one of the few states in the Southeast where both wind and earthquake design show up on a set of plans.',
     conds: [
       ['Wind', 'Hurricane wind along the coast', 'Charleston, Horry, Georgetown and Beaufort counties are designed for hurricane wind. Inland ratings are lower.'],
-      ['Seismic', 'The Charleston seismic zone', 'The Lowcountry has a real earthquake history, and building codes there include seismic design. Your engineered plans account for it where your county requires.'],
+      ['Seismic', 'The Charleston seismic zone', 'The Lowcountry has a real earthquake history, and building codes there include seismic design. Where your county requires it, your permit office will ask for drawings that show it, and we quote those per job.'],
       ['Ground', 'Sand below the fall line, clay above', 'Lowcountry sand drains fast but must be compacted and can sit close to the water table. Upstate red clay needs grading and drainage so the slab stays put.'],
       ['Moisture', 'Humidity and salt air', 'Insulation controls condensation. Close to the ocean, rinse panels now and then and touch up any scratch before it rusts.'],
     ],
     code: 'South Carolina adopts building codes statewide, and counties and cities issue the permits. Coastal offices in particular will ask for engineered drawings showing wind and seismic design. Check with your local building department.',
     metros: ['Greenville', 'Spartanburg', 'Columbia', 'Charleston', 'Myrtle Beach', 'Florence', 'Rock Hill', 'Anderson', 'Sumter', 'Aiken', 'Summerville', 'Orangeburg', 'Greenwood', 'Conway'],
-    faq: [['Do steel buildings in South Carolina need seismic design?', 'In parts of the state, yes. The Charleston area in particular has seismic requirements in the code. Your plans are drawn for what your county requires.'], ['Do you install near the coast?', 'Type your ZIP into the service-area check and we will confirm. Coastal plans are drawn for the higher wind rating.']],
+    faq: [['Do steel buildings in South Carolina need seismic design?', 'In parts of the state, yes. The Charleston area in particular has seismic requirements in the code. Where the county requires it, drawings made for your exact site are quoted per job.'], ['Do you install near the coast?', 'Type your ZIP into the service-area check and we will confirm. Coastal counties call for a higher wind rating, so give us the address first.']],
   },
   virginia: {
     blurb: 'One statewide code, with snow in the mountains and wind at Hampton Roads.',
@@ -101,7 +101,7 @@ export const STATE_INFO = {
     ],
     code: 'Virginia uses the Uniform Statewide Building Code, enforced by your county or city building official. Garage-size buildings generally need a permit, and farm buildings can be treated differently. Your local building office has the final word.',
     metros: ['Richmond', 'Virginia Beach', 'Norfolk', 'Chesapeake', 'Roanoke', 'Lynchburg', 'Charlottesville', 'Fredericksburg', 'Harrisonburg', 'Bristol', 'Danville', 'Winchester', 'Blacksburg', 'Suffolk'],
-    faq: [['How deep do footings need to be in Virginia?', 'Deep enough to sit below the frost line your locality sets, which varies across the state. Give us your county and the plans will show it.'], ['Do you deliver to Southwest Virginia?', 'Type your ZIP into the service-area check and we will tell you straight.']],
+    faq: [['How deep do footings need to be in Virginia?', 'Deep enough to sit below the frost line your locality sets, which varies across the state. Ask your building office for the depth and tell us, so the slab is quoted for it.'], ['Do you deliver to Southwest Virginia?', 'Type your ZIP into the service-area check and we will tell you straight.']],
   },
   'west-virginia': {
     blurb: 'Mountain snow loads and sloped lots. Site prep is the big item.',
@@ -124,8 +124,8 @@ export const STATE_INFO = {
     conds: [
       ['Snow', 'East Tennessee mountains', 'The Smokies, the Plateau and the Tri-Cities see more snow and ice than the rest of the state. A vertical roof sheds it faster.'],
       ['Ground', 'Limestone under Middle Tennessee', 'Around Nashville, Murfreesboro and Cookeville, rock often sits just under the topsoil. It makes a solid base, but it can add work when a site has to be cut level.'],
-      ['Seismic', 'West Tennessee and New Madrid', 'Memphis and the counties near the Mississippi sit close to the New Madrid seismic zone, and codes there include seismic design. Your plans account for it where required.'],
-      ['Wind', 'Spring and fall storms', 'Tennessee gets strong straight-line wind and tornadoes. The frame is anchored to the slab with wedge anchors, and the wind rating on your plans is set for your county.'],
+      ['Seismic', 'West Tennessee and New Madrid', 'Memphis and the counties near the Mississippi sit close to the New Madrid seismic zone, and codes there include seismic design. Where it is required, your permit office will ask for drawings that show it, and we quote those per job.'],
+      ['Wind', 'Spring and fall storms', 'Tennessee gets strong straight-line wind and tornadoes. The frame is anchored to the slab with wedge anchors, and the wind rating has to match your county.'],
     ],
     code: 'Tennessee building permits are handled by counties and cities, and requirements differ widely between metro areas and rural counties. Ask your local codes office what they need for a building of your size.',
     metros: ['Nashville', 'Memphis', 'Knoxville', 'Chattanooga', 'Clarksville', 'Murfreesboro', 'Jackson', 'Johnson City', 'Kingsport', 'Cookeville', 'Franklin', 'Columbia', 'Cleveland', 'Crossville'],
@@ -138,7 +138,7 @@ export const STATE_INFO = {
     conds: [
       ['Snow', 'Snow and ice storms', 'Kentucky gets heavy, wet snow and the occasional serious ice storm. A vertical roof sheds both faster than a regular roof, and the 12-gauge frame is the upgrade for more strength.'],
       ['Ground', 'Karst and sinkholes', 'Central and south-central Kentucky sit on limestone with caves and sinkholes. Pick the building spot with that in mind and keep runoff away from the slab.'],
-      ['Seismic', 'Western Kentucky', 'Paducah and the Purchase area are near the New Madrid seismic zone, and codes there include seismic design. Your plans account for it where required.'],
+      ['Seismic', 'Western Kentucky', 'Paducah and the Purchase area are near the New Madrid seismic zone, and codes there include seismic design. Where it is required, your permit office will ask for drawings that show it, and we quote those per job.'],
       ['Ground', 'Footings below frost', 'The ground freezes in winter, so footing depth is set locally. Tell us your county so the slab edge is detailed right.'],
     ],
     code: 'Kentucky has a statewide building code, with permits issued locally or by the state depending on where you live. Farm buildings are often treated differently from garages and shops. Your county office can tell you which rules apply to yours.',
@@ -152,7 +152,7 @@ export const STATE_INFO = {
     conds: [
       ['Snow', 'Snow load, especially up north', 'Every Ohio county has a design snow load, and the Lake Erie snowbelt east of Cleveland is the heaviest. We recommend a vertical roof statewide, and the 12-gauge frame upgrade where loads are high.'],
       ['Ground', 'Footings below the frost line', 'Ohio ground freezes deep enough to lift a shallow footing. Your locality sets the depth, and the slab edge is detailed to match.'],
-      ['Wind', 'Open farmland', 'West and northwest Ohio are flat and exposed. The frame is anchored to the slab with wedge anchors, and the plans carry the wind rating for your county.'],
+      ['Wind', 'Open farmland', 'West and northwest Ohio are flat and exposed. The frame is anchored to the slab with wedge anchors, and the wind rating has to match your county.'],
       ['Moisture', 'Cold-weather condensation', 'Warm air inside a cold metal building drips. If you will heat the space even a little, insulate it when it is built.'],
     ],
     code: 'Ohio has statewide building codes enforced by local building departments. State law exempts many buildings used strictly for agriculture from the building code, though zoning and floodplain rules can still apply. Ask your county or township what covers your building.',
@@ -162,7 +162,7 @@ export const STATE_INFO = {
   indiana: {
     blurb: 'Snow, frost and wide-open wind across farm country.',
     lead: 'Steel garages, shops and barns delivered and installed in Indiana, slab, steel and install on one invoice.',
-    intro: 'Indiana asks a building to carry snow, stand in open wind and sit on ground that freezes. All three go on the plans.',
+    intro: 'Indiana asks a building to carry snow, stand in open wind and sit on ground that freezes. All three go into the engineering.',
     conds: [
       ['Snow', 'Lake-effect snow up north', 'South Bend, Elkhart and the counties near Lake Michigan get lake-effect snow on top of normal winter loads. A vertical roof sheds it, and the 12-gauge frame is the upgrade for heavier loads.'],
       ['Wind', 'Flat, open ground', 'With few trees or hills to break it, wind hits a building here at full strength. Anchoring to the slab and the right wind rating on the plans are what matter.'],
@@ -176,23 +176,23 @@ export const STATE_INFO = {
   texas: {
     blurb: 'Coastal windstorm rules, North Texas hail and clay that moves.',
     lead: 'Steel garages, shops and barns delivered and installed in Texas, with the slab and the building on one invoice from one crew.',
-    intro: 'Texas is several building climates in one state. The Gulf Coast, the Blackland clay and the hail belt each change what goes on your plans.',
+    intro: 'Texas is several building climates in one state. The Gulf Coast, the Blackland clay and the hail belt each change what your building has to be engineered for.',
     conds: [
-      ['Wind', 'Gulf Coast windstorm rules', 'In the coastal counties, getting windstorm insurance usually depends on the building being certified to the state windstorm code. If you are near the coast, tell us up front so the plans are drawn for it.'],
+      ['Wind', 'Gulf Coast windstorm rules', 'In the coastal counties, getting windstorm insurance usually depends on the building being certified to the state windstorm code. If you are near the coast, tell us up front so the building is quoted for it.'],
       ['Hail', 'North Texas and the Panhandle', 'Hail is a fact of life from Dallas–Fort Worth to Amarillo. Heavier 26-gauge panels are the upgrade to ask about if hail worries you.'],
       ['Ground', 'Expansive clay', 'The black clay running from Dallas down through Austin and San Antonio, and the gumbo around Houston, swells when wet and shrinks when dry. Pad prep and drainage decide whether a slab stays flat.'],
       ['Heat', 'Full Texas sun', 'A metal building in full Texas sun gets hot. Insulation and a lighter roof color both make a real difference inside.'],
     ],
     code: 'Texas cities issue building permits inside their limits. Out in the county, rules are usually lighter, but subdivision restrictions, floodplain rules and septic setbacks still apply. Check with your city or county before you order.',
     metros: ['Dallas', 'Fort Worth', 'Houston', 'San Antonio', 'Austin', 'Tyler', 'Longview', 'Texarkana', 'Waco', 'Beaumont', 'Lubbock', 'Amarillo', 'Abilene', 'Corpus Christi'],
-    faq: [['Do I need a windstorm-certified building on the Texas coast?', 'If you want windstorm insurance in a designated coastal county, the building generally has to be certified to the state windstorm code. Tell us your county before we draw the plans.'], ['Do I need a permit outside city limits in Texas?', 'Often less is required than in town, but deed restrictions, floodplain rules and septic setbacks can still apply. Your county office can confirm.']],
+    faq: [['Do I need a windstorm-certified building on the Texas coast?', 'If you want windstorm insurance in a designated coastal county, the building generally has to be certified to the state windstorm code. Tell us your county before we quote the building.'], ['Do I need a permit outside city limits in Texas?', 'Often less is required than in town, but deed restrictions, floodplain rules and septic setbacks can still apply. Your county office can confirm.']],
   },
   oklahoma: {
     blurb: 'Wind, hail and red clay. Anchoring and pad prep come first.',
     lead: 'Steel garages, shops and barns delivered and installed in Oklahoma, slab, steel and install by one crew.',
     intro: 'Oklahoma weather is hard on buildings. The answer is the right rating on the plans and a frame that is properly anchored.',
     conds: [
-      ['Wind', 'Severe storms and straight-line wind', 'Oklahoma sees some of the strongest storm wind in the country. The frame is tied to the slab with wedge anchors, and your plans carry the wind rating for your county.'],
+      ['Wind', 'Severe storms and straight-line wind', 'Oklahoma sees some of the strongest storm wind in the country. The frame is tied to the slab with wedge anchors, and the wind rating has to match your county.'],
       ['Hail', 'Hail every spring', 'Large hail is common. Heavier 26-gauge panels are the upgrade to ask about.'],
       ['Ground', 'Red clay that moves', 'Oklahoma clay swells and shrinks with moisture. A compacted pad, good drainage and a turn-down footing help keep the slab from cracking.'],
       ['Snow', 'Ice storms', 'Winter ice adds real weight. A vertical roof sheds meltwater faster than a regular roof.'],
@@ -204,7 +204,7 @@ export const STATE_INFO = {
   kansas: {
     blurb: 'Constant wind, hail and winter. Built and anchored for the Plains.',
     lead: 'Steel garages, shops and barns delivered and installed in Kansas, with the slab and building handled by one crew.',
-    intro: 'Out on the Plains there is nothing between your building and the weather. The plans have to reflect that.',
+    intro: 'Out on the Plains there is nothing between your building and the weather. The engineering has to reflect that.',
     conds: [
       ['Wind', 'One of the windiest states', 'Open country means steady wind and strong storm gusts. Anchoring to the slab and the correct wind rating are the first things we settle.'],
       ['Hail', 'Hail season', 'Kansas sits in the middle of hail country. Heavier 26-gauge panels are the upgrade to ask about.'],
@@ -213,7 +213,7 @@ export const STATE_INFO = {
     ],
     code: 'Kansas leaves building permits to cities and counties, and rural requirements are often light. Ask your city or county office what they need for your size of building.',
     metros: ['Wichita', 'Overland Park', 'Kansas City', 'Topeka', 'Olathe', 'Lawrence', 'Manhattan', 'Salina', 'Hutchinson', 'Garden City', 'Dodge City', 'Emporia', 'Pittsburg', 'Hays'],
-    faq: [['How are steel buildings anchored against Kansas wind?', 'On a concrete slab, the frame is fastened with wedge anchors at regular spacing along the base rail. Your engineered plans show the anchor type and spacing for your wind rating.'], ['Do you install in western Kansas?', 'Type your ZIP into the service-area check and we will tell you straight.']],
+    faq: [['How are steel buildings anchored against Kansas wind?', 'On a concrete slab, the frame is fastened with wedge anchors at regular spacing along the base rail. The engineered drawings show the anchor type and spacing.'], ['Do you install in western Kansas?', 'Type your ZIP into the service-area check and we will tell you straight.']],
   },
   missouri: {
     blurb: 'No statewide code, Ozark rock, and seismic rules in the Bootheel.',
@@ -222,8 +222,8 @@ export const STATE_INFO = {
     conds: [
       ['Snow', 'Snow and ice', 'Missouri winters bring wet snow and ice storms. A vertical roof sheds both faster than a regular roof.'],
       ['Ground', 'Ozark rock', 'In the Ozarks, bedrock and loose stone sit close to the surface, and karst ground has sinkholes. Leveling a site can take more work, so tell us about your lot.'],
-      ['Seismic', 'Southeast Missouri', 'The Bootheel sits on the New Madrid seismic zone, and local codes there can include seismic design. Your plans account for it where required.'],
-      ['Wind', 'Tornado-prone', 'Strong storms cross the state every spring. The frame is anchored to the slab, and the plans carry the wind rating for your location.'],
+      ['Seismic', 'Southeast Missouri', 'The Bootheel sits on the New Madrid seismic zone, and local codes there can include seismic design. Where it is required, your permit office will ask for drawings that show it, and we quote those per job.'],
+      ['Wind', 'Tornado-prone', 'Strong storms cross the state every spring. The frame is anchored to the slab, and the wind rating has to match your location.'],
     ],
     code: 'Missouri has no statewide building code. Each city and county decides its own rules, so one county may require a full permit while the next requires nothing. Call your local office before you order.',
     metros: ['Kansas City', 'St. Louis', 'Springfield', 'Columbia', 'Jefferson City', 'Joplin', 'St. Joseph', 'Cape Girardeau', 'Rolla', 'Branson', 'Sedalia', 'Poplar Bluff', 'West Plains', 'Lebanon'],
@@ -232,7 +232,7 @@ export const STATE_INFO = {
   arkansas: {
     blurb: 'Ozark hills, Delta clay and spring storms. Built and anchored for all three.',
     lead: 'Steel garages, shops and barns delivered and installed in Arkansas, with the slab and building handled by one crew.',
-    intro: 'Arkansas ground changes fast, from Ozark rock to Delta clay. The pad and the plans get set for the ground you actually have.',
+    intro: 'Arkansas ground changes fast, from Ozark rock to Delta clay. The pad is set for the ground you actually have.',
     conds: [
       ['Storms', 'Spring storm season', 'Strong thunderstorms and tornado-season wind are part of an Arkansas spring. Anchoring to the slab and the correct wind rating are the first things we settle.'],
       ['Ground', 'Rock up north, clay out east', 'Ozark lots often need more grading on a slope. Delta and river-valley clay needs a well-drained, compacted pad.'],

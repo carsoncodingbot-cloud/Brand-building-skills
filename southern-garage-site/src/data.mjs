@@ -111,7 +111,7 @@ export const TYPES = [
     h1: 'Steel Carports', lead: 'Open-air steel cover for trucks, cars, boats and equipment. Installed on your site by our crew.',
     why: ['Open sides for easy access and airflow.', 'Sized for one vehicle up to a full row of equipment.', 'Can be enclosed later as a garage.'],
     sizes: [],
-    faq: [['Do I need a concrete slab for a carport?', 'Not always. Many carports are anchored to a prepared gravel or concrete pad. Your plans specify what your site requires.']] },
+    faq: [['Do I need a concrete slab for a carport?', 'Not always. Many carports are anchored to a prepared gravel or concrete pad. We tell you which one fits your site when we quote it.']] },
   { slug: 'rv-covers', name: 'RV & boat covers', short: 'RV & boat covers', blurb: 'Tall, wide, covered', photo: null, quiz: 'Garage',
     h1: 'Steel RV & Boat Covers', lead: 'Extra-tall, extra-wide steel covers sized for motorhomes, trailers and boats. Open or enclosed.',
     why: ['Clearance sized to your rig, not a generic default.', 'Open-front or fully enclosed.', 'Steel construction that stands up to sun, rain and hail.'],
@@ -119,7 +119,7 @@ export const TYPES = [
     faq: [['How tall does an RV cover need to be?', 'Measure the highest point of your RV including roof units, then add at least a foot of clearance. Class A motorhomes often need 14 feet or more of door height.']] },
   { slug: 'commercial-steel-buildings', name: 'Commercial steel buildings', short: 'Commercial', blurb: '32′-and-wider steel buildings', photo: 'commercial', quiz: 'Commercial Garage',
     h1: 'Commercial Steel Buildings', lead: 'Steel buildings 32 feet wide and up for shops, warehouses, equipment storage and light industrial use.',
-    why: ['Wider clear spans and taller walls.', 'Heavier-gauge framing options for commercial loads.', 'Engineered, stamped plans available for your site and local code.'],
+    why: ['Wider clear spans and taller walls.', 'Heavier-gauge framing options for commercial loads.', 'Engineer-stamped drawings available, with site-specific drawings quoted per job.'],
     sizes: ['40x60'], og: '/covers/og-commercial.jpg',
     shown: ['40×60×16', 'Charcoal, black roof and trim', '14′×14′ roll-up door and a walk-in door'],
     layouts: [
@@ -127,7 +127,7 @@ export const TYPES = [
       { photo: 'comLeanto', tag: 'Full-length lean-to', size: '40×60×14', color: 'White, black roof and trim', list: ['(2) 12′×12′ roll-up doors', 'Walk-in door', '12′×60′ lean-to, galvanized legs'] },
       { photo: 'comRed', tag: 'Side-wall doors', size: '40×60×14', color: 'Barn Red, black roof and trim', list: ['(3) 12′×12′ roll-up doors', 'One on the front, two on the side', '(2) walk-in doors'] },
     ],
-    faq: [['Do commercial buildings need heavier steel?', 'Often, yes. 12-gauge framing and 26-gauge panels are the heavier options, and your engineered plans will state what your site and use require.']] },
+    faq: [['Do commercial buildings need heavier steel?', 'Often, yes. 12-gauge framing and 26-gauge panels are the heavier options, and the engineered drawings state what the building is designed for.']] },
 ];
 
 // ---------- Sizes ----------
@@ -178,8 +178,8 @@ export const PRICES = {
   '40x60': { only: 31499, slab: 49899 },
 };
 // effective: the date the prices took effect. line: the typical-price line, approved word for word by the owner (Dec 10 2026).
-// Owner, Dec 10 2026: both prices include delivery and install. Permits and engineered plans are extra; stamped plans typically $300 to $500.
-export const PRICE_INFO = { effective: '2026-12-10', line: 'These are typical prices, not a quote. Your exact price depends on where the building goes.', extras: 'Permits and engineered, stamped plans are extra. Stamped plans are typically $300 to $500.' };
+// Owner, Dec 10 2026: both prices include delivery and install. Permits and engineered plans are extra; stamped plans typically $300 to $500. Owner, Dec 12 2026: that stamped set is the generic engineered drawings; site-specific drawings are a further extra, per job.
+export const PRICE_INFO = { effective: '2026-12-10', line: 'These are typical prices, not a quote. Your exact price depends on where the building goes.', extras: 'Permits and engineer-stamped drawings are extra. The standard engineer-stamped set is typically $300 to $500. Drawings made for your exact site are quoted per job.' };
 export const BARN = { slug: '30x20-raised-center-barn', name: '30×20 raised-center barn', photo: 'barn30x20' };
 
 // Old live URLs -> new URLs (emit as _redirects for Cloudflare Pages / Netlify; keeps any existing ranking)
@@ -238,7 +238,7 @@ export const POSTS = [
 <h2>2. Is delivery included?</h2><p>Ask for delivery to your exact address, not “delivery available.”</p>
 <h2>3. Who installs it?</h2><p>The company that sold it, or a stranger they hand you to? One crew from slab to install means one party accountable.</p>
 <h2>4. What gauge are the frame and panels?</h2><p>Lower numbers are thicker steel. Ask for the frame and the panel gauge separately. <a href="/blog/steel-gauge-explained/">Here is what the numbers mean.</a></p>
-<h2>5. Are the plans engineered for my site?</h2><p>Wind and snow loads depend on where you build. Plans engineered for your ZIP are what an inspector wants to see.</p>
+<h2>5. Are the drawings engineer-stamped, and for what loads?</h2><p>Wind and snow loads depend on where you build. Ask whether the stamped drawings are a standard set or made for your exact site, which loads they are rated for, and what each one costs. Your permit office says which one it needs.</p>
 <h2>6. What roof load and wind rating are standard?</h2><p>You should get numbers, not adjectives.</p>
 <h2>7. How long is the price good — in writing?</h2><p>A quote that expires tomorrow is a sales tactic. A price locked in writing for months is a commitment.</p>
 <h2>8. When do I pay what?</h2><p>Ask for the deposit to order and when the balance is due. Paying the balance after install keeps the builder’s incentives where yours are.</p>
@@ -262,7 +262,7 @@ export const POSTS = [
     body: `<p>Steel gauge is one of the first specs on any steel building quote, and it is one of the least understood. The rule is simple and backwards: <strong>the lower the gauge number, the thicker the steel.</strong></p>
 <h2>Frame: 14-gauge vs 12-gauge</h2><p>The frame is the skeleton: the tubing that carries the load. A 12-gauge frame is made from thicker tubing than a 14-gauge frame. Our standard frame is 14-gauge, with 12-gauge as the upgrade.</p>
 <h2>Panels: 29-gauge vs 26-gauge</h2><p>Panels are the roof and wall skin. 26-gauge panels are thicker and stiffer than 29-gauge. Standard panels are 29-gauge; 26-gauge is the heavier option used on commercial buildings.</p>
-<h2>When does upgrading make sense?</h2><ul><li><strong>Heavy snow or high wind areas</strong>: your engineered plans specify what your site requires.</li><li><strong>Commercial or shop use</strong>: hanging loads, cranes, frequent door use and bigger spans.</li><li><strong>Long-term ownership</strong>: thicker steel resists dents and flex.</li></ul>
+<h2>When does upgrading make sense?</h2><ul><li><strong>Heavy snow or high wind areas</strong>: the building has to be engineered for the load your permit office sets.</li><li><strong>Commercial or shop use</strong>: hanging loads, cranes, frequent door use and bigger spans.</li><li><strong>Long-term ownership</strong>: thicker steel resists dents and flex.</li></ul>
 <h2>When is the standard fine?</h2><p>For a typical residential garage or storage building in an ordinary load area, standard gauge built to engineered plans is a sound choice. The right answer comes from your site, not from a sales pitch.</p>
 <p>Not sure which you need? <a href="/#sg-quote">Tell us your ZIP and we will tell you what your site calls for.</a></p>` },
   { slug: 'slab-footing-or-gravel', short: 'For a garage or shop: a concrete slab poured as one piece with its footing. Ours is 4 inches of 3,000 PSI concrete with an 8″ × 8″ turn-down edge, and wedge anchors tie the steel to it.', photo: 's40x60', seo: 'Concrete Slab for a Metal Building: Thickness and Footing', title: 'Slab, footing or gravel? What goes under a metal building', date: '2026-12-10', read: 5,
@@ -273,7 +273,7 @@ export const POSTS = [
 <h2>The turn-down footing</h2><p>Along the edge of the slab, the concrete is poured thicker and deeper (an 8″ × 8″ turn-down) so the walls sit on a solid edge instead of a thin slab. Wedge anchors then tie the steel to the concrete at regular intervals.</p>
 <h2>Gravel pads and earth anchors</h2><p>Lighter structures like carports can often be anchored to a compacted gravel pad with earth anchors driven into the ground. Whether that is allowed for your building depends on its size, your soil and local code.</p>
 <h2>Site prep matters</h2><p>The ground has to be level, compacted and accessible. Slope, trees, soft soil and tight access all add work before a single anchor goes in.</p>
-<h2>Cure time</h2><p>Concrete needs time to cure before heavy loads go on it. Your installer should schedule the building install after the slab has cured as your engineered plans specify.</p>
+<h2>Cure time</h2><p>Concrete needs time to cure before heavy loads go on it. Your installer should schedule the building install after the slab has cured.</p>
 <h2>Ask this</h2><p>When you compare quotes: is the slab in the number, who pours it, and who is responsible if it is not level? One crew and one invoice for the slab and the steel removes that gap. <a href="/how-its-built/">See how it all goes together.</a></p>` },
   { slug: 'clear-span-vs-post-frame', short: 'A clear-span steel building has no posts inside, so the whole floor is usable. A post-frame building stands on posts and often costs less up front, but the posts can limit how you use the floor.', photo: 's30x60', seo: 'Metal Building vs Pole Barn: Clear-Span Steel vs Post-Frame', title: 'Metal building vs. pole barn: clear-span steel and post-frame compared', date: '2026-12-10', read: 4,
     desc: 'A clear-span metal building has no posts inside. A pole barn stands on posts set in the ground. How the two compare for garages, shops and barns.',
@@ -299,7 +299,7 @@ export const POSTS = [
 <h2>Questions to ask your county or city</h2><ul><li>Do I need a permit for a building this size?</li><li>What are the setback rules from property lines, roads and septic?</li><li>Do you require engineered, stamped plans? Which wind and snow loads?</li><li>Is a foundation inspection required before the building goes up?</li><li>Are there size limits on accessory buildings on my lot?</li></ul>
 <h2>Check the private rules too</h2><p>HOA covenants and deed restrictions can limit size, height, color and placement even when the county says yes.</p>
 <h2>Call 811 before anyone digs</h2><p>Utility lines need to be marked before slab work or anchors go in. It is free, and it is the law in most places.</p>
-<h2>What engineered plans cover</h2><p>Plans for your site should state the wind and snow loads they are designed for and include foundation details. Ask your building company whether plans are included, and whether they are designed for your exact ZIP code. Ours are an add-on: engineered, stamped plans are typically $300 to $500.</p>
+<h2>What engineered drawings cover</h2><p>Engineered drawings state the wind and snow loads the building is designed for. Ask your building company whether drawings are included, and whether they are a standard stamped set or made for your exact site. Ours are an add-on: the standard engineer-stamped set is typically $300 to $500, and drawings made for your exact site are quoted per job.</p>
 <p>We can tell you what to ask for your area. <a href="/contact/">Call or text us</a> with your ZIP.</p>` },
   { slug: 'metal-building-wind-and-snow-loads', photo: 's30x60', seo: 'Metal Building Wind and Snow Load Ratings, Town by Town', title: 'Metal building wind and snow loads, town by town', date: '2026-12-10', read: 8, data: 'loads',
     desc: 'The design wind speed and ground snow load that metal building plans have to meet in 88 towns across 17 states, read from the ASCE 7-16 hazard maps.',
