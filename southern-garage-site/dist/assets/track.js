@@ -1,14 +1,27 @@
-/* Southern Garage Co. tracking: the Meta pixel plus Google Analytics events.
+/* Southern Garage Co. tracking: the Meta pixel, the Google tag (through Tag Manager) and Google Analytics events.
    The pixel lives here and nowhere else. Do not also add it in GoHighLevel's pixel field or in Tag Manager,
    or every visit and lead is counted twice.
    - every page: PageView
    - a form that sent (quiz, bundle, popup, dealer): Lead to Meta, generate_lead to Google Analytics
    - a tap on the business phone number: Contact to Meta, click_to_call to Google Analytics
-   No name, phone number, email or ZIP is passed to either tool from this file. */
+   No name, phone number, email or ZIP is passed to either tool from this file.
+   The Tag Manager container has Google's own automatic detection of typed contact details switched on; the privacy page says so. */
 (function () {
   var C = window.SG_CONFIG || {}, ID = C.metaPixel || '', T = window.SG_TRACK = {};
   window.dataLayer = window.dataLayer || [];
   if (!window.gtag) window.gtag = function () { window.dataLayer.push(arguments); };
+
+  // Google Tag Manager, Google's standard loader. It carries the Google Analytics tag. Skipped when the same container is
+  // already on the page (for example in GoHighLevel's site-wide head code), so it never loads twice.
+  var GT = C.gtm || '';
+  if (GT && !(window.google_tag_manager && window.google_tag_manager[GT]) && !document.querySelector('script[src*="googletagmanager.com/gtm.js?id=' + GT + '"]')) {
+    try {
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var gs = document.createElement('script'), g0 = document.getElementsByTagName('script')[0];
+      gs.async = true; gs.src = 'https://www.googletagmanager.com/gtm.js?id=' + GT;
+      g0.parentNode.insertBefore(gs, g0);
+    } catch (e) {}
+  }
 
   // Meta's standard loader. Skipped when a pixel is already on the page, so a visit is never counted twice from here.
   if (ID && !window.fbq) {

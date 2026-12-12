@@ -4379,5 +4379,361 @@
     "source_name": "City of Jonesboro Planning and Zoning FAQ"
    }
   ]
+ },
+ "alabama/dothan": {
+  "wind": 118,
+  "windI": 111,
+  "snow": 0,
+  "snowElev": 1000,
+  "office": {
+   "name": "City of Dothan Permits and Inspections",
+   "phone": "(334) 615-4450",
+   "address": "126 North Saint Andrews Street, Dothan, AL 36303",
+   "url": "https://dothan.org/434/Building-Permit"
+  },
+  "county": {
+   "name": "Houston County Road & Bridge Department",
+   "phone": "334-792-4149",
+   "address": "2400 Columbia Highway, Dothan, AL 36303",
+   "url": "https://houstoncountyal.gov/road_bridge/"
+  },
+  "portal": "https://permits.dothan.org",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "In Dothan, accessory structures and portable buildings require a permit to be placed on a property.",
+    "quote": "Accessory structures, portable buildings, and fences require permits for placement on the property.",
+    "url": "https://dothan.org/434/Building-Permit",
+    "source_name": "City of Dothan, Permit Requirements"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Permit requirements are the same whether a homeowner or a contractor does the work.",
+    "quote": "Permit requirements do not change if a homeowner is doing the work instead of a contractor.",
+    "url": "https://dothan.org/m/faq?cat=53",
+    "source_name": "City of Dothan, Planning - Permits and Inspections FAQ"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "The City of Dothan’s wind load requirement is 120 mph.",
+    "quote": "The wind load requirement in the City of Dothan is 120mph.",
+    "url": "https://dothan.org/m/faq?cat=53",
+    "source_name": "City of Dothan, Planning - Permits and Inspections FAQ"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Dothan has adopted the 2021 International Residential Code.",
+    "quote": "2021 International Residential Code for One and Two-Family Dwellings including Appendices A, B, C, D, E, G, H, J, M, and N.",
+    "url": "https://dothan.org/432/Adopted-Building-Codes",
+    "source_name": "City of Dothan, Adopted Building Codes"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Inspections must be requested by 4:00 p.m. to be done the next business day.",
+    "quote": "Inspections must be requested no later than 4:00 p.m. for the following business day.",
+    "url": "https://dothan.org/428/Inspections",
+    "source_name": "City of Dothan, Inspections"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Outside city limits, Houston County does not perform building inspections.",
+    "quote": "Because Houston County does not perform building inspections, Certificates of Occupancy are unable to be issued.",
+    "url": "https://houstoncountyal.gov/road_bridge/faq/",
+    "source_name": "Houston County, Road & Bridge, Frequently Asked Questions"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Houston County’s permit guidelines list a plot plan or survey showing the footprint of the structure, and a $100 payment for the building permit.",
+    "quote": "A Plot Plan/Survey with a Footprint of the Structure on it. $100 Payment for Building Permit",
+    "url": "https://houstoncountyal.gov/road_bridge/building_permits/",
+    "source_name": "Houston County Road & Bridge, Building Permits"
+   }
+  ]
+ },
+ "georgia/dublin": {
+  "wind": 110,
+  "windI": 103,
+  "snow": 5,
+  "snowElev": 0,
+  "office": {
+   "name": "City of Dublin Planning & Development Department",
+   "phone": "478-277-5070",
+   "address": "100 S. Church St, Dublin, GA",
+   "url": "https://www.cityofdublin.org/content/userfiles/files/Development%20Plan%20Review%20and%20Permitting%20Process%20251007.pdf"
+  },
+  "county": {
+   "name": "Laurens County E-911 Office",
+   "phone": "(478) 275-7099",
+   "address": "",
+   "url": "https://www.laurenscoga.org/282/Building-Permits"
+  },
+  "facts": [
+   {
+    "topic": "fee",
+    "claim": "The city charges double permit fees if work starts before a permit is issued.",
+    "quote": "Double permit fees shall be charged if work has been started before a permit is issued.",
+    "url": "https://www.cityofdublin.org/content/userfiles/files/Building%20Permit%20Application(1).pdf",
+    "source_name": "City of Dublin, Building/Trades Permit Application"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Every city permit needs an approved final inspection of all trades before the job counts as complete.",
+    "quote": "All permits will need an approved final inspection of all trades before the job is rendered complete.",
+    "url": "https://www.cityofdublin.org/content/userfiles/files/Building%20Permit%20Application(1).pdf",
+    "source_name": "City of Dublin, Building/Trades Permit Application"
+   },
+   {
+    "topic": "fee",
+    "claim": "Outside city limits, Laurens County lists its building permit for a storage building or outbuilding at $25.00.",
+    "quote": "Residential - $0.25 * Square Footage (Heated Square Footage) Storage Buildings/Out Buildings - $25.00",
+    "url": "https://www.laurenscoga.org/379/Building-Permit-Application",
+    "source_name": "Laurens County, Building Permit Application"
+   }
+  ]
+ },
+ "georgia/valdosta": {
+  "wind": 113,
+  "windI": 105,
+  "snow": 0,
+  "snowElev": 1000,
+  "office": {
+   "name": "City of Valdosta Inspections Department",
+   "phone": "229-259-3506",
+   "address": "300 N. Lee Street, Valdosta, GA 31601",
+   "url": "https://www.valdostacity.com/node/107"
+  },
+  "county": {
+   "name": "Lowndes County Building Permits and Inspections Department",
+   "phone": "(229) 671-3240",
+   "address": "327 N. Ashley Street, Valdosta, GA 31601",
+   "url": "https://www.lowndescounty.com/498/Building-Permits-and-Inspections"
+  },
+  "portal": "https://valdosta.portal.iworq.net/portalhome/valdosta",
+  "facts": [
+   {
+    "topic": "permit_exempt",
+    "claim": "The city’s local code provisions list one-story detached tool and storage sheds of 120 square feet or less as work that needs no permit. Those provisions are dated 2011, so confirm with the office.",
+    "quote": "One-story detached accessory structures used as tool and storage sheds, playhouses and similar uses, provided the floor area does not exceed 120 square feet",
+    "url": "https://www.valdostacity.com/sites/default/files/uploads/appendix_j.pdf",
+    "source_name": "City of Valdosta Land Development Regulations, Appendix J (July 7, 2011)"
+   },
+   {
+    "topic": "setback",
+    "claim": "Accessory buildings must sit at least 10 feet from a side or rear property line, or from a required buffer if that is farther.",
+    "quote": "Accessory buildings and structures shall be no closer than 10 feet from an abutting side or rear",
+    "url": "https://www.valdostacity.com/sites/default/files/uploads/depts/planning-zoning/chapter-218-use-regulations-including-accessory-and-supplemental-use-standards.pdf",
+    "source_name": "City of Valdosta LDR Chapter 218, Section 218-7 Accessory Use Standards"
+   },
+   {
+    "topic": "max_size",
+    "claim": "Where the city’s residential accessory-use limits apply, an accessory garage can be no larger than 900 square feet. Ask the office which rule covers your zoning district.",
+    "quote": "An accessory garage shall not be any larger than 900 square feet.",
+    "url": "https://www.valdostacity.com/sites/default/files/uploads/depts/planning-zoning/chapter-218-use-regulations-including-accessory-and-supplemental-use-standards.pdf",
+    "source_name": "City of Valdosta LDR Chapter 218, Section 218-7(J)"
+   },
+   {
+    "topic": "max_height",
+    "claim": "Under the same limits, no accessory structure can be taller than the main house.",
+    "quote": "No accessory structure shall exceed the height of the principal structure.",
+    "url": "https://www.valdostacity.com/sites/default/files/uploads/depts/planning-zoning/chapter-218-use-regulations-including-accessory-and-supplemental-use-standards.pdf",
+    "source_name": "City of Valdosta LDR Chapter 218, Section 218-7(J)"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "The city’s Inspections page lists the 2024 International Residential Code.",
+    "quote": "2024 International Residential Code (IRC)",
+    "url": "https://www.valdostacity.com/node/106",
+    "source_name": "City of Valdosta, Inspections"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "The city’s permit page says it is illegal in Georgia for a homeowner to buy a permit for someone else to do the work.",
+    "quote": "In Georgia, it is illegal for a homeowner to purchase a permit for someone else to do the work.",
+    "url": "https://www.valdostacity.com/node/107",
+    "source_name": "City of Valdosta, Permitting"
+   }
+  ]
+ },
+ "georgia/carrollton": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 5,
+  "snowElev": 0,
+  "county": {
+   "name": "Carroll County Community Development Department",
+   "phone": "770-830-5861",
+   "address": "423 College Street, Carrollton, GA 30116",
+   "url": "https://carrollcountyga.gov/158/Community-Development-Department"
+  },
+  "facts": [
+   {
+    "topic": "other",
+    "claim": "A county service plan filed with the state in 2018 says the City of Carrollton handles building code inspections inside its own limits.",
+    "quote": "The cities of Bremen, Carrollton and Villa Rica provide this service in their jurisdictions.",
+    "url": "https://dca.georgia.gov/document/plans/2018-oct-carroll-county-service-delivery-strategy/download",
+    "source_name": "Carroll County Service Delivery Strategy (2018), on file with the Georgia Department of Community Affairs"
+   },
+   {
+    "topic": "other",
+    "claim": "The same plan says Carroll County handles building code inspections in the unincorporated county.",
+    "quote": "Carroll County provides this service in unincorporated Carroll County and for all other cities on a fee basis.",
+    "url": "https://dca.georgia.gov/document/plans/2018-oct-carroll-county-service-delivery-strategy/download",
+    "source_name": "Carroll County Service Delivery Strategy (2018), on file with the Georgia Department of Community Affairs"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Outside city limits, Carroll County has an Accessory Application Packet to fill out for a barn, pole barn, garage or storage building.",
+    "quote": "Complete the Accessory Application Packet, if you are constructing a barn, pole barn,deck, porch, garage, storage building, or other accessory building.",
+    "url": "https://carrollcountyga.gov/DocumentCenter/View/29/Accessory-Building-Packet-PDF",
+    "source_name": "Carroll County, Accessory Building Packet"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "The county’s completed application includes a plan review sheet with one complete set of plans and a sketch showing all dimensions and setbacks.",
+    "quote": "Sketch showing all dimensions and setbacks",
+    "url": "https://carrollcountyga.gov/DocumentCenter/View/29/Accessory-Building-Packet-PDF",
+    "source_name": "Carroll County, Accessory Building Packet"
+   }
+  ]
+ },
+ "georgia/jackson": {
+  "wind": 108,
+  "windI": 100,
+  "snow": 5,
+  "snowElev": 0,
+  "office": {
+   "name": "City of Jackson Building Division",
+   "phone": "770-775-7535",
+   "address": "134 S Oak Street, Jackson, GA 30233",
+   "url": "https://www.cityofjacksonga.com/234/Building-Division"
+  },
+  "county": {
+   "name": "Butts County Community Development Department",
+   "phone": "770-775-8210",
+   "address": "625 West 3rd Street, Jackson, GA 30233",
+   "url": "https://buttscountyga.com/building-permits/"
+  },
+  "facts": [
+   {
+    "topic": "placement",
+    "claim": "For homes in the zoning districts this note covers, accessory buildings go in the rear yard. A detached garage may also go in the side yard.",
+    "quote": "all accessory buildings must be located in the rear yard, except in the case of a detached garage, which may also locate in the side yard.",
+    "url": "https://www.cityofjacksonga.com/DocumentCenter/View/222/Zoning-with-Ordinance-Attached-PDF",
+    "source_name": "City of Jackson Zoning Ordinance, Table 1 Schedule of District Use Regulations, note ****"
+   },
+   {
+    "topic": "setback",
+    "claim": "In those districts an accessory building has to meet half of the side and rear yard setback required for the main building.",
+    "quote": "are required to meet one-half (1/2) of the stated side yard and rear yard setback required for principal buildings.",
+    "url": "https://www.cityofjacksonga.com/DocumentCenter/View/222/Zoning-with-Ordinance-Attached-PDF",
+    "source_name": "City of Jackson Zoning Ordinance, Table 1 Schedule of District Use Regulations, note ****"
+   },
+   {
+    "topic": "max_height",
+    "claim": "Accessory buildings have to meet the height limit that applies to the main building.",
+    "quote": "All accessory buildings must meet height restrictions required of principal use or building",
+    "url": "https://www.cityofjacksonga.com/DocumentCenter/View/222/Zoning-with-Ordinance-Attached-PDF",
+    "source_name": "City of Jackson Zoning Ordinance, Table 1 Schedule of District Use Regulations, note ****"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "The city’s building permit application asks for two sets of construction plans.",
+    "quote": "Two sets of construction plans {Signed and sealed pursuant to O.C.G.A. 43-4-14(b)(3)}",
+    "url": "https://www.cityofjacksonga.com/DocumentCenter/View/258/Jackson-Building-Permit",
+    "source_name": "City of Jackson, Building Permit Application"
+   },
+   {
+    "topic": "other",
+    "claim": "Jackson requires separate permits for electrical, plumbing and mechanical work.",
+    "quote": "Separate permits are required for electrical, plumbing, and mechanical work.",
+    "url": "https://www.cityofjacksonga.com/DocumentCenter/View/258/Jackson-Building-Permit",
+    "source_name": "City of Jackson, Building Permit Application"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Inspections requested by 4:30 pm are scheduled for the next business day.",
+    "quote": "All inspections requested by 4:30 pm will be scheduled for the following business day, excluding city-approved holidays.",
+    "url": "https://www.cityofjacksonga.com/234/Building-Division",
+    "source_name": "City of Jackson, Building Division"
+   }
+  ]
+ },
+ "georgia/adel": {
+  "wind": 111,
+  "windI": 105,
+  "snow": 0,
+  "snowElev": 1000,
+  "office": {
+   "name": "Cook County Building & Zoning",
+   "phone": "229-896-2266",
+   "address": "1200 S Hutchinson Avenue, Adel, GA 31620",
+   "url": "https://www.cityofadelga.gov/building-zoning"
+  },
+  "portal": "https://permitting.schneidergis.com/jurisdiction/7f01a676-c3fd-47da-a84f-b17caf2bc844",
+  "facts": [
+   {
+    "topic": "other",
+    "claim": "The City of Adel sends building permit, building inspection and zoning questions to Cook County Building & Zoning.",
+    "quote": "For building & sign permits, building inspections, zoning questions,",
+    "url": "https://www.cityofadelga.gov/building-zoning",
+    "source_name": "City of Adel, GA, Building & Zoning"
+   }
+  ]
+ },
+ "tennessee/murfreesboro": {
+  "wind": 105,
+  "windI": 98,
+  "snow": 10,
+  "snowElev": 0,
+  "county": {
+   "name": "Rutherford County Department of Building Codes",
+   "phone": "615-898-7734",
+   "address": "One Public Square, Room 101, Murfreesboro, TN 37130",
+   "url": "https://rutherfordcountytn.gov/building-faq"
+  },
+  "facts": [
+   {
+    "topic": "permit_exempt",
+    "claim": "Rutherford County: a one-story detached storage building with no concrete foundation and no more than 120 square feet needs no building permit.",
+    "quote": "One-story detached storage building without a concrete foundation, provided that the floor area does not exceed 120 square feet.",
+    "url": "https://rutherfordcountytn.gov/building-faq",
+    "source_name": "Rutherford County, TN, Building Code FAQ"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Rutherford County: a storage building of 120 square feet or more on blocks or skids, or any size on a permanent foundation, needs a permit.",
+    "quote": "if that storage building is one hundred and twenty square feet (120) or greater on 'blocks' or 'skids' or any size with a permanent foundation, a permit is required.",
+    "url": "https://rutherfordcountytn.gov/building-faq",
+    "source_name": "Rutherford County, TN, Building Code FAQ"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Rutherford County asks for a site plan with every accessory structure, showing the other structures, the septic tank and lines, the house and the property lines.",
+    "quote": "All accessory structures require a site plan showing all detached structures on the property, the location of septic tank and lines, house and property lines.",
+    "url": "https://rutherfordcountytn.gov/building-faq",
+    "source_name": "Rutherford County, TN, Building Code FAQ"
+   },
+   {
+    "topic": "setback",
+    "claim": "Rutherford County: accessory structures have to meet the minimum setback from the property line and stay out of drainage and utility easements.",
+    "quote": "accessory structures must meet the minimum setback from the property line and may not be placed in a drainage or utility easement.",
+    "url": "https://rutherfordcountytn.gov/building-faq",
+    "source_name": "Rutherford County, TN, Building Code FAQ"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Rutherford County’s building codes office works under the 2024 International Building and Residential Code series.",
+    "quote": "Building codes is currently operating under 2024 International Building and Residential Code series.",
+    "url": "https://rutherfordcountytn.gov/building-faq",
+    "source_name": "Rutherford County, TN, Building Code FAQ"
+   },
+   {
+    "topic": "fee",
+    "claim": "Rutherford County charges a double permit fee when work is done without approval and a building permit.",
+    "quote": "Failure to obtain approval and a building permit will result in a Double Permit Fee being assessed as adopted by the Rutherford County Board of Commissioners.",
+    "url": "https://rutherfordcountytn.gov/building-faq",
+    "source_name": "Rutherford County, TN, Building Code FAQ"
+   }
+  ]
  }
 }
