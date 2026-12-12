@@ -8408,203 +8408,232 @@
   "windI": 99,
   "snow": 15,
   "snowElev": 0,
-  "elev": 538
+  "elev": 538,
+  "drive": 312
  },
  "kentucky/jeffersontown": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
   "snowElev": 0,
-  "elev": 649
+  "elev": 649,
+  "drive": 419
  },
  "kentucky/frankfort": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
   "snowElev": 0,
-  "elev": 726
+  "elev": 726,
+  "drive": 452
  },
  "kentucky/ashland": {
   "wind": 106,
   "windI": 99,
   "snow": 20,
   "snowElev": 0,
-  "elev": 668
+  "elev": 668,
+  "drive": 545
  },
  "kentucky/madisonville": {
   "wind": 106,
   "windI": 99,
   "snow": 15,
   "snowElev": 0,
-  "elev": 487
+  "elev": 487,
+  "drive": 350
  },
  "kentucky/winchester": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
   "snowElev": 0,
-  "elev": 967
+  "elev": 967,
+  "drive": 448
  },
  "kentucky/mount-washington": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
   "snowElev": 0,
-  "elev": 669
+  "elev": 669,
+  "drive": 407
  },
  "kentucky/murray": {
   "wind": 106,
   "windI": 99,
   "snow": 15,
   "snowElev": 0,
-  "elev": 549
+  "elev": 549,
+  "drive": 343
  },
  "kentucky/shelbyville": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
   "snowElev": 0,
-  "elev": 756
+  "elev": 756,
+  "drive": 438
  },
  "kentucky/danville": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
   "snowElev": 2600,
-  "elev": 940
+  "elev": 940,
+  "drive": 414
  },
  "tennessee/smyrna": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 602
+  "elev": 602,
+  "drive": 248
  },
  "tennessee/spring-hill": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 754
+  "elev": 754,
+  "drive": 216
  },
  "tennessee/bartlett": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 323
+  "elev": 323,
+  "drive": 292
  },
  "tennessee/collierville": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 357
+  "elev": 357,
+  "drive": 269
  },
  "tennessee/oak-ridge": {
   "wind": 104,
   "windI": 97,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 928
+  "elev": 928,
+  "drive": 296
  },
  "tennessee/bristol": {
   "wind": 106,
   "windI": 99,
   "snow": 15,
   "snowElev": 2600,
-  "elev": 1591
+  "elev": 1591,
+  "drive": 417
  },
  "tennessee/springfield": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 736
+  "elev": 736,
+  "drive": 270
  },
  "tennessee/goodlettsville": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 457
+  "elev": 457,
+  "drive": 258
  },
  "tennessee/dyersburg": {
   "wind": 106,
   "windI": 99,
   "snow": 10,
   "snowElev": 0,
-  "elev": 324
+  "elev": 324,
+  "drive": 320
  },
  "tennessee/mcminnville": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 1015
+  "elev": 1015,
+  "drive": 247
  },
  "tennessee/portland": {
   "wind": 105,
   "windI": 98,
   "snow": 15,
   "snowElev": 0,
-  "elev": 796
+  "elev": 796,
+  "drive": 284
  },
  "tennessee/manchester": {
   "wind": 105,
   "windI": 97,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 1058
+  "elev": 1058,
+  "drive": 223
  },
  "tennessee/lewisburg": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 738
+  "elev": 738,
+  "drive": 194
  },
  "tennessee/soddy-daisy": {
   "wind": 105,
   "windI": 97,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 806
+  "elev": 806,
+  "drive": 215
  },
  "tennessee/lawrenceburg": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 0,
-  "elev": 914
+  "elev": 914,
+  "drive": 198
  },
  "ohio/akron": {
   "wind": 109,
   "windI": 102,
   "snow": 20,
   "snowElev": 0,
-  "elev": 961
+  "elev": 961,
+  "drive": 748
  },
  "ohio/canton": {
   "wind": 109,
   "windI": 101,
   "snow": 20,
   "snowElev": 0,
-  "elev": 1069
+  "elev": 1069,
+  "drive": 751
  },
  "ohio/lorain": {
   "wind": 109,
   "windI": 101,
   "snow": 20,
   "snowElev": 0,
-  "elev": 627
+  "elev": 627,
+  "drive": 757
  },
  "ohio/hamilton": {
   "wind": 106,
   "windI": 100,
   "snow": 20,
   "snowElev": 0,
-  "elev": 591
+  "elev": 591,
+  "drive": 535
  },
  "ohio/youngstown": {
   "wind": 110,
@@ -8615,286 +8644,327 @@
   ],
   "snow": 25,
   "snowElev": 0,
-  "elev": 856
+  "elev": 856,
+  "drive": 796
  },
  "ohio/springfield": {
   "wind": 107,
   "windI": 100,
   "snow": 20,
   "snowElev": 0,
-  "elev": 926
+  "elev": 926,
+  "drive": 594
  },
  "ohio/middletown": {
   "wind": 107,
   "windI": 100,
   "snow": 20,
   "snowElev": 0,
-  "elev": 739
+  "elev": 739,
+  "drive": 548
  },
  "ohio/newark": {
   "wind": 108,
   "windI": 101,
   "snow": 20,
   "snowElev": 0,
-  "elev": 854
+  "elev": 854,
+  "drive": 657
  },
  "ohio/dublin": {
   "wind": 108,
   "windI": 100,
   "snow": 20,
   "snowElev": 0,
-  "elev": 906
+  "elev": 906,
+  "drive": 637
  },
  "ohio/mansfield": {
   "wind": 109,
   "windI": 101,
   "snow": 20,
   "snowElev": 0,
-  "elev": 1195
+  "elev": 1195,
+  "drive": 690
  },
  "ohio/mentor": {
   "wind": 109,
   "windI": 102,
   "snow": null,
   "snowCase": true,
-  "elev": 631
+  "elev": 631,
+  "drive": 786
  },
  "ohio/delaware": {
   "wind": 108,
   "windI": 100,
   "snow": 20,
   "snowElev": 0,
-  "elev": 918
+  "elev": 918,
+  "drive": 646
  },
  "ohio/strongsville": {
   "wind": 109,
   "windI": 102,
   "snow": 20,
   "snowElev": 0,
-  "elev": 931
+  "elev": 931,
+  "drive": 748
  },
  "ohio/lancaster": {
   "wind": 108,
   "windI": 100,
   "snow": 25,
   "snowElev": 0,
-  "elev": 842
+  "elev": 842,
+  "drive": 646
  },
  "ohio/findlay": {
   "wind": 108,
   "windI": 100,
   "snow": 20,
   "snowElev": 0,
-  "elev": 780
+  "elev": 780,
+  "drive": 673
  },
  "texas/corpus-christi": {
   "wind": 148,
   "windI": 137,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 2
+  "elev": 2,
+  "drive": 886
  },
  "texas/plano": {
   "wind": 106,
   "windI": 99,
   "snow": 5,
   "snowElev": 0,
-  "elev": 711
+  "elev": 711,
+  "drive": 650
  },
  "texas/grand-prairie": {
   "wind": 105,
   "windI": 98,
   "snow": 5,
   "snowElev": 0,
-  "elev": 528
+  "elev": 528,
+  "drive": 649
  },
  "texas/denton": {
   "wind": 106,
   "windI": 99,
   "snow": 5,
   "snowElev": 0,
-  "elev": 663
+  "elev": 663,
+  "drive": 673
  },
  "texas/killeen": {
   "wind": 107,
   "windI": 98,
   "snow": 5,
   "snowElev": 0,
-  "elev": 882
+  "elev": 882,
+  "drive": 732
  },
  "texas/pasadena": {
   "wind": 140,
   "windI": 132,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 25
+  "elev": 25,
+  "drive": 664
  },
  "texas/waco": {
   "wind": 106,
   "windI": 97,
   "snow": 5,
   "snowElev": 0,
-  "elev": 547
+  "elev": 547,
+  "drive": 679
  },
  "texas/round-rock": {
   "wind": 108,
   "windI": 100,
   "snow": 5,
   "snowElev": 0,
-  "elev": 731
+  "elev": 731,
+  "drive": 757
  },
  "texas/college-station": {
   "wind": 113,
   "windI": 104,
   "snow": 5,
   "snowElev": 0,
-  "elev": 289
+  "elev": 289,
+  "drive": 680
  },
  "texas/new-braunfels": {
   "wind": 109,
   "windI": 101,
   "snow": 5,
   "snowElev": 0,
-  "elev": 619
+  "elev": 619,
+  "drive": 842
  },
  "texas/conroe": {
   "wind": 122,
   "windI": 114,
   "snow": 5,
   "snowElev": 0,
-  "elev": 227
+  "elev": 227,
+  "drive": 675
  },
  "texas/beaumont": {
   "wind": 136,
   "windI": 126,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 19
+  "elev": 19,
+  "drive": 585
  },
  "texas/sugar-land": {
   "wind": 136,
   "windI": 128,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 68
+  "elev": 68,
+  "drive": 690
  },
  "texas/wichita-falls": {
   "wind": 108,
   "windI": 101,
   "snow": 5,
   "snowElev": 0,
-  "elev": 994
+  "elev": 994,
+  "drive": 775
  },
  "texas/temple": {
   "wind": 107,
   "windI": 99,
   "snow": 5,
   "snowElev": 0,
-  "elev": 606
+  "elev": 606,
+  "drive": 710
  },
  "louisiana/new-orleans": {
   "wind": 143,
   "windI": 133,
   "snow": 0,
   "snowElev": 1000,
-  "elev": -5
+  "elev": -5,
+  "drive": 335
  },
  "louisiana/kenner": {
   "wind": 140,
   "windI": 130,
   "snow": 0,
   "snowElev": 1000,
-  "elev": -6
+  "elev": -6,
+  "drive": 354
  },
  "louisiana/alexandria": {
   "wind": 109,
   "windI": 102,
   "snow": 5,
   "snowElev": 0,
-  "elev": 83
+  "elev": 83,
+  "drive": 424
  },
  "louisiana/houma": {
   "wind": 151,
   "windI": 141,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 6
+  "elev": 6,
+  "drive": 400
  },
  "louisiana/central": {
   "wind": 121,
   "windI": 113,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 62
+  "elev": 62,
+  "drive": 399
  },
  "louisiana/slidell": {
   "wind": 142,
   "windI": 131,
   "snow": 5,
   "snowElev": 0,
-  "elev": 10
+  "elev": 10,
+  "drive": 315
  },
  "louisiana/new-iberia": {
   "wind": 135,
   "windI": 124,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 18
+  "elev": 18,
+  "drive": 467
  },
  "louisiana/hammond": {
   "wind": 125,
   "windI": 117,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 40
+  "elev": 40,
+  "drive": 359
  },
  "louisiana/ruston": {
   "wind": 105,
   "windI": 98,
   "snow": 5,
   "snowElev": 0,
-  "elev": 296
+  "elev": 296,
+  "drive": 383
  },
  "louisiana/zachary": {
   "wind": 119,
   "windI": 111,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 103
+  "elev": 103,
+  "drive": 412
  },
  "louisiana/gretna": {
   "wind": 145,
   "windI": 134,
   "snow": 0,
   "snowElev": 1000,
-  "elev": -1
+  "elev": -1,
+  "drive": 350
  },
  "louisiana/natchitoches": {
   "wind": 107,
   "windI": 99,
   "snow": 5,
   "snowElev": 0,
-  "elev": 114
+  "elev": 114,
+  "drive": 458
  },
  "louisiana/thibodaux": {
   "wind": 143,
   "windI": 132,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 11
+  "elev": 11,
+  "drive": 400
  },
  "louisiana/opelousas": {
   "wind": 120,
   "windI": 113,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 65
+  "elev": 65,
+  "drive": 460
  },
  "louisiana/gonzales": {
   "wind": 130,
   "windI": 120,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 8
+  "elev": 8,
+  "drive": 398
  }
 }
