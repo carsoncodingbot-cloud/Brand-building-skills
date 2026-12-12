@@ -3,7 +3,7 @@
    or every visit and lead is counted twice.
    - every page: PageView
    - a form that sent (quiz, bundle, popup, dealer): Lead to Meta, generate_lead to Google Analytics
-   - a tap on the business phone number: Contact to Meta, phone_click to Google Analytics
+   - a tap on the business phone number: Contact to Meta, click_to_call to Google Analytics
    No name, phone number, email or ZIP is passed to either tool from this file. */
 (function () {
   var C = window.SG_CONFIG || {}, ID = C.metaPixel || '', T = window.SG_TRACK = {};
@@ -34,7 +34,7 @@
 
   T.call = function () {
     try { if (window.fbq) window.fbq('track', 'Contact'); } catch (e) {}
-    try { window.gtag('event', 'phone_click', { link_url: C.phoneHref || '' }); } catch (e) {}
+    try { window.gtag('event', 'click_to_call', { link_url: C.phoneHref || '' }); } catch (e) {}
   };
 
   // Only the business number counts as a call; the permit-office numbers on town pages do not.
