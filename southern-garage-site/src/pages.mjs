@@ -491,6 +491,12 @@ const WINDS = TOWN_KEYS.map((k) => TOWN[k].wind), W_MIN = Math.min(...WINDS), W_
 const S_MAX = Math.max(...TOWN_KEYS.filter((k) => !TOWN[k].snowCase).map((k) => TOWN[k].snow)), ELEVS = TOWN_KEYS.filter((k) => TOWN[k].elev != null).map((k) => TOWN[k].elev), E_MIN = Math.min(...ELEVS), E_MAX = Math.max(...ELEVS);
 const COMPASS = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
 const fromBase = (p) => { const r = Math.PI / 180, x = (p.lon - HQ.lon) * r * Math.cos(((p.lat + HQ.lat) / 2) * r), y = (p.lat - HQ.lat) * r; return { mi: Math.round((3958.8 * Math.hypot(x, y)) / 5) * 5, dir: COMPASS[Math.round((((Math.atan2(x, y) / r) + 360) % 360) / 45) % 8] }; };
+// The covered towns nearest to this one (any state), with the straight-line distance and direction from this town.
+const nearestCovered = (p, k = 4) => PLACES.filter((x) => x.key !== p.key).map((x) => { const r = Math.PI / 180, dx = (x.lon - p.lon) * r * Math.cos(((p.lat + x.lat) / 2) * r), dy = (x.lat - p.lat) * r; return { x, mi: Math.round(3958.8 * Math.hypot(dx, dy)), dir: COMPASS[Math.round((((Math.atan2(dx, dy) / r) + 360) % 360) / 45) % 8] }; }).sort((m, n) => m.mi - n.mi).slice(0, k);
+const townCompare = (p, t) => { const rows = nearestCovered(p); const el = (tt) => (tt.elev != null ? `${num(tt.elev)} ft` : '');
+  return `<div class="tcmp${rv}"><h3 class="tcmp__h">${p.name} next to the nearest towns we cover.</h3><div class="ttab ttab--cmp"><div class="ttab__h"><span>Town</span><span>From ${p.name}</span><span>Wind</span><span>Snow</span><span>Elevation</span><span></span></div>
+<div class="ttab__r ttab__r--me"><b>${p.name}</b><span>This page</span><span class="n">${t.wind} mph</span><span class="n">${snowLine(t)}</span><span class="n">${el(t)}</span><i></i></div>${rows.map(({ x, mi, dir }) => `<a class="ttab__r" href="${x.path}"><b>${x.name}${x.st !== p.st ? `, ${x.ab}` : ''}</b><span><span class="n">${num(mi)} mi</span> ${dir}</span><span class="n">${TOWN[x.key].wind} mph</span><span class="n">${snowLine(TOWN[x.key])}</span><span class="n">${el(TOWN[x.key])}</span><i>${ARROW}</i></a>`).join('')}</div>
+<p class="twn__src">Straight-line miles between town centers. Wind and snow are ASCE 7-16 map values, and elevation is from the U.S. Geological Survey. Tap a town for its snow load, elevation, permit office and rules.</p></div>`; };
 const baseName = (p) => (p.st === HQ.st ? HQ.name : `${HQ.name}, Alabama`);
 const windRank = (t) => { const below = WINDS.filter((w) => w < t.wind).length, n = WINDS.length; const tie = WINDS.filter((w) => w === W_MIN).length - 1; return t.wind === W_MIN ? (tie ? `the lowest figure among the ${n} towns we cover, shared with ${tie} other${tie > 1 ? 's' : ''}` : `the lowest figure among the ${n} towns we cover`) : below >= n * 0.85 ? `one of the highest among the ${n} towns we cover` : below < n * 0.25 ? `near the low end of the ${n} towns we cover` : `higher than ${below} of the ${n} towns we cover`; };
 const townBrief = (p, t, noDist) => { const d = fromBase(p);
@@ -581,6 +587,7 @@ ${jobsSection(TJOBS.filter((j) => j.state === st.slug && j.county === p.county),
 ${townPermit(p, t, info)}
 <section class="sec"><div class="wrap"><div class="sh sh--pair${rv}"><div><div class="eyebrow">Around ${p.name}</div><h2>Towns we deliver to near ${p.name}.</h2></div><p class="lead">If you are between towns, type your ZIP and we will tell you yes or no before you fill out anything.</p></div>
 <div class="near${rv}" style="margin-top:0"><b>Close by</b><div class="chips">${p.near.map((n) => `<span class="chip">${n}</span>`).join('')}</div></div>
+${townCompare(p, t)}
 ${others.length ? `<div class="near${rv}"><b>More in ${st.name}</b><div class="chips">${others.map((x) => `<a class="chip chip--go" href="${x.path}">${x.name}</a>`).join('')}<a class="chip chip--go" href="/steel-buildings/${st.slug}/">All of ${st.name}</a></div><a class="near__zip" href="/service-areas/#areas">Check your ZIP ${ARROW}</a></div>` : ''}</div></section>
 ${reviewTrio(ti, p.name)}${faqSection(faq, false, `${p.name} questions, answered.`)}${ctaBand()}` });
 }

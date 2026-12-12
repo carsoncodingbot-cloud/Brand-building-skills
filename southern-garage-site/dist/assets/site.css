@@ -1314,3 +1314,10 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .tga__mi{margin-top:6px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--t2)}.tga__mi b{font-weight:900;font-size:19px;color:var(--t1)}
 @media(max-width:900px){.tsp,.tga{grid-template-columns:1fr}.tga{grid-template-areas:"say" "card" "area";grid-template-rows:none}.tga__card{padding:18px 18px 2px}.twn__grid--5{grid-template-columns:1fr}.twn__grid--5>.twn__card,.twn__grid--5>.twn__card:nth-child(n+4){grid-column:auto}.tsp__dl{padding:4px 18px}}
 @media(max-width:560px){.tsp__dl>div{grid-template-columns:1fr}}
+
+/* Town page: this town next to the nearest covered towns */
+.tcmp{margin-top:34px}.tcmp__h{font-size:clamp(19px,1.9vw,24px);font-weight:800;letter-spacing:-.02em;margin-bottom:16px;color:var(--t1)}
+.ttab--cmp .ttab__h,.ttab--cmp .ttab__r{grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) 96px 96px 96px 20px}
+.ttab__r--me{background:#fff}.ttab__r--me b{color:var(--orange)}
+.tcmp .twn__src{margin-top:14px}
+@media(max-width:640px){.ttab--cmp .ttab__r{grid-template-columns:minmax(0,1fr) auto auto 18px;gap:0 12px}.ttab--cmp .ttab__r>span:nth-child(2){display:block;font-size:13.5px}.ttab--cmp .ttab__r>span:nth-child(4),.ttab--cmp .ttab__r>span:nth-child(5){display:none}}
