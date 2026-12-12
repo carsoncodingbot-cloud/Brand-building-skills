@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { SITE, PHOTOS, TYPES, SIZES, STATES, REGIONS, STATES_INDEXABLE, STEPS, FAQ_CORE, POSTS, DESIGNER, BUNDLES, BUNDLE_STACK, PRICES, PRICE_INFO } from './data.mjs';
 import { REVIEWS, RATING, BUILDS, JOBS } from './proof.mjs';
 import { dealerPage } from './dealer.mjs';
+import { guideData } from './guides.mjs';
 import { welcomePages } from './welcome.mjs';
 import { STATE_INFO, CITY_INFO } from './states.mjs';
 const XG = '<abbr class="x">×</abbr>';   // for strings that script writes into the page; static HTML is wrapped by sharpX
@@ -780,15 +781,18 @@ ${factNote}
 // Cost guide: every number comes from PRICES, so the article, the size pages and the cards can never disagree.
 const costData = () => { const priced = SIZES.filter((s) => PRICES[s.slug]), a = priced[0], b = S3040;
   const qa = priced.map((s) => [`How much does a ${s.w}x${s.l} metal building cost?`, priceSay(s)]);
-  const more = [['Do these prices include the concrete slab?', `Each size has two prices. ${PRICE_COVERS} Every price is plus tax.`], ['Do the prices include delivery, install, permits and plans?', `Delivery and install are in both prices. ${PRICE_EXTRAS}`], ['Why would my quote be different from the typical price?', PRICE_LINE]];
+  const sqft = (s) => (s.w * s.l).toLocaleString('en-US');
+  const perSq = ['How much does a metal building cost per square foot?', 'We price by the building, not by the square foot, because the doors, the wall height and the slab do not grow in step with the floor. The table on this page shows the square feet of each size beside its two prices, so you can divide for yourself and compare it with a per-square-foot quote. Check that both quotes cover the same things first.'];
+  const more = [perSq, ['Do these prices include the concrete slab?', `Each size has two prices. ${PRICE_COVERS} Every price is plus tax.`], ['Do the prices include delivery, install, permits and plans?', `Delivery and install are in both prices. ${PRICE_EXTRAS}`], ['Why would my quote be different from the typical price?', PRICE_LINE]];
   return { short: `${priceSay(a)} ${priceSay(b)} All ${priced.length} sizes are in the table below. ${PRICE_LINE}`,
     top: `<p>Here are our typical prices for ${priced.length} common sizes, each one as the building only and as the building with its concrete slab. After the table: what each price covers, each size in plain words, and what moves a quote up or down from there.</p>
 <h2 id="prices">Typical prices for ${priced.length} sizes</h2>${priceTable()}${priceFoot('twn__src')}
 <h2>What the two prices cover</h2><ul><li><strong>Building only:</strong> the steel building at the size shown, its two garage doors and one walk-in door, delivered and installed.</li><li><strong>Building + slab:</strong> the same building with the concrete slab. This is the bundle price.</li><li>Both are plus tax.</li><li><strong>Extra:</strong> permits and engineer-stamped drawings. The standard stamped set is typically $300 to $500, and drawings made for your exact site are quoted per job.</li></ul>
 <h2 id="by-size">The price of each size, in plain words</h2>${qa.map(([q, an], i) => `<h3 class="prose__h3">${q}</h3><p>${an} <a href="/steel-buildings/${priced[i].slug}/">See the ${priced[i].w}×${priced[i].l} spec sheet.</a></p>`).join('')}
+<h2 id="per-square-foot">What about cost per square foot?</h2><p>${perSq[1]}</p><div class="ptab__w"><table class="ptab"><thead><tr><th>Size</th><th>Floor</th><th>Building only</th><th>Building + slab</th></tr></thead><tbody>${priced.map((s) => { const p = priceOf(s.slug); return `<tr><th scope="row"><a href="/steel-buildings/${s.slug}/">${sName(s)}</a></th><td>${sqft(s)} sq ft</td><td>${p.only}</td><td>${p.slab}</td></tr>`; }).join('')}</tbody></table></div>${priceFoot('twn__src')}<p>A per-square-foot number hides what is in the price. A bigger building usually works out lower per square foot, and a quote without doors, install or a slab will always look lower than one with them. <a href="/blog/questions-to-ask-before-buying-a-steel-building/">Use these questions to line two quotes up.</a></p>
 <h2 id="price-questions">Common questions about these prices</h2>${more.map(([q, an]) => `<h3 class="prose__h3">${q}</h3><p>${an}</p>`).join('')}`,
     ld: [faqLD([...qa, ...more]), priceListLD('Typical steel garage prices by size', '/blog/how-much-does-a-steel-garage-cost/')] }; };
-const POST_DATA = { loads: loadsData, setbacks: setbackData, permits: permitsData, cost: costData };
+const POST_DATA = { loads: loadsData, setbacks: setbackData, permits: permitsData, cost: costData, ...guideData({ SITE, SIZES, PRICES, DESIGNER, BUILDS, priceOf, faqLD, esc, fmtDate }) };
 for (const p0 of POSTS) {
   const extra = p0.data ? POST_DATA[p0.data]() : {}, p = { ...p0, short: extra.short || p0.short, body: (extra.top || '') + p0.body + (extra.body || '') };
   add({ path: `/blog/${p.slug}/`, quiz: true, ld: [crumbLD([['Home', '/'], ['Blog', '/blog/'], [p.title, `/blog/${p.slug}/`]]), { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.desc, datePublished: p.date, dateModified: p.date, author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: abs('/') } }, mainEntityOfPage: abs(`/blog/${p.slug}/`), image: abs(`/blog/${p.slug}-1280.webp`) }, ...(extra.ld || [])], ogImage: `/blog/${p.slug}-1280.webp`,

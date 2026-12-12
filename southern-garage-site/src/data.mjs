@@ -89,6 +89,11 @@ export const PHOTOS = {
   'post-how-big-a-steel-garage-do-you-need': B('how-big-a-steel-garage-do-you-need', 'Wooden stake, string line and tape measure laid out on a graded building pad'),
   'post-steel-building-permits': B('steel-building-permits', 'Rolled building plans, a pencil and a level on a truck tailgate'),
   'post-metal-building-wind-and-snow-loads': B('metal-building-wind-and-snow-loads', 'Orange windsock standing straight out on a steel pole beside a mown hay field under storm clouds'),
+  'post-metal-building-insulation': B('metal-building-insulation', 'Inside an empty steel building with white insulation on the walls and roof behind a galvanized steel frame, and two open roll-up doors'),
+  'post-metal-building-with-lean-to': B('metal-building-with-lean-to', 'Gray steel garage with a black roof, two white roll-up doors and an open lean-to on galvanized steel posts along one side'),
+  'post-metal-building-colors': B('metal-building-colors', 'Barn red steel garage with white trim, a silver Galvalume roof, two white roll-up doors and a white walk-in door'),
+  'post-vertical-roof-vs-a-frame-roof': B('vertical-roof-vs-a-frame-roof', 'Gray steel garage seen from above, with a black vertical roof whose ribs run from the ridge down to the eave'),
+  'post-how-tall-should-a-metal-garage-be': B('how-tall-should-a-metal-garage-be', 'Tall gray steel workshop with vertical siding and two 12-foot roll-up doors, one open to show the steel frame inside'),
   'post-garage-setback-rules-by-town': B('garage-setback-rules-by-town', 'Wooden survey stake with pink flagging tape at the corner of a wire fence line'),
 };
 
@@ -233,6 +238,21 @@ export const FAQ_CORE = [
 
 // ---------- Blog (real, defensible content only. No invented stats. The only prices are the owner's, read from PRICES by the cost guide builder) ----------
 export const POSTS = [
+  { slug: 'metal-building-insulation', data: 'insulation', photo: 's30x50', read: 6, date: '2026-12-12', seo: 'Metal Building Insulation: How to Insulate a Steel Building', title: 'Metal building insulation: what stops the sweat, and when to add it',
+    short: 'A metal building sweats when warm, damp air touches steel that is cooler than the air. Insulation keeps that air off the cold steel, so the water does not form. The package we install is 2 inch fiberglass on the walls and roof, and it costs less to add during the build than after.',
+    desc: 'Why metal buildings sweat, four ways to insulate one, and why it costs less during the build. With a real insulated 30x50 we built near Huntsville.', body: '' },
+  { slug: 'metal-building-with-lean-to', data: 'leanto', photo: 's30x50', read: 6, date: '2026-12-12', seo: 'Metal Building With a Lean-To: Sizes, Open vs. Enclosed', title: 'Adding a lean-to to a metal building: sizes, open or enclosed, and when to do it',
+    short: 'A lean-to is a lower roof with one slope along the side of a steel building. Leave it open for covered parking or close it in for more floor space. Two we have built: 15 feet wide down the full 50-foot side of a 30×50×12, and 12 feet wide on a 30×40×12. It costs less to add with the building than later.',
+    desc: 'What a lean-to is, how wide and long they run, open or enclosed, what goes under it, and why adding it with the building costs less. With two real builds.', body: '' },
+  { slug: 'metal-building-colors', data: 'colors', photo: 's30x40', read: 5, date: '2026-12-12', seo: 'Metal Building Colors: 18 Colors for Roof, Walls and Trim', title: 'Metal building colors: 18 to choose from, and how to pick roof, walls and trim',
+    short: 'Our 3D designer has 18 colors, and you choose the roof, the walls, the trim and an optional wainscot band separately. Match one color to your house, use the trim to outline the building, and put a darker band at the bottom if your walls are light.',
+    desc: 'The 18 colors in our 3D designer, the four parts of a steel building you pick a color for, real color combinations from our builds, and how to choose.', body: '' },
+  { slug: 'vertical-roof-vs-a-frame-roof', data: 'roofs', photo: 's30x35', read: 5, date: '2026-12-12', seo: 'Vertical Roof vs. A-Frame Carport Roof: Which One to Pick', title: 'Vertical roof vs. A-frame: which roof goes on a metal garage or carport',
+    short: 'On a vertical roof the steel sheets run from the ridge down to the eave, so water and leaves run straight off. On an A-frame (boxed eave) roof the sheets run the length of the building. We build A-frame roofs on buildings up to 30 feet wide and 35 feet long, and vertical roofs on anything longer or wider.',
+    desc: 'Regular, A-frame (boxed eave) and vertical roofs on metal garages and carports: how each sheds water, and which roof each of our nine sizes gets.', body: '' },
+  { slug: 'how-tall-should-a-metal-garage-be', data: 'height', photo: 's40x60', read: 5, date: '2026-12-12', seo: 'How Tall Should a Metal Garage Be? Wall and Door Heights', title: 'How tall should a metal garage be? Wall and door heights for trucks, lifts and RVs',
+    short: 'Pick the door first, then the wall. A roll-up door needs 2 feet of wall above it, so on our buildings a 10-foot wall takes a door up to 8 feet tall, a 12-foot wall up to 10 feet and a 14-foot wall up to 12 feet. Height cannot be added later.',
+    desc: 'How wall height and door height work on a steel garage, what fits under an 8, 10 and 12 foot door, and how to plan for a car lift, RV or camper.', body: '' },
   { slug: 'questions-to-ask-before-buying-a-steel-building', short: 'Ask whether the slab is in the number, whether delivery to your exact address is included, who installs it and what gauge the steel is, then work down the rest of the list. Get every answer in writing.', photo: 'garage', seo: '10 Questions to Ask Before You Buy a Steel Building', title: '10 questions to ask before you buy a steel building', date: '2026-11-16', read: 6,
     desc: 'A checklist for comparing steel building quotes: what is included, who installs, when you pay. And what a straight answer sounds like.',
     body: `<p>Steel building quotes look alike and are not. Use these ten questions to compare them, and write the answers down. A good builder will be glad you asked.</p>
