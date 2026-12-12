@@ -103,7 +103,6 @@ CITIES = [
  ('alabama','Talladega',33.4318,-86.0995,['Lincoln', 'Pell City', 'Riverside', 'Childersburg', 'Oxford', 'Vincent', 'Ashland']),
  ('alabama','Florence',34.8298,-87.6622,['St. Florian', 'Sheffield', 'Muscle Shoals', 'Killen', 'Tuscumbia', 'Littleville', 'St. Joseph']),
  ('alabama','Jasper',33.8511,-87.2683,['Cordova', 'Parrish', 'Oakman', 'Dora', 'Sumiton', 'Carbon Hill', 'Double Springs']),
- ('alabama','Gadsden',34.0066,-86.0161,['Attalla', 'Glencoe', 'Rainbow City', 'Southside', 'Hokes Bluff', 'Sardis City', 'Boaz']),
  ('alabama','Oxford',33.5964,-85.8682,['Anniston', 'Weaver', 'Lincoln', 'Jacksonville', 'Talladega', 'Heflin', 'Ragland']),
  ('alabama','Prattville',32.449,-86.4494,['Millbrook', 'Coosada', 'Elmore', 'Deatsville', 'Autaugaville', 'Montgomery', 'Wetumpka']),
  ('georgia','Newnan',33.3758,-84.7773,['Grantville', 'Peachtree City', 'Palmetto', 'Tyrone', 'Senoia', 'Chattahoochee Hills', 'Hogansville']),

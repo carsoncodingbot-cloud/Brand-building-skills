@@ -4837,42 +4837,387 @@
   "windI": 99,
   "snow": 5,
   "snowElev": 0,
-  "elev": 604
+  "elev": 604,
+  "office": {
+   "name": "Rome-Floyd County Building Inspection Department",
+   "phone": "706-236-4480",
+   "address": "607 Broad Street, Rome, GA 30162",
+   "url": "https://www.romega.us/244/Building-Inspection"
+  },
+  "facts": [
+   {
+    "topic": "permit_exempt",
+    "claim": "A one-story detached shed or playhouse used for tools and storage does not need a building permit if its floor area is 200 square feet or less and it has no plumbing or electricity.",
+    "quote": "Single story residential detached buildings used as tool and storage sheds, playhouses, etc., as long as the floor area does not exceed 200 square feet and does not have plumbing or electricity.",
+    "url": "https://www.romega.us/Faq.aspx?TID=17",
+    "source_name": "City of Rome, Building Inspection FAQs"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "The Rome and Floyd County storage and garage permit checklist says pole barns need a footing and foundation design from an engineer or architect.",
+    "quote": "Pole barns will require a footing/foundation engineer/architect design",
+    "url": "https://www.romega.us/DocumentCenter/View/2989/Storage-Garage-Application-PDF",
+    "source_name": "Rome/Floyd County Building Inspection, Storage-Garage Application"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "The Rome and Floyd County building inspection FAQ lists wind speed management up to 115 mph as a local design criterion.",
+    "quote": "Wind speed management up to 115 miles per hour",
+    "url": "https://www.romega.us/Faq.aspx?TID=17",
+    "source_name": "City of Rome, Building Inspection FAQs"
+   },
+   {
+    "topic": "setback",
+    "claim": "Under the Rome and Floyd County Unified Land Development Code, accessory buildings of 144 square feet or less must be at least 5 feet from any property line.",
+    "quote": "Accessory buildings and structures having a floor area of 144 square feet or less must be at least 5 feet from any property line.",
+    "url": "https://www.romega.us/DocumentCenter/View/4352/Unified-Land-Development-Code-ULDC---2021",
+    "source_name": "Unified Land Development Code of Floyd County and the City of Rome"
+   },
+   {
+    "topic": "setback",
+    "claim": "Accessory buildings over 144 square feet must meet the same front, side and rear setbacks as the main building in that zoning district, with an exception for some residential districts. Ask the office which rule covers your lot.",
+    "quote": "having a floor area greater than 144 square feet must comply with the same front, side, and rear setbacks as required for principal buildings in each zoning district",
+    "url": "https://www.romega.us/DocumentCenter/View/4352/Unified-Land-Development-Code-ULDC---2021",
+    "source_name": "Unified Land Development Code of Floyd County and the City of Rome"
+   },
+   {
+    "topic": "setback",
+    "claim": "In the single-family and duplex districts (H-TR, L-TR, NOC, S-R and D-R), those larger accessory buildings must be at least 5 feet from any side or rear property line. Ask the office which rule covers your lot.",
+    "quote": "except that in single-family and duplex residential districts (H-TR, L-TR, NOC, S-R, and D-R) accessory buildings must be at least five (5) feet from any side or rear property line",
+    "url": "https://www.romega.us/DocumentCenter/View/4352/Unified-Land-Development-Code-ULDC---2021",
+    "source_name": "Unified Land Development Code of Floyd County and the City of Rome"
+   },
+   {
+    "topic": "frost_depth",
+    "claim": "The Rome and Floyd County building inspection FAQ lists a minimum frost depth of 12 inches and a ground snow load of 8 pounds per square foot.",
+    "quote": "Frost depth minimum of 12 inches Ground snow load of 8 pounds per square foot",
+    "url": "https://www.romega.us/Faq.aspx?TID=17",
+    "source_name": "City of Rome, Building Inspection FAQs"
+   }
+  ]
  },
  "georgia/dalton": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 760
+  "elev": 760,
+  "office": {
+   "name": "Whitfield County Building Inspection",
+   "phone": "(706) 275-7474",
+   "address": "136 Gillespie Dr, Dalton, GA 30721",
+   "url": "https://www.whitfieldcountyga.com/government/departments/building_inspection/index.php"
+  },
+  "portal": "https://whitfieldpermit.portal.iworq.net/portalhome/whitfieldpermit",
+  "facts": [
+   {
+    "topic": "other",
+    "claim": "During zoning approval for a building permit, the property lines and the proposed location of the structure must be marked.",
+    "quote": "Property lines and the proposed location of the structure must be marked.",
+    "url": "https://www.whitfieldcountyga.com/Documents/Government/Department/Building%20Inspection/Services/ProceduresResidential-CommercialBuildingPermit.pdf",
+    "source_name": "Whitfield County, Procedures for Acquiring a Residential or Commercial Building Permit"
+   },
+   {
+    "topic": "fee",
+    "claim": "Whitfield County charges an additional $35 fee for each re-inspection.",
+    "quote": "Each re-inspection will require an additional $35 fee",
+    "url": "https://www.whitfieldcountyga.com/Documents/Government/Department/Building%20Inspection/Services/FeeSchedule.pdf",
+    "source_name": "Whitfield County Building Permit Fee Schedule"
+   },
+   {
+    "topic": "max_size",
+    "claim": "On parcels under 3 acres zoned or used for single-family homes, an accessory structure such as a garage, carport or shed may be no larger than the home's gross floor area or 1,500 square feet, whichever is less.",
+    "quote": "only if the accessory structure is no larger than the gross floor area of the primary dwelling or fifteen hundred (1,500) square feet, whichever is lesser",
+    "url": "https://www.whitfieldcountyga.com/Documents/Government/Department/Planning%20and%20Zoning/Zoning%20Information/Unified%20Zoning%20Ordinance_Current_Mar%202026%20Version.pdf",
+    "source_name": "Unified Zoning Ordinance of the City of Dalton, the City of Varnell and Unincorporated Whitfield County"
+   },
+   {
+    "topic": "max_height",
+    "claim": "On those same single-family parcels under 3 acres, an accessory structure may not exceed 12 feet at the eave for one story or 18 feet at the eave for two stories.",
+    "quote": "shall not exceed twelve (12) feet in height at the eave level for a single story or eighteen (18) feet in height at the eave level for two (2) stories",
+    "url": "https://www.whitfieldcountyga.com/Documents/Government/Department/Planning%20and%20Zoning/Zoning%20Information/Unified%20Zoning%20Ordinance_Current_Mar%202026%20Version.pdf",
+    "source_name": "Unified Zoning Ordinance of the City of Dalton, the City of Varnell and Unincorporated Whitfield County"
+   },
+   {
+    "topic": "setback",
+    "claim": "Whitfield County's permit steps say accessory structures have a setback requirement, set by the Unified Zoning Ordinance. Ask the office which rule covers your lot.",
+    "quote": "ALL RESIDENTIAL/COMMERCIAL/INDUSTRIAL & ACCESSORY STRUCTURES: There is a setback requirement. Please refer to Unified Zoning Ordinance for the applicable setback.",
+    "url": "https://www.whitfieldcountyga.com/Documents/Government/Department/Building%20Inspection/Services/ProceduresResidential-CommercialBuildingPermit.pdf",
+    "source_name": "Whitfield County, Procedures for Acquiring a Residential or Commercial Building Permit"
+   },
+   {
+    "topic": "inspection",
+    "claim": "All inspections need 24-hour notice. Call the inspection office to schedule each inspection, since inspectors do not schedule them.",
+    "quote": "All inspections require 24-hour notice. NO inspections will be scheduled through inspectors. Please call the inspection office to schedule each inspection.",
+    "url": "https://www.whitfieldcountyga.com/Documents/Government/Department/Building%20Inspection/Applications/PermitApplication.pdf",
+    "source_name": "Whitfield County Building Inspections, Building Permit Application"
+   },
+   {
+    "topic": "fee",
+    "claim": "Residential building permit fees are based on cost of construction: $25 for $1000 or less, and from $1001 to $50,000, $25 for the first $1000 plus $4 per thousand after that.",
+    "quote": "BUILDING-RESIDENTIAL (fees based on cost of construction) $1000 or less $25 $1001 to $50,000 $25 for first $1000 plus $4/thousand afterward",
+    "url": "https://www.whitfieldcountyga.com/Documents/Government/Department/Building%20Inspection/Services/FeeSchedule.pdf",
+    "source_name": "Whitfield County Building Permit Fee Schedule"
+   }
+  ]
  },
  "georgia/cartersville": {
   "wind": 106,
   "windI": 99,
   "snow": 5,
   "snowElev": 0,
-  "elev": 758
+  "elev": 758,
+  "office": {
+   "name": "City of Cartersville Planning & Development",
+   "phone": "770-387-5600",
+   "address": "10 N Public Square, City Hall, Cartersville, GA 30120",
+   "url": "https://www.cartersvillega.gov/176/Planning-Development"
+  },
+  "county": {
+   "name": "Bartow County Building Inspections",
+   "phone": "770-387-5067",
+   "address": "135 West Cherokee Avenue, Cartersville, GA 30120",
+   "url": "https://www.bartowcountyga.gov/departments/community_development/building_inspections/index.php"
+  },
+  "portal": "https://cartersvillega.portal.opengov.com/",
+  "facts": [
+   {
+    "topic": "contractor_license",
+    "claim": "Cartersville's Building Department says contractors must hold a valid State license and a current city or county business license from anywhere in Georgia.",
+    "quote": "Contractors must hold a valid State license and provide a current City or County business license from anywhere in Georgia.",
+    "url": "https://www.cartersvillega.gov/177/Building-Department",
+    "source_name": "City of Cartersville, Building Department page"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Under Cartersville's owner building permit affidavit, a property owner who pulls their own permit serves as the general contractor and accepts the duties that come with it.",
+    "quote": "Applicant shall serve as the general contractor and accept inherent responsibilities for the work authorized by the",
+    "url": "https://www.cartersvillega.gov/DocumentCenter/View/202/Homeowner-Permit-Affidavit-PDF",
+    "source_name": "City of Cartersville, Owner Building Permit Affidavit"
+   },
+   {
+    "topic": "fee",
+    "claim": "Cartersville's building permit fee schedule says private garages are valued at the 'Utility, miscellaneous' building rate.",
+    "quote": "Private Garages use Utility, miscellaneous",
+    "url": "https://www.cartersvillega.gov/DocumentCenter/View/208/2018-Fee-Schedule-PDF",
+    "source_name": "City of Cartersville, 2018 Fee Schedule (Sec. 17-77)"
+   },
+   {
+    "topic": "fee",
+    "claim": "Cartersville charges a $25 re-inspection fee for each site visit.",
+    "quote": "Re-inspection fee of twenty-five dollars ($25.00) for each site visit.",
+    "url": "https://www.cartersvillega.gov/DocumentCenter/View/208/2018-Fee-Schedule-PDF",
+    "source_name": "City of Cartersville, 2018 Fee Schedule (Sec. 17-77)"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Bartow County, whose rules are separate from Cartersville's, says a shed or detached non-habitable accessory building not over 200 square feet that meets county setbacks and is not in a special flood hazard area needs no permit.",
+    "quote": "Build a shed or detached non-habitable accessory building not over 200 square feet in area that complies with Bartow County setback requirements, unless within a special flood hazard area.",
+    "url": "https://www.bartowcountyga.gov/CommDev/Do%20I%20Need%20A%20Permit.pdf",
+    "source_name": "Bartow County, Do I Need A Permit For My Project? handout"
+   },
+   {
+    "topic": "placement",
+    "claim": "Bartow County, whose rules are separate from Cartersville's, reviews any new accessory structure to confirm its location on the site meets zoning code requirements.",
+    "quote": "Build or install an accessory structure, to confirm the location on the site complies with zoning code requirements.",
+    "url": "https://www.bartowcountyga.gov/CommDev/Do%20I%20Need%20A%20Permit.pdf",
+    "source_name": "Bartow County, Do I Need A Permit For My Project? handout"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Cartersville residential inspections are typically done the next business day. You request one by email to the city's inspections address.",
+    "quote": "Inspections are typically performed the following business day. To request an inspection, email inspections@cityofcartersville.org",
+    "url": "https://www.cartersvillega.gov/DocumentCenter/View/917/Required-Inspections-Residential",
+    "source_name": "City of Cartersville, Residential Required Inspections"
+   }
+  ]
  },
  "georgia/marietta": {
   "wind": 107,
   "windI": 99,
   "snow": 5,
   "snowElev": 0,
-  "elev": 1101
+  "elev": 1101,
+  "office": {
+   "name": "City of Marietta Building Inspection Division",
+   "phone": "770-794-5659",
+   "address": "205 Lawrence Street, Marietta, GA 30060",
+   "url": "https://www.mariettaga.gov/382/Building-Construction"
+  },
+  "county": {
+   "name": "Cobb County Community Development Building Division",
+   "phone": "(770) 528-2060",
+   "address": "1150 Powder Springs St, Ste 400, Marietta, GA 30064",
+   "url": "https://www.cobbcounty.gov/community-development/building-division"
+  },
+  "portal": "https://www.sagesgov.com/marietta-ga",
+  "facts": [
+   {
+    "topic": "homeowner_permit",
+    "claim": "A Marietta homeowner can be their own building contractor if they meet the conditions in O.C.G.A. 43-41-17(h).",
+    "quote": "A homeowner can be their own Building Contractor if they meet conditions set forth in O.C.G.A. 43-41-17(h).",
+    "url": "https://www.mariettaga.gov/1595/Homeowners-Building-Permit",
+    "source_name": "City of Marietta, Homeowners Building Permit page"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Marietta's building permit FAQ lists outdoor accessory structures among the examples of work that needs a permit.",
+    "quote": "New HVAC system (partial or whole) Outdoor accessory structures",
+    "url": "https://www.mariettaga.gov/443/Building-Permits",
+    "source_name": "City of Marietta, Building Permits page (FAQ)"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Marietta's R-4 single-family district, accessory structures go on the same lot, to the side or rear of the house, at least 10 feet from side and rear lot lines. Ask the office which rule covers your lot.",
+    "quote": "All such structures shall be located upon the same lot and to the side or rear of the principal use at least 10 feet from side or rear lot lines.",
+    "url": "https://www.mariettaga.gov/DocumentCenter/View/370",
+    "source_name": "City of Marietta Zoning Ordinance, Section 708.04 (R-4)"
+   },
+   {
+    "topic": "setback",
+    "claim": "In R-4, an accessory structure over 15 feet tall must sit at least 10 feet from the side line and 30 feet or its height, whichever is less, from the rear line. Ask the office which rule covers your lot.",
+    "quote": "must be set back at least 10 feet from the side property line, and must be set back from the rear property line a distance of 30 feet, or a distance equal to the height of the structure, whichever is less",
+    "url": "https://www.mariettaga.gov/DocumentCenter/View/370",
+    "source_name": "City of Marietta Zoning Ordinance, Section 708.04 (R-4)"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In the R-4 district, an accessory building may not be taller than the house, and its footprint may not exceed 50% of the house's footprint. Ask the office which rule covers your lot.",
+    "quote": "The height of the structure shall not exceed that of the principal structure. 6. The area of the accessory building's footprint may not exceed 50% that of the principal structure.",
+    "url": "https://www.mariettaga.gov/DocumentCenter/View/370",
+    "source_name": "City of Marietta Zoning Ordinance, Section 708.04 (R-4)"
+   },
+   {
+    "topic": "materials",
+    "claim": "In the R-4 district, accessory structures covered with canvas, tarps, tents or other nondurable materials count as temporary and are not permitted for long term use. Ask the office which rule covers your lot.",
+    "quote": "Accessory structures utilizing canvas coverings, tarpaulins, sails, tents, or other nondurable materials, are considered temporary and are not permitted for long term use",
+    "url": "https://www.mariettaga.gov/DocumentCenter/View/370",
+    "source_name": "City of Marietta Zoning Ordinance, Section 708.04 (R-4)"
+   },
+   {
+    "topic": "fee",
+    "claim": "Marietta residential permit fees are $5 per $1000 of total construction costs (labor plus materials) plus a $50 base fee, with no plan review fee.",
+    "quote": "Residential • $5 per $1000 of total construction costs (labor + materials) • $50 base fee • No plan review fee",
+    "url": "https://www.mariettaga.gov/443/Building-Permits",
+    "source_name": "City of Marietta, Building Permits page (FAQ)"
+   }
+  ]
  },
  "georgia/canton": {
   "wind": 106,
   "windI": 99,
   "snow": 5,
   "snowElev": 0,
-  "elev": 971
+  "elev": 971,
+  "county": {
+   "name": "Cherokee County Building & Development Services Department",
+   "phone": "(770) 721-7810",
+   "address": "1130 Bluffs Parkway, Canton, GA 30114",
+   "url": "https://www.cherokeecountyga.gov/dsc/_resources//RESPERMITAPPGUIDELINE2023-CHANGES-HLP11626-Copy.pdf"
+  },
+  "portal": "https://cityview.cherokeega.com/CVProdPortal/Home/",
+  "facts": [
+   {
+    "topic": "other",
+    "claim": "Cherokee County's Development Service Center permits construction in unincorporated Cherokee County and the City of Waleska, so its rules apply outside Canton city limits, not inside them.",
+    "quote": "The Development Service Center will permit all construction activity in the areas of unincorporated Cherokee County and the City of Waleska.",
+    "url": "https://www.cherokeecountyga.gov/DSC/building-permits-and-inspections",
+    "source_name": "Cherokee County, Building Permits And Inspections page"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In unincorporated Cherokee County, outside Canton city limits, storage buildings, sheds and detached accessory structures of 200 square feet or larger need a permit.",
+    "quote": "Storage, sheds, detached accessory structures 200 square feet or larger",
+    "url": "https://www.cherokeecountyga.gov/dsc/building-permits-and-inspections/residential-permits/",
+    "source_name": "Cherokee County DSC, Residential Permits page"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "In unincorporated Cherokee County, outside Canton city limits, storage buildings, sheds and playhouses under 200 square feet do not need a permit.",
+    "quote": "Storage, sheds, playhouses less than 200 square feet",
+    "url": "https://www.cherokeecountyga.gov/dsc/building-permits-and-inspections/residential-permits/",
+    "source_name": "Cherokee County DSC, Residential Permits page"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "In unincorporated Cherokee County, outside Canton city limits, an accessory structure of 2,000 square feet or larger needs plans designed by a professional.",
+    "quote": "plans designed by a professional will be required if the structure is 2,000 square feet or larger",
+    "url": "https://www.cherokeecountyga.gov/dsc/building-permits-and-inspections/residential-permits/",
+    "source_name": "Cherokee County DSC, Residential Permits page"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "In unincorporated Cherokee County, outside Canton city limits, the accessory structure form requires a photo of the exterior materials on the existing house.",
+    "quote": "A photo of the exterior materials on the existing house is required",
+    "url": "https://www.cherokeecountyga.gov/dsc/_resources//Accessorystructuresupplementalinfopage8152023002.pdf",
+    "source_name": "Cherokee County, Accessory Structure Supplemental Information page"
+   },
+   {
+    "topic": "materials",
+    "claim": "In unincorporated Cherokee County, outside Canton city limits, an accessory structure's exterior may use materials that are complementary to and compatible with the house, per Article 5.6 of the Zoning Ordinance.",
+    "quote": "the exterior of accessory structure may be constructed of materials that are complimentary to and compatible with the principal structure on the property per Article 5.6 of the Zoning Ordinance",
+    "url": "https://www.cherokeecountyga.gov/dsc/_resources//Accessorystructuresupplementalinfopage8152023002.pdf",
+    "source_name": "Cherokee County, Accessory Structure Supplemental Information page"
+   },
+   {
+    "topic": "fee",
+    "claim": "In unincorporated Cherokee County, outside Canton city limits, building permit fees are based on square footage, and all fees are due when the permit is issued.",
+    "quote": "Building permit fees are based on the square footage of the home, addition or renovation. All fees are due at the time of issuance of permit.",
+    "url": "https://www.cherokeecountyga.gov/dsc/building-permits-and-inspections/residential-permits/",
+    "source_name": "Cherokee County DSC, Residential Permits page"
+   }
+  ]
  },
  "georgia/gainesville": {
   "wind": 107,
   "windI": 99,
   "snow": 5,
   "snowElev": 0,
-  "elev": 1219
+  "elev": 1219,
+  "county": {
+   "name": "Hall County Building Inspections Division",
+   "phone": "770-297-2650",
+   "address": "2875 Browns Bridge Road, 3rd Floor, Gainesville, GA 30504",
+   "url": "https://www.hallcounty.org/207/Building-Inspections"
+  },
+  "portal": "https://aca-prod.accela.com/HALLCO/Default.aspx",
+  "facts": [
+   {
+    "topic": "other",
+    "claim": "Hall County says the cities inside the county, Gainesville among them, have their own jurisdiction and inspection departments. The Hall County facts here apply outside Gainesville city limits.",
+    "quote": "Within the limits of Hall County fall a number of other cities and townships that have their own jurisdiction and inspection departments",
+    "url": "https://www.hallcounty.org/211/City-Inspection-Departments-in-Hall-Coun",
+    "source_name": "Hall County, City Inspection Departments in Hall County"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In unincorporated Hall County, the Residential Accessory Structure permit is for storage buildings and lean-tos over 144 square feet, carports, detached garages and detached guest houses.",
+    "quote": "Use this permit for storage buildings and lean-to (over 144 sq. ft.), carports, detached garages, and detached guest houses.",
+    "url": "https://www.hallcounty.org/207/Building-Inspections",
+    "source_name": "Hall County, Building Inspections page"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "In unincorporated Hall County, a homeowner doing the work turns in a Homeowner As Contractor Affidavit Form with the permit application.",
+    "quote": "Homeowner As Contractor Affidavit Form (if work is being done by the homeowner)",
+    "url": "https://www.hallcounty.org/207/Building-Inspections",
+    "source_name": "Hall County, Building Inspections page (Minimum Requirements for Residential Building Permits)"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Hall County lists new construction of garages or accessory buildings as work that needs a permit in unincorporated Hall County.",
+    "quote": "New construction of homes, garages, or accessory buildings",
+    "url": "https://www.hallcounty.org/1362/Do-I-Need-a-Permit",
+    "source_name": "Hall County, Do I Need a Permit?"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "In unincorporated Hall County, a residential permit application needs a to-scale site plan showing the building's overall size and its distance to all surrounding property lines at their closest points.",
+    "quote": "Scale Site Plan that reflects the overall dimensions of the proposed structure and distances to all surrounding property lines at their closest points",
+    "url": "https://www.hallcounty.org/207/Building-Inspections",
+    "source_name": "Hall County, Building Inspections page (Minimum Requirements for Residential Building Permits)"
+   }
+  ]
  },
  "alabama/hoover": {
   "wind": 109,
@@ -5715,175 +6060,1521 @@
   "windI": 97,
   "snow": 10,
   "snowElev": 0,
-  "elev": 613
+  "elev": 613,
+  "office": {
+   "name": "City of Florence Building Department",
+   "phone": "(256) 760-6325",
+   "address": "110 West College Street, Room 216, Florence, AL 35630",
+   "url": "https://florenceal.org/building-department/faqs/"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "In Florence, a building permit is required for garages and carports, and for storage buildings over 200 square feet.",
+    "quote": "storage buildings (over 200 square foot), swimming pools, demolitions or moving of structures, electrical changeovers, electrical upgrades, garages, carports",
+    "url": "https://florenceal.org/building-department/faqs/",
+    "source_name": "City of Florence Building Department, FAQ's"
+   },
+   {
+    "topic": "other",
+    "claim": "The Florence Building Department covers the city limits plus its planning jurisdiction, which reaches 3 miles beyond the city limits, with some exceptions.",
+    "quote": "includes the corporate limits and its Planning Jurisdiction which extends 3 miles beyond the corporate limits of Florence, with some exceptions",
+    "url": "https://florenceal.org/building-department/faqs/",
+    "source_name": "City of Florence Building Department, FAQ's"
+   },
+   {
+    "topic": "fee",
+    "claim": "Florence figures permit fees for carports and detached garages from the total construction cost.",
+    "quote": "Permit fees for the following are calculated using the total construction cost: Additions, Carports, Commercial projects, detached garage",
+    "url": "https://florenceal.org/building-department/fees/",
+    "source_name": "City of Florence Building Department, Fees"
+   },
+   {
+    "topic": "fee",
+    "claim": "For a job valued from $1,000 to $50,000, the Florence permit fee is $15.00 for the first $1,000.00 plus $5.00 for each added thousand or part of one.",
+    "quote": "$15.00 for the first $1,000.00 plus $5.00 for each additional thousand or fraction thereof, to and including $50,000.00.",
+    "url": "https://florenceal.org/building-department/fees/",
+    "source_name": "City of Florence Building Department, Fees"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Florence inspects footings before concrete is placed. Exterior footings must be at least twelve (12) inches below grade and free of loose material.",
+    "quote": "Exterior footings must be a minimum of twelve (12) inches below grade and free of any loose material.",
+    "url": "https://florenceal.org/building-department/inspections/",
+    "source_name": "City of Florence Building Department, Inspections"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "In Florence, any residential project valued at $10,000 or more requires a State Homebuilders license.",
+    "quote": "Any project valued at $10,000 or more will require a State Homebuilders license.",
+    "url": "https://florenceal.org/permits/",
+    "source_name": "City of Florence Building Department, Permits"
+   },
+   {
+    "topic": "placement",
+    "claim": "Under the Florence zoning ordinance, no accessory building may be built in any required yard, and a separate accessory building may not be built within five (5) feet of any other building.",
+    "quote": "No accessory building shall be erected in any required yard, and no separate accessory building shall be erected within five (5) feet of any other building.",
+    "url": "https://florenceal.org/wp-content/uploads/2023/05/Zoning-Ordinance_2020-Reformat.pdf",
+    "source_name": "City of Florence Zoning Ordinance (2020 reformat)"
+   }
+  ]
  },
  "alabama/jasper": {
   "wind": 108,
   "windI": 100,
   "snow": 10,
   "snowElev": 0,
-  "elev": 427
- },
- "alabama/gadsden": {
-  "wind": 107,
-  "windI": 99,
-  "snow": 5,
-  "snowElev": 0,
-  "elev": 562
+  "elev": 427,
+  "office": {
+   "name": "City of Jasper Building Inspections",
+   "phone": "205-221-8529",
+   "address": "City Hall Annex, 1707 2nd Avenue, Jasper, AL 35501",
+   "url": "https://www.jaspercity.com/community-planning-economic-development-department/building-inspections"
+  },
+  "portal": "https://jasper-al.tekconnectgov.com/",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "The City of Jasper Building Inspections office issues building permits, including plumbing, HVAC and electrical work, for new construction or renovation.",
+    "quote": "Issue permits for building, including plumbing, HVAC, and electrical work (new construction/or renovation)",
+    "url": "https://www.jaspercity.com/community-planning-economic-development-department/building-inspections",
+    "source_name": "City of Jasper, Building Inspections"
+   },
+   {
+    "topic": "inspection",
+    "claim": "In Jasper, inspections should be scheduled as far ahead as possible by calling 205-221-8529.",
+    "quote": "Inspections should be scheduled as far in advance as possible by calling 205-221-8529.",
+    "url": "https://www.jaspercity.com/community-planning-economic-development-department/building-inspections",
+    "source_name": "City of Jasper, Building Inspections"
+   },
+   {
+    "topic": "other",
+    "claim": "Walker County has no building rules, does not require building permits for structures and does not issue Certificates of Occupancy. This does not cover land inside towns such as Jasper.",
+    "quote": "has no building regulations, does not require building permits for structures, and does not issue Certificate of Occupancy. This does not include areas within municipalities.",
+    "url": "https://www.walkercountyal.us/home/administrator/engineering/",
+    "source_name": "Walker County, Engineering Department"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "The Jasper Building Inspections office lists the 2024 International Building Code and the 2024 International Residential Code among its applicable codes.",
+    "quote": "Applicable Codes: 2024 International Building Code 2024 International Residential Code",
+    "url": "https://www.jaspercity.com/community-planning-economic-development-department/building-inspections",
+    "source_name": "City of Jasper, Building Inspections"
+   }
+  ]
  },
  "alabama/oxford": {
   "wind": 108,
   "windI": 100,
   "snow": 5,
   "snowElev": 0,
-  "elev": 643
+  "elev": 643,
+  "office": {
+   "name": "City of Oxford Building Services",
+   "phone": "256-831-9685",
+   "address": "42 Public Works Drive, Oxford, AL 36203",
+   "url": "https://www.oxfordal.gov/departments/building-services"
+  },
+  "facts": [
+   {
+    "topic": "placement",
+    "claim": "Under the Oxford zoning ordinance, no accessory structure may be built in any required front or side yard.",
+    "quote": "No accessory structure may be erected in any required front or side yard.",
+    "url": "https://assets.caboosecms.com/media/15535075_oxford-zo-updated-060926.pdf?1782828683",
+    "source_name": "City of Oxford Zoning Ordinance (amended), Section 3.10 Accessory Structures"
+   },
+   {
+    "topic": "other",
+    "claim": "In Oxford, all permits expire one year from the date they are issued.",
+    "quote": "Expiration of permits: All permits expire one year from the date of issuance.",
+    "url": "https://assets.caboosecms.com/media/15535676_permit-fees-2026.pdf?1782913755",
+    "source_name": "City of Oxford, Permit Fees 2026"
+   },
+   {
+    "topic": "max_height",
+    "claim": "Under the Oxford zoning ordinance, an accessory structure may not be more than two stories tall and may not cover more than 30% of any required rear yard.",
+    "quote": "Accessory structures may not exceed two stories in height and may not cover more than 30% of any required rear yard",
+    "url": "https://assets.caboosecms.com/media/15535075_oxford-zo-updated-060926.pdf?1782828683",
+    "source_name": "City of Oxford Zoning Ordinance"
+   },
+   {
+    "topic": "setback",
+    "claim": "Under the Oxford zoning ordinance, an accessory structure must be at least five feet from the rear and side lot lines and 10 feet from any other structure on the same lot.",
+    "quote": "must be at least five ft from the rear and side lot lines and 10 ft from any other structure on the same lot.",
+    "url": "https://assets.caboosecms.com/media/15535075_oxford-zo-updated-060926.pdf?1782828683",
+    "source_name": "City of Oxford Zoning Ordinance"
+   },
+   {
+    "topic": "fee",
+    "claim": "On residential jobs in Oxford costing $1,001.00 or more, the permit fee adds $7.50 per thousand plus a $10 issuance fee.",
+    "quote": "$1,001.00 to an unlimited amount an additional $7.50 per thousand plus a $10 issuance fee on residential properties.",
+    "url": "https://assets.caboosecms.com/media/15535676_permit-fees-2026.pdf?1782913755",
+    "source_name": "City of Oxford, Permit Fees 2026"
+   },
+   {
+    "topic": "fee",
+    "claim": "In Oxford, starting work before getting a building permit adds a penalty that doubles the cost of the permit.",
+    "quote": "failure to obtain a building permit before commencement of improvements, the further penalty of doubling the cost of the permit shall be added.",
+    "url": "https://assets.caboosecms.com/media/15535676_permit-fees-2026.pdf?1782913755",
+    "source_name": "City of Oxford, Permit Fees 2026"
+   }
+  ]
  },
  "alabama/prattville": {
   "wind": 112,
   "windI": 104,
   "snow": 5,
   "snowElev": 0,
-  "elev": 325
+  "elev": 325,
+  "office": {
+   "name": "City of Prattville Building Division",
+   "phone": "334-595-0400",
+   "address": "City Hall Annex, 102 West Main Street, Prattville, AL 36067",
+   "url": "https://prattvilleal.gov/departments/planning-and-development/building-permits/"
+  },
+  "facts": [
+   {
+    "topic": "other",
+    "claim": "In Prattville, residential permit applications, including those for an accessory structure, typically take 3-5 days for initial review.",
+    "quote": "Residential permit applications (new one and two-family residential, addition, accessory structure, etc.) typically require 3-5 days for initial review.",
+    "url": "https://prattvilleal.gov/departments/planning-and-development/building-permits/",
+    "source_name": "City of Prattville, Building Permits"
+   },
+   {
+    "topic": "fee",
+    "claim": "Prattville charges fees on all buildings, structures and electrical, plumbing and mechanical work that requires a permit.",
+    "quote": "Fees are charged on all buildings, structures, electrical, plumbing and mechanical systems or alterations requiring a permit.",
+    "url": "https://prattvilleal.gov/departments/planning-and-development/building-permits/",
+    "source_name": "City of Prattville, Building Permits"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "In Prattville, electrical, mechanical, plumbing and fuel gas installations require a permit.",
+    "quote": "Electrical, mechanical, plumbing and fuel gas installations require a permit.",
+    "url": "https://prattvilleal.gov/departments/planning-and-development/building-permits/",
+    "source_name": "City of Prattville, Building Permits"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "Prattville issues trade permits to the licensed professional doing the work.",
+    "quote": "Trade permits are issued to the licensed professional performing the work.",
+    "url": "https://prattvilleal.gov/departments/planning-and-development/building-permits/",
+    "source_name": "City of Prattville, Building Permits"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Prattville's Building Division lists an accessory structure (outbuilding) among the residential projects that require a permit.",
+    "quote": "Permits are required for: Accessory Structure (outbuilding)",
+    "url": "https://prattvilleal.gov/departments/planning-and-development/building-permits/",
+    "source_name": "City of Prattville, Building Permits"
+   }
+  ]
  },
  "georgia/newnan": {
   "wind": 108,
   "windI": 100,
   "snow": 5,
   "snowElev": 0,
-  "elev": 885
+  "elev": 885,
+  "office": {
+   "name": "City of Newnan Building Department",
+   "phone": "770-253-8433",
+   "address": "25 LaGrange Street, 2nd Floor, Newnan, GA 30263",
+   "url": "https://www.newnanga.gov/163/Building-Department"
+  },
+  "facts": [
+   {
+    "topic": "placement",
+    "claim": "In the City of Newnan, a detached garage, carport or carriage house must be in the rear or side yard of the main house.",
+    "quote": "Structure must be located in the rear or side yard of the primary structure.",
+    "url": "https://www.newnanga.gov/DocumentCenter/View/339/Detached-Garage-and-Carport-Requirements-PDF",
+    "source_name": "City of Newnan, Requirements for Detached Garages, Carports, or Carriage House (PDF)"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In the City of Newnan, a detached garage, carport or carriage house is limited to 1,000 square feet of gross floor area, including dead space.",
+    "quote": "Structure shall be limited to 1,000 square feet of gross floor area (includes dead space)",
+    "url": "https://www.newnanga.gov/DocumentCenter/View/339/Detached-Garage-and-Carport-Requirements-PDF",
+    "source_name": "City of Newnan, Requirements for Detached Garages, Carports, or Carriage House (PDF)"
+   },
+   {
+    "topic": "other",
+    "claim": "In the City of Newnan, a detached garage, carport or carriage house must be permanent and attached to a foundation.",
+    "quote": "Structure must be permanent and attached to a foundation.",
+    "url": "https://www.newnanga.gov/DocumentCenter/View/339/Detached-Garage-and-Carport-Requirements-PDF",
+    "source_name": "City of Newnan, Requirements for Detached Garages, Carports, or Carriage House (PDF)"
+   },
+   {
+    "topic": "setback",
+    "claim": "In the City of Newnan, a detached garage or carport may not be within 5 feet of the property lines or the main house, and must sit at least 3 feet behind its front door.",
+    "quote": "No structure shall be located within 5 feet of the property lines and the primary structure. It must also be set back a minimum of 3 feet behind the front door of the primary structure.",
+    "url": "https://www.newnanga.gov/DocumentCenter/View/339/Detached-Garage-and-Carport-Requirements-PDF",
+    "source_name": "City of Newnan, Requirements for Detached Garages, Carports, or Carriage House (PDF)"
+   },
+   {
+    "topic": "max_height",
+    "claim": "In the City of Newnan, a detached garage, carport or carriage house may be up to 15 feet tall, or up to 18 feet if a garage or workspace/office is added.",
+    "quote": "Detached garage, carport or carriage houses shall be a maximum of 15 feet in height or a maximum of 18 feet in height if a garage or workspace/office is added.",
+    "url": "https://www.newnanga.gov/DocumentCenter/View/339/Detached-Garage-and-Carport-Requirements-PDF",
+    "source_name": "City of Newnan, Requirements for Detached Garages, Carports, or Carriage House (PDF)"
+   },
+   {
+    "topic": "fee",
+    "claim": "Newnan's fee schedule charges $50.00 plus $0.375 per total square foot for residential detached garages and accessory buildings, and lists a 500 square foot limit for residential accessory buildings.",
+    "quote": "3. Residential Detached Garages (1000 square foot limit) and all Accessory Buildings 500 square feet or less (500 square foot limit for Residential) a. $50.00 plus $0.375 per total square feet",
+    "url": "https://www.newnanga.gov/DocumentCenter/View/216/City-of-Newnan-Fee-Schedule-PDF",
+    "source_name": "City of Newnan Fee Schedule (PDF)"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "The City of Newnan's design criteria table lists a 115 mph wind design speed and a 5 psf ground snow load.",
+    "quote": "Ground Snow Load Speed 5 PSF 115 (mph) Wind Design Special Topographic wind region effects N/A",
+    "url": "https://www.newnanga.gov/DocumentCenter/View/3968",
+    "source_name": "City of Newnan, Climatic and Geographic Design Criteria table (PDF)"
+   }
+  ]
  },
  "georgia/griffin": {
   "wind": 108,
   "windI": 100,
   "snow": 5,
   "snowElev": 0,
-  "elev": 954
+  "elev": 954,
+  "county": {
+   "name": "Spalding County Community Development Office",
+   "phone": "(770) 467-4280",
+   "address": "119 E. Solomon Street, Griffin, Georgia 30223",
+   "url": "https://www.spaldingcounty.com/business/building-permits"
+  },
+  "portal": "https://spaldingcounty.cts.city/#/login",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Outside Griffin city limits, in unincorporated Spalding County, the county issues permits for residential accessory structures over 120 square feet of total floor area.",
+    "quote": "Permits for Residential and Commercial Accessory Structures (that exceed 120 square feet in total floor area)",
+    "url": "https://www.spaldingcounty.com/business/building-permits",
+    "source_name": "Spalding County, Building Permits page"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Outside Griffin city limits, Spalding County's checklist for a pre-built accessory building asks for a copy of the building specs from the manufacturer.",
+    "quote": "Construction Plans; Will need a copy of buildings specs from manufacturer.",
+    "url": "https://cdn.prod.website-files.com/662160f1d71847200bf01241/6806387a7b4b5dae6373f9b5_Pre-Built%20Accessory%20Structure%20Checklist.pdf",
+    "source_name": "Spalding County Community Development, Pre-Built Accessory Buildings Checklist (PDF)"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Outside Griffin city limits, Spalding County's checklist for a stick-built accessory building asks for a floor plan, elevation drawings and a detailed drawing.",
+    "quote": "Construction Plans; Will need to include a floor plan, and elevation drawings. Detailed drawing.",
+    "url": "https://cdn.prod.website-files.com/662160f1d71847200bf01241/680638ae0d5c3f97828c4c6d_Stick%20Built%20Accessory%20Structures%20Checklist.pdf",
+    "source_name": "Spalding County Community Development, Stick Built Accessory Buildings Checklist (PDF)"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Outside Griffin city limits, Spalding County asks for an overhead site plan with measurements to property lines, the house and any other structures.",
+    "quote": "Site Plan; needs to be an overhead view of the parcel with measurements to property lines, main dwelling, and any other structures, pools, sheds, etc.",
+    "url": "https://cdn.prod.website-files.com/662160f1d71847200bf01241/6806387a7b4b5dae6373f9b5_Pre-Built%20Accessory%20Structure%20Checklist.pdf",
+    "source_name": "Spalding County Community Development, Pre-Built Accessory Buildings Checklist (PDF)"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Outside Griffin city limits, a homeowner applying for a Spalding County accessory building permit needs a notarized affidavit. A contractor needs copies of a state contractor license, business license and driver's license.",
+    "quote": "homeowner applying for a permit will need a notarized affidavit. Contractor will need copy of their state contractor license, business license, and driver's license.",
+    "url": "https://cdn.prod.website-files.com/662160f1d71847200bf01241/6806387a7b4b5dae6373f9b5_Pre-Built%20Accessory%20Structure%20Checklist.pdf",
+    "source_name": "Spalding County Community Development, Pre-Built Accessory Buildings Checklist (PDF)"
+   },
+   {
+    "topic": "other",
+    "claim": "Outside Griffin city limits, Spalding County needs a septic letter from Environmental Health for an accessory building if the property has a septic system.",
+    "quote": "Septic Letter; this is required if the location has a septic system installed. This will come from Environmental Health",
+    "url": "https://cdn.prod.website-files.com/662160f1d71847200bf01241/6806387a7b4b5dae6373f9b5_Pre-Built%20Accessory%20Structure%20Checklist.pdf",
+    "source_name": "Spalding County Community Development, Pre-Built Accessory Buildings Checklist (PDF)"
+   }
+  ]
  },
  "georgia/mcdonough": {
   "wind": 108,
   "windI": 100,
   "snow": 5,
   "snowElev": 0,
-  "elev": 852
+  "elev": 852,
+  "office": {
+   "name": "City of McDonough Building & Inspection Division",
+   "phone": "770-898-3506",
+   "address": "136 Keys Ferry Street, 3rd Floor, McDonough, GA 30253",
+   "url": "https://www.mcdonoughga.org/198/Building-Inspection-Division"
+  },
+  "county": {
+   "name": "Henry County Building & Plan Review Department",
+   "phone": "770-288-6051",
+   "address": "140 Henry Pkwy, McDonough, GA 30253",
+   "url": "https://www.henrycountyga.gov/263/Building-Plan-Review-Department"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "The City of McDonough zoning code lists accessory structures that require a building permit and says they must meet all the applicable rules of the code.",
+    "quote": "The following accessory structures require a building permit, and are subject to all the applicable requirements of this Code",
+    "url": "https://www.mcdonoughga.org/DocumentCenter/View/1174/Zoning-Code-Title-17",
+    "source_name": "City of McDonough Zoning Code, Title 17"
+   },
+   {
+    "topic": "setback",
+    "claim": "In the City of McDonough, accessory structures must be at least 5 feet from the side and rear property lines, unless another ordinance says otherwise.",
+    "quote": "All accessory structures shall be placed a minimum of five (5) feet from the side and rear property lines, unless otherwise restricted by ordinance.",
+    "url": "https://www.mcdonoughga.org/DocumentCenter/View/1174/Zoning-Code-Title-17",
+    "source_name": "City of McDonough Zoning Code, Title 17"
+   },
+   {
+    "topic": "setback",
+    "claim": "In the City of McDonough, accessory structures may not sit in any required setback and must meet the standards of their zoning district. Ask the office which rule covers your lot.",
+    "quote": "No accessory structures shall be placed in any required setbacks and shall otherwise comply with all development standards for the zoning district in which they are located.",
+    "url": "https://www.mcdonoughga.org/DocumentCenter/View/1174/Zoning-Code-Title-17",
+    "source_name": "City of McDonough Zoning Code, Title 17"
+   },
+   {
+    "topic": "placement",
+    "claim": "In the City of McDonough, there must be at least 20 feet between an accessory structure and the house or any other accessory structure.",
+    "quote": "A minimum separation of twenty (20) feet shall be provided between an accessory structure and any primary structure or other accessory structure.",
+    "url": "https://www.mcdonoughga.org/DocumentCenter/View/1174/Zoning-Code-Title-17",
+    "source_name": "City of McDonough Zoning Code, Title 17"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In the City of McDonough, all accessory structures on one lot together may not exceed 50 percent of the heated floor area of the house.",
+    "quote": "The combined area of all accessory uses and structures on any one (1) lot may not exceed an amount equal to fifty (50) percent of the heated floor area of the primary structure on that lot.",
+    "url": "https://www.mcdonoughga.org/DocumentCenter/View/1174/Zoning-Code-Title-17",
+    "source_name": "City of McDonough Zoning Code, Title 17"
+   },
+   {
+    "topic": "other",
+    "claim": "In McDonough's R-75 and R-60 zoning districts, only one accessory structure is allowed per lot. Ask the office which rule covers your lot.",
+    "quote": "In R-75 and R-60 zoning districts, no more than one (1) accessory structure may be placed on any one (1) lot.",
+    "url": "https://www.mcdonoughga.org/DocumentCenter/View/1174/Zoning-Code-Title-17",
+    "source_name": "City of McDonough Zoning Code, Title 17"
+   },
+   {
+    "topic": "materials",
+    "claim": "Several City of McDonough residential districts say accessory structures shall be clad in the same materials as the house. Ask the office which rule covers your lot.",
+    "quote": "G. Accessory Structures: Accessory structures shall be clad in the same materials as the primary structure.",
+    "url": "https://www.mcdonoughga.org/DocumentCenter/View/1174/Zoning-Code-Title-17",
+    "source_name": "City of McDonough Zoning Code, Title 17"
+   }
+  ]
  },
  "georgia/douglasville": {
   "wind": 107,
   "windI": 99,
   "snow": 5,
   "snowElev": 0,
-  "elev": 1022
+  "elev": 1022,
+  "county": {
+   "name": "Douglas County Building Permits & Inspections",
+   "phone": "770-920-7201",
+   "address": "4655 Timber Ridge Dr., Douglasville, GA 30135",
+   "url": "https://www.douglascountyga.gov/224/Building-Permits-Inspections"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Outside Douglasville city limits, Douglas County says building permits are required for any structure of 200 square feet or more.",
+    "quote": "Building Permits are required for any structure 200 square feet or more",
+    "url": "https://www.douglascountyga.gov/224/Building-Permits-Inspections",
+    "source_name": "Douglas County, Building Permits & Inspections page"
+   },
+   {
+    "topic": "setback",
+    "claim": "Outside Douglasville city limits, Douglas County says accessory buildings of 200 square feet or less must be at least 5 feet from any property line and not in a front yard.",
+    "quote": "Accessory buildings having a floor area of 200 square feet or less must be at least 5 feet from any property line and may not be located within any front yard",
+    "url": "https://www.douglascountyga.gov/DocumentCenter/View/14788",
+    "source_name": "Douglas County Unified Development Code (PDF)"
+   },
+   {
+    "topic": "setback",
+    "claim": "Outside Douglasville city limits, Douglas County accessory buildings over 200 square feet must meet the same side and rear setbacks as the house in that zoning district. Ask the office which rule covers your lot.",
+    "quote": "Accessory buildings having a floor area greater than 200 square feet must comply with the same side and rear setbacks as required for principle buildings in each zoning district",
+    "url": "https://www.douglascountyga.gov/DocumentCenter/View/14788",
+    "source_name": "Douglas County Unified Development Code (PDF)"
+   },
+   {
+    "topic": "max_size",
+    "claim": "Outside Douglasville city limits, in Douglas County's AG, R-A and R-LD districts, an accessory building on a lot of 0.34 to 0.99 acres may not exceed 1,000 square feet. Ask the office which rule covers your lot.",
+    "quote": "in the AG, R-A, and R-LD zoning district on lots ranging in size from 0.34 acres (15,000 SF) up to 0.99 acres, as shown by a boundary survey, including lots in platted subdivisions, shall not exceed 1,000 SF.",
+    "url": "https://www.douglascountyga.gov/DocumentCenter/View/14788",
+    "source_name": "Douglas County Unified Development Code (PDF)"
+   },
+   {
+    "topic": "max_size",
+    "claim": "Outside Douglasville city limits, in Douglas County's AG, R-A and R-LD districts, accessory buildings on lots over 5.0 acres have no size limit. Ask the office which rule covers your lot.",
+    "quote": "Any accessory building or structure in the AG, R-A, and R-LD zoning district on lots greater than 5.0 acres, as shown by a boundary survey, shall have no limit on maximum size.",
+    "url": "https://www.douglascountyga.gov/DocumentCenter/View/14788",
+    "source_name": "Douglas County Unified Development Code (PDF)"
+   },
+   {
+    "topic": "materials",
+    "claim": "Outside Douglasville city limits, Douglas County says accessory structures shall be clad to match the house or in one of the exterior materials approved for houses.",
+    "quote": "Accessory structures, where permitted, shall be clad in a style and façade material that matches the exterior of the principal residence or utilizes one of the approved exterior materials",
+    "url": "https://www.douglascountyga.gov/DocumentCenter/View/14788",
+    "source_name": "Douglas County Unified Development Code (PDF)"
+   },
+   {
+    "topic": "materials",
+    "claim": "Outside Douglasville city limits, the Douglas County Development Services Director may approve another facade material for an accessory building that will not be visible from the public right of way.",
+    "quote": "The Development Services Director may approve an alternative façade material for an accessory building in circumstances where, in their determination, the structure will not be visible from the public right of way",
+    "url": "https://www.douglascountyga.gov/DocumentCenter/View/14788",
+    "source_name": "Douglas County Unified Development Code (PDF)"
+   }
+  ]
  },
  "georgia/lagrange": {
   "wind": 108,
   "windI": 101,
   "snow": 5,
   "snowElev": 0,
-  "elev": 744
+  "elev": 744,
+  "office": {
+   "name": "City of LaGrange Community Development",
+   "phone": "706-883-2054",
+   "address": "200 Ridley Ave., LaGrange, GA 30240",
+   "url": "https://www.lagrangega.gov/departments/community_development/index.php"
+  },
+  "portal": "https://sagesgov.com/lagrange-ga",
+  "facts": [
+   {
+    "topic": "inspection",
+    "claim": "In the City of LaGrange, permit holders are responsible for getting all required inspections.",
+    "quote": "Permit holders are responsible for obtaining all required inspections.",
+    "url": "https://www.lagrangega.gov/Documents/Department/Community%20Development/Building%20Information/Building-in-LaGrange.pdf",
+    "source_name": "City of LaGrange, Building in the City of LaGrange guide (PDF)"
+   },
+   {
+    "topic": "contractor_license",
+    "claim": "The City of LaGrange guide says all contractors and subcontractors are required to be licensed by the State of Georgia.",
+    "quote": "All contractors and Subs are required to be licensed by the State of Georgia O.C.G.A. Title 43.",
+    "url": "https://www.lagrangega.gov/Documents/Department/Community%20Development/Building%20Information/Building-in-LaGrange.pdf",
+    "source_name": "City of LaGrange, Building in the City of LaGrange guide (PDF)"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "The City of LaGrange guide says that if you currently live in the home, you may do the work yourself.",
+    "quote": "If you currently occupy the home, you may do the work yourself.",
+    "url": "https://www.lagrangega.gov/Documents/Department/Community%20Development/Building%20Information/Building-in-LaGrange.pdf",
+    "source_name": "City of LaGrange, Building in the City of LaGrange guide (PDF)"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "The City of LaGrange guide says a permit is required to build, alter, repair, move or tear down a building or structure.",
+    "quote": "A permit is required to construct, alter, repair, move, demolish, or to change the occupancy of a building or structure",
+    "url": "https://www.lagrangega.gov/Documents/Department/Community%20Development/Building%20Information/Building-in-LaGrange.pdf",
+    "source_name": "City of LaGrange, Building in LaGrange guide (PDF)"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "The City of LaGrange requires a copy of the engineer's drawings and calculations for all pre-engineered steel buildings and other pre-made structures the Building Official names.",
+    "quote": "A copy of the engineer's drawings and calculations are required for all pre-engineered steel buildings and other pre-manufactured structures as determined by the Building Official.",
+    "url": "https://www.lagrangega.gov/Documents/Department/Community%20Development/Building%20Information/Building-in-LaGrange.pdf",
+    "source_name": "City of LaGrange, Building in LaGrange guide (PDF)"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "A City of LaGrange site plan must show the lot size, the building footprint with dimensions, and the distance from the building to property lines and other buildings.",
+    "quote": "Site Plan- must show lot dimensions, building footprint with dimensions, and dimensions from building to property lines and all other buildings on the property.",
+    "url": "https://www.lagrangega.gov/Documents/Department/Community%20Development/Building%20Information/Building-in-LaGrange.pdf",
+    "source_name": "City of LaGrange, Building in LaGrange guide (PDF)"
+   },
+   {
+    "topic": "inspection",
+    "claim": "The City of LaGrange permit page lists required inspections that include footings and foundations and light gauge metal framing.",
+    "quote": "Inspections are required: Temporary power poles Footings, foundations and poured walls over 4 ft. Any under slab piping Structure wood framing Light gauge metal framing",
+    "url": "https://www.lagrangega.gov/departments/community_development/permit_forms/index.php",
+    "source_name": "City of LaGrange, Permit Forms page"
+   }
+  ]
  },
  "georgia/warner-robins": {
   "wind": 110,
   "windI": 101,
   "snow": 5,
   "snowElev": 0,
-  "elev": 421
+  "elev": 421,
+  "county": {
+   "name": "Houston County Building Inspection, Planning & Zoning",
+   "phone": "(478) 542-2018",
+   "address": "200 Carl Vinson Parkway, Warner Robins, Georgia 31088",
+   "url": "https://www.houstoncountyga.gov/business/building-inspection.cms"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Outside Warner Robins city limits, Houston County says a building larger than 10 ft. x 12 ft. or worth more than $3,000 needs a permit and an inspection.",
+    "quote": "If you are constructing a building larger than 10 ft. x 12 ft. or more than $3,000 in value, you will need to get a permit for the building and have it inspected.",
+    "url": "https://www.houstoncountyga.gov/skins/userfiles/files/Accessory%20Structures.pdf",
+    "source_name": "Houston County, Accessory Structures handout (PDF)"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Outside Warner Robins city limits, Houston County needs certified engineered drawings stamped by a licensed Georgia engineer for a metal framed (red iron) building before permitting.",
+    "quote": "If the structure is metal framed (i.e. a Red Iron building), we will need a copy of the certified engineered drawings stamped by a licensed Georgia engineer for review prior to permitting.",
+    "url": "https://www.houstoncountyga.gov/skins/userfiles/files/Accessory%20Structures.pdf",
+    "source_name": "Houston County, Accessory Structures handout (PDF)"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Outside Warner Robins city limits, Houston County needs a drawing of the building with dimensions, doors and windows, and any inside walls or rooms labeled.",
+    "quote": "Our office will need a drawing of the structure with the dimensions, doors and windows, and any interior walls/rooms clearly labeled.",
+    "url": "https://www.houstoncountyga.gov/skins/userfiles/files/Accessory%20Structures.pdf",
+    "source_name": "Houston County, Accessory Structures handout (PDF)"
+   },
+   {
+    "topic": "setback",
+    "claim": "Outside Warner Robins city limits, Houston County says a detached accessory building may not be in the front yard or closer than 10 feet to any lot line.",
+    "quote": "No detached accessory building may be located on the front yard of a lot, nor any closer than ten (10) feet from any lot line.",
+    "url": "https://www.houstoncountyga.gov/skins/userfiles/files/Accessory%20Structures.pdf",
+    "source_name": "Houston County, Accessory Structures handout (PDF)"
+   },
+   {
+    "topic": "max_size",
+    "claim": "Outside Warner Robins city limits, Houston County says a detached accessory building of not more than two stories may cover no more than 30 percent of the rear yard.",
+    "quote": "A detached accessory building, not more than two (2) stories in height, may be constructed on not more than thirty percent (30%) of the rear yard.",
+    "url": "https://www.houstoncountyga.gov/skins/userfiles/files/Accessory%20Structures.pdf",
+    "source_name": "Houston County, Accessory Structures handout (PDF)"
+   },
+   {
+    "topic": "placement",
+    "claim": "Outside Warner Robins city limits, Houston County says a detached accessory building that stores flammable materials shall be at least 20 feet from the main building.",
+    "quote": "A detached accessory building in which flammable materials are stored shall not be closer than twenty (20) feet to the main building.",
+    "url": "https://www.houstoncountyga.gov/skins/userfiles/files/Accessory%20Structures.pdf",
+    "source_name": "Houston County, Accessory Structures handout (PDF)"
+   }
+  ]
  },
  "tennessee/kingsport": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
   "snowElev": 2600,
-  "elev": 1181
+  "elev": 1181,
+  "county": {
+   "name": "Sullivan County Department of Planning and Codes",
+   "phone": "(423) 323-6440",
+   "address": "3425 Highway 126, Suite 101, Blountville, TN 37617",
+   "url": "https://sullivancountytn.gov/planning-and-codes/"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Outside Kingsport city limits, Sullivan County requires a building permit for carports, garages and storage buildings, along with other residential work.",
+    "quote": "modular homes, additions, carports, garages, storage buildings, gazebos, pools, decks, and roofs as well as interior remodeling jobs.",
+    "url": "https://sullivancountytn.gov/planning-and-codes/",
+    "source_name": "Sullivan County, Planning and Codes page"
+   },
+   {
+    "topic": "other",
+    "claim": "Outside Kingsport city limits, a Sullivan County permit that is not used expires 180 days from issuance or between inspections.",
+    "quote": "THIS PERMIT, IF NOT EXERCISED, EXPIRES 180 DAYS FROM ISSUANCE AND/OR BETWEEN INSPECTIONS",
+    "url": "https://sullivancountytn.gov/wp-content/uploads/PermitAugust2024.pdf",
+    "source_name": "Sullivan County Planning & Codes Permit Application (August 2024)"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Outside Kingsport city limits, Sullivan County needs no permit for structures under 120 square feet with no fixed base to the ground, but they still have to meet the setback and location rules.",
+    "quote": "All structures less than 120 square feet and not having a fixed base to the ground shall require no permit but shall adhere to the minimum setbacks and location as required above",
+    "url": "https://sullivancountytn.gov/wp-content/uploads/Sullivan-County-Zoning-Resolution-Updated-05-08-2025.pdf",
+    "source_name": "Sullivan County Zoning Resolution (updated 05-08-2025)"
+   },
+   {
+    "topic": "setback",
+    "claim": "Outside Kingsport city limits, in Sullivan County agricultural and residential districts, an accessory structure in the rear yard must be set back at least eight feet from the side and rear property lines.",
+    "quote": "Structures placed in the rear yard behind the principal structure shall be setback a minimum of (8) eight feet from the sides and rear property line",
+    "url": "https://sullivancountytn.gov/wp-content/uploads/Sullivan-County-Zoning-Resolution-Updated-05-08-2025.pdf",
+    "source_name": "Sullivan County Zoning Resolution (updated 05-08-2025)"
+   },
+   {
+    "topic": "placement",
+    "claim": "Outside Kingsport city limits, a Sullivan County accessory structure placed in the side yard must meet the main building setbacks for its zone. Ask the office which rule covers your lot.",
+    "quote": "Structures placed in the side yard, (to the side of the residence) shall meet the minimum principal building setback requirements for that particular zone",
+    "url": "https://sullivancountytn.gov/wp-content/uploads/Sullivan-County-Zoning-Resolution-Updated-05-08-2025.pdf",
+    "source_name": "Sullivan County Zoning Resolution (updated 05-08-2025)"
+   },
+   {
+    "topic": "max_size",
+    "claim": "Outside Kingsport city limits, all residential accessory structures on a Sullivan County parcel together may not cover more than five (5%) percent of the parcel.",
+    "quote": "The total maximum area coverage of all residential accessory structures cannot exceed five (5%) percent of the total parcel (lot/tract) acreage",
+    "url": "https://sullivancountytn.gov/wp-content/uploads/Sullivan-County-Zoning-Resolution-Updated-05-08-2025.pdf",
+    "source_name": "Sullivan County Zoning Resolution (updated 05-08-2025)"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Outside Kingsport city limits, Sullivan County asks you to allow 3 business days for inspections, which are done in the order requests come in.",
+    "quote": "Please allow for 3 business day turn around for all inspections as your request will be inspected in the order in which it was received.",
+    "url": "https://sullivancountytn.gov/wp-content/uploads/PermitAugust2024.pdf",
+    "source_name": "Sullivan County Building Permit Application (August 2024)"
+   }
+  ]
  },
  "tennessee/johnson-city": {
   "wind": 105,
   "windI": 99,
   "snow": 15,
   "snowElev": 2600,
-  "elev": 1637
+  "elev": 1637,
+  "office": {
+   "name": "Johnson City Building Division",
+   "phone": "423-434-6047",
+   "address": "601 E. Main Street, Johnson City, TN 37601",
+   "url": "https://www.johnsoncitytn.org/departments/building_services/building_division/index.php"
+  },
+  "county": {
+   "name": "Washington County Zoning & Planning",
+   "phone": "423-753-1753",
+   "address": "100 E Main Street, Suite 103, Jonesborough, TN 37659",
+   "url": "https://www.washingtoncountytn.org/172/Zoning-Planning-Building-Codes"
+  },
+  "portal": "https://jc-cityviewweb.johnsoncitytn.org/CityViewPortal/",
+  "facts": [
+   {
+    "topic": "permit_exempt",
+    "claim": "Johnson City's permit memo lists accessory structures less than 200 square feet as not needing a permit.",
+    "quote": "Accessory Structures less than 200 Square Feet",
+    "url": "https://www.johnsoncitytn.org/Documents/Departments/Building%20Services/Contractor%20Requirements%20and%20Info/General%20Permitting%20and%20Design%20Information/General%20Support%20Information/MEMO%20_%20When%20is%20a%20Permit%20Required.pdf",
+    "source_name": "City of Johnson City Building Division, MEMO: When is a Permit Required (PDF)"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "In Johnson City, an accessory building may need a site plan if it meets certain size criteria.",
+    "quote": "Accessory buildings and swimming pools may require a site plan if they meet certain size criteria.",
+    "url": "https://www.johnsoncitytn.org/departments/building_services/faqs/index.php",
+    "source_name": "City of Johnson City, Building Services FAQs"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Tennessee state law, as Johnson City notes, lets the owner who lives in a single family home act as their own general contractor.",
+    "quote": "TN State Law allows the Owner/Occupant of a single family home to act as their own General Contractor.",
+    "url": "https://www.johnsoncitytn.org/departments/building_services/faqs/index.php",
+    "source_name": "City of Johnson City, Building Services FAQs"
+   },
+   {
+    "topic": "fee",
+    "claim": "In Johnson City, when work that needs a permit starts before the permit is obtained, the permit fee is doubled.",
+    "quote": "WHEN WORK FOR WHICH A PERMIT IS REQUIRED BY CODE IS STARTED PRIOR TO OBTAINING SAID PERMIT, THE PERMIT FEE SPECIFIED SHALL BE DOUBLED.",
+    "url": "https://www.johnsoncitytn.org/Documents/Departments/Building%20Services/Contractor%20Requirements%20and%20Info/Fees%20and%20Applications/Building%20Permit%20Fee%20Schedule.pdf",
+    "source_name": "City of Johnson City, Building Permit Fee Schedule"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "Johnson City's design criteria list a wind speed of 115 mph.",
+    "quote": "Mean Annual Temperature = 55 degrees Wind Speed = 115 mph",
+    "url": "https://www.johnsoncitytn.org/Documents/Departments/Building%20Services/Contractor%20Requirements%20and%20Info/General%20Permitting%20and%20Design%20Information/Designer%20Support%20Information/Johnson%20City%20Design%20Criteria.pdf",
+    "source_name": "City of Johnson City, Design Criteria"
+   },
+   {
+    "topic": "snow_load",
+    "claim": "Johnson City's design criteria list a ground snow load of 15 psf.",
+    "quote": "Johnson City, TN - Design Criteria : Ground Snow Load = 15 psf",
+    "url": "https://www.johnsoncitytn.org/Documents/Departments/Building%20Services/Contractor%20Requirements%20and%20Info/General%20Permitting%20and%20Design%20Information/Designer%20Support%20Information/Johnson%20City%20Design%20Criteria.pdf",
+    "source_name": "City of Johnson City, Design Criteria"
+   },
+   {
+    "topic": "frost_depth",
+    "claim": "Johnson City's design criteria list a frost line depth of 12 inches.",
+    "quote": "Seismic Design Category = B Frost Line Depth = 12 inches",
+    "url": "https://www.johnsoncitytn.org/Documents/Departments/Building%20Services/Contractor%20Requirements%20and%20Info/General%20Permitting%20and%20Design%20Information/Designer%20Support%20Information/Johnson%20City%20Design%20Criteria.pdf",
+    "source_name": "City of Johnson City, Design Criteria"
+   }
+  ]
  },
  "tennessee/crossville": {
   "wind": 104,
   "windI": 97,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 1852
+  "elev": 1852,
+  "office": {
+   "name": "City of Crossville Codes Enforcement",
+   "phone": "(931) 456-1830",
+   "address": "392 N Main St, Crossville, TN 38555",
+   "url": "https://crossvilletn.gov/department/codes-enforcement/"
+  },
+  "portal": "http://www.mygovernmentonline.org/",
+  "facts": [
+   {
+    "topic": "permit_exempt",
+    "claim": "Crossville's permit page lists one-story detached tool and storage sheds, playhouses and similar structures of 120 square feet or less as exempt from a building permit.",
+    "quote": "One-story detached accessory structures used as tool and storage sheds, playhouses and similar uses, provided the floor area is not greater than 120 square feet",
+    "url": "https://crossvilletn.gov/department/codes-enforcement/required-projects/",
+    "source_name": "City of Crossville, Codes Enforcement - Required Projects page"
+   },
+   {
+    "topic": "setback",
+    "claim": "The City of Crossville says it has limited setback requirements and uses the ICC Building Codes.",
+    "quote": "There are limited setback requirements and the City of Crossville uses the ICC Building Codes.",
+    "url": "https://crossvilletn.gov/department/codes-enforcement/zoning-information/",
+    "source_name": "City of Crossville, Zoning Information page"
+   },
+   {
+    "topic": "other",
+    "claim": "Crossville's zoning ordinances cover only the airport, floodplains, signs, mobile homes and mobile home parks.",
+    "quote": "The City of Crossville currently only has zoning ordinances pertaining to the airport, floodplains, signs, mobile homes and mobile home parks.",
+    "url": "https://crossvilletn.gov/department/codes-enforcement/zoning-information/",
+    "source_name": "City of Crossville, Zoning Information page"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Documents filed with a Crossville permit application, such as plans, surveys and engineered layouts, must be uploaded in PDF format.",
+    "quote": "Please note that all documents required with an application, such as architectural plans, civil plans, surveys, engineered layouts, etc., must be uploaded in PDF format.",
+    "url": "https://crossvilletn.gov/online-permits/",
+    "source_name": "City of Crossville, Online Permits page"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "The City of Crossville uses the 2018 International Residential Code for one and two family dwellings.",
+    "quote": "2018 International Residential Code (one and two family dwellings)",
+    "url": "https://crossvilletn.gov/department/codes-enforcement/",
+    "source_name": "City of Crossville, Codes Enforcement page"
+   },
+   {
+    "topic": "other",
+    "claim": "For a project outside the Crossville city limits, contact the Cumberland County Codes Department.",
+    "quote": "Contact the Cumberland County Codes Department if your project is outside the Crossville City Limits",
+    "url": "https://crossvilletn.gov/department/codes-enforcement/",
+    "source_name": "City of Crossville, Codes Enforcement page"
+   }
+  ]
  },
  "tennessee/tullahoma": {
   "wind": 105,
   "windI": 97,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 1061
+  "elev": 1061,
+  "office": {
+   "name": "City of Tullahoma Department of Planning, Codes, and Life Safety",
+   "phone": "931-455-2282",
+   "address": "321 N Collins St, Tullahoma, TN 37388",
+   "url": "https://www.tullahomatn.gov/departments/safety___codes_compliance/index.php"
+  },
+  "portal": "https://tullahoma.portal.iworq.net/portalhome/tullahoma",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Tullahoma's Permit Required Checklist says a permit is needed for a residential detached garage or accessory building larger than 200 square feet.",
+    "quote": "Residential Accessory Structure: Detached garage, accessory bldg. larger than 200 square feet",
+    "url": "https://www.tullahomatn.gov/Documents/Departments/Planning%20And%20Codes%20Department/Permits%20Forms%20And%20Applications/Checklist%20and%20Cheat%20Sheets/Permit%20Required%20Checklist%20(PDF).pdf",
+    "source_name": "City of Tullahoma Building Codes Division, Permit Required Checklist (PDF)"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Tullahoma says permit applications or plans submitted on or after January 1, 2024 must comply with the 2018 International Residential Code, among other 2018 codes.",
+    "quote": "2018 International Residential Code for One- and Two-Family (IRC)",
+    "url": "https://www.tullahomatn.gov/departments/safety___codes_compliance/index.php",
+    "source_name": "City of Tullahoma, Planning, Codes, and Life Safety page"
+   },
+   {
+    "topic": "other",
+    "claim": "Tullahoma asks you to allow 3 to 5 business days for processing of basic residential permit projects once a complete application is in.",
+    "quote": "please allow 3-5 business days for processing of basic Residential permit projects",
+    "url": "https://www.tullahomatn.gov/departments/safety___codes_compliance/permits.php",
+    "source_name": "City of Tullahoma, Permit Information page"
+   },
+   {
+    "topic": "setback",
+    "claim": "Inside Tullahoma, the zoning ordinance says residential accessory structures shall not be closer than 10 feet to any side or rear lot line.",
+    "quote": "Residential accessory structures shall not be located closer than ten (10) feet from any side or rear lot line.",
+    "url": "https://www.tullahomatn.gov/Documents/Departments/Planning%20And%20Codes%20Department/Planning%20and%20Zoning%20Map%20and%20Ordinances/Zoning%20Ordinance%2004.12.23%20updated_202304121407179809.pdf",
+    "source_name": "City of Tullahoma Zoning Ordinance (updated 04.12.23), Section 503 Accessory Uses and Structures"
+   },
+   {
+    "topic": "placement",
+    "claim": "Inside Tullahoma, residential accessory buildings may go anywhere in the rear or side yard, but not in the front yard.",
+    "quote": "All residential accessory buildings shall be permitted to be located in any portion of the rear yard or side yard. No accessory building shall be located in the front yard.",
+    "url": "https://www.tullahomatn.gov/Documents/Departments/Planning%20And%20Codes%20Department/Planning%20and%20Zoning%20Map%20and%20Ordinances/Zoning%20Ordinance%2004.12.23%20updated_202304121407179809.pdf",
+    "source_name": "City of Tullahoma Zoning Ordinance (updated 04.12.23), Section 503 Accessory Uses and Structures"
+   },
+   {
+    "topic": "setback",
+    "claim": "Inside Tullahoma, accessory structures must sit 10 feet from the house and from other accessory structures, and 20 feet from non-residential buildings.",
+    "quote": "All accessory structures shall be separated from the residential principal and other accessory structures by 10 feet and 20 feet from non-residential principal and accessory structures.",
+    "url": "https://www.tullahomatn.gov/Documents/Departments/Planning%20And%20Codes%20Department/Planning%20and%20Zoning%20Map%20and%20Ordinances/Zoning%20Ordinance%2004.12.23%20updated_202304121407179809.pdf",
+    "source_name": "City of Tullahoma Zoning Ordinance (updated 04.12.23), Section 503 Accessory Uses and Structures"
+   },
+   {
+    "topic": "materials",
+    "claim": "Tullahoma's zoning ordinance bars using a shipping container as an accessory or storage building in the Agricultural district and all residential districts, among others. Ask the office which rule covers your lot.",
+    "quote": "No person shall place or cause to be placed or use or permit the use of any shipping container as an accessory building, storage building, or living unit in the Agricultural District (A)",
+    "url": "https://www.tullahomatn.gov/Documents/Departments/Planning%20And%20Codes%20Department/Planning%20and%20Zoning%20Map%20and%20Ordinances/Zoning%20Ordinance%2004.12.23%20updated_202304121407179809.pdf",
+    "source_name": "City of Tullahoma Zoning Ordinance (updated 04.12.23), Section 503 Accessory Uses and Structures"
+   }
+  ]
  },
  "tennessee/shelbyville": {
   "wind": 105,
   "windI": 97,
   "snow": 10,
   "snowElev": 0,
-  "elev": 783
+  "elev": 783,
+  "office": {
+   "name": "City of Shelbyville Building & Codes Department",
+   "phone": "(931) 488-4230",
+   "address": "100 North Cannon Boulevard, Shelbyville, TN 37160",
+   "url": "https://www.shelbyvilletn.org/departments/building___codes_department/index.php"
+  },
+  "county": {
+   "name": "Bedford County Building & Codes Department",
+   "phone": "(931) 685-1336",
+   "address": "1 Public Square North, 3rd Floor, Suite 301, Shelbyville, TN 37160",
+   "url": "https://www.bedfordcountytn.gov/departments/building_codes___permits/index.php"
+  },
+  "portal": "https://shelbyvilletn.portal.opengov.com/",
+  "facts": [
+   {
+    "topic": "plans_required",
+    "claim": "Shelbyville's accessory structure application asks for a printed aerial of your property or a drawn site plan, and says a survey will be required in some cases.",
+    "quote": "Print an aerial of your property or draw a site plan (in some cases, a survey will be required).",
+    "url": "https://www.shelbyvilletn.org/Codes/Forms/Accessory%20Structure%20Application%20-%20Dec.%202021.pdf",
+    "source_name": "City of Shelbyville, Accessory Structure Application (Dec. 2021, PDF)"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Shelbyville's Building & Codes page says anyone who plans to build or enlarge a building or structure, or add a storage building, needs a permit.",
+    "quote": "Who needs a permit? Any owner or authorized agent who intends to construct, enlarge, alter, repair, move, demolish, or change the occupancy of a building or structure, add any pool, deck, arbor, or storage building",
+    "url": "https://www.shelbyvilletn.org/departments/building___codes_department/index.php",
+    "source_name": "City of Shelbyville, Building & Codes Department page"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "For a Shelbyville accessory structure, the aerial or site plan showing where it will sit must be signed by the Water & Sewer Division and the Power Division.",
+    "quote": "Have the aerial or the site plan showing the location of the accessory structure signed by the Water & Sewer Division as well as the Power Division",
+    "url": "https://www.shelbyvilletn.org/Codes/Forms/Accessory%20Structure%20Application%20-%20Dec.%202021.pdf",
+    "source_name": "City of Shelbyville, Accessory Structure Application (Dec. 2021, PDF)"
+   },
+   {
+    "topic": "fee",
+    "claim": "Shelbyville's building permit fee schedule (amended 3/1/17) charges $20.00 for the first $1,000 of valuation plus $6.00 for each added thousand, for jobs from $1,000 up to $50,000.",
+    "quote": "$1,000 and less than $50,000 $20.00 for the first $1,000 plus $6.00 for each additional thousand or fraction thereof",
+    "url": "https://www.shelbyvilletn.org/Codes/PermitFeeSchedule3-1-17.pdf",
+    "source_name": "City of Shelbyville, Building Permit Fee Schedule (amended 3/1/17, PDF)"
+   },
+   {
+    "topic": "fee",
+    "claim": "Shelbyville's 2017 fee schedule says the permit fee is double for work that begins without the proper permits, and marks this as discretionary.",
+    "quote": "*Permit fee shall be equal to double for all work and/or projects that begin without the proper permits, and double the difference in fee for any undervaluation of 15% or greater. (discretionary)",
+    "url": "https://www.shelbyvilletn.org/Codes/PermitFeeSchedule3-1-17.pdf",
+    "source_name": "City of Shelbyville, Building Permit Fee Schedule (amended 3/1/17, PDF)"
+   },
+   {
+    "topic": "inspection",
+    "claim": "In Shelbyville, the permit holder is the one who contacts the Building & Codes Department to request the needed inspections.",
+    "quote": "It is the responsibility of the Building Permit holder to contact the Shelbyville Building & Codes Department and request applicable inspections.",
+    "url": "https://www.shelbyvilletn.org/Codes/Inspections.pdf",
+    "source_name": "City of Shelbyville, Inspections General Information (PDF)"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Outside city limits, Bedford County requires building permits for accessory structures such as carports and detached garages.",
+    "quote": "building permits for all new commercial and residential structures as well as for accessory structures such as swimming pools, both above and in-ground, home or building additions, porches, carports, detached garages",
+    "url": "https://www.bedfordcountytn.gov/departments/building_codes___permits/index.php",
+    "source_name": "Bedford County, Building & Codes Department page"
+   }
+  ]
  },
  "georgia/tifton": {
   "wind": 110,
   "windI": 105,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 363
+  "elev": 363,
+  "office": {
+   "name": "City of Tifton Department of Community Development",
+   "phone": "(229) 391-3950",
+   "address": "204 Ridge Avenue North, Tifton, GA 31794",
+   "url": "https://www.tiftonga.gov/DocumentCenter/View/633/Tifton-Permit-Application-PDF"
+  },
+  "county": {
+   "name": "Tift County Community Development Services",
+   "phone": "(229) 386-7961",
+   "address": "225 Tift Avenue Building D, Tifton, GA 31794",
+   "url": "https://www.tiftcounty.org/departments/code_enforcement/index.php"
+  },
+  "portal": "https://bsaonline.com/CD_PermitAjaxApplication/ApplyForPermit?applicationGuid=2d618733-8426-49df-a8ee-0a3325797ec3&uid=2612",
+  "facts": [
+   {
+    "topic": "fee",
+    "claim": "In Tifton, starting work before you receive a permit will result in a double permit fee, a citation, or both.",
+    "quote": "Starting work prior to receiving a permit will result in a double permit fee and/or citation.",
+    "url": "https://www.tiftonga.gov/DocumentCenter/View/143/Fee-Schedule-PDF",
+    "source_name": "City of Tifton Department of Community Development, Fee Schedule"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Outside Tifton city limits, Tift County's permit checklist for homes, additions and accessory buildings asks for a site plan showing where the building will sit.",
+    "quote": "Site Plan of placement of home, addition, or accessory building",
+    "url": "https://www.tiftcounty.org/document_center/departments/code%20enforcement/Building%20Checklist%20-%20home,%20addition,%20accessory%20bldg.pdf",
+    "source_name": "Tift County Community Development Services, Building Checklist - home, addition, accessory bldg"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Tifton has an Affidavit of Home Owner for owners who choose to do construction or repairs on their own home without hiring a licensed contractor.",
+    "quote": "I have chosen to do construction and/or repairs to my home without hiring a licensed contractor.",
+    "url": "https://www.tiftonga.gov/DocumentCenter/View/135/Affidavit-of-Homeowner-PDF",
+    "source_name": "City of Tifton, Affidavit of Home Owner"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Tifton's accessory structure guide says a typical project needs a set of inspections, starting with a footing inspection after trenches are dug and forms are set, before any concrete is placed.",
+    "quote": "A typical accessory structure project will require the following inspections: 1. Footings: inspections shall be made after trenches are excavated, forms erected, and PRIOR to placing of concrete.",
+    "url": "https://www.tiftonga.gov/DocumentCenter/View/2824/2024-IRC-Building-Guide_Accessory-Structure",
+    "source_name": "City of Tifton, 2024 IRC Building Guide for Accessory Structures"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Tifton's accessory structure guide says an as-built survey is required if the structure is proposed within 12 inches of a required minimum setback.",
+    "quote": "An as-built survey is required if the structure is proposed within 12 inches of a required minimum setback.",
+    "url": "https://www.tiftonga.gov/DocumentCenter/View/2824/2024-IRC-Building-Guide_Accessory-Structure",
+    "source_name": "City of Tifton, 2024 IRC Building Guide for Accessory Structures"
+   },
+   {
+    "topic": "setback",
+    "claim": "Under the Tift County code (outside Tifton city limits), an accessory building in the rear yard of a residential lot must be at least 5 feet from the rear line and 8 feet from the side line.",
+    "quote": "Accessory buildings located in the rear yard on lots zoned for residential use shall be setback at least five (5) feet from the rear property line and eight (8) feet from the side property line.",
+    "url": "https://www.tiftcounty.org/UDC%20Complete%20as%20of%2011.09.26.pdf",
+    "source_name": "Tift County Unified Development Code, Section 5.02.01"
+   },
+   {
+    "topic": "placement",
+    "claim": "Under the Tift County code (outside Tifton city limits), an accessory building taller than 8 feet must be at least 10 feet from the main building.",
+    "quote": "An accessory building that exceeds eight (8) feet in height shall be separated from the principal building by at least ten (10) feet.",
+    "url": "https://www.tiftcounty.org/UDC%20Complete%20as%20of%2011.09.26.pdf",
+    "source_name": "Tift County Unified Development Code, Section 5.02.01"
+   }
+  ]
  },
  "georgia/waycross": {
   "wind": 115,
   "windI": 107,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 134
+  "elev": 134,
+  "office": {
+   "name": "City of Waycross Building Department",
+   "phone": "(912) 287-2944",
+   "address": "417 Pendleton Street, 3rd Floor, Waycross, GA 31501",
+   "url": "https://www.waycrossga.gov/267/Building-Department"
+  },
+  "county": {
+   "name": "Ware County Planning & Codes",
+   "phone": "(912) 490-4379",
+   "address": "305 Oak Street, Suite 157, Waycross, GA 31501",
+   "url": "https://www.warecountyga.gov/department-nodes/planning-codes"
+  },
+  "portal": "https://public.mygov.us/waycross_ga",
+  "facts": [
+   {
+    "topic": "plans_required",
+    "claim": "Ware County's permit form for commercial and residential metal buildings says a site plan drawn to scale must be turned in before the building permit is issued.",
+    "quote": "A site plan must be drawn to scale to be submitted before building permit is issued.",
+    "url": "https://cdn.prod.website-files.com/63d5ca60103cc0d24935804f/69f0c92bf677bf49ba67bc07_BuildingPermitforCommercialOrMetalStorageBuildings2026.pdf",
+    "source_name": "Ware County Planning & Code Department, Building Permit for Commercial / Metal Buildings (Residential) form, 2026 (linked from the county Planning & Codes page)"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Inside Waycross, a permit is required for an accessory building larger than 200 square feet, more than one story, or with any electrical, plumbing or HVAC.",
+    "quote": "A permit is required for an accessory building larger than 200 square feet, more than one story, or with any electrical, plumbing, or HVAC.",
+    "url": "https://www.waycrossga.gov/267/Building-Department",
+    "source_name": "City of Waycross, Building Department"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Waycross says a one-story shed of 200 square feet or less with no utilities usually does not need a building permit, but it must still meet zoning setbacks.",
+    "quote": "A one-story shed of 200 square feet or less with no utilities usually does not need a building permit. It must still meet zoning setbacks.",
+    "url": "https://www.waycrossga.gov/267/Building-Department",
+    "source_name": "City of Waycross, Building Department"
+   },
+   {
+    "topic": "placement",
+    "claim": "Waycross zoning does not allow an accessory structure in any required front or side yard, or within the front 8 feet of any required rear yard.",
+    "quote": "A permitted accessory structure or use shall not be located: (a) within any required front or side yard; (b) within the front eight (8) feet of any required rear yard;",
+    "url": "https://www.waycrossga.gov/DocumentCenter/View/808/Zoning-Ordinance-Complete-Document---City-of-Waycross-PDF",
+    "source_name": "City of Waycross Zoning Ordinance, Section 607"
+   },
+   {
+    "topic": "setback",
+    "claim": "Waycross zoning does not allow an accessory structure within 5 feet of another accessory structure on the same lot, or less than 2 1/2 feet from any property line.",
+    "quote": "(c) within five (5) feet of any other accessory structure or use on the same lot; or, (d) less than two and one-half (2 1/2) feet from any property line;",
+    "url": "https://www.waycrossga.gov/DocumentCenter/View/808/Zoning-Ordinance-Complete-Document---City-of-Waycross-PDF",
+    "source_name": "City of Waycross Zoning Ordinance, Section 607"
+   },
+   {
+    "topic": "fee",
+    "claim": "For a new home or building in Waycross, the fee is based on the value of the work, plus a $100.00 plan review fee and a $100.00 Certificate of Occupancy.",
+    "quote": "Fee is based on the value of the work (see Permit Fees below ), plus a $100.00 plan review fee and a $100.00 Certificate of Occupancy.",
+    "url": "https://www.waycrossga.gov/267/Building-Department",
+    "source_name": "City of Waycross, Building Department"
+   },
+   {
+    "topic": "fee",
+    "claim": "Waycross doubles permit fees if work begins before the permit is issued.",
+    "quote": "Pull the permit before you start. Permit fees are doubled if work begins before the permit is issued.",
+    "url": "https://www.waycrossga.gov/267/Building-Department",
+    "source_name": "City of Waycross, Building Department"
+   }
+  ]
  },
  "georgia/statesboro": {
   "wind": 119,
   "windI": 109,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 216
+  "elev": 216,
+  "office": {
+   "name": "City of Statesboro Building Inspection Division",
+   "phone": "912-764-0630",
+   "address": "50 East Main Street, Statesboro, GA 30458",
+   "url": "https://www.statesboroga.gov/departments/planning_development/building_inspections.php"
+  },
+  "county": {
+   "name": "Bulloch County Building Permit/ Inspection Department",
+   "phone": "(912) 489-1356",
+   "address": "",
+   "url": "https://bullochcounty.net/permitting/"
+  },
+  "portal": "https://app.communitycore.com/app/account/login",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Bulloch County's permit office (the county, not the City of Statesboro) lists a structure over 200 square feet, such as a garage, pole barn, storage building or shed, as work that needs a permit.",
+    "quote": "Structure over 200 square feet (e.g., garage, pole barn, storage building, shed)",
+    "url": "https://bullochcounty.net/permitting/",
+    "source_name": "Bulloch County, Permitting page (Permit FAQs)"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Inside Statesboro, each inspection that is part of a permitted project costs $35.00.",
+    "quote": "Each inspection as part of a project will be accessed a fee of $35.00 each",
+    "url": "https://www.statesboroga.gov/Documents/Departments/Planning%20and%20Development/Building%20Inspections/Vertical%20Construction%20Packet%201-1-26%20(1).pdf",
+    "source_name": "City of Statesboro, Vertical Construction Packet (updated 1-1-2026), Inspection Fees"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Statesboro's permit packet lists the 2024 International Residential Code with Georgia Amendments among the codes it adopted January 1, 2026.",
+    "quote": "2024 International Residential Code (IRC) with Georgia Amendments",
+    "url": "https://www.statesboroga.gov/Documents/Departments/Planning%20and%20Development/Building%20Inspections/Vertical%20Construction%20Packet%201-1-26%20(1).pdf",
+    "source_name": "City of Statesboro, Vertical Construction Packet (updated 1-1-2026), Adopted Codes"
+   },
+   {
+    "topic": "fee",
+    "claim": "Inside Statesboro, the building permit fee for an accessory structure is $0.46 per square foot or $50, whichever is greater.",
+    "quote": "Accessory Structures $0.46 per Square Footage or $50, whichever is greater",
+    "url": "https://www.statesboroga.gov/Documents/Departments/Planning%20and%20Development/Building%20Inspections/Vertical%20Construction%20Packet%201-1-26%20(1).pdf",
+    "source_name": "City of Statesboro, Vertical Construction Packet (1-1-2026), Permitting Fees"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "In Statesboro, a homeowner acting as their own contractor files the Self Contractor Affidavit with the application. The form can only be used if the application is for your primary residence.",
+    "quote": "If applicable the Self Contractor Affidavit form (available on Community Core) must accompany the permit application. -Note that this form can only be used if the application is for your primary residence.",
+    "url": "https://www.statesboroga.gov/Documents/Departments/Planning%20and%20Development/Building%20Inspections/Vertical%20Construction%20Packet%201-1-26%20(1).pdf",
+    "source_name": "City of Statesboro, Vertical Construction Packet (1-1-2026), Application"
+   },
+   {
+    "topic": "setback",
+    "claim": "Bulloch County zoning bars accessory uses within 10 feet of property lines in AG5, R80, R40, R25, R15, R8 districts, or 5 feet in R2, R3, PUD, HC, GC, NC, LI, HI. Ask the office which rule covers your lot.",
+    "quote": "They may not be located closer than ten (10) feet to any property line in AG5, R80, R40, R25, R15, and R8 zoning districts or five (5) feet in R2, R3, PUD, HC, GC, NC, LI and HI zoning districts;",
+    "url": "https://bullochcounty.net/wp-content/uploads/2023/06/Appendix-C-Zoning-ADOPTED-4_4_23-002-002.pdf",
+    "source_name": "Bulloch County Zoning Ordinance, Section 1403"
+   },
+   {
+    "topic": "placement",
+    "claim": "Under Bulloch County zoning (a county rule, not Statesboro's), a detached accessory building must be at least 12 feet from the main building on the lot.",
+    "quote": "(b) Accessory buildings not attached to the principal building must be located at least twelve (12) feet from the principal building on the lot.",
+    "url": "https://bullochcounty.net/wp-content/uploads/2023/06/Appendix-C-Zoning-ADOPTED-4_4_23-002-002.pdf",
+    "source_name": "Bulloch County Zoning Ordinance, Section 1403"
+   }
+  ]
  },
  "georgia/brunswick": {
   "wind": 129,
   "windI": 117,
   "snow": 0,
   "snowElev": 1000,
-  "elev": -2
+  "elev": -2,
+  "county": {
+   "name": "Glynn County Building Permitting and Inspections",
+   "phone": "912-554-7456",
+   "address": "1725 Reynolds Street, Suite 200, Brunswick, GA 31520",
+   "url": "https://www.glynncounty.org/government/departments/building-permitting-inspections"
+  },
+  "portal": "https://glynncountyga.portal.opengov.com/categories/1071",
+  "facts": [
+   {
+    "topic": "inspection",
+    "claim": "Outside Brunswick city limits, Glynn County issues a Certificate of Occupancy once all inspections are done and any required paperwork or forms are turned in.",
+    "quote": "A Certificate of Occupancy is issued once all inspections are completed and any required paperwork or forms have been submitted.",
+    "url": "https://www.glynncounty.org/government/departments/building-permitting-inspections/scheduling-inspection",
+    "source_name": "Glynn County Building Inspections and Permits, Scheduling an Inspection"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Glynn County's building department, which covers land outside Brunswick city limits, lists the International Residential Code, 2024 Edition among its current construction codes.",
+    "quote": "International Residential Code, 2024 Edition",
+    "url": "https://www.glynncounty.org/government/departments/building-permitting-inspections",
+    "source_name": "Glynn County Building Permitting and Inspections page (Current Construction Codes)"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Outside Brunswick city limits, Glynn County requires a Homeowner Affidavit if you will do your own construction or trade work on your home instead of hiring a licensed contractor.",
+    "quote": "Homeowner Affidavit (PDF) Required if you'll do your own construction or trade work on your home instead of hiring a licensed contractor.",
+    "url": "https://www.glynncounty.org/government/departments/building-permitting-inspections",
+    "source_name": "Glynn County, Building Permitting and Inspections"
+   },
+   {
+    "topic": "inspection",
+    "claim": "Outside Brunswick city limits, Glynn County says to call before covering anything up. The footing inspection comes before pouring any concrete.",
+    "quote": "Always call before covering anything up. Footing inspection - before pouring any concrete",
+    "url": "https://www.glynncounty.org/government/departments/building-permitting-inspections/scheduling-inspection",
+    "source_name": "Glynn County, Scheduling an Inspection"
+   },
+   {
+    "topic": "fee",
+    "claim": "Outside Brunswick city limits, Glynn County figures the permit fee for a residential accessory building as square footage x $30.00 x 0.004.",
+    "quote": "Residential Accessory Square Footage x $30.00 x 0.004",
+    "url": "https://www.glynncounty.org/government/departments/building-permitting-inspections/building-permit-fee-schedule",
+    "source_name": "Glynn County, Building Permit Fee Schedule"
+   }
+  ]
  },
  "georgia/thomasville": {
   "wind": 112,
   "windI": 105,
   "snow": 0,
   "snowElev": 1000,
-  "elev": 272
+  "elev": 272,
+  "office": {
+   "name": "City of Thomasville Building Department",
+   "phone": "(229) 227-6983",
+   "address": "411 West Jackson St, Thomasville, GA 31792",
+   "url": "https://thomasville.org/departments/building"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Inside Thomasville, a permit is required for storage buildings over 200 square feet (residential) or over 120 square feet (commercial).",
+    "quote": "Storage buildings (over 200 sq. feet residential) (over 120 sq. feet commercial)",
+    "url": "https://thomasville.org/departments/building/policies-and-procedures",
+    "source_name": "City of Thomasville, Building Department Policies and Procedures"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Thomasville lists storage buildings less than 200 square feet (120 square feet commercial) as work not requiring permits, but they still require zoning review.",
+    "quote": "Storage buildings less than 200 sq. feet (still requires zoning review) (120 sq FT Commercial)",
+    "url": "https://thomasville.org/departments/building/policies-and-procedures",
+    "source_name": "City of Thomasville, Building Department Policies and Procedures"
+   },
+   {
+    "topic": "fee",
+    "claim": "Thomasville permit fees are based on an established fee schedule, with a 25% plan review fee added.",
+    "quote": "Permit fees are based upon an established fee schedule with a 25% plan review fee added",
+    "url": "https://thomasville.org/departments/building/policies-and-procedures",
+    "source_name": "City of Thomasville, Building Department Policies and Procedures"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "In Thomasville, homeowners are allowed to do work on their primary residence or future primary residence.",
+    "quote": "Homeowners are allowed to perform work on their primary residence or future primary residence.",
+    "url": "https://thomasville.org/departments/building/policies-and-procedures",
+    "source_name": "City of Thomasville, Building Department Policies and Procedures"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Thomasville's residential permit application says a site plan with all pertinent information must be included if the project has new construction, an addition or added impervious surfaces.",
+    "quote": "a site plan with all pertinent information must be included with application",
+    "url": "https://thomasville.org/uploads/files/f0/74/f074ee257896aa4c215901ea8f9b3305.pdf",
+    "source_name": "City of Thomasville, Residential Building Permit Application (1 & 2 Family Only)"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "Thomasville's adopted codes list (updated 1-5-2026) includes the 2024 International Residential Code with Georgia Amendments.",
+    "quote": "International Residential Code (ICC) 2024Edition with Georgia Amendments",
+    "url": "https://thomasville.org/uploads/files/61/0a/610a27fbd5a25d9bba2630a62cea18a6.pdf",
+    "source_name": "City of Thomasville, Adopted Codes and Standards (updated 1-5-2026)"
+   },
+   {
+    "topic": "permit_required",
+    "claim": "Thomasville lists carports or garages and prefabricated structures among work that requires a permit.",
+    "quote": "Carports or garages Prefabricated structures Temporary buildings Demolitions",
+    "url": "https://thomasville.org/departments/building/policies-and-procedures",
+    "source_name": "City of Thomasville, Building Policies and Procedures"
+   }
+  ]
  },
  "tennessee/cleveland": {
   "wind": 105,
   "windI": 97,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 823
+  "elev": 823,
+  "office": {
+   "name": "City of Cleveland Building Division",
+   "phone": "(423) 479-1913",
+   "address": "185 2nd Street NE, Cleveland, TN 37311",
+   "url": "https://www.clevelandtn.gov/157/Building-Division"
+  },
+  "portal": "https://selfservice.clevelandtn.gov/EnerGov_Prod/SelfService",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Inside Cleveland city limits, a permit is required for all new buildings, additions, alterations and substantial repairs.",
+    "quote": "A permit is required for all new buildings, additions, alterations, and substantial repairs.",
+    "url": "https://www.clevelandtn.gov/268/Work-Requiring-Permit",
+    "source_name": "City of Cleveland, Work Requiring Permit"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Cleveland lists one-family and two-family dwellings and their accessory structures among the exceptions to the rule that plans be prepared by registered design professionals.",
+    "quote": "One-family and two-family dwellings and their accessory structures",
+    "url": "https://www.clevelandtn.gov/529/Design-Professional-Requirements",
+    "source_name": "City of Cleveland, Design Professional Requirements"
+   },
+   {
+    "topic": "fee",
+    "claim": "In Cleveland, the cost of a building permit is based on the cost of construction.",
+    "quote": "It is based on the cost of construction.",
+    "url": "https://www.clevelandtn.gov/270/Permit-Applications-Plan-Review",
+    "source_name": "City of Cleveland, Permit Applications & Plan Review"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Cleveland's exempt work handout (based on the 2012 IRC) lists one-story detached tool and storage sheds, playhouses and similar uses as not needing a permit, unless over 200 square feet.",
+    "quote": "One-story detached accessory structures used as tool and storage sheds, playhouses and similar uses, unless it is over 200 square feet.",
+    "url": "https://www.clevelandtn.gov/DocumentCenter/View/502",
+    "source_name": "City of Cleveland, Work Exempt From Permit handout"
+   },
+   {
+    "topic": "setback",
+    "claim": "Under Cleveland zoning, major accessory structures such as large storage buildings and garages must meet the same setback as the main structure in that zoning district. Ask the office which rule covers your lot.",
+    "quote": "Accessory structures such as large storage buildings, garages, pool houses without bedrooms, or kitchens shall: A. Comply with the maximum number and setback of the principal structure in the applicable zoning district;",
+    "url": "https://www.clevelandtn.gov/DocumentCenter/View/3104/Cleveland-Zoning-Ordinance-2026-updated-111326",
+    "source_name": "Cleveland Zoning Ordinance, Section 3.8.3"
+   },
+   {
+    "topic": "max_size",
+    "claim": "Under Cleveland zoning, a major accessory structure such as a garage or large storage building can be no more than 40% of the main structure's square footage, up to a maximum of 600 square feet. Ask the office which rule covers your lot.",
+    "quote": "D. Have a maximum building square footage no greater than 40% of the primary structure with a maximum allowable amount up to 600 square feet;",
+    "url": "https://www.clevelandtn.gov/DocumentCenter/View/3104/Cleveland-Zoning-Ordinance-2026-updated-111326",
+    "source_name": "Cleveland Zoning Ordinance, Section 3.8.3"
+   },
+   {
+    "topic": "homeowner_permit",
+    "claim": "Inside Cleveland, a homeowner can act as the contractor without a license on property they own and live in. The applicant must sign the Homeowner Building Permit Affidavit.",
+    "quote": "A homeowner can act as the contractor on their own property in which they reside without a license. The applicant must sign the Homeowner-Building Permit Affidavit",
+    "url": "https://www.clevelandtn.gov/271/Contractor-Licensing-Requirements",
+    "source_name": "City of Cleveland, Contractor Licensing Requirements"
+   }
+  ]
  },
  "tennessee/maryville": {
   "wind": 105,
   "windI": 97,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 999
+  "elev": 999,
+  "office": {
+   "name": "City of Maryville Codes Enforcement",
+   "phone": "(865) 273-3500",
+   "address": "416 W. Broadway Avenue, Maryville, TN 37801",
+   "url": "https://www.maryvillegov.com/codes.html"
+  },
+  "county": {
+   "name": "Blount County Development Services",
+   "phone": "865-681-9301",
+   "address": "303 McGhee Street, Maryville, TN 37801",
+   "url": "https://www.blounttn.gov/296/Development-Services"
+  },
+  "portal": "https://maryville-permits.portal.iworq.net/portalhome/maryville-permits",
+  "facts": [
+   {
+    "topic": "setback",
+    "claim": "In Maryville, an accessory building's setback from the street right-of-way is the same as the setback for the main building on the lot.",
+    "quote": "Note: Street R-O-W setback same as principle structure.",
+    "url": "https://www.maryvillegov.com/uploads/8/2/6/7/8267180/setback_information_2.pdf",
+    "source_name": "City of Maryville, Residential Accessory Building Setback Requirements"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "Maryville's design criteria for residential buildings under the 2024 IRC list a design wind speed of 90 mph, with no special wind region.",
+    "quote": "Wind Speed                    90 mph (No Special Wind Region)",
+    "url": "https://www.maryvillegov.com/uploads/8/2/6/7/8267180/design_criteria_12-25.pdf",
+    "source_name": "City of Maryville, Building Structural Design Criteria"
+   },
+   {
+    "topic": "permit_exempt",
+    "claim": "Under Maryville's local changes to the 2024 IRC, a small one-story detached storage shed needs no permit up to 200 square feet on a permanent foundation, or up to 400 square feet if it is a pre-manufactured building without one.",
+    "quote": "provided the floor area does not exceed 200 square feet if the structure has a permanent foundation or does not exceed 400 square feet if the structure is a pre-manufactured building without a permanent foundation.",
+    "url": "https://www.maryvillegov.com/uploads/8/2/6/7/8267180/local_modifications-_2024_irc.pdf",
+    "source_name": "City of Maryville, Local Modifications to the 2024 IRC"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Maryville, accessory buildings up to 12 feet tall need 5 feet rear and 10 feet side setbacks in residential zones, and 10 feet each in the estate zone. Ask the office which rule covers your lot.",
+    "quote": "Setbacks for accessory buildings that do not exceed 12 feet in height (Feet) REAR YARD SIDE YARD STREET R-O-W RESIDENTIAL ZONES 5 10 See note ESTATE ZONE 10 10 See note",
+    "url": "https://www.maryvillegov.com/uploads/8/2/6/7/8267180/setback_information_2.pdf",
+    "source_name": "City of Maryville, Residential Accessory Building Setback Requirements"
+   },
+   {
+    "topic": "snow_load",
+    "claim": "Maryville's design criteria for residential buildings under the 2024 IRC list a ground snow load of 10 psf (pounds per square foot).",
+    "quote": "RESIDENTIAL BUILDINGS (2024 IRC) • Wind Speed 90 mph (No Special Wind Region) • Snow Load (Ground) 10 psf",
+    "url": "https://www.maryvillegov.com/uploads/8/2/6/7/8267180/design_criteria_12-25.pdf",
+    "source_name": "City of Maryville, Building Structural Design Criteria"
+   },
+   {
+    "topic": "frost_depth",
+    "claim": "Maryville's local change to the residential code says the bottom of all footings shall go at least 12 inches below finished grade.",
+    "quote": "The bottom of all footings shall extend a minimum of 12 inches below finished grade.",
+    "url": "https://www.maryvillegov.com/uploads/8/2/6/7/8267180/local_modifications-_2024_irc.pdf",
+    "source_name": "City of Maryville, Local Modifications to the 2024 IRC"
+   },
+   {
+    "topic": "fee",
+    "claim": "Maryville's building permit fees cover accessory buildings. For work valued at $1,000 to $50,000 the fee is $25.00 for the first $1000.00 plus $5.00 for each additional thousand, per the fee schedule effective July 1, 2017.",
+    "quote": "accessory buildings, retaining walls, foundations and telecommunication towers. Valuation*: Fee: $1,000 and less: $25.00 $1,000 to $50,000: $25.00 for the first $1000.00 plus $5.00 for each additional thousand",
+    "url": "https://www.maryvillegov.com/uploads/8/2/6/7/8267180/fee_schedule_for_publishing-_effective_july1_2017.pdf",
+    "source_name": "City of Maryville, Permit Fee Schedule (effective July 1, 2017)"
+   }
+  ]
  },
  "tennessee/sevierville": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 891
+  "elev": 891,
+  "office": {
+   "name": "City of Sevierville Code Enforcement",
+   "phone": "865-453-5504",
+   "address": "120 Gary Wade Blvd., Sevierville, TN 37862",
+   "url": "https://www.seviervilletn.org/442/Building-Permits"
+  },
+  "county": {
+   "name": "Sevier County Building Inspections",
+   "phone": "865-774-7120",
+   "address": "227 Cedar Street, Sevierville, TN 37862",
+   "url": "https://www.seviercountytn.gov/government/departments/services/building_inspections.php"
+  },
+  "portal": "https://www.mgoconnect.org/cp/portal",
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Inside Sevierville city limits, permits are required for all new construction, remodeling and major repairs, including garages and accessory structures.",
+    "quote": "All new construction, remodeling, and major repairs, including houses, commercial buildings, decks, garages, and accessory structures.",
+    "url": "https://www.seviervilletn.org/235/Do-I-Need-a-Permit",
+    "source_name": "City of Sevierville, Do I Need a Permit?"
+   },
+   {
+    "topic": "fee",
+    "claim": "For work valued at $2,001 to $50,000, Sevierville's building permit fee is $30 for the first $2,000, plus $5 for each additional thousand or part of a thousand.",
+    "quote": "$30 for the first $2,000, plus $5 for each additional thousand or fraction thereof.",
+    "url": "https://www.seviervilletn.org/232/Permit-Fees",
+    "source_name": "City of Sevierville, Permit Fees"
+   },
+   {
+    "topic": "fee",
+    "claim": "When city staff must review plans, Sevierville charges a plan review fee of half the permit fee or $50, whichever is greater.",
+    "quote": "When plans must be reviewed by one or more City personnel for any project, a plan review fee will be due, equal to one-half of the permit fee, or $50, whichever is greater.",
+    "url": "https://www.seviervilletn.org/232/Permit-Fees",
+    "source_name": "City of Sevierville, Permit Fees"
+   },
+   {
+    "topic": "code_edition",
+    "claim": "The City of Sevierville lists the International Residential Code, 2018 Edition, among its adopted codes.",
+    "quote": "International Residential Code, 2018 Edition",
+    "url": "https://www.seviervilletn.org/247/I-Applicable-Codes-Standards",
+    "source_name": "City of Sevierville, I. Applicable Codes & Standards"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Sevierville's LDR (R-1), MDR (R-2), HDR (R-3) and HRO districts, accessory buildings shall be one story at most, in the rear yard, and at least 5 feet from all property lines. Ask the office which rule covers your lot.",
+    "quote": "In LDR (R-1), MDR (R-2), HDR (R-3), and HRO Districts, accessory buildings shall not exceed one story; shall be located in the rear yard, not closer than five (5) feet from all property lines",
+    "url": "https://www.seviervilletn.org/DocumentCenter/View/357/Sevierville-Zoning-Ordinance-PDF",
+    "source_name": "City of Sevierville Zoning Ordinance, Section 3.4.10.2 Customary Accessory Building"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In those same residential districts, accessory buildings shall also meet the setback from an intersecting street and shall not cover more than 20 percent of the rear yard. Ask the office which rule covers your lot.",
+    "quote": "and shall also conform with a required setback from an intersecting street; and, shall not exceed twenty (20) percent of the rear yard.",
+    "url": "https://www.seviervilletn.org/DocumentCenter/View/357/Sevierville-Zoning-Ordinance-PDF",
+    "source_name": "City of Sevierville Zoning Ordinance, Section 3.4.10.2 Customary Accessory Building"
+   },
+   {
+    "topic": "plans_required",
+    "claim": "Sevierville permit applications must be submitted online, along with plans (site, floor, structural), licenses and insurance when they apply.",
+    "quote": "Permit applications must be submitted online , along with plans (site, floor, structural), licenses, and insurance (when applicable).",
+    "url": "https://www.seviervilletn.org/235/Do-I-Need-a-Permit",
+    "source_name": "City of Sevierville, Do I Need a Permit?"
+   }
+  ]
  },
  "tennessee/morristown": {
   "wind": 105,
   "windI": 98,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 1337
+  "elev": 1337,
+  "office": {
+   "name": "City of Morristown Building Inspections Department",
+   "phone": "(423)585-4626",
+   "address": "PO Box 1499, Morristown, TN 37816",
+   "url": "https://www.mymorristown.com/departments/building_inspections/index.php"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Inside Morristown, permits and inspections are required for accessory structures such as carports, sheds and gazebos.",
+    "quote": "Accessory structures such as carports, sheds & gazebos",
+    "url": "https://www.mymorristown.com/departments/building_inspections/permits_and_bonding.php",
+    "source_name": "City of Morristown, Building Permits & Inspections"
+   },
+   {
+    "topic": "placement",
+    "claim": "In Morristown residential districts, a detached garage or permanent carport shall only be permitted in the side and rear yard.",
+    "quote": "The garage/permanent carport shall only be permitted in the side and rear yard.",
+    "url": "https://www.mymorristown.com/Dev%26Planning/Zoning%20Ordinance/Zoning_Ordinance%20June%2027%202025.pdf",
+    "source_name": "City of Morristown Zoning Ordinance (June 27, 2025), Accessory Structures in Residential Districts"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Morristown residential districts, a detached garage or permanent carport shall be set back at least 5 feet from the side property line and at least 10 feet from the rear property line.",
+    "quote": "C. The garage/ permanent carport shall be setback a minimum of five (5) feet from the side property line. D. The garage/permanent carport shall be setback a minimum of ten (10) feet from the rear property line.",
+    "url": "https://www.mymorristown.com/Dev%26Planning/Zoning%20Ordinance/Zoning_Ordinance%20June%2027%202025.pdf",
+    "source_name": "City of Morristown Zoning Ordinance (June 27, 2025), Accessory Structures in Residential Districts"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In Morristown, on lots of 15,000 square feet or less, all accessory structures combined may total 750 square feet or 30% of the main building's lot coverage area, whichever is greater.",
+    "quote": "A. Lots of 15,000 sq ft. or less: Maximum of 750 sq ft. or 30% of the lot coverage area of the primary structure, whichever is greater.",
+    "url": "https://www.mymorristown.com/Dev%26Planning/Zoning%20Ordinance/Zoning_Ordinance%20June%2027%202025.pdf",
+    "source_name": "City of Morristown Zoning Ordinance (June 27, 2025)"
+   },
+   {
+    "topic": "max_size",
+    "claim": "In Morristown, on lots of an acre or more, all accessory structures combined may total 1,100 square feet or 30% of the main building's lot coverage, whichever is greater.",
+    "quote": "C. Lots of an acre or more: Maximum of 1,100 sq. ft., or 30% of the lot coverage of the primary structure, whichever is greater.",
+    "url": "https://www.mymorristown.com/Dev%26Planning/Zoning%20Ordinance/Zoning_Ordinance%20June%2027%202025.pdf",
+    "source_name": "City of Morristown Zoning Ordinance (June 27, 2025)"
+   },
+   {
+    "topic": "max_height",
+    "claim": "In Morristown, an accessory structure shall not be taller than two stories or taller than the main building.",
+    "quote": "5. Not exceed two (2) stories in height or exceed the height of the principal structure.",
+    "url": "https://www.mymorristown.com/Dev%26Planning/Zoning%20Ordinance/Zoning_Ordinance%20June%2027%202025.pdf",
+    "source_name": "City of Morristown Zoning Ordinance (June 27, 2025)"
+   },
+   {
+    "topic": "materials",
+    "claim": "In Morristown, accessory structures over 1,000 square feet and/or two stories tall must be built of materials similar to the main house.",
+    "quote": "Structures greater than one thousand (1000) square feet and/or two (2) stories in height must be constructed of similar materials as the principal dwelling.",
+    "url": "https://www.mymorristown.com/Dev%26Planning/Zoning%20Ordinance/Zoning_Ordinance%20June%2027%202025.pdf",
+    "source_name": "City of Morristown Zoning Ordinance (June 27, 2025)"
+   }
+  ]
  },
  "tennessee/athens": {
   "wind": 104,
@@ -5897,7 +7588,70 @@
   "windI": 98,
   "snow": 10,
   "snowElev": 1800,
-  "elev": 1106
+  "elev": 1106,
+  "office": {
+   "name": "City of Cookeville Codes Division",
+   "phone": "931-520-5268",
+   "address": "45 East Broad Street, Cookeville, TN 38501",
+   "url": "https://www.cookeville-tn.gov/162/Codes-Division"
+  },
+  "county": {
+   "name": "Putnam County Codes and Planning Department",
+   "phone": "(931) 526-2285",
+   "address": "270 Carlen Ave, Cookeville, TN 38501",
+   "url": "https://putnamcountytn.gov/building-codes"
+  },
+  "facts": [
+   {
+    "topic": "permit_required",
+    "claim": "Inside Cookeville, a building permit is required and can be bought at the City of Cookeville Codes Department.",
+    "quote": "A building permit is required and can be purchased at the City of Cookeville Codes Department.",
+    "url": "https://www.cookeville-tn.gov/171/Permit-Information",
+    "source_name": "City of Cookeville, Permit Information"
+   },
+   {
+    "topic": "snow_load",
+    "claim": "Cookeville's design criteria for residential buildings list a ground snow load of 10 pounds per square foot.",
+    "quote": "GROUND SNOW LOAD : 10 LBS. PSF Figure R301.2(5)",
+    "url": "https://www.cookeville-tn.gov/163/Adopted-Codes",
+    "source_name": "City of Cookeville, Adopted Codes (Design Criteria)"
+   },
+   {
+    "topic": "setback",
+    "claim": "In Cookeville's RS-20, RS-15, RS-10, RS-5 and RD districts, accessory structures under 400 square feet may sit as close as 5 feet to the rear property line. Ask the office which rule covers your lot.",
+    "quote": "In the RS-20, RS-15, RS-10, RS-5, and RD Districts, accessory structures less than four hundred (400) square feet is size may be located no closer than five (5) feet from any rear property line",
+    "url": "https://www.cookeville-tn.gov/DocumentCenter/View/613/204---Supplemental-District-Regulations",
+    "source_name": "Cookeville Zoning Code, Section 204.8G"
+   },
+   {
+    "topic": "max_size",
+    "claim": "On lots under 5 acres in Cookeville's RS and RD districts, no accessory structure may be taller than the main building or larger than 50 percent of its total square footage.",
+    "quote": "no accessory structure shall be of a height exceeding that of the principal structure and/or of a size exceeding fifty (50) percent of the total square footage of the principal structure.",
+    "url": "https://www.cookeville-tn.gov/DocumentCenter/View/613/204---Supplemental-District-Regulations",
+    "source_name": "Cookeville Zoning Code, Section 204.8H"
+   },
+   {
+    "topic": "materials",
+    "claim": "In Cookeville's RS-20, RS-15, RS-10, RS-5 and RD districts, accessory structures of 400 square feet or larger shall be built of a material compatible with the main building. Ask the office which rule covers your lot.",
+    "quote": "In the RS-20, RS-15, RS-10, RS-5 and RD Districts accessory structures four hundred (400) square feet or larger in size shall be constructed of a material compatible with the principal structure",
+    "url": "https://www.cookeville-tn.gov/DocumentCenter/View/613/204---Supplemental-District-Regulations",
+    "source_name": "Cookeville Zoning Code, Section 204.8I"
+   },
+   {
+    "topic": "materials",
+    "claim": "Under the same compatible material rule, Cookeville prohibits exposed plywood or particle board, corrugated metal, or similar materials as exterior materials.",
+    "quote": "Exposed plywood or particle board, corrugated metal, or similar materials are prohibited as exterior materials.",
+    "url": "https://www.cookeville-tn.gov/DocumentCenter/View/613/204---Supplemental-District-Regulations",
+    "source_name": "Cookeville Zoning Code, Section 204.8I"
+   },
+   {
+    "topic": "wind_speed",
+    "claim": "Cookeville's residential design criteria list a design wind speed of 115 mph and a frost line depth of 12 inches.",
+    "quote": "GROUND SNOW LOAD : 10 LBS. PSF Figure R301.2(5) WIND SPEED : 115 MPH Figure R301.2(4) A TOPOGRAPHIC EFFECTS : B FROST LINE DEPTH : 12 INCHES",
+    "url": "https://www.cookeville-tn.gov/163/Adopted-Codes",
+    "source_name": "City of Cookeville, Adopted Codes (Design Criteria)"
+   }
+  ]
  },
  "tennessee/jackson": {
   "wind": 105,
