@@ -36,7 +36,7 @@ for (const file of walk(out)) {
   const dir = relative(out, dirname(file)).split(sep).join('/');
   let html = readFileSync(file, 'utf8');
   html = html.replace(/\b(href|src|data-hero-video)="(\/[^"]*)"/g, (_, a, u) => `${a}="${local(dir, u)}"`);
-  html = html.replace(/\bsrcset="([^"]*)"/g, (_, set) => 'srcset="' + set.split(',').map((it) => {
+  html = html.replace(/\bsrcset="([^"]*)"/g, (_, set) => 'srcset="' + set.split(/,\s+/).map((it) => {   // candidates are ", "-separated; a data: URI keeps its own comma
     const [u, ...d] = it.trim().split(/\s+/); return [local(dir, u), ...d].join(' ');
   }).join(', ') + '"');
   html = html.replace(/<meta name="robots"[^>]*>/g, '').replace(/<link rel="canonical"[^>]*>/g, '');

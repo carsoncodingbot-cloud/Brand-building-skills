@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { SITE, LOGO, LOGO_ASPECT, LOGO_LIGHT, LOGO_LIGHT_ASPECT, PHOTOS, TYPES, SIZES, STATES, STATES_INDEXABLE, REGIONS, PRICES, PRICE_INFO } from './data.mjs';
 
 // Long lists (town chips, town tables) open short and grow on a tap: five more, or all of them.
@@ -24,8 +26,11 @@ export { ARROW };
 export function photo(key, { ratio = '', cls = '', eager = false, sizes = '' } = {}) {
   const p = PHOTOS[key];
   if (!p) return '';
-  const set = p.small ? ` srcset="${p.small} ${p.big / 2}w, ${p.src} ${p.big}w" sizes="${sizes || '(max-width:700px) 100vw, (max-width:1100px) 50vw, 640px'}"` : '';
-  return `<figure class="ph ${cls}" style="--ar:${ratio || p.ar || '3/2'};--fp:${p.fp}"><img src="${p.src}"${set} alt="${esc(p.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></figure>`;
+  const list = p.set ? p.set.map(([u, w]) => `${u} ${w}w`).join(', ') : p.small ? `${p.small} ${p.big / 2}w, ${p.src} ${p.big}w` : '';
+  const set = list && (!p.set || p.set.length > 1) ? ` srcset="${list}" sizes="${sizes || '(max-width:700px) 100vw, (max-width:1100px) 50vw, 640px'}"` : '';
+  // width/height give the browser the picture's own shape; the frame (.ph img) still sets the size on screen
+  const wh = p.wh ? ` width="${p.wh[0]}" height="${p.wh[1]}"` : '';
+  return `<figure class="ph ${cls}" style="--ar:${ratio || p.ar || '3/2'};--fp:${p.fp}"><img src="${p.src}"${set}${wh} alt="${esc(p.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></figure>`;
 }
 
 // ---------- To-scale plan view (static SVG; JS only toggles which one is visible) ----------
@@ -44,6 +49,11 @@ export function planSVG(s, { id = '' } = {}) {
 }
 
 // ---------- Header / footer ----------
+// The light logo is a 791 px PNG shown 116 to 166 px wide. Browsers that read srcset take a lossless WebP sized for the screen
+// (307 px covers 1x and most 2x, 531 px the rest; both keep the PNG's shape, see tools/img-variants.py); `w` is the widest the logo is drawn there.
+// The browser rounds a srcset candidate's density-corrected size to whole pixels, which bends the
+// ratio by a fraction of a pixel; pinning the PNG's own ratio keeps width:auto exactly as before.
+const logoSet = (w) => ` srcset="/brand/logo-light-307.webp 307w, /brand/logo-light-531.webp 531w" sizes="${w}px" style="aspect-ratio:791/286"`;
 const nav = [['Bundles', '/bundles/'], ['Sizes & Prices', '/sizes-and-prices/'], ['Concrete', '/concrete-slabs/']];
 const company = [['Financing', '/financing/', 'Payment calculator and how to apply'], ['About', '/about/', 'Who we are and how we work'], ['How it’s built', '/how-its-built/', 'Frame, panels, slab and install'], ['Blog', '/blog/', 'Plain-English steel building guides'], ['Dealer program', '/dealer-program/', 'Sell steel buildings, zero inventory'], ['Contact', '/contact/', 'Call, text or visit']];
 function header(path) {
@@ -54,7 +64,7 @@ function header(path) {
   const types = TYPES.map((t) => `<a class="mtype" href="/${t.slug}/"${typeShot[t.slug] ? ` data-show="t-${t.slug}"` : ' data-show=""'}><span><b>${t.short}</b><small>${t.blurb}</small></span><i aria-hidden="true">${ARROW}</i></a>`).join('');
   const sizes = SIZES.map((s) => `<a class="mega__row" href="/steel-buildings/${s.slug}/" data-show="s-${s.slug}"><b class="n">${dims(s)}</b><span>${num(s.w * s.l)} sq ft</span></a>`).join('');
   const shot = (id, key, href, on = false) => { const p = PHOTOS[key], wide = key === 'hero';
-    return `<a class="mstage__shot${on ? ' is-in on' : ''}" data-shot="${id}" href="${href}"${on ? '' : ' tabindex="-1"'}><img src="${wide ? p.wide : p.small}" srcset="${wide ? `${p.wide} 800w, /covers/hero-1600.webp 1600w` : `${p.small} 640w, ${p.src} 1280w`}" sizes="460px" width="${wide ? 800 : 640}" height="${wide ? 500 : 425}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></a>`; };
+    return `<a class="mstage__shot${on ? ' is-in on' : ''}" data-shot="${id}" href="${href}"${on ? '' : ' tabindex="-1"'}><img src="${wide ? p.wide : p.small}" srcset="${wide ? `${p.wide} 800w, /covers/hero-1600.webp 1600w` : `${p.small} 640w, ${p.mid} 960w, ${p.src} 1280w`}" sizes="460px" width="${wide ? 800 : 640}" height="${wide ? 500 : 425}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></a>`; };
   const cap = (id, head, sub, on = false) => `<p class="mstage__cap${on ? ' on' : ''}" data-cap="${id}"><b${/′/.test(head) ? ' class="n"' : ''}>${head}</b><span>${sub}</span></p>`;
   const stage = `<div class="mstage" data-stage><div class="mstage__ph">${shot('', 'hero', '/steel-buildings/30x35/', true)}${TYPES.filter((t) => typeShot[t.slug]).map((t) => shot(`t-${t.slug}`, typeShot[t.slug], `/${t.slug}/`)).join('')}${SIZES.map((s) => shot(`s-${s.slug}`, s.photo, `/steel-buildings/${s.slug}/`)).join('')}</div>
 <div class="mstage__caps">${cap('', 'Not sure what you need?', 'Tell us what you’re building and your ZIP. We’ll send the whole number in writing.', true)}${TYPES.filter((t) => typeShot[t.slug]).map((t) => cap(`t-${t.slug}`, t.short, `A ${dims(sizeOf(typeShot[t.slug]))} shown in Pewter Gray`)).join('')}${SIZES.map((s) => cap(`s-${s.slug}`, dims(s), `${s.label} · ${num(s.w * s.l)} sq ft`)).join('')}</div>
@@ -62,7 +72,7 @@ function header(path) {
   const states = STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('');
   return `<header class="hdr" id="hdr">
 <div class="wrap hdr__bar">
-<a class="logo" href="/" aria-label="${esc(SITE.name)} — home"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)} — ${esc(SITE.tagline)}" width="${Math.round(52 * LOGO_LIGHT_ASPECT)}" height="52"></a>
+<a class="logo" href="/" aria-label="${esc(SITE.name)} — home"><img src="${LOGO_LIGHT}"${logoSet(144)} alt="${esc(SITE.name)} — ${esc(SITE.tagline)}" width="${Math.round(52 * LOGO_LIGHT_ASPECT)}" height="52"></a>
 <nav class="nav" aria-label="Primary"><ul>
 <li class="nav__item has-mega"><button type="button" aria-expanded="false" aria-controls="m-b">Buildings<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
 <div class="mega mega--b" id="m-b"><div class="mega__col"><p class="mega__h">What we build</p><div class="mtypes">${types}</div><a class="mega__all" href="/steel-buildings/">All steel buildings ${ARROW}</a></div>
@@ -79,7 +89,7 @@ ${nav.slice(2).map(([n, h]) => `<li class="nav__item"><a href="${h}"${path === h
 <div class="hdr__cta"><a class="hdr__tel" href="${SITE.phoneHref}"><small>Talk to a builder</small>${SITE.phone}</a><a class="btn btn--sm" href="/#sg-quote">Get My Price</a></div>
 <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 </div></header>
-<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer__top"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)}" width="${Math.round(42 * LOGO_LIGHT_ASPECT)}" height="42"><button type="button" id="closeDrawer" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer__top"><img src="${LOGO_LIGHT}"${logoSet(116)} alt="${esc(SITE.name)}" width="${Math.round(42 * LOGO_LIGHT_ASPECT)}" height="42"><button type="button" id="closeDrawer" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
 <details><summary>Buildings</summary>${TYPES.map((t) => `<a href="/${t.slug}/">${t.short}</a>`).join('')}</details>
 <a class="drawer__big" href="/bundles/">Bundles</a><a class="drawer__big" href="/sizes-and-prices/">Sizes &amp; Prices</a>
 <details><summary>Service Areas</summary>${STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('')}<a href="/service-areas/">All service areas</a></details>
@@ -89,15 +99,15 @@ ${nav.slice(2).map(([n, h]) => `<a class="drawer__big" href="${h}">${n}</a>`).jo
 }
 
 function footer() {
-  const col = (h, links) => `<div><h4>${h}</h4>${links.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div>`;
+  const col = (h, links) => `<div><h2>${h}</h2>${links.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div>`;
   return `<footer class="ftr"><div class="wrap">
 <div class="ftr__grid">
-<div class="ftr__brand"><img src="${LOGO_LIGHT}" alt="${esc(SITE.name)}, ${esc(SITE.tagline)}" width="${Math.round(54 * LOGO_LIGHT_ASPECT)}" height="54" loading="lazy"><a class="ftr__tel" href="${SITE.phoneHref}">${SITE.phone}</a><address>${SITE.street}<br>${SITE.city}, ${SITE.region} ${SITE.zip}<br>${vf(SITE.hours)}</address></div>
+<div class="ftr__brand"><img src="${LOGO_LIGHT}"${logoSet(166)} alt="${esc(SITE.name)}, ${esc(SITE.tagline)}" width="${Math.round(54 * LOGO_LIGHT_ASPECT)}" height="54" loading="lazy"><a class="ftr__tel" href="${SITE.phoneHref}">${SITE.phone}</a><address>${SITE.street}<br>${SITE.city}, ${SITE.region} ${SITE.zip}<br>${vf(SITE.hours)}</address></div>
 ${col('Buildings', TYPES.map((t) => [t.short, `/${t.slug}/`]))}
 ${col('Sizes', [...SIZES.map((s) => [`${s.w}′ × ${s.l}′`, `/steel-buildings/${s.slug}/`]), ['All sizes & prices', '/sizes-and-prices/']])}
 ${col('Company', [['About', '/about/'], ['Concrete slabs', '/concrete-slabs/'], ['How it’s built', '/how-its-built/'], ['Financing', '/financing/'], ['Service areas', '/service-areas/'], ['Blog', '/blog/'], ['Dealer program', '/dealer-program/'], ['Contact', '/contact/']])}
 </div>
-<div class="ftr__states"><h4>We install in</h4><p>${STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('')}</p></div>
+<div class="ftr__states"><h2>We install in</h2><p>${STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('')}</p></div>
 <div class="ftr__legal"><p>© ${new Date().getFullYear()} ${SITE.legal} All rights reserved. Financing is subject to approved credit; payment varies. By requesting a price you agree ${SITE.name} may contact you by phone, text or email about your quote; consent is not a condition of purchase; message and data rates may apply; reply STOP to opt out. Size images are illustrations made from our 3D building designer; your building is built to your own design.</p><p><a href="#" data-sg-popup>Ask a builder</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p></div>
 </div></footer>`;
 }
@@ -135,7 +145,7 @@ export const popupMarkup = () => `<div class="pop" id="sg-pop" role="dialog" ari
 <div class="pop__scrim" data-close></div>
 <div class="pop__card"><button type="button" class="pop__x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
 <div class="pop__side">
-<div class="pop__sidein"><img class="pop__logo" src="${LOGO_LIGHT}" alt="${esc(SITE.name)}" width="${Math.round(46 * LOGO_LIGHT_ASPECT)}" height="46"><div class="pop__phw"><img class="pop__ph" src="${PHOTOS.s30x50.small}" srcset="${PHOTOS.s30x50.small} 640w, ${PHOTOS.s30x50.src} 1280w" sizes="(max-width:760px) 100vw, 340px" alt="${esc(PHOTOS.s30x50.alt)}" loading="lazy" decoding="async" width="640" height="425"><span class="pop__size n">30×50×12</span></div>
+<div class="pop__sidein"><img class="pop__logo" src="${LOGO_LIGHT}"${logoSet(127)} alt="${esc(SITE.name)}" width="${Math.round(46 * LOGO_LIGHT_ASPECT)}" height="46"><div class="pop__phw"><img class="pop__ph" src="${PHOTOS.s30x50.small}" srcset="${PHOTOS.s30x50.small} 640w, ${PHOTOS.s30x50.mid} 960w, ${PHOTOS.s30x50.src} 1280w" sizes="(max-width:760px) 100vw, 340px" alt="${esc(PHOTOS.s30x50.alt)}" loading="lazy" decoding="async" width="640" height="425"><span class="pop__size n">30×50×12</span></div>
 <div class="pop__offer" hidden><span class="pop__tag"></span><b class="pop__big"></b><p class="pop__sub"></p>
 <div class="pop__cd" role="timer" aria-label="Time left"><small>Ends in</small><ol><li><b data-cd="d">00</b><span>days</span></li><li><b data-cd="h">00</b><span>hrs</span></li><li><b data-cd="m">00</b><span>min</span></li><li><b data-cd="s">00</b><span>sec</span></li></ol></div></div>
 <div class="pop__pitch"><span class="pop__tag">Building Experts</span><b class="pop__big">One number.<br>Everything in it.</b></div>
@@ -157,21 +167,58 @@ const OBAR = [`Price locked ${SITE.priceLockMonths} months, in writing`, 'Slab, 
 const offerBar = (quiz, bar = null) => { const run = (bar ? bar.items : OBAR).map((t) => `<span>${t}</span>`).join('');
   return `<div class="obar" id="${quiz ? 'sgq-sticky' : 'sg-obar'}"><a class="obar__btn" href="${bar ? bar.href : '/#sg-quote'}"${quiz ? ' id="sgq-stickybtn"' : ''}>${bar ? bar.label : 'Get My Price'}</a><div class="obar__mq"><div class="obar__run">${run}</div><div class="obar__run" aria-hidden="true">${run}</div></div><a class="obar__tel" href="${SITE.phoneHref}">${SITE.phone}</a></div>`; };
 
+// ---------- Bottom banner, settled before the first paint ----------
+// The head script decides the Christmas season (SITE.xmas, visitor's own calendar; ?xmas=1 previews it) so the banner has its
+// seasonal height from the start. BAR_JS runs right after the banner's markup: it adds the Christmas lines, lights, snow,
+// sleigh and hats and the sale line (SITE.offer), so its contents do not change after the first paint. Hiding the banner
+// while the quote card is on screen stays with quiz.js's watcher, unchanged (the banner is fixed, so that never shifts layout).
+const headScript = () => `<script>(function(h){h.classList.add('js')${SITE.xmas ? `;var X=${JSON.stringify(SITE.xmas)},d=new Date(),md=(d.getMonth()+1)*100+d.getDate(),n=function(s){return +String(s).replace('-','')};if(/[?&]xmas=1/.test(location.search)||(md>=n(X[0])&&md<=n(X[1])))h.classList.add('xmas')` : ''}})(document.documentElement)</script>`;
+const BAR_JS = `(function(){var CFG=window.SG_CONFIG||{},bar=document.querySelector('.obar');if(!bar)return;var runs=[].slice.call(bar.querySelectorAll('.obar__run'));
+if(CFG.xmas&&document.documentElement.classList.contains('xmas')){var now=new Date(),days=Math.round((new Date(now.getFullYear(),11,25)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),lines=['Merry Christmas from our crew in Clanton, Alabama'];
+if(days>1)lines.push(days+' days until Christmas');else if(days===1)lines.push('Christmas is tomorrow');
+runs.forEach(function(r){lines.slice().reverse().forEach(function(t){var s=document.createElement('span');s.className='obar__xmas';s.textContent=t;r.insertBefore(s,r.firstChild);});});
+var hat='<svg class="xhat" viewBox="0 0 44 38" aria-hidden="true"><path d="M7 28C7 15 15 5 27 5c6 0 10 4 11 9l-4 3c-2-3-5-4-7-2 2 4 3 9 3 13z" fill="#E5261F" stroke="#14100C" stroke-width="2.4" stroke-linejoin="round"/><circle cx="37" cy="16.5" r="4.6" fill="#fff" stroke="#14100C" stroke-width="2.4"/><rect x="3" y="25" width="31" height="9.5" rx="4.75" fill="#fff" stroke="#14100C" stroke-width="2.4"/></svg>';
+['obar__snow','obar__lights','obar__sleigh'].forEach(function(c){var i=document.createElement('i');i.className=c;i.setAttribute('aria-hidden','true');if(c==='obar__sleigh')i.appendChild(document.createElement('b'));bar.appendChild(i);});
+var btn=bar.querySelector('.obar__btn');if(btn)btn.insertAdjacentHTML('beforeend',hat);var tag=document.querySelector('.pop__pitch .pop__tag');if(tag)tag.insertAdjacentHTML('beforeend',hat);}
+var o=CFG.offer;if(o&&o.on&&o.name&&o.line&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(o.ends||'')){var end=new Date(o.ends+'T23:59:59-06:00').getTime();if(!isNaN(end)&&end>Date.now()){var when=new Date(o.ends+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+runs.forEach(function(r){var s=document.createElement('span');s.className='obar__offer';s.textContent=o.name+': '+o.line+' · ends '+when;r.insertBefore(s,r.firstChild);});}}})()`;
+
+// ---------- Quote card, drawn at build time ----------
+// quiz.js itself, run in a sandbox with this page's SG_CONFIG, writes the card's first screen (and the track, stamps and meter)
+// exactly as it draws them in the browser, preset included. The page ships with it, so the hero does not grow when the script
+// arrives; quiz.js then takes the markup over instead of drawing it again (see "data-ssr" there).
+const QUIZ_SRC = readFileSync(new URL('./quiz.js', import.meta.url), 'utf8');
+function quizFirstScreen(html, cfg) {
+  if (!html.includes('<div class="qbody" id="sgq-body"></div>')) return html;
+  const tpl = (html.match(/<template id="sgq-types">([\s\S]*?)<\/template>/) || [])[1];
+  const box = { window: { SG_CONFIG: JSON.parse(JSON.stringify(cfg)), SGQ_SSR: {} }, document: { getElementById: (id) => (id === 'sgq-types' && tpl != null ? { innerHTML: tpl } : null) } };
+  runInNewContext(QUIZ_SRC, box);
+  const q = box.window.SGQ_SSR.out, plain = (t) => t.replaceAll('<abbr class="x">×</abbr>', '×');   // sharpX() wraps every × again, once
+  const swap = (a, b) => { if (html.split(a).length !== 2) throw new Error('quiz card markup changed: ' + a); html = html.replace(a, () => b); };
+  swap('<span class="qmeter" id="sgq-meter" aria-hidden="true"></span>', `<span class="qmeter" id="sgq-meter" aria-hidden="true">${q.meter}</span>`);
+  swap('<i id="sgq-bar"></i>', `<i id="sgq-bar" style="width: ${+parseFloat(q.width).toPrecision(6)}%;"></i>`);   // 6 digits, as the browser writes it
+  swap('<ol class="qtrack" id="sgq-track" aria-hidden="true"></ol>', `<ol class="qtrack" id="sgq-track" aria-hidden="true" data-live="1" style="--p: ${q.p};">${plain(q.track)}</ol>`);
+  swap('<div class="qbody" id="sgq-body"></div>', `<div class="qbody" id="sgq-body" data-ssr="${q.step}">${plain(q.body)}</div>`);
+  swap('<ol class="qstamps" id="sgq-stamps" aria-label="What your written quote covers"></ol>', `<ol class="qstamps" id="sgq-stamps" aria-label="What your written quote covers">${plain(q.stamps)}</ol>`);
+  return html;
+}
+
 // ---------- Page shell ----------
 export function page({ path, title, desc, body, ld = [], noindex = false, quiz = false, ogImage = null, bodyClass = '', preset = null, states = {}, popup = true, bundle = null, bar = null }) {
   const url = abs(path);
   const robots = noindex ? '<meta name="robots" content="noindex,follow">' : '';
   const ldFull = ld.some((o) => o['@id'] === abs('/#business')) ? ld : [...ld, localBusinessLD()];
   const ldAll = ldFull.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
-  return `<!doctype html>
+  const cfg = { webhook: SITE.ghlWebhook, metaPixel: SITE.metaPixel, gtm: SITE.gtm, phone: SITE.phone, phoneHref: SITE.phoneHref, preset, states, popup: SITE.popup, ...(bundle ? { bundle: bundle.pick ? { pick: bundle.pick } : { label: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, size: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, type: 'Garage' } } : {}), ...(SITE.offer && SITE.offer.on ? { offer: SITE.offer } : {}), ...(SITE.xmas ? { xmas: SITE.xmas } : {}) };
+  const html = `<!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${robots}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(SITE.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${ogImage ? (ogImage[0] === '/' ? abs(ogImage) : ogImage) : abs('/og.png')}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#100D0A"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 ${ldAll}
-<script>document.documentElement.classList.add('js')</script>
+${headScript()}
 </head><body class="${bodyClass}">
 <a class="skip" href="#top">Skip to content</a>
 ${header(path)}
@@ -179,13 +226,15 @@ ${header(path)}
 ${footer()}
 ${popup ? popupMarkup() : ''}
 ${offerBar(quiz, bar)}
-<script>window.SG_CONFIG=${JSON.stringify({ webhook: SITE.ghlWebhook, metaPixel: SITE.metaPixel, gtm: SITE.gtm, phone: SITE.phone, phoneHref: SITE.phoneHref, preset, states, popup: SITE.popup, ...(bundle ? { bundle: bundle.pick ? { pick: bundle.pick } : { label: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, size: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, type: 'Garage' } } : {}), ...(SITE.offer && SITE.offer.on ? { offer: SITE.offer } : {}), ...(SITE.xmas ? { xmas: SITE.xmas } : {}) })}</script>
+<script>window.SG_CONFIG=${JSON.stringify(cfg)}</script>
+<script>${BAR_JS}</script>
 <script src="/assets/track.js" defer></script>
 ${quiz ? `<script src="/assets/quiz.js" defer></script>` : ''}
 ${popup ? `<script src="/assets/popup.js" defer></script>` : ''}
 <script src="/assets/site.js" defer></script>
 <script src="/assets/local.js" defer></script>
 </body></html>`.replaceAll(quiz ? 'href="/#sg-quote"' : '\u0000', 'href="#sg-quote"');
+  return quiz ? quizFirstScreen(html, cfg) : html;
 }
 
 export const localBusinessLD = () => ({ '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': abs('/#business'), name: SITE.name, alternateName: `${SITE.name} — ${SITE.tagline}`, url: abs('/'), logo: abs(LOGO), image: abs('/og.png'), telephone: '+1-205-941-6115',

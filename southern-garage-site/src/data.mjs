@@ -54,16 +54,22 @@ const CDN = 'https://assets.cdn.filesafe.space/u7qOZfVZ1CzSkoPHQviC/media/';
 //        vertical siding wider than that; roll-up doors closed in every picture. They illustrate a size; they are
 //        not photos of a customer's job and no page says they are. Real jobs live in src/proof.mjs.
 // `fp` is the focal point so crops never cut the building.
-const P = (id, fp, alt, extra = {}) => ({ src: CDN + id, fp, alt, ...extra });
-const C = (key, fp, alt, big = 1280) => ({ src: `/covers/${key}-${big}.webp`, small: `/covers/${key}-${big / 2}.webp`, xl: `/covers/${key}-1920.webp`, big, fp, alt, ar: '1280/850' });
+// `set` is the srcset (file, pixel width) and `wh` the picture's own size; photo() in lib.mjs writes both onto the <img>.
+//  P() photos are served from public/covers/p-<key>-<width>.webp: the library file converted to WebP by tools/img-variants.py at
+//  640 / 960 / 1280 px and its own full width (never enlarged). Same picture, same crop. `og` keeps the library original for share cards.
+const P = (id, key, [w, h], fp, alt, extra = {}) => { const ws = [...[640, 960, 1280].filter((x) => x < w), w], f = (x) => `/covers/p-${key}-${x}.webp`;
+  return { src: f(ws.find((x) => x >= 1200) || w), set: ws.map((x) => [f(x), x]), wh: [w, h], og: CDN + id, fp, alt, ...extra }; };
+const C = (key, fp, alt, big = 1280) => ({ src: `/covers/${key}-${big}.webp`, small: `/covers/${key}-${big / 2}.webp`, mid: `/covers/${key}-960.webp`, xl: `/covers/${key}-1920.webp`, big, fp, alt, ar: '1280/850',
+  set: [[`/covers/${key}-${big / 2}.webp`, big / 2], [`/covers/${key}-960.webp`, 960], [`/covers/${key}-${big}.webp`, big]], wh: [1280, 850] });
 //  B() — article covers in public/blog/, 16:9. Subject photos for the topic (tools, steel, a pad); none stands in for a customer job.
-const B = (slug, alt) => ({ src: `/blog/${slug}-1280.webp`, small: `/blog/${slug}-640.webp`, big: 1280, fp: '50% 50%', alt, ar: '16/9' });
+const B = (slug, alt) => ({ src: `/blog/${slug}-1280.webp`, small: `/blog/${slug}-640.webp`, mid: `/blog/${slug}-960.webp`, big: 1280, fp: '50% 50%', alt, ar: '16/9',
+  set: [[`/blog/${slug}-640.webp`, 640], [`/blog/${slug}-960.webp`, 960], [`/blog/${slug}-1280.webp`, 1280]], wh: [1280, 720] });
 export const PHOTOS = {
   hero:        { src: '/covers/hero-sq-1400.webp', small: '/covers/hero-sq-700.webp', wide: '/covers/hero-800.webp', fp: '50% 66%', alt: 'Pewter gray steel garage with a black roof and two white roll-up doors on a concrete slab, in a green pasture with a wooded ridge behind' },
-  garage:      P('6a2a2477d119f1993ac2e0a7.png', '50% 58%', 'Steel garage with two black carriage-style doors', { ar: '1200/628' }),
-  workshop:    P('68c762f213643f23b5a6a458.jpeg', '50% 38%', 'Large clear-span steel workshop with a roll-up door', { ar: '1360/1020' }),
-  barn:        P('6a2a23f961b1ee5d8875bb05.png', '50% 55%', 'Red steel barn with two roll-up doors', { ar: '1200/628' }),
-  carport:     P('6a2b36489bdda92b22da3e1f.webp', '50% 55%', 'Steel carport covering two vehicles', { lowres: true, ar: '400/209' }),
+  garage:      P('6a2a2477d119f1993ac2e0a7.png', 'garage', [1200, 628], '50% 58%', 'Steel garage with two black carriage-style doors', { ar: '1200/628' }),
+  workshop:    P('68c762f213643f23b5a6a458.jpeg', 'workshop', [1360, 1020], '50% 38%', 'Large clear-span steel workshop with a roll-up door', { ar: '1360/1020' }),
+  barn:        P('6a2a23f961b1ee5d8875bb05.png', 'barn', [1200, 628], '50% 55%', 'Red steel barn with two roll-up doors', { ar: '1200/628' }),
+  carport:     P('6a2b36489bdda92b22da3e1f.webp', 'carport', [400, 209], '50% 55%', 'Steel carport covering two vehicles', { lowres: true, ar: '400/209' }),
   // Commercial layouts: four pictures of one 40 by 60 footprint, each drawn to exact scale first (40 ft gable, real door sizes and positions).
   commercial:  C('c40x60x16-charcoal', '50% 46%', 'Charcoal 40 by 60 commercial steel building with 16-foot walls, a black roof, one 14-foot white roll-up door and a walk-in door, on a gravel pad after rain with wooded ridges behind'),
   comPewter:   C('c40x60-pewter', '50% 50%', 'Pewter Gray 40 by 60 commercial steel building with 14-foot walls, a black roof, a walk-in door, a window and one 12-foot white roll-up door, on a gravel yard in front of pines on a misty morning'),
@@ -80,7 +86,7 @@ export const PHOTOS = {
   s30x70x14:   C('s30x70x14', '50% 58%', '30 by 70 steel building in Pewter Gray with 14-foot walls, a black roof and two white roll-up doors on the front, on a farm with a white board fence'),
   s30x100x14:  C('s30x100x14', '50% 60%', '30 by 100 steel building in Pewter Gray with 14-foot walls, running deep behind two white roll-up doors, beside a cotton field at sunset'),
   s40x60:      C('s40x60', '50% 58%', '40 by 60 steel workshop in Pewter Gray with vertical siding, two tall white roll-up doors and a walk-in door between them'),
-  barn30x20:   P('69646cfa98efbd0448039ee4.png', '50% 55%', 'Raised-center steel barn', { ar: '1200/800' }),
+  barn30x20:   P('69646cfa98efbd0448039ee4.png', 'barn30x20', [1200, 800], '50% 55%', 'Raised-center steel barn', { ar: '1200/800' }),
   'post-questions-to-ask-before-buying-a-steel-building': B('questions-to-ask-before-buying-a-steel-building', 'Pewter gray steel garage with two white roll-up doors at the end of a gravel drive in pine woods'),
   'post-how-much-does-a-steel-garage-cost': B('how-much-does-a-steel-garage-cost', 'Pewter gray steel garage with two white roll-up doors in pine woods on a misty morning'),
   'post-steel-gauge-explained': B('steel-gauge-explained', 'Stacked galvanized square steel tubing seen end-on'),

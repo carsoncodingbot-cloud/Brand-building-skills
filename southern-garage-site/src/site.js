@@ -236,29 +236,8 @@
   var rv = $$('.rv'), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm || !('IntersectionObserver' in window)) rv.forEach(function (e) { e.classList.add('in'); });
   else { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08, rootMargin: '0px 0px -4% 0px' }); rv.forEach(function (e) { io.observe(e); }); }
-  /* ---- Christmas layer: lights, snow and Santa's sleigh on the bottom banner. Shows itself between the two dates in SG_CONFIG.xmas
-     (month-day, visitor's own calendar) and is gone the day after. ?xmas=1 previews it out of season. ---- */
-  (function () {
-    var X = CFG.xmas, bar = $('.obar'); if (!X || !bar) return;
-    var now = new Date(), md = (now.getMonth() + 1) * 100 + now.getDate(), num = function (s) { return +String(s).replace('-', ''); };
-    if (!/[?&]xmas=1/.test(location.search) && (md < num(X[0]) || md > num(X[1]))) return;
-    document.documentElement.classList.add('xmas');
-    var days = Math.round((new Date(now.getFullYear(), 11, 25) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-    var lines = ['Merry Christmas from our crew in Clanton, Alabama'];
-    if (days > 1) lines.push(days + ' days until Christmas'); else if (days === 1) lines.push('Christmas is tomorrow');
-    $$('.obar__run', bar).forEach(function (r) { lines.slice().reverse().forEach(function (t) { var s = document.createElement('span'); s.className = 'obar__xmas'; s.textContent = t; r.insertBefore(s, r.firstChild); }); });
-    var hat = '<svg class="xhat" viewBox="0 0 44 38" aria-hidden="true"><path d="M7 28C7 15 15 5 27 5c6 0 10 4 11 9l-4 3c-2-3-5-4-7-2 2 4 3 9 3 13z" fill="#E5261F" stroke="#14100C" stroke-width="2.4" stroke-linejoin="round"/><circle cx="37" cy="16.5" r="4.6" fill="#fff" stroke="#14100C" stroke-width="2.4"/><rect x="3" y="25" width="31" height="9.5" rx="4.75" fill="#fff" stroke="#14100C" stroke-width="2.4"/></svg>';
-    ['obar__snow', 'obar__lights', 'obar__sleigh'].forEach(function (c) { var i = document.createElement('i'); i.className = c; i.setAttribute('aria-hidden', 'true'); if (c === 'obar__sleigh') i.appendChild(document.createElement('b')); bar.appendChild(i); });
-    var btn = $('.obar__btn', bar); if (btn) btn.insertAdjacentHTML('beforeend', hat);
-    var tag = $('.pop__pitch .pop__tag'); if (tag) tag.insertAdjacentHTML('beforeend', hat);
-  })();
-  /* Sale campaign: while SG_CONFIG.offer is on and before its real end date, the bottom banner leads with it. */
-  (function () {
-    var o = CFG.offer; if (!o || !o.on || !o.name || !o.line || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(o.ends || '')) return;
-    var end = new Date(o.ends + 'T23:59:59-06:00').getTime(); if (isNaN(end) || end <= Date.now()) return;
-    var when = new Date(o.ends + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    [].forEach.call(document.querySelectorAll('.obar__run'), function (r) { var s = document.createElement('span'); s.className = 'obar__offer'; s.textContent = o.name + ': ' + o.line + ' · ends ' + when; r.insertBefore(s, r.firstChild); });
-  })();
+  /* The Christmas layer and the sale line on the bottom banner are drawn by the inline script right after the banner (barScript in
+     lib.mjs), before the first paint, so the banner never changes height or shifts its text once the page is up. */
   /* ---- Long lists (town chips, town tables): open short, then "5 more" or "show all" ---- */
   [].forEach.call(document.querySelectorAll('[data-more]'), function (root) {
     var xs = [].slice.call(root.querySelectorAll('.more__x')), total = +root.getAttribute('data-total') || xs.length, base = total - xs.length, step = +root.getAttribute('data-step') || 5, n = 0;

@@ -125,9 +125,13 @@ function paintTrack(done){
   if(meter) meter.textContent = done ? 'Done' : (step+1)+' of '+TOTAL;
 }
 
+function paneHTML(){
+  return '<div class="qpane">'+backBtn()+'<div class="qstep-label">Step '+(step+1)+' of '+TOTAL+'</div>'+steps[step].html()+'</div>';
+}
+
 function render(){
   bar.style.width = ((step+1)/TOTAL*100)+'%';
-  body.innerHTML = '<div class="qpane">'+backBtn()+'<div class="qstep-label">Step '+(step+1)+' of '+TOTAL+'</div>'+steps[step].html()+'</div>';
+  body.innerHTML = paneHTML();
   paintTrack(false);
   wire();
   var firstInput = body.querySelector('input');
@@ -283,6 +287,32 @@ function submit(btn){
   });
 }
 
+/* page presets move the funnel past the questions the page already answers */
+function applyPreset(o){
+  for(var k in o) if(!(PICK && k==='size')) answers[k]=o[k];
+  if(PICK){ if(o.building_type && step===0) step=1; return; }
+  if(BUNDLE) return;
+  if(o.size){if(!answers.building_type)answers.building_type='Garage';step=2;}
+  else if(o.building_type){step=1;}
+}
+
+/* Build time (lib.mjs runs this file in a sandbox with window.SGQ_SSR set): hand back the card exactly as it looks once this
+   script and the page preset have run, so the page ships with it and nothing moves when the script arrives. The track and the
+   stamps are the markup paintTrack() writes; a preset's steps carry "hit", as they do when the preset lands after the first paint. */
+if(window.SGQ_SSR){
+  if(CFG.preset) applyPreset(CFG.preset);
+  window.SGQ_SSR.out = {
+    step: step,
+    body: paneHTML(),
+    track: steps.map(function(s, i){ return '<li class="'+(i < step ? 'done hit' : i === step ? 'now' : '')+'"><i>'+ic.tick+'<b>'+(i+1)+'</b></i><span>'+s.name+'</span></li>'; }).join(''),
+    stamps: steps.map(function(s, i){ return '<li'+(i < step ? ' class="on"' : '')+'><i>'+ic.lock+ic.tick+'</i>'+s.stamp+'</li>'; }).join(''),
+    p: TOTAL > 1 ? step/(TOTAL-1) : 1,
+    width: ((step+1)/TOTAL*100)+'%',
+    meter: (step+1)+' of '+TOTAL
+  };
+  return;
+}
+
 /* sticky bar: smooth-scroll to form, hide once form is on screen */
 var sticky = document.getElementById('sgq-sticky');
 document.getElementById('sgq-stickybtn').addEventListener('click', function(ev){
@@ -296,11 +326,28 @@ if('IntersectionObserver' in window){
 }
 
 /* preset hook: size cards and type pages pre-answer the first questions */
-window.SGQ={preset:function(o){for(var k in o) if(!(PICK && k==='size')) answers[k]=o[k];
-  if(PICK){ if(o.building_type && step===0) step=1; render(); return; }
-  if(BUNDLE){ render(); return; }
-  if(o.size){if(!answers.building_type)answers.building_type='Garage';step=2;}
-  else if(o.building_type){step=1;}
+/* The page ships with the first screen already in the card (data-ssr holds its step): take it over as it is, with the same
+   state and listeners and no second paint. If it does not match what this script would draw, draw it fresh the old way. */
+var adopted = false;
+window.SGQ={preset:function(o){
+  if(adopted && o === CFG.preset){ adopted = false; return; }   /* site.js hands over the page preset once; it is already applied */
+  adopted = false;
+  applyPreset(o);
   render();}};
-render();
+var shipped = body.getAttribute('data-ssr');
+if(shipped !== null){
+  var a0 = Object.assign({}, answers);
+  body.removeAttribute('data-ssr');
+  if(CFG.preset) applyPreset(CFG.preset);
+  if(+shipped === step && body.firstChild){
+    adopted = !!CFG.preset;
+    wire();
+    var firstIn = body.querySelector('input');
+    if(firstIn && step>0) firstIn.focus({preventScroll:true});
+  } else {
+    answers = a0; step = 0;
+    track.innerHTML = ''; track.removeAttribute('data-live'); stampsEl.innerHTML = '';
+    render();
+  }
+} else render();
 })();

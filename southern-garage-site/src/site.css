@@ -308,7 +308,7 @@ details p{padding:0 56px 26px 0;max-width:72ch;color:var(--t2)}
 /* ---------- CTA band + footer ---------- */
 .band{background:linear-gradient(120deg,#D9521A 0%,#8A300B 48%,#2B1309 100%)}.band h2{color:#fff}.band p{color:#F7E9E0}.band .btn:not(.btn--ghost){background:#fff;border-color:#fff;color:#B8400E}.band .btn--ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}.band .btn--ghost:hover{border-color:#fff}.band__in{display:flex;justify-content:space-between;align-items:center;gap:32px 64px;flex-wrap:wrap;padding-block:clamp(48px,6vw,72px)}.band h2{max-width:20ch}.band p{margin-top:10px;font-size:17px;max-width:46ch}.band__btns{display:flex;gap:12px;flex-wrap:wrap}
 .ftr{background:var(--ink2);padding:72px 0 40px;font-size:14px;color:var(--t3)}
-.ftr__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px}.ftr h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+.ftr__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px}.ftr h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
 .ftr a{display:block;padding:5px 0;color:var(--t2);font-weight:600}.ftr a:hover{color:var(--t1)}.ftr__brand img{height:60px;width:auto;margin-bottom:22px}
 .ftr__tel{font-size:26px;font-weight:900;color:var(--t1)!important;letter-spacing:-.02em;padding:0!important;font-variant-numeric:tabular-nums}.ftr address{font-style:normal;margin-top:12px;line-height:1.7}
 .ftr__legal{display:flex;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--mute)}.ftr__legal p{max-width:80ch}.ftr__legal a{display:inline;padding:0;font-weight:700}
@@ -734,7 +734,7 @@ a.o:hover{text-decoration-color:var(--t1)}
 .band .btn--ghost:hover{background:rgba(255,255,255,.28);border-color:var(--t1)}
 /* footer on cream */
 .ftr{border-top:2px solid var(--t1)}
-.ftr h4{color:var(--t1)}
+.ftr h2{color:var(--t1)}
 .ftr__legal a{display:inline-block;padding:9px 0}
 /* popup side panel on cream with the picture whole */
 .pop__side{background:#FFF1EA;color:var(--t1);border-right:2px solid var(--t1)}
@@ -748,7 +748,7 @@ a.o:hover{text-decoration-color:var(--t1)}
 .pop__benes{border-top-color:var(--t1)}
 .pop__cd li{border:2px solid var(--t1);box-shadow:0 3px 0 var(--t1)}.pop__cd small{color:var(--t1)}
 /* bottom bar: one still line on phones, full-size targets */
-@media(max-width:640px){body{padding-bottom:56px}.obar{height:calc(56px + env(safe-area-inset-bottom))}.obar__btn{height:44px}.pop__side{border-right:0;border-bottom:0}.ftr{padding:44px 0 28px}.ftr__grid>div:not(.ftr__brand){columns:2;column-gap:22px}.ftr__grid h4{column-span:all}.ftr__grid a{break-inside:avoid}}
+@media(max-width:640px){body{padding-bottom:56px}.obar{height:calc(56px + env(safe-area-inset-bottom))}.obar__btn{height:44px}.pop__side{border-right:0;border-bottom:0}.ftr{padding:44px 0 28px}.ftr__grid>div:not(.ftr__brand){columns:2;column-gap:22px}.ftr__grid h2{column-span:all}.ftr__grid a{break-inside:avoid}}
 @media(max-width:900px){.hero__tag{left:10px;right:auto;top:10px;bottom:auto}}
 @media(max-width:1100px){.hdr__tel{display:inline-flex;align-items:center;min-height:44px}.lbar__go,.bnd__alt a,.rwall__foot a.o{display:inline-block;padding:11px 0}}
 @media(min-width:600px) and (max-width:1100px){.hdr__cta .btn{display:inline-flex;min-height:44px;padding:0 16px;font-size:12.5px}}
