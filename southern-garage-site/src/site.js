@@ -280,7 +280,7 @@
       bStep.focus({ preventScroll: true });
     });
   });
-  // Layout pictures: tap a color to see the same layout in it.
+  // Layout pictures: tap a thumbnail to see another view of the same layout.
   [].forEach.call(document.querySelectorAll('[data-lay]'), function (root) {
     var img = root.querySelector('[data-lay-img]'), nm = root.querySelector('[data-lay-name]'), bs = root.querySelectorAll('.lay__c');
     if (!img || !bs.length) return;
@@ -288,11 +288,11 @@
       b.addEventListener('click', function () {
         if (b.getAttribute('aria-pressed') === 'true') return;
         [].forEach.call(bs, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        var src = b.getAttribute('data-lay-src'), sm = b.getAttribute('data-lay-small'), pre = new Image();
+        var src = b.getAttribute('data-lay-src'), sm = b.getAttribute('data-lay-small'), bg = b.getAttribute('data-lay-big'), zm = root.querySelector('[data-lay-zoom]'), pre = new Image();
         img.classList.add('is-swap');
         pre.onload = pre.onerror = function () {
-          img.srcset = sm + ' 640w, ' + src + ' 1280w'; img.src = src; img.alt = b.getAttribute('data-lay-alt');
-          if (nm) nm.textContent = b.getAttribute('data-lay-name'); img.classList.remove('is-swap');
+          img.srcset = sm + ' 640w, ' + src + ' 1280w' + (bg ? ', ' + bg + ' 2560w' : ''); img.src = src; if (zm && bg) zm.href = bg; img.alt = b.getAttribute('data-lay-alt');
+          if (nm && b.getAttribute('data-lay-name')) nm.textContent = b.getAttribute('data-lay-name'); img.classList.remove('is-swap');
         };
         pre.src = window.innerWidth < 700 ? sm : src;
       });
