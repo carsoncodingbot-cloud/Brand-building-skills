@@ -198,7 +198,7 @@ function quizFirstScreen(html, cfg) {
   swap('<span class="qmeter" id="sgq-meter" aria-hidden="true"></span>', `<span class="qmeter" id="sgq-meter" aria-hidden="true">${q.meter}</span>`);
   swap('<i id="sgq-bar"></i>', `<i id="sgq-bar" style="width: ${+parseFloat(q.width).toPrecision(6)}%;"></i>`);   // 6 digits, as the browser writes it
   swap('<ol class="qtrack" id="sgq-track" aria-hidden="true"></ol>', `<ol class="qtrack" id="sgq-track" aria-hidden="true" data-live="1" style="--p: ${q.p};">${plain(q.track)}</ol>`);
-  swap('<div class="qbody" id="sgq-body"></div>', `<div class="qbody" id="sgq-body" data-ssr="${q.step}">${plain(q.body)}</div>`);
+  swap('<div class="qbody" id="sgq-body"></div>', `<div class="qbody" id="sgq-body" data-ssr="${q.step}">${plain(q.body).replaceAll('<img ', '<img loading="lazy" ')}</div>`);
   swap('<ol class="qstamps" id="sgq-stamps" aria-label="What your written quote covers"></ol>', `<ol class="qstamps" id="sgq-stamps" aria-label="What your written quote covers">${plain(q.stamps)}</ol>`);
   return html;
 }

@@ -341,6 +341,8 @@ if(shipped !== null){
   if(CFG.preset) applyPreset(CFG.preset);
   if(+shipped === step && body.firstChild){
     adopted = !!CFG.preset;
+    /* the shipped pictures wait as lazy so they do not compete with the page's main image; from here they load as drawn */
+    [].forEach.call(body.querySelectorAll('img[loading="lazy"]'), function(im){ im.removeAttribute('loading'); });
     wire();
     var firstIn = body.querySelector('input');
     if(firstIn && step>0) firstIn.focus({preventScroll:true});
