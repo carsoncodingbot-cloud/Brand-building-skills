@@ -2,3 +2,107 @@
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+/covers/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/layouts/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/brand/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/clear-span-vs-post-frame-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/clear-span-vs-post-frame-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/clear-span-vs-post-frame-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/garage-setback-rules-by-town-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/garage-setback-rules-by-town-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/garage-setback-rules-by-town-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/how-big-a-steel-garage-do-you-need-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/how-big-a-steel-garage-do-you-need-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/how-big-a-steel-garage-do-you-need-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/how-much-does-a-steel-garage-cost-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/how-much-does-a-steel-garage-cost-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/how-much-does-a-steel-garage-cost-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/how-tall-should-a-metal-garage-be-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/how-tall-should-a-metal-garage-be-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/how-tall-should-a-metal-garage-be-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/ill-12-foot-door-pickup-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/ill-insulated-interior-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/ill-insulated-interior-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/ill-navy-galvalume-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/ill-open-lean-to-tan-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/ill-open-lean-to-tan-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/ill-vertical-roof-rain-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-colors-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-colors-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-colors-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-insulation-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-insulation-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-insulation-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-wind-and-snow-loads-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-wind-and-snow-loads-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-wind-and-snow-loads-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-with-lean-to-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-with-lean-to-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/metal-building-with-lean-to-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/questions-to-ask-before-buying-a-steel-building-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/questions-to-ask-before-buying-a-steel-building-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/questions-to-ask-before-buying-a-steel-building-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/slab-footing-or-gravel-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/slab-footing-or-gravel-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/slab-footing-or-gravel-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/steel-building-permits-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/steel-building-permits-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/steel-building-permits-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/steel-gauge-explained-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/steel-gauge-explained-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/steel-gauge-explained-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/vertical-roof-vs-a-frame-roof-1280.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/vertical-roof-vs-a-frame-roof-640.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/blog/vertical-roof-vs-a-frame-roof-960.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

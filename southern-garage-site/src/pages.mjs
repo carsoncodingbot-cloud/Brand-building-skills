@@ -4,6 +4,7 @@ import { REVIEWS, RATING, BUILDS, JOBS } from './proof.mjs';
 import { dealerPage } from './dealer.mjs';
 import { guideData } from './guides.mjs';
 import { welcomePages } from './welcome.mjs';
+import { homeVariations } from './homevar.mjs';
 import { STATE_INFO, CITY_INFO } from './states.mjs';
 const XG = '<abbr class="x">×</abbr>';   // for strings that script writes into the page; static HTML is wrapped by sharpX
 import { esc, vf, todo, abs, num, ARROW, moreList, photo, planSVG, page, breadcrumbs, crumbLD, faqLD, faqBlock, quizCard, ctaBand, priceOf, anyPrices, usd, PRICE_DATE, localBusinessLD } from './lib.mjs';
@@ -803,6 +804,9 @@ add(dealerPage({ GLOGO }));
 
 // ---- Welcome page for Facebook form leads ---- (its own module: src/welcome.mjs)
 welcomePages({ GLOGO, STAR, cardPrice, priceFoot, bundleFoot, reviewsSection, financeCalc, coverageMap }).forEach(add);
+
+// ---- Home page drafts for the owner to pick from (noindex, not linked) ---- (their own module: src/homevar.mjs)
+homeVariations({ GLOGO, STAR, WARRANTY, reviewsSection, financeCalc, coverageMap, localBar, slabSection, stackSection, buildingsSection, threeD, faqSection, ctaBand }).forEach(add);
 
 // ---- Blog ----
 add({ path: '/blog/', ld: [crumbLD([['Home', '/'], ['Blog', '/blog/']])], title: 'Steel Building Guides & Advice | Southern Garage Co.', desc: 'Plain-English guides on steel garage costs, gauge, slabs, permits and sizing, from the crew that builds them.',

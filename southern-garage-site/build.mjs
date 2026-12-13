@@ -7,6 +7,7 @@ import { SITE, REDIRECTS, STATES, BUNDLES, SIZES, PRICES, PRICE_INFO } from './s
 import { page, abs, sharpX, usd, PRICE_DATE } from './src/lib.mjs';
 import { pages, notFound } from './src/pages.mjs';
 import { clientData } from './src/local.mjs';
+import { hvAssets } from './src/homevar.mjs';
 import { cssGuard } from './tools/css-guard.mjs';
 import { minifyCSS, minifyJS } from './tools/minify.mjs';
 import { readdirSync } from 'node:fs';
@@ -23,6 +24,7 @@ writeFileSync(join(dist, 'assets/site.js'), minifyJS(readFileSync(join(root, 'sr
 writeFileSync(join(dist, 'assets/track.js'), readFileSync(join(root, 'src/track.js'), 'utf8'));
 writeFileSync(join(dist, 'assets/quiz.js'), minifyJS(readFileSync(join(root, 'src/quiz.js'), 'utf8')));
 writeFileSync(join(dist, 'assets/popup.js'), minifyJS(readFileSync(join(root, 'src/popup.js'), 'utf8')));
+for (const [f, txt] of Object.entries(hvAssets())) writeFileSync(join(dist, 'assets', f), txt);   // home page drafts only (/preview/)
 writeFileSync(join(dist, 'assets/local.js'), clientData() + '\n' + readFileSync(join(root, 'src/local.js'), 'utf8'));
 
 // /assets/ is cached for a year, so each page asks for its files by content: /assets/site.css?v=<hash>. A deploy that changes
@@ -34,7 +36,9 @@ const out = (path, html) => { const f = path.endsWith('.html') ? join(dist, path
 const seen = new Set(), sm = [];
 for (const p of [...pages, notFound]) {
   if (seen.has(p.path)) throw new Error('duplicate path ' + p.path); seen.add(p.path);
-  let html = versioned(sharpX(page({ ...p, states })));
+  let html = sharpX(page({ ...p, states }));
+  if (p.post) html = p.post(html);   // a page may finish its own markup (used by /preview/home-c/ to add a header button)
+  html = versioned(html);
   out(p.path, html);
   if (!p.noindex && p.path !== '/404.html') sm.push(p.path);
 }
