@@ -4,6 +4,14 @@
 @font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(/fonts/montserrat-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(/fonts/montserrat-latin-800-normal.woff2) format("woff2")}
 @font-face{font-family:Montserrat;font-weight:900;font-display:swap;src:url(/fonts/montserrat-latin-900-normal.woff2) format("woff2")}
+/* Metric-matched stand-in shown only until Montserrat arrives (font-display:swap): Arial scaled per weight to
+   Montserrat's width and line metrics, so text does not re-wrap and push the page down when the real font swaps in. The unicode-range is exactly the
+   characters the Montserrat files carry, so anything they lack (arrows, stars) still falls through to sans-serif as before. */
+@font-face{font-family:"Montserrat Fallback";font-weight:500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:112.80%;ascent-override:85.82%;descent-override:22.25%;line-gap-override:0%;unicode-range:U+0000,U+000D,U+0020-007E,U+00A0-00AC,U+00AE-00FF,U+0102,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Montserrat Fallback";font-weight:600;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:114.87%;ascent-override:84.27%;descent-override:21.85%;line-gap-override:0%;unicode-range:U+0000,U+000D,U+0020-007E,U+00A0-00AC,U+00AE-00FF,U+0102,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Montserrat Fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:109.37%;ascent-override:88.51%;descent-override:22.95%;line-gap-override:0%;unicode-range:U+0000,U+000D,U+0020-007E,U+00A0-00AC,U+00AE-00FF,U+0102,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Montserrat Fallback";font-weight:800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:111.64%;ascent-override:86.71%;descent-override:22.48%;line-gap-override:0%;unicode-range:U+0000,U+000D,U+0020-007E,U+00A0-00AC,U+00AE-00FF,U+0102,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Montserrat Fallback";font-weight:900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:114.08%;ascent-override:84.85%;descent-override:22.00%;line-gap-override:0%;unicode-range:U+0000,U+000D,U+0020-007E,U+00A0-00AC,U+00AE-00FF,U+0102,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 
 :root{
   --ink:#fff;--ink2:#F6F4F1;--surface:#fff;--surface2:#F3EFEA;--line:#E7E1D9;--line2:#D5CCC0;
@@ -16,7 +24,7 @@
 .dk{--ink:#100D0A;--ink2:#0C0A08;--surface:#17130F;--surface2:#1E1914;--line:#2C251D;--line2:#3A3128;--t1:#fff;--t2:#E4DDD5;--t3:#C4BBB1;--mute:#9A9087;color:var(--t2)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 20px);scroll-padding-bottom:92px;-webkit-text-size-adjust:100%}
-body{background:var(--ink);color:var(--t2);font:500 16px/1.7 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--ink);color:var(--t2);font:500 16px/1.7 Montserrat,"Montserrat Fallback",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}ul,ol{list-style:none}
 h1,h2,h3,h4{color:var(--t1);font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(36px,4.8vw,62px)}h2{font-size:clamp(28px,3.3vw,44px)}h3{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
@@ -38,7 +46,7 @@ h1,h2,h3,h4,b,strong,summary,.n,.btn,.kv dd{--xp:var(--x-b)}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,52px)}.sh>div{max-width:720px}.sh .lead{max-width:44ch}
 
 /* ---------- Buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r);border:2px solid var(--orange);background:var(--orange);color:#fff;font:800 14px/1 Montserrat,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:background .18s,border-color .18s,transform .18s var(--ease);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--r);border:2px solid var(--orange);background:var(--orange);color:#fff;font:800 14px/1 Montserrat,"Montserrat Fallback",sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:background .18s,border-color .18s,transform .18s var(--ease);white-space:nowrap}
 .btn:hover{background:#ff7438;border-color:#ff7438;transform:translateY(-1px)}.btn:active{transform:scale(.985)}.btn svg{flex:none;width:16px;height:16px;transition:transform .2s var(--ease)}.btn:hover svg{transform:translateX(3px)}
 .btn--ghost{background:var(--surface);border-color:var(--line2);color:var(--t1)}.btn--ghost:hover{background:transparent;border-color:var(--orange)}
 .btn--sm{min-height:44px;padding:0 20px;font-size:13px}.btn--lg{min-height:58px;padding:0 32px;font-size:15px}
@@ -50,7 +58,7 @@ h1,h2,h3,h4,b,strong,summary,.n,.btn,.kv dd{--xp:var(--x-b)}
 .logo{display:flex;align-items:center;flex:0 0 auto}.logo img{height:52px;width:auto}
 .nav{flex:1;min-width:0}.nav>ul{display:flex;height:100%;align-items:stretch;gap:2px}
 .nav__item{display:flex;align-items:stretch}
-.nav__item>a,.nav__item>button{position:relative;display:flex;align-items:center;gap:7px;padding:0 11px;background:none;border:0;cursor:pointer;color:var(--t2);font:700 14px/1 Montserrat,sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .15s}
+.nav__item>a,.nav__item>button{position:relative;display:flex;align-items:center;gap:7px;padding:0 11px;background:none;border:0;cursor:pointer;color:var(--t2);font:700 14px/1 Montserrat,"Montserrat Fallback",sans-serif;letter-spacing:.01em;white-space:nowrap;transition:color .15s}
 .nav__item>a::after,.nav__item>button::after{content:"";position:absolute;left:11px;right:11px;bottom:-1px;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
 .nav__item>a:hover,.nav__item>button:hover,.nav__item.open>button,.nav__item>a[aria-current]{color:var(--t1)}
 .nav__item>a:hover::after,.nav__item>button:hover::after,.nav__item.open>button::after,.nav__item>a[aria-current]::after{transform:scaleX(1)}
@@ -173,8 +181,8 @@ a:hover>.ph img,.tile:hover .ph img{transform:scale(1.05)}
 .phone:hover,.d3__stage.is-live .phone{animation-play-state:paused}
 .phone__screen{position:relative;border-radius:44px;overflow:hidden;background:#fff;text-align:left}
 .phone__bar{display:flex;flex-direction:column;gap:8px;height:80px;box-sizing:border-box;padding:13px 16px 0;background:#fff}
-.phone__status{display:flex;justify-content:space-between;align-items:center;font:800 12px/1 Montserrat,sans-serif;color:#14100C;padding:0 8px}.phone__status i{width:84px;height:23px;border-radius:99px;background:#0c0b0a}.phone__status span:last-child{letter-spacing:.08em;font-size:10px}
-.phone__url{display:flex;align-items:center;justify-content:center;gap:6px;height:28px;border-radius:9px;background:#F1EEEA;font:700 11.5px/1 Montserrat,sans-serif;color:#3D342C}.phone__url svg{width:10px;height:10px}
+.phone__status{display:flex;justify-content:space-between;align-items:center;font:800 12px/1 Montserrat,"Montserrat Fallback",sans-serif;color:#14100C;padding:0 8px}.phone__status i{width:84px;height:23px;border-radius:99px;background:#0c0b0a}.phone__status span:last-child{letter-spacing:.08em;font-size:10px}
+.phone__url{display:flex;align-items:center;justify-content:center;gap:6px;height:28px;border-radius:9px;background:#F1EEEA;font:700 11.5px/1 Montserrat,"Montserrat Fallback",sans-serif;color:#3D342C}.phone__url svg{width:10px;height:10px}
 .phone__studio{position:relative;height:calc(var(--bw)*.3905 + 52px);background:linear-gradient(180deg,#F6F6F5 0,#F2F2F1 54%,#E4E3E1 60%,#E8E7E5 100%)}
 .phone__studio span{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#8A8078}
 .bld{position:absolute;left:50%;top:104px;width:var(--bw);aspect-ratio:840/328;margin-left:calc(var(--bw)/-2);pointer-events:none;z-index:2;filter:drop-shadow(0 16px 12px rgba(20,16,12,.22))}
@@ -183,7 +191,7 @@ a:hover>.ph img,.tile:hover .ph img{transform:scale(1.05)}
 .js .d3__stage .bld{opacity:0;transform:translateY(18px) scale(.9);transition:transform 1s cubic-bezier(.2,.8,.2,1) .2s,opacity .6s ease .2s}.js .d3__stage.in .bld{opacity:1;transform:none}
 .cp{padding:12px 12px 14px}
 .cp__tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;border-radius:13px;background:#F1EEEA}
-.cp__tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:48px;border:0;border-radius:10px;background:none;font:800 10.5px/1 Montserrat,sans-serif;color:#6B6158;cursor:pointer;transition:background .2s,color .2s}
+.cp__tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:48px;border:0;border-radius:10px;background:none;font:800 10.5px/1 Montserrat,"Montserrat Fallback",sans-serif;color:#6B6158;cursor:pointer;transition:background .2s,color .2s}
 .cp__tab i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(20,16,12,.22);transition:background .3s}
 .cp__tab[aria-selected=true]{background:#fff;color:#14100C;box-shadow:0 1px 4px rgba(20,16,12,.16)}
 .cp__sel{display:flex;justify-content:space-between;align-items:baseline;margin:12px 3px 9px;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
@@ -199,7 +207,7 @@ a:hover>.ph img,.tile:hover .ph img{transform:scale(1.05)}
 .d3__tag--l{right:calc(50% + 215px)}.d3__tag--r{left:calc(50% + 215px)}
 .spec{display:grid;gap:10px}.spec li{display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--t3)}.spec i{width:16px;height:16px;border-radius:5px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(20,16,12,.2);transition:background .3s}.spec b{color:var(--t1);font-weight:800;font-size:13px}
 .combos{display:grid;gap:7px}
-.combo{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px 6px 7px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:800 13px/1.1 Montserrat,sans-serif;color:var(--t1);cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.combo{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px 6px 7px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:800 13px/1.1 Montserrat,"Montserrat Fallback",sans-serif;color:var(--t1);cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
 .combo:hover{border-color:var(--line2)}.combo[aria-pressed=true]{border-color:var(--orange);background:#FFF5EF}
 .combo__chip{display:flex;flex-direction:column;flex:0 0 auto;width:34px;height:30px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(20,16,12,.2)}.combo__chip i{flex:1}.combo__chip i:nth-child(2){flex:2}
 .d3__steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,5vw,64px);text-align:left;border-top:1px solid var(--line2);counter-reset:d}
@@ -222,12 +230,12 @@ a:hover>.ph img,.tile:hover .ph img{transform:scale(1.05)}
 .picker{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--surface)}
 .picker__stage{display:flex;flex-direction:column;padding:28px;background:radial-gradient(circle at 1px 1px,#262019 1px,transparent 1.4px) 0 0/22px 22px,#120f0c;border-right:1px solid var(--line2)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:44px;padding:0 14px;border-radius:var(--r);border:1.5px solid var(--line2);background:transparent;color:var(--t2);font:800 14px/1 Montserrat,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s,color .15s}
+.chip{min-height:44px;padding:0 14px;border-radius:var(--r);border:1.5px solid var(--line2);background:transparent;color:var(--t2);font:800 14px/1 Montserrat,"Montserrat Fallback",sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s,color .15s}
 .chip:hover{border-color:var(--orange);color:var(--t1)}.chip[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#fff}
 .plans{flex:1;display:grid;place-items:center;min-height:0;padding:14px 0 6px}.plan-wrap{grid-area:1/1;width:100%}.plan-wrap[hidden]{display:none}.plan-wrap .plan{width:100%;height:auto}
 .plan .p-wall{fill:#1a1510;stroke:var(--orange);stroke-width:3}.plan .p-grid{stroke:rgba(255,255,255,.16);stroke-width:1;stroke-dasharray:4 5}
 .plan .p-door{fill:var(--orange)}.plan .p-walk{fill:#e9e1d8}.plan .p-dim line{stroke:#e9e1d8;stroke-width:1.5}
-.plan .p-lbl{fill:#fff;font:800 17px Montserrat,sans-serif}.plan .p-sub{fill:var(--mute);font:700 11px Montserrat,sans-serif;letter-spacing:.14em}
+.plan .p-lbl{fill:#fff;font:800 17px Montserrat,"Montserrat Fallback",sans-serif}.plan .p-sub{fill:var(--mute);font:700 11px Montserrat,"Montserrat Fallback",sans-serif;letter-spacing:.14em}
 .picker__cap{font-size:12px;color:var(--mute);font-weight:600;margin-top:8px}
 .readout{display:flex;flex-direction:column;padding:32px}
 .readout__size{font-weight:900;color:var(--t1);font-size:clamp(40px,4.4vw,58px);letter-spacing:-.03em;line-height:1}.readout__size small{font-size:.38em;color:var(--orange);margin-left:6px;letter-spacing:0}
@@ -262,13 +270,13 @@ a:hover>.ph img,.tile:hover .ph img{transform:scale(1.05)}
 .stg__tab{display:grid;grid-template-columns:44px 1fr;gap:6px;text-align:left;padding:20px 20px 20px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;transition:border-color .2s,background .2s}
 .stg__tab:hover{border-color:var(--line2)}.stg__tab[aria-selected=true]{border-color:var(--orange);background:#FFF5EF;box-shadow:var(--shadow)}
 .stg__n{font-weight:900;font-size:15px;color:var(--mute);padding-top:2px;transition:color .2s}.stg__tab[aria-selected=true] .stg__n{color:var(--orange)}
-.stg__tab b{display:block;color:var(--t1);font-weight:800;font-size:17px;line-height:1.25}.stg__tab span span{display:block;margin-top:6px;font:500 14px/1.55 Montserrat,sans-serif;color:var(--t3)}
+.stg__tab b{display:block;color:var(--t1);font-weight:800;font-size:17px;line-height:1.25}.stg__tab span span{display:block;margin-top:6px;font:500 14px/1.55 Montserrat,"Montserrat Fallback",sans-serif;color:var(--t3)}
 .win{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line2),0 40px 70px -40px rgba(20,16,12,.45),0 30px 70px -50px rgba(250,95,30,.4)}
 .win__bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;background:#F1EEEA;border-bottom:1px solid var(--line2)}.win__bar i{width:10px;height:10px;border-radius:50%;background:#D5CCC0}.win__bar i:first-child{background:#F26D5B}.win__bar i:nth-child(2){background:#F5BF4F}.win__bar i:nth-child(3){background:#5FC454}.win__bar span{margin-left:10px;font-size:12px;font-weight:700;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win__view{position:relative;aspect-ratio:2/1;background:#ECECEB}.stg__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}.stg__img.on{opacity:1}
 .stg__foot{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;margin-top:28px}.stg__foot .note{margin:0}.stg__foot .phero__cta{margin:0}
 /* ---------- Anatomy ---------- */
-.anat{border:1px solid var(--line2);border-radius:var(--r);padding:clamp(20px,3vw,40px);background:var(--surface2)}.anat svg{width:100%;height:auto}.anat text{font-family:Montserrat,sans-serif}
+.anat{border:1px solid var(--line2);border-radius:var(--r);padding:clamp(20px,3vw,40px);background:var(--surface2)}.anat svg{width:100%;height:auto}.anat text{font-family:Montserrat,"Montserrat Fallback",sans-serif}
 
 /* ---------- Process ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;counter-reset:s;background:var(--surface)}
@@ -346,7 +354,7 @@ details p{padding:0 56px 26px 0;max-width:72ch;color:var(--t2)}
 .pop__f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .pop__f label{display:flex;flex-direction:column;gap:5px;min-width:0}
 .pop__f span{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
-.pop__f input{width:100%;height:52px;padding:0 14px;border:2px solid var(--line2);border-radius:13px;background:#fff;font:700 16px/1 Montserrat,sans-serif;color:var(--t1);outline:none;transition:border-color .15s,box-shadow .15s}
+.pop__f input{width:100%;height:52px;padding:0 14px;border:2px solid var(--line2);border-radius:13px;background:#fff;font:700 16px/1 Montserrat,"Montserrat Fallback",sans-serif;color:var(--t1);outline:none;transition:border-color .15s,box-shadow .15s}
 .pop__f input::placeholder{color:#A69B90;font-weight:600}
 .pop__f input:focus{border-color:var(--t1);box-shadow:0 0 0 4px rgba(250,95,30,.18)}.pop__f input.is-bad{border-color:#C5341F}
 .pop__err{display:none;margin-top:10px;font-size:13px;font-weight:700;color:#c23a24}.pop__err.is-vis{display:block}.pop__cta{width:100%;margin-top:16px}
@@ -439,7 +447,7 @@ a.strip__it:hover b{color:var(--orange)}
 @media(prefers-reduced-motion:reduce){.rwall{height:auto;-webkit-mask-image:none;mask-image:none}.rwall__run[aria-hidden]{display:none}.obar__run[aria-hidden]{display:none}}
 /* ---------- Offer bar: thin black strip pinned to the bottom of every page ---------- */
 body{padding-bottom:46px}
-.obar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;align-items:center;gap:18px;height:calc(46px + env(safe-area-inset-bottom));padding:0 14px env(safe-area-inset-bottom);background:#0E0B09;color:#fff;font:700 13px/1 Montserrat,sans-serif;box-shadow:0 -10px 30px -18px rgba(20,16,12,.6)}
+.obar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;align-items:center;gap:18px;height:calc(46px + env(safe-area-inset-bottom));padding:0 14px env(safe-area-inset-bottom);background:#0E0B09;color:#fff;font:700 13px/1 Montserrat,"Montserrat Fallback",sans-serif;box-shadow:0 -10px 30px -18px rgba(20,16,12,.6)}
 .obar__btn{flex:0 0 auto;display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:6px;background:#fff;color:#14100C;font-weight:800;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;transition:background .18s,color .18s}.obar__btn:hover{background:var(--orange);color:#fff}
 .obar__mq{flex:1;min-width:0;display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .obar__run{flex:0 0 auto;display:flex;animation:obar 44s linear infinite}.obar:hover .obar__run{animation-play-state:paused}
@@ -519,16 +527,16 @@ body{padding-bottom:46px}
 .map{width:100%;height:auto;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%),linear-gradient(180deg,transparent 0,#000 9%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 9%),linear-gradient(180deg,transparent 0,#000 9%);mask-composite:intersect}
 .map__st{fill:#ECE7DF;stroke:#fff;stroke-width:1.2;stroke-linejoin:round}
 .map__st.on{fill:#D9CBB9;cursor:pointer;transition:fill .25s;outline:none}.map__st.on:hover{fill:#F6B594}.map__st.on.sel{fill:var(--orange)}.map__st.on:focus-visible{stroke:#14100C;stroke-width:2.6}
-.map__lb{font:900 14px Montserrat,sans-serif;letter-spacing:.03em;fill:#7A6E62;text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:fill .25s}.map__lb.hov{fill:#14100C}.map__lb.sel{fill:#fff}
+.map__lb{font:900 14px Montserrat,"Montserrat Fallback",sans-serif;letter-spacing:.03em;fill:#7A6E62;text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:fill .25s}.map__lb.hov{fill:#14100C}.map__lb.sel{fill:#fff}
 .map__city circle{fill:#14100C;stroke:#fff;stroke-width:1.2}.map__city .map__hit,.map__hq .map__hit{fill:transparent;stroke:none}
 .map__city{opacity:.5;transition:opacity .25s}.map__city:hover,.map__city.in{opacity:1}.map__city.in circle:not(.map__hit){fill:#fff;stroke:#14100C;stroke-width:1.6}
-.map__hq circle{fill:#14100C;stroke:#fff;stroke-width:2.2}.map__hq text{font:900 13px Montserrat,sans-serif;fill:#14100C;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.map__hq circle{fill:#14100C;stroke:#fff;stroke-width:2.2}.map__hq text{font:900 13px Montserrat,"Montserrat Fallback",sans-serif;fill:#14100C;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .map__hq .map__pulse{fill:none;stroke:#14100C;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:hq 2.6s var(--ease) infinite}
 @keyframes hq{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.4);opacity:0}}
 .cov__key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px;font-size:12px;font-weight:700;color:var(--mute)}.cov__key span{display:inline-flex;align-items:center;gap:8px}.cov__key i{width:11px;height:11px;border-radius:50%}
 .k-hq{background:#14100C}.k-city{background:#fff;box-shadow:inset 0 0 0 2px #14100C}.cov__key .k-on{border-radius:3px;background:#D9CBB9}
 .zip--bar{margin:0 0 14px;padding:12px;border-radius:14px}.zip--bar input{height:48px}.zip--bar .btn{min-height:48px}.zip--bar .zip__res{margin-top:0;min-height:0}.zip--bar .zip__res:not(:empty){margin-top:10px;padding:0 4px 2px;font-size:14px}
-.cov__pick{display:none;margin-bottom:14px}.cov__pick select{width:100%;height:50px;padding:0 16px;border-radius:var(--r);border:1.5px solid var(--line2);background:#fff;font:800 15px Montserrat,sans-serif;color:var(--t1)}
+.cov__pick{display:none;margin-bottom:14px}.cov__pick select{width:100%;height:50px;padding:0 16px;border-radius:var(--r);border:1.5px solid var(--line2);background:#fff;font:800 15px Montserrat,"Montserrat Fallback",sans-serif;color:var(--t1)}
 .map__panel{display:none;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:24px 24px 22px;box-shadow:var(--shadow)}.map__panel.on{display:block;animation:panel .5s var(--ease)}
 @keyframes panel{from{opacity:0;transform:translateY(10px)}}
 .map__kick{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}.map__kick .n{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--orange);color:#fff;font-size:14px;font-weight:900;letter-spacing:0}
@@ -575,7 +583,7 @@ body{padding-bottom:46px}
 .lockp{width:min(330px,86vw);padding:10px;border-radius:54px;background:linear-gradient(145deg,#4a443f,#0c0b0a 42%,#2a2623);box-shadow:0 0 0 1.5px #6a635c,0 60px 90px -50px rgba(20,16,12,.6),0 40px 80px -50px rgba(250,95,30,.45)}
 .lock{position:relative;display:flex;flex-direction:column;height:640px;overflow:hidden;border-radius:44px;background:#7d858c 62% 60%/cover;color:#fff}
 .lock__bg{position:absolute!important;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}.lock::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,22,28,.46),rgba(18,22,28,.1) 38%,rgba(18,22,28,.5))}.lock>*{position:relative;z-index:2}.lock>.lock__bg{z-index:0}
-.lock__bar{display:flex;justify-content:space-between;align-items:center;padding:14px 28px 0;font:800 13px/1 Montserrat,sans-serif}.lock__bar>i{width:86px;height:24px;border-radius:99px;background:#0c0b0a}
+.lock__bar{display:flex;justify-content:space-between;align-items:center;padding:14px 28px 0;font:800 13px/1 Montserrat,"Montserrat Fallback",sans-serif}.lock__bar>i{width:86px;height:24px;border-radius:99px;background:#0c0b0a}
 .lock__sig{display:flex;align-items:flex-end;gap:2.5px;height:11px}.lock__sig i{width:3px;border-radius:1px;background:#fff}.lock__sig i:nth-child(1){height:4px}.lock__sig i:nth-child(2){height:6px}.lock__sig i:nth-child(3){height:8.5px}.lock__sig i:nth-child(4){height:11px}
 .lock__time{margin-top:20px;text-align:center}.lock__time span{display:block;font-size:14px;font-weight:700}.lock__time b{display:block;font-size:78px;font-weight:800;letter-spacing:-.045em;line-height:1.02;color:#fff}
 .lock__list{display:flex;flex-direction:column;justify-content:flex-end;gap:7px;margin-top:auto;padding:0 10px 16px}
@@ -583,7 +591,7 @@ body{padding-bottom:46px}
 .js .nt{display:none}.js .nt.on{display:grid}.nt.new{animation:nt .6s var(--ease)}@keyframes nt{from{opacity:0;transform:translateY(28px) scale(.94)}}
 .nt img{border-radius:9px}.nt p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;line-height:1.3}.nt p b{font-weight:800}.nt p small{font-size:10.5px;font-weight:700;color:#6b6259}
 .nt span{display:block;font-size:12px;font-weight:600;line-height:1.35;color:#2A231C}
-.seq__ctl{display:flex;gap:8px}.seq__ctl button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:#fff;font:800 12.5px/1 Montserrat,sans-serif;color:var(--t1);cursor:pointer;transition:border-color .2s}.seq__ctl button:hover{border-color:var(--orange)}.seq__ctl [aria-pressed=true]{background:var(--t1);border-color:var(--t1);color:#fff}
+.seq__ctl{display:flex;gap:8px}.seq__ctl button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:#fff;font:800 12.5px/1 Montserrat,"Montserrat Fallback",sans-serif;color:var(--t1);cursor:pointer;transition:border-color .2s}.seq__ctl button:hover{border-color:var(--orange)}.seq__ctl [aria-pressed=true]{background:var(--t1);border-color:var(--t1);color:#fff}
 .seq .note{max-width:310px;margin-top:0;text-align:center}
 /* Quote checklist inside the funnel card */
 .gchip--in{margin-top:22px}
@@ -662,7 +670,7 @@ body{padding-bottom:46px}
 /* brand seal on the hero photo: turns slowly, sits still for anyone who asks for less motion */
 .seal{position:absolute;right:max(var(--gut),calc((100vw - var(--wrap))/2));bottom:64px;z-index:2;display:grid;place-items:center;width:132px;height:132px;border-radius:50%;background:var(--orange);border:2px solid var(--t1);box-shadow:0 5px 0 var(--t1);transform:rotate(-8deg);pointer-events:none}
 .seal svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);animation:sealspin 28s linear infinite}
-.seal text{font:800 10.5px Montserrat,sans-serif;letter-spacing:.06em;fill:#fff}
+.seal text{font:800 10.5px Montserrat,"Montserrat Fallback",sans-serif;letter-spacing:.06em;fill:#fff}
 .seal b{display:flex;flex-direction:column;align-items:center;font-size:38px;font-weight:900;line-height:.9;letter-spacing:-.04em;color:#fff}
 .seal b small{margin-top:4px;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 @keyframes sealspin{to{transform:rotate(360deg)}}
@@ -915,16 +923,16 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .fin__card[data-kind=bundle] .fin__b,.fin__card:not([data-kind=bundle]) .fin__s,.fin__card.is-set .fin__ex,.fin__card:not(.is-set) .fin__yr,.fin__card[data-size=""] .fin__ty,.fin__card:not([data-size=""]) .fin__ex{display:none}
 .fin__ty i{font-style:normal}.fin__for>span{display:block}
 .fin__seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface2);border:2px solid var(--t1);border-radius:14px}
-.fin__seg button{min-height:44px;padding:0 8px;border:0;border-radius:8px;background:transparent;font:800 15px/1 Montserrat,sans-serif;color:var(--t1);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.fin__seg button{min-height:44px;padding:0 8px;border:0;border-radius:8px;background:transparent;font:800 15px/1 Montserrat,"Montserrat Fallback",sans-serif;color:var(--t1);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .fin__seg button:hover{background:#fff}.fin__seg button[aria-pressed=true]{background:var(--t1);color:#fff}
 .fin__sz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.fin__sz button{min-height:44px;padding:0 4px;border:2px solid var(--t1);border-radius:12px;background:#fff;font:800 14px/1 Montserrat,sans-serif;letter-spacing:-.01em;color:var(--t1);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.fin__sz button{min-height:44px;padding:0 4px;border:2px solid var(--t1);border-radius:12px;background:#fff;font:800 14px/1 Montserrat,"Montserrat Fallback",sans-serif;letter-spacing:-.01em;color:var(--t1);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
 .fin__sz button:hover{background:#FFF1EA}.fin__sz button[aria-pressed=true]{background:var(--t1);color:#fff}
 
 .fin__amt{display:flex;align-items:center;gap:6px;height:58px;padding:0 18px;background:#fff;border:2px solid var(--t1);border-radius:14px;cursor:text;transition:background .15s}
 .fin__amt:focus-within{outline:3px solid var(--orange);outline-offset:2px}
 .fin__amt span{flex:none;font-size:22px;font-weight:800;line-height:1;color:var(--t3)}
-.fin__amt input{flex:1;min-width:0;width:100%;height:100%;padding:0;border:0;outline:0;background:none;font:900 30px/1 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--t1)}
+.fin__amt input{flex:1;min-width:0;width:100%;height:100%;padding:0;border:0;outline:0;background:none;font:900 30px/1 Montserrat,"Montserrat Fallback",sans-serif;letter-spacing:-.02em;color:var(--t1)}
 .fin__card.is-bad .fin__amt{background:#FFF1EA;border-color:var(--orange)}
 .fin__range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:6px 0 0;background:none;cursor:pointer;touch-action:pan-y}
 .fin__range::-webkit-slider-runnable-track{box-sizing:border-box;height:12px;border-radius:99px;border:2px solid var(--t1);background:linear-gradient(90deg,var(--orange) var(--p,24%),#fff var(--p,24%))}
@@ -961,7 +969,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 
 /* credit bands: each shows its own payment, so nobody has to guess what tapping does. Flat tiles; the chosen one fills. */
 .fin__chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.fin__chips button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:8px 2px;border:2px solid var(--t1);border-radius:14px;background:#fff;font:800 13px/1 Montserrat,sans-serif;color:var(--t1);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,opacity .15s}
+.fin__chips button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:8px 2px;border:2px solid var(--t1);border-radius:14px;background:#fff;font:800 13px/1 Montserrat,"Montserrat Fallback",sans-serif;color:var(--t1);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,opacity .15s}
 .fin__chips b{font-weight:800}
 .fin__chips button>span{font-size:13px;font-weight:800;font-variant-numeric:proportional-nums}.fin__chips button>span>span{font-size:17px;font-weight:900;letter-spacing:-.01em}
 .fin__chips small{font-size:12px;font-weight:700;line-height:1;color:var(--t3);transition:color .15s}
@@ -1235,7 +1243,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .more__track{display:block;height:4px;border-radius:99px;background:var(--line2);overflow:hidden}
 .more__track i{display:block;height:100%;border-radius:99px;background:var(--orange);transition:width .5s cubic-bezier(.2,.7,.2,1)}
 .more__btns{display:flex;flex-wrap:wrap;gap:8px}
-.more__btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 17px;border-radius:99px;border:2px solid var(--t1);background:#fff;color:var(--t1);font:800 13.5px/1 Montserrat,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 3px 0 var(--t1);transition:transform .14s,box-shadow .14s,background .14s}
+.more__btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 17px;border-radius:99px;border:2px solid var(--t1);background:#fff;color:var(--t1);font:800 13.5px/1 Montserrat,"Montserrat Fallback",sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 3px 0 var(--t1);transition:transform .14s,box-shadow .14s,background .14s}
 .more__btn[hidden]{display:none}
 .more__btn--go{background:var(--orange);color:#14100c}
 .more__btn:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--t1)}.more__btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--t1)}
@@ -1259,7 +1267,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .lay__fig figcaption{margin-top:16px;font-size:13px;font-weight:600;line-height:1.55;color:var(--pmute)}
 .lay__fig figcaption b{font-weight:800;color:var(--t1)}
 .lay__sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.lay__c{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 8px;border-radius:99px;border:1.5px solid var(--line2);background:#fff;color:var(--t1);font:800 13.5px/1.15 Montserrat,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s var(--ease)}
+.lay__c{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 8px;border-radius:99px;border:1.5px solid var(--line2);background:#fff;color:var(--t1);font:800 13.5px/1.15 Montserrat,"Montserrat Fallback",sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s var(--ease)}
 .lay__c:hover{transform:translateY(-1px);border-color:var(--t1)}
 .lay__c[aria-pressed=true]{border-color:var(--t1);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--orange)}
 .lay__c i{flex:none;width:32px;height:32px;border-radius:50%;background:linear-gradient(180deg,var(--k) 0 36%,var(--c) 36% 100%);box-shadow:inset 0 0 0 1px rgba(20,16,12,.22)}
