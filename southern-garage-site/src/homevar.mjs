@@ -1,4 +1,5 @@
-// Home page drafts (/preview/home-a/, /preview/home-c/, /preview/home-e/) for the owner to choose from, and the team page
+// Home page drafts (/preview/home-a/, /preview/home-c/, /preview/home-e/, and the two hero candidates /preview/hero-picture/ and
+// /preview/hero-photo/) for the owner to choose from, and the team page
 // (/preview/meet-the-team/), which is only built once src/team.mjs holds real people. None is in the sitemap (noindex),
 // and the live home page is untouched.
 //
@@ -18,6 +19,8 @@
 //     build time and the build stops if its source text is gone.
 //   - Pictures: size covers, layout views and the hero are made from our 3D drawings and say "Illustration" on the picture.
 //     Slab photos are our crew's jobs (public/pads, as the live Concrete section shows them, whole); all say "Job photo".
+//     The hero of /preview/hero-photo/ is a photograph whose origin is not confirmed: no "Illustration" label, and its caption
+//     only says what it shows (not "Job photo", not our work, no place).
 //   - People: only from TEAM in src/team.mjs, which is empty until the owner sends a real roster.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -210,11 +213,18 @@ const productCard = (p, s) => { const h = p.sizeCard(s, true), small = `/covers/
   need(existsSync(join(here, '..', 'public', small)), small);
   return h.replace(LIVE_SIZES, RAIL_SIZES).replace(set, `srcset="${small} 480w, /covers/${s.photo}-640.webp 640w`); };
 const ASK = `<article class="card card--ask${rv}"><div><h3>Need a different size?</h3><p>Every building is built to order. Tell us the width and length and we’ll price it.</p></div><a class="btn" href="#sg-quote">Price my size ${ARROW}</a><a class="card__more" href="#prices">All sizes &amp; prices ${ARROW}</a></article>`;
-const productRail = (p, { h = 'Pick a building.<br>See both prices.', lead = `Our ${BY_AREA.length} standard sizes, smallest to largest, each with its price for the building alone and with our slab.` } = {}) => {
+// Round 9 pages: the same end card (same words, same two links), with a plan drawing (a footprint with its width and length
+// marked, decorative) where the other cards have their picture, so the card is filled from top to bottom like its neighbours.
+const PLAN = `<svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet" focusable="false">
+<rect x="70" y="62" width="170" height="122" rx="2" fill="#fff" stroke="#14100C" stroke-width="3"/><path d="M92 184h44M164 184h44" stroke="#FA5F1E" stroke-width="7"/><path d="M216 184h12" stroke="#14100C" stroke-width="7"/>
+<g stroke="#14100C" stroke-width="2"><path d="M70 36h170M70 28v16M240 28v16M266 62v122M258 62h16M258 184h16"/></g>
+<g font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="17" fill="#14100C" text-anchor="middle"><rect x="139" y="24" width="32" height="24" rx="12" fill="#FA5F1E" stroke="#14100C" stroke-width="2"/><text x="155" y="42">W</text><rect x="250" y="111" width="32" height="24" rx="12" fill="#FA5F1E" stroke="#14100C" stroke-width="2"/><text x="266" y="129">L</text></g></svg>`;
+const ASK9 = `<article class="card card--ask hv-ask${rv}"><div class="hv-ask__plan" aria-hidden="true">${PLAN}</div><div class="hv-ask__bd"><div><h3>Need a different size?</h3><p>Every building is built to order. Tell us the width and length and we’ll price it.</p></div><a class="btn" href="#sg-quote">Price my size ${ARROW}</a><a class="card__more" href="#prices">All sizes &amp; prices ${ARROW}</a></div></article>`;
+const productRail = (p, { h = 'Pick a building.<br>See both prices.', lead = `Our ${BY_AREA.length} standard sizes, smallest to largest, each with its price for the building alone and with our slab.`, ask = ASK } = {}) => {
   const n = BY_AREA.length;
   return `<section class="sec sec--dark2 hv-pr" id="sizes"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Our buildings</div><h2>${h}</h2></div><div class="hv-rail__nav" data-hv-railnav><button type="button" class="hv-rail__b" data-hv-rail="-1" aria-label="Previous buildings"><svg ${S}><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hv-rail__b" data-hv-rail="1" aria-label="Next buildings"><svg ${S}><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <p class="lead hv-rail__lead${rv}">${lead}</p>
-<div class="cards hv-prail" data-hv-rail-track data-hv-count="${n}" tabindex="0" role="region" aria-label="Our ${n} standard buildings, scroll sideways for more">${BY_AREA.map((s) => productCard(p, s)).join('')}${ASK}</div>
+<div class="cards hv-prail" data-hv-rail-track data-hv-count="${n}" tabindex="0" role="region" aria-label="Our ${n} standard buildings, scroll sideways for more">${BY_AREA.map((s) => productCard(p, s)).join('')}${ask}</div>
 <div class="hv-pr__foot"><div class="hv-pr__prog" aria-hidden="true"><span class="hv-pr__bar"><i data-hv-prog-bar></i></span><span class="hv-pr__pos n" data-hv-prog>1 of ${n}</span></div><a class="hv-pr__all" href="#prices">See all sizes and prices ${ARROW}</a></div>
 <p class="note hv-pr__note">Typical prices, plus tax. Pictures are illustrations of each size. <a class="o" href="#prices-note">What each price covers</a></p></div></section>`; };
 
@@ -331,6 +341,70 @@ const heroFull = ({ copy, cls = '' }) => `<section class="hero hv-xh${cls ? ` ${
 
 // The hero picture is the first thing painted: ask for it from the head, at the size the page will use.
 const PRELOAD_FULL = `<link rel="preload" as="image" media="(max-width:900px)" imagesrcset="${HERO_M}" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="image" media="(min-width:901px)" imagesrcset="${PHOTOS.hero.small} 700w, ${PHOTOS.hero.src} 1400w" imagesizes="${HERO_D_SIZES}" fetchpriority="high">`;
+// =============== Round 9: two candidates for the final home hero (/preview/hero-picture/, /preview/hero-photo/) ===============
+// Both pages are Home A below the hero. Their hero copy is the same: A's kicker, E's headline and lead, the size search, the
+// four proof chips with the Google mark, then the "not sure" link with the phone line (C's wording). The proof chips come
+// straight after the search so that, on a 390 × 844 phone, the headline, the search and the Google chip are all on the first screen.
+//
+// HERO_PICTURE is the picture set of /preview/hero-picture/. To swap the picture, drop the new files into public/covers/ and edit
+// this object only: file names with their real pixel sizes (the build reads each file and stops if a size is wrong), the alt
+// text, the focal point (object-position, in % of the picture) and the four hotspots (in % of the big-screen picture, in the
+// order heroSpots() lists them; their words stay as they are). Two shapes are fixed by the frames the pictures sit in:
+//   - wide: square. Big screens show it whole in a square frame, and local.js places the hotspots on a square picture.
+//   - phone: 16:10. Phones and tablets show it whole in a 16:10 frame (no hotspots there).
+// "shown" is the standard size the pictured building is, for the "Shown: ..." card on the picture. The "Illustration" label stays.
+const HERO_PICTURE = {
+  wide: [['/covers/hero-sq-700.webp', 700, 700], ['/covers/hero-sq-1400.webp', 1400, 1400]],
+  phone: [['/covers/hero-760.webp', 760, 475], ['/covers/hero-1600.webp', 1600, 1000]],
+  alt: 'Pewter gray steel garage with a black roof and two white roll-up doors on a concrete slab, in a green pasture with a wooded ridge behind',
+  focal: [50, 66],
+  spots: [[62, 42], [44.5, 57], [62, 60], [73, 65.8]],
+  shown: '30x35',
+};
+// The real photograph of /preview/hero-photo/: shown whole at its own shape, never wider than its pixels allow (public/covers,
+// resized down from the 1400px original, nothing else changed). Its origin is not confirmed, so the caption only says what it shows.
+const HERO_PHOTO = {
+  files: [['/covers/hero-photo-480.webp', 480, 251], ['/covers/hero-photo-700.webp', 700, 366], ['/covers/hero-photo-960.webp', 960, 502], ['/covers/hero-photo-1400.webp', 1400, 732]],
+  alt: 'Charcoal steel garage with black trim and two white roll-up doors on a concrete slab beside a grass field.',
+  caption: 'Steel garage on a concrete slab.',
+  // The rendered width at each screen size, matching the CSS of the hv-hp block (never above 700 CSS px)
+  sizes: '(max-width:1023px) min(700px, calc(100vw - 48px)), (max-width:1599px) min(660px, calc(94vw - 498px)), 680px',
+};
+// Pixel size of a WebP file (VP8, VP8L or VP8X), so the manifests above cannot drift from the files they name.
+const webpSize = (url) => { const f = join(here, '..', 'public', url); need(existsSync(f), url); const b = readFileSync(f);
+  if (b.toString('latin1', 0, 4) !== 'RIFF' || b.toString('latin1', 8, 12) !== 'WEBP') throw new Error(`${url}: not a WebP file`);
+  const k = b.toString('latin1', 12, 16);
+  if (k === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (k === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+  if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  throw new Error(`${url}: unknown WebP chunk ${k}`); };
+const checkSet = (set, what, ratio) => { for (const [u, w, h] of set) { const [rw, rh] = webpSize(u);
+  if (rw !== w || rh !== h) throw new Error(`${what}: ${u} is ${rw}×${rh}, the manifest says ${w}×${h}`);
+  if (ratio && Math.abs(w / h - ratio) > 0.01) throw new Error(`${what}: ${u} must be ${ratio === 1 ? 'square' : '16:10'} (see HERO_PICTURE)`); } };
+checkSet(HERO_PICTURE.wide, 'HERO_PICTURE.wide', 1); checkSet(HERO_PICTURE.phone, 'HERO_PICTURE.phone', 1.6); checkSet(HERO_PHOTO.files, 'HERO_PHOTO');
+if (!SIZES.some((s) => s.slug === HERO_PICTURE.shown && PRICES[s.slug])) throw new Error('HERO_PICTURE.shown: no priced size ' + HERO_PICTURE.shown);
+const srcset = (set) => set.map(([u, w]) => `${u} ${w}w`).join(', ');
+const HP = { m: srcset(HERO_PICTURE.phone), d: srcset(HERO_PICTURE.wide), big: HERO_PICTURE.wide[HERO_PICTURE.wide.length - 1] };
+const heroCopy9 = (p, id) => `<p class="hv-kick"><span>Family owned in ${SITE.city}, Alabama</span></p>
+<h1>See your price. <span class="o">Slab and all.</span></h1>
+<p class="lead">Type a size like 30x40. See the price for the building, and with the slab our own crew pours. Then get your exact number in writing, locked for ${SITE.priceLockMonths} months.</p>
+${finder({ id, variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}
+${proofRow(p)}
+<p class="hv-xh__alt hv-h9__alt"><a class="o" href="#sg-quote">Not sure of the size? Answer a few quick questions</a><a class="o hv-h9__tel" href="${SITE.phoneHref}">Or call ${SITE.phone}</a></p>`;
+// The live home's hotspots (heroSpots, words unchanged) at the positions HERO_PICTURE gives.
+const spots9 = () => { let i = 0; const h = heroSpots().replace(/data-x="[^"]*" data-y="[^"]*"/g, () => { const s = HERO_PICTURE.spots[i++]; if (!s) throw new Error('HERO_PICTURE.spots: fewer positions than hotspots'); return `data-x="${s[0]}" data-y="${s[1]}"`; });
+  if (i !== HERO_PICTURE.spots.length) throw new Error('HERO_PICTURE.spots: more positions than hotspots'); return h; };
+// 1. The new-style picture: the full-bleed hero of A and E (heroFull), its picture read from HERO_PICTURE.
+const heroPicture = (p) => { const s = SIZES.find((x) => x.slug === HERO_PICTURE.shown), pr = priceOf(s.slug), [bu, bw, bh] = HP.big;
+  return `<section class="hero hv-xh hv-xh--p"><div class="wrap hero__grid"><div class="hero__copy">${heroCopy9(p, 'hvp')}</div></div>
+<div class="hero__media"><picture><source media="(max-width:900px)" srcset="${HP.m}" sizes="100vw"><img src="${bu}" srcset="${HP.d}" sizes="${HERO_D_SIZES}" alt="${esc(HERO_PICTURE.alt)}" width="${bw}" height="${bh}" style="object-position:${HERO_PICTURE.focal[0]}% ${HERO_PICTURE.focal[1]}%" fetchpriority="high"></picture>${ILL('hv-ill--hero')}<a class="hero__tag" href="/steel-buildings/${s.slug}/"><b class="n">Shown: ${s.w}′ × ${s.l}′ × ${s.h}′</b><span>Building only <span class="n">${pr.only}</span> + tax · With our slab <span class="n">${pr.slab}</span> + tax</span><i>See this size ${ARROW}</i></a>${spots9()}${SEAL}</div></section>`; };
+const PRELOAD_PICTURE = `<link rel="preload" as="image" media="(max-width:900px)" imagesrcset="${HP.m}" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="image" media="(min-width:901px)" imagesrcset="${HP.d}" imagesizes="${HERO_D_SIZES}" fetchpriority="high">`;
+// 2. The real photo: a composed hero. Big screens: the copy on the left, the photo on the right as a framed print with its
+// caption under it. Phones and tablets: one column, the photo right under the headline. Nothing is laid over the photo.
+const heroPhoto = (p) => { const bu = HERO_PHOTO.files[2][0];
+  return `<section class="hv-hp"><div class="wrap hv-hp__grid">${heroCopy9(p, 'hvf').replace('</h1>\n', () => `</h1>\n<figure class="hv-hp__ph"><img src="${bu}" srcset="${srcset(HERO_PHOTO.files)}" sizes="${HERO_PHOTO.sizes}" width="${HERO_PHOTO.files[3][1]}" height="${HERO_PHOTO.files[3][2]}" alt="${esc(HERO_PHOTO.alt)}" fetchpriority="high"><figcaption>${HERO_PHOTO.caption}</figcaption></figure>\n`)}</div></section>`; };
+const PRELOAD_PHOTO = `<link rel="preload" as="image" imagesrcset="${srcset(HERO_PHOTO.files)}" imagesizes="${HERO_PHOTO.sizes}" fetchpriority="high">`;
+
 // C's hero is a finished job from the owner's posts: ask for it from the head.
 const PRELOAD_C = `<link rel="preload" as="image" imagesrcset="/pads/crew-400.webp 400w, /pads/crew-640.webp 640w, /pads/crew-800.webp 800w, /pads/crew-1600.webp 1600w" imagesizes="(max-width:900px) min(280px, 50vw), 600px" fetchpriority="high"><link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>`;
 
@@ -510,7 +584,10 @@ const teamPage = (p, team, common) => ({ ...common, path: '/preview/meet-the-tea
 
 // ================= Pages =================
 // Each draft's own styles: the blocks of homevar.css it uses, as one file (/assets/hv-<page>.css), written by build.mjs.
-const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a'], 'home-c': ['find', 'hc', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'rv', 'map', 'team', 'tl', 'fq'], 'home-e': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'inc', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'e'] };
+const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a'], 'home-c': ['find', 'hc', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'rv', 'map', 'team', 'tl', 'fq'], 'home-e': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'inc', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'e'],
+  // Round 9: A's blocks, then the hero's own (hv-hp for the photo) and h9 (the hero line with the phone, the rail at 360 and below)
+  'hero-picture': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
+  'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).
@@ -562,6 +639,11 @@ ${finder({ id: 'hve', variant: 'hero', go: 'See my price', chips: true, placehol
 ${proofRow(p)}` })}
 ${quoteSection(NEXT_Q)}
 ${productRail(p)}${reviewsSection(p)}${ladderSection({ inc: true })}${slabPair(p.slabSection())}${numbers({ paper: true })}${layoutsRail()}${stack(p)}${p.coverageMap()}${fin(p)}${faqWith(p.faqSection(FAQ_E(p.WARRANTY), true, 'The questions people ask before they buy.'), { office: true })}${band()}${script()}` },
+    // Round 9: the two candidates for the final home page, Home A below the hero, each with its own hero
+    ...[['hero-picture', 'Home hero: new-style picture', heroPicture, PRELOAD_PICTURE], ['hero-photo', 'Home hero: real photo', heroPhoto, PRELOAD_PHOTO]].map(([slug, name, hero, pre]) => ({ ...common, path: `/preview/${slug}/`, quiz: true, post: finish(inHead(pre), mapPost, sentence, fastPaint(slug)), title: `${name} | Southern Garage Co.`,
+      body: `${hero(p)}
+${quoteSection(NEXT_Q)}
+${productRail(p, { ask: ASK9 })}${ladderSection({ dark: false })}${slabPair(p.slabSection())}${reviewsSection(p)}${numbers()}${layoutsRail({ h: 'Want more doors?<br>A lean-to? It’s priced.' })}${stack(p)}${p.coverageMap()}${fin(p)}${faqWith(p.faqSection(), { office: true })}${band()}${script()}` })),
   ];
   // The team page waits for real people. Until then there is no page and nothing links to it.
   if (TEAM.length) pages.push(teamPage(p, TEAM, common));
