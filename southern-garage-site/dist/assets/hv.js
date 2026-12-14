@@ -280,13 +280,14 @@ if (r.empty) { say(''); return; }
 var n = opts.length, text = $$('p:not(.hv-ans__l)', msg).map(function (x) { return x.textContent.trim(); }).join(' ');
 say((text ? text + ' ' : '') + (r.none || (r.answer && !n) ? '' : n + (n === 1 ? ' result.' : ' results.')));
 }
-function run() {
+function first() { var o = opts.filter(function (x) { return x.hasAttribute('data-hv-quote'); })[0]; if (o) { o.click(); return true; } return false; }
+function run(go) {
 var v = inp.value, me = ++seq;
 clr.hidden = !v;
 if (!v && hero) { setOpen(false); return; }
 clearTimeout(busyT);
 if (!IDX) busyT = setTimeout(function () { if (me !== seq) return; pop.setAttribute('aria-busy', 'true'); msg.innerHTML = '<p>Loading…</p>'; lb.innerHTML = ''; opts = []; ft.hidden = true; setOpen(true); }, 300);
-load().then(function (d) { if (me !== seq || inp.value !== v) return; paint(search(d, v)); setOpen(true); })
+load().then(function (d) { if (me !== seq || inp.value !== v) return; paint(search(d, v)); setOpen(true); if (go === true) first(); })
 .catch(function () {
 clearTimeout(busyT); if (me !== seq || inp.value !== v) return;
 pop.removeAttribute('aria-busy');
@@ -311,7 +312,7 @@ inp.addEventListener('keydown', function (e) {
 var k = e.key;
 if (k === 'ArrowDown') { e.preventDefault(); if (!open) { run(); return; } setAct(act + 1 < opts.length ? act + 1 : act); }
 else if (k === 'ArrowUp') { e.preventDefault(); if (open) setAct(act > 0 ? act - 1 : -1); }
-else if (k === 'Enter') { e.preventDefault(); if (open && act > -1 && opts[act]) opts[act].click(); else { clearTimeout(timer); run(); } }
+else if (k === 'Enter') { e.preventDefault(); if (open && act > -1 && opts[act]) opts[act].click(); else if (inp.value) { clearTimeout(timer); run(true); } }
 else if (k === 'Escape') {
 if (open) { e.preventDefault(); e.stopPropagation(); setOpen(false); }
 else if (inp.value) { e.preventDefault(); e.stopPropagation(); inp.value = ''; clr.hidden = true; seq++; }
@@ -320,7 +321,7 @@ else if (k === 'Tab') setOpen(false);
 else if (k === 'Home' || k === 'End') setAct(-1);
 });
 clr.addEventListener('click', function () { inp.value = ''; inp.focus(); run(); });
-root.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); inp.focus({ preventScroll: true }); if (inp.value) run(); else lift(); });
+root.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); if (inp.value) run(true); else { inp.focus({ preventScroll: true }); lift(); } });
 pop.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
 pop.addEventListener('mousemove', function (e) { var o = e.target.closest('[role=option]'); if (o && opts.indexOf(o) !== act) setAct(opts.indexOf(o)); });
 pop.addEventListener('click', function (e) {

@@ -6,10 +6,13 @@
 // not touched. Every new class starts "tr-".
 //
 // What is said here and where it comes from (no new claims):
-//   - Reviews: REVIEWS in src/proof.mjs, every one, word for word, drawn with the site's own review card (rcard in pages.mjs).
+//   - Reviews: REVIEWS in src/proof.mjs, every one, as that file holds them, drawn with the site's own review card (rcard in
+//     pages.mjs). The page only says they are reviews customers left on our Google listing (src/proof.mjs: carried over from the
+//     live site, where they mirror the listing); it does not claim they are copied word for word.
 //     The rating line is RATING as given, with its source. The Google link is SITE.mapUrl, the link the site already uses for
 //     "Read all our reviews on Google". No Review or AggregateRating markup (self-serving review markup breaks Google's rules).
-//   - "Mentions" tags: a review is tagged only when its own text contains one of the words listed in MENTIONS below.
+//   - "Mentions" filters: a review counts for a topic only when its own text contains one of the words listed in MENTIONS below.
+//     The cards carry no per-card "Mentions" line (not every review mentions a topic, and the line has to be on all or none).
 //   - FAQ: questions the site already answers, read at build time from the FAQPage data of the pages that publish them
 //     (and the "quote check" list on /sizes-and-prices/), so an answer changed there changes here. Where an answer is
 //     tightened for this page, the exact words replaced are listed beside it, and the build stops if they are not found.
@@ -19,11 +22,12 @@ import { fileURLToPath } from 'node:url';
 import { SITE, PRICE_INFO } from './data.mjs';
 import { esc, ARROW, breadcrumbs, crumbLD, faqLD, faqBlock, ctaBand, PRICE_DATE } from './lib.mjs';
 import { REVIEWS, RATING } from './proof.mjs';
+import { gMono } from './homevar.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
 // ---------- Styles: one file, cut into named blocks (same guard as homevar.mjs) ----------
-const SHARED = new Set(['btn', 'n', 'g', 'stars', 'stars__off', 'rcard', 'faq', 'lead']);
+const SHARED = new Set(['btn', 'n', 'g', 'stars', 'stars__off', 'rcard', 'faq', 'lead', 'crumbs']);
 const CSS_SRC = readFileSync(join(here, 'trust.css'), 'utf8');
 {
   const bad = [];
@@ -60,24 +64,25 @@ const reviewsPage = (p) => {
   const trail = [['Home', '/'], ['Reviews', '/preview/reviews/']];
   const tagged = REVIEWS.map((r, i) => ({ r, i, m: mentionsOf(r) }));
   const stars = [...new Set(REVIEWS.map((r) => r.rating))].sort((a, b) => b - a);
-  // One avatar style on the drafts (ink circle, white initial, from trust.css): the per-card colour is dropped here.
-  const card = ({ r, i, m }) => { const c = p.rcard(r, i).replace(/<i aria-hidden="true" style="background:[^"]*">/, '<i aria-hidden="true">');
-    if (!c.endsWith('</figure>') || c.includes('style=')) throw new Error('trust: review card markup changed');
-    const tag = m.length ? `<p class="tr-m"><b>Mentions:</b> ${m.map(([, label]) => label.toLowerCase()).join(', ')}</p>` : '';
-    return `<li data-tr-r="${r.rating}" data-tr-m="${m.map(([k]) => k).join(' ')}">${c.slice(0, -'</figure>'.length)}${tag}</figure></li>`; };
+  // One avatar style on the drafts (ink circle, white initial, from trust.css): the per-card colour is dropped here. No Google
+  // mark on each card: one ink mark in the rating tile and one on the Google tile say where they come from.
+  const G = gMono(p.GLOGO);
+  const card = ({ r, i, m }) => { const c0 = p.rcard(r, i), c = c0.replace(/<i aria-hidden="true" style="background:[^"]*">/, '<i aria-hidden="true">').replace(p.GLOGO, '');
+    if (!c.endsWith('</figure>') || c.includes('style=') || c.length > c0.length - p.GLOGO.length) throw new Error('trust: review card markup changed');
+    return `<li data-tr-r="${r.rating}" data-tr-m="${m.map(([k]) => k).join(' ')}">${c}</li>`; };
   const btn = (k, v, label, n, on = false) => `<button type="button" class="tr-flt__b" data-tr-f="${k}" data-tr-v="${v}" aria-pressed="${on}">${label} <span class="n">${n}</span></button>`;
-  const rate = `<aside class="tr-rate" aria-label="Our ${esc(RATING.source)} rating"><div class="tr-rate__top">${p.GLOGO}<p class="tr-rate__src">${esc(RATING.source)} rating<small>${esc(SITE.name)}, ${esc(SITE.city)}, ${esc(SITE.region)}</small></p></div>
+  const rate = `<aside class="tr-rate" aria-label="Our ${esc(RATING.source)} rating"><div class="tr-rate__top">${G}<p class="tr-rate__src">${esc(RATING.source)} rating<small>${esc(SITE.name)}, ${esc(SITE.city)}, ${esc(SITE.region)}</small></p></div>
 <p class="tr-rate__big"><b class="n">${esc(RATING.value)}</b><span class="stars" aria-hidden="true">${p.STAR.repeat(5)}</span></p>
 <p class="tr-rate__line">Rated <span class="n">${esc(RATING.value)}</span> on ${esc(RATING.source)}, from <span class="n">${esc(RATING.count)}</span> reviews.</p>
 <a class="btn btn--ghost" href="${SITE.mapUrl}" rel="noopener" target="_blank">Read our reviews on ${esc(RATING.source)} ${ARROW}<span class="sr"> (opens in a new tab)</span></a></aside>`;
-  const body = `${css('rv')}${hero(trail, 'Reviews', 'What owners say, <span class="o">in their own words.</span>', `Every review on this page comes from our ${esc(RATING.source)} listing, word for word${REVIEWS.some((r) => r.rating < 5) ? ', the four-star ones included' : ''}.`, rate)}
-<section class="sec tr-rv" id="reviews"><div class="wrap"><div class="sh"><div><div class="eyebrow">From our ${esc(RATING.source)} listing</div><h2><span class="n">${REVIEWS.length}</span> reviews, as written.</h2></div></div>
+  const body = `${css('rv')}${hero(trail, 'Reviews', 'What owners say <span class="o">on Google.</span>', `These are reviews customers left on our ${esc(RATING.source)} listing${REVIEWS.some((r) => r.rating < 5) ? ', the four-star ones included' : ''}.`, rate)}
+<section class="sec tr-rv" id="reviews"><div class="wrap"><div class="sh"><div><div class="eyebrow">Reviews</div><h2><span class="n">${REVIEWS.length}</span> reviews from our ${esc(RATING.source)} listing.</h2></div></div>
 <div class="tr-rv__tools" data-tr-tools hidden><div class="tr-flt" role="group" aria-label="Show reviews by stars"><span class="tr-flt__k" aria-hidden="true">Stars</span>${btn('r', '', 'All', REVIEWS.length, true)}${stars.map((s) => btn('r', s, `${s} stars`, REVIEWS.filter((r) => r.rating === s).length)).join('')}</div>
 <div class="tr-flt" role="group" aria-label="Show reviews that mention a topic"><span class="tr-flt__k" aria-hidden="true">Mentions</span>${btn('m', '', 'Any topic', REVIEWS.length, true)}${MENTIONS.map(([k, label]) => [k, label, tagged.filter((t) => t.m.some(([x]) => x === k)).length]).filter(([, , n]) => n).map(([k, label, n]) => btn('m', k, label, n)).join('')}</div></div>
 <p class="tr-live" data-tr-live aria-live="polite"></p>
-<ul class="tr-rgrid" data-tr-reviews>${tagged.map(card).join('')}<li class="tr-gt tr-gt--a${(3 - (REVIEWS.length % 3)) % 3 || 3} tr-gt--b${REVIEWS.length % 2 ? 1 : 2}" data-tr-gt><a href="${SITE.mapUrl}" rel="noopener" target="_blank">${p.GLOGO}<span><b>${esc(RATING.value)} on ${esc(RATING.source)}, from ${esc(RATING.count)} reviews</b><span>Read every review on our ${esc(RATING.source)} listing ${ARROW}</span></span><span class="sr"> (opens in a new tab)</span></a></li></ul>
+<ul class="tr-rgrid" data-tr-reviews>${tagged.map(card).join('')}<li class="tr-gt tr-gt--a${(3 - (REVIEWS.length % 3)) % 3 || 3} tr-gt--b${REVIEWS.length % 2 ? 1 : 2}" data-tr-gt><a href="${SITE.mapUrl}" rel="noopener" target="_blank">${G}<span><b>${esc(RATING.value)} on ${esc(RATING.source)}, from ${esc(RATING.count)} reviews</b><span>Read every review on our ${esc(RATING.source)} listing ${ARROW}</span></span><span class="sr"> (opens in a new tab)</span></a></li></ul>
 <div class="tr-empty tr-rnone" data-tr-rnone hidden><p><b>No review matches both of those filters.</b> Clear them to see all <span class="n">${REVIEWS.length}</span>.</p><button type="button" class="tr-clr" data-tr-reset>Clear filters</button></div>
-<div class="tr-how"><h2>How we collect reviews</h2><p>These are Google reviews, copied from our Google listing. We do not edit them. This page shows <span class="n">${REVIEWS.length}</span> of them; <a href="${SITE.mapUrl}" rel="noopener" target="_blank">read every one on Google<span class="sr"> (opens in a new tab)</span></a>.</p></div></div></section>
+<div class="tr-how"><h2>Where these come from</h2><p>These are reviews customers left on our Google listing. This page shows <span class="n">${REVIEWS.length}</span> of them; <a href="${SITE.mapUrl}" rel="noopener" target="_blank">read every one on Google<span class="sr"> (opens in a new tab)</span></a>.</p></div></div></section>
 ${ctaBand(undefined, undefined, ['/#sg-quote', 'See what my building costs'])}${script}`;
   return { path: '/preview/reviews/', quiz: false, noindex: true, ld: [crumbLD(trail)], title: 'Reviews (preview) | Southern Garage Co.', desc: 'Preview of a reviews page for Southern Garage Co. Not linked from the site.', body };
 };
@@ -170,8 +175,9 @@ const harvest = (pages, quoteCheck) => {
     return [q, a]; })]);
 };
 
-// "Most asked": six questions already in the list below, shown open at the top with the same answers.
-const TOP = ['How much does a steel building cost?', 'What do the two prices include?', 'Do you pour the concrete slab, or do I have to find someone?', 'Are permits and plans included?', 'How long is the price good?', 'Who installs it?'];
+// "Most asked": six questions already in the list below, shown open at the top with the same answers. Ordered so that answers of
+// a like length share a row, in three columns and in two, so no card in a row is left with a tall empty band.
+const TOP = ['How much does a steel building cost?', 'Do you pour the concrete slab, or do I have to find someone?', 'Are permits and plans included?', 'What do the two prices include?', 'How long is the price good?', 'Who installs it?'];
 const faqPage = (p) => {
   const trail = [['Home', '/'], ['Questions', '/preview/faq/']];
   const groups = harvest(p.pages, p.quoteCheck), all = groups.flatMap(([, , items]) => items);
@@ -182,7 +188,7 @@ const faqPage = (p) => {
   const short = (a) => { const t = a.replace(/<[^>]+>/g, ''), ss = t.match(/[^.!?]+[.!?]+(\s|$)/g) || [t]; let out = '';
     for (const x of ss) { if (out.length >= 100 && (out + x).length > 190) break; out += x; } return out.trim(); };
   const most = `<section class="tr-top" aria-labelledby="tr-top-h"><h2 id="tr-top-h" class="tr-top__h">Most asked</h2><ul class="tr-top__l">${top.map(([q, a]) => { const sh = short(a);
-    return `<li><h3>${q}</h3><p>${sh}</p>${sh.length < a.replace(/<[^>]+>/g, '').trim().length ? `<a class="tr-top__more" href="#${groupOf(q)}">Full answer<span class="sr">: ${q}</span> ${ARROW}</a>` : ''}</li>`; }).join('')}</ul></section>`;
+    return `<li><h3>${q}</h3><p>${sh}</p><a class="tr-top__more" href="#${groupOf(q)}">Full answer<span class="sr">: ${q}</span> ${ARROW}</a></li>`; }).join('')}</ul></section>`;
   const plain = all.map(([q, a]) => [q, a.replace(/<[^>]+>/g, '')]);
   const body = `${css('fq')}${hero(trail, 'Questions', 'Straight answers, <span class="o">all in one place.</span>', `The <span class="n">${all.length}</span> questions we answer across this site, sorted into <span class="n">${groups.length}</span> groups. Can’t find yours? Call <a class="tr-lk" href="${SITE.phoneHref}">${SITE.phone}</a>. You’ll reach a person.`)}
 <section class="sec tr-fq" id="questions"><div class="wrap">${most}<div class="tr-fq__tools">
