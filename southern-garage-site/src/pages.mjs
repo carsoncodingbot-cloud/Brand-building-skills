@@ -808,7 +808,7 @@ add(dealerPage({ GLOGO }));
 welcomePages({ GLOGO, STAR, cardPrice, priceFoot, bundleFoot, reviewsSection, financeCalc, coverageMap }).forEach(add);
 
 // ---- Home page drafts for the owner to pick from (noindex, not linked) ---- (their own module: src/homevar.mjs)
-homeVariations({ GLOGO, STAR, WARRANTY, reviewsSection, financeCalc, coverageMap, localBar, slabSection, stackSection, buildingsSection, threeD, faqSection, ctaBand }).forEach(add);
+homeVariations({ GLOGO, STAR, WARRANTY, reviewsSection, financeCalc, coverageMap, localBar, slabSection, stackSection, buildingsSection, sizeCard, threeD, faqSection, ctaBand }).forEach(add);
 import { trustPages } from './trust.mjs';
 trustPages({ pages, quoteCheck, rcard, GLOGO, STAR }).forEach(add);
 import { newSizePages, newSizeHref, newSizeList } from './newsizes.mjs';

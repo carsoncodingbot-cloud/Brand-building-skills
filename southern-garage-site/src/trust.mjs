@@ -28,7 +28,7 @@ import { gDeco, CTA_LINE } from './homevar.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 
 // ---------- Styles: one file, cut into named blocks (same guard as homevar.mjs) ----------
-const SHARED = new Set(['btn', 'n', 'g', 'stars', 'stars__off', 'rcard', 'faq', 'lead', 'crumbs', 'band__in', 'band__btns']);
+const SHARED = new Set(['btn', 'btn--ghost', 'n', 'g', 'stars', 'stars__off', 'rcard', 'faq', 'lead', 'crumbs', 'band__in', 'band__btns', 'sh']);
 const CSS_SRC = readFileSync(join(here, 'trust.css'), 'utf8');
 {
   const bad = [];
@@ -76,19 +76,20 @@ const reviewsPage = (p) => {
     return `<li data-tr-r="${r.rating}" data-tr-m="${m.map(([k]) => k).join(' ')}">${c}</li>`; };
   const btn = (k, v, label, n, on = false) => `<button type="button" class="tr-flt__b" data-tr-f="${k}" data-tr-v="${v}" aria-pressed="${on}">${label} <span class="n">${n}</span></button>`;
   const rate = `<aside class="tr-rate" aria-label="Our ${esc(RATING.source)} rating"><div class="tr-rate__top">${p.GLOGO}<p class="tr-rate__src">${esc(RATING.source)} rating<small>${esc(SITE.name)}, ${esc(SITE.city)}, ${esc(SITE.region)}</small></p></div>
-<p class="tr-rate__big"><b class="n">${esc(RATING.value)}</b><span class="stars" aria-hidden="true">${p.STAR.repeat(5)}</span></p>
-<p class="tr-rate__line">Rated <span class="n">${esc(RATING.value)}</span> on ${esc(RATING.source)}, from <span class="n">${esc(RATING.count)}</span> reviews.</p>
+<p class="tr-rate__big"><b class="n">${esc(RATING.value)}<span class="sr"> out of 5</span></b><span class="stars" aria-hidden="true">${p.STAR.repeat(5)}</span></p>
+<p class="tr-rate__line">From <span class="n">${esc(RATING.count)}</span> reviews.</p>
 <a class="btn btn--ghost" href="${SITE.mapUrl}" rel="noopener" target="_blank">Read our reviews on ${esc(RATING.source)} ${ARROW}<span class="sr"> (opens in a new tab)</span></a></aside>`;
   const body = `${css('rv')}${hero(trail, 'Reviews', 'What owners say <span class="o">on Google.</span>', `These are reviews customers left on our ${esc(RATING.source)} listing${REVIEWS.some((r) => r.rating < 5) ? ', the four-star ones included' : ''}.`, rate)}
-<section class="sec tr-rv" id="reviews"><div class="wrap"><div class="sh"><div><div class="eyebrow">In their words</div><h2><span class="n">${REVIEWS.length}</span> reviews from our ${esc(RATING.source)} listing.</h2></div></div>
+<section class="sec tr-rv" id="reviews"><div class="wrap"><div class="sh"><div><div class="eyebrow">In their words</div><h2><span class="n">${REVIEWS.length}</span> reviews from our ${esc(RATING.source)} listing.</h2></div>
 <div class="tr-rv__tools" data-tr-tools hidden><div class="tr-flt" role="group" aria-label="Show reviews by stars"><span class="tr-flt__k" aria-hidden="true">Stars</span>${btn('r', '', 'All', REVIEWS.length, true)}${stars.map((s) => btn('r', s, `${s} stars`, REVIEWS.filter((r) => r.rating === s).length)).join('')}</div>
-<div class="tr-flt" role="group" aria-label="Show reviews that mention a topic"><span class="tr-flt__k" aria-hidden="true">Mentions</span>${btn('m', '', 'Any topic', REVIEWS.length, true)}${MENTIONS.map(([k, label]) => [k, label, tagged.filter((t) => t.m.some(([x]) => x === k)).length]).filter(([, , n]) => n >= 2).map(([k, label, n]) => btn('m', k, label, n)).join('')}</div></div>
+<div class="tr-flt" role="group" aria-label="Show reviews that mention a topic"><span class="tr-flt__k" aria-hidden="true">Mentions</span>${btn('m', '', 'Any topic', REVIEWS.length, true)}${MENTIONS.map(([k, label]) => [k, label, tagged.filter((t) => t.m.some(([x]) => x === k)).length]).filter(([, , n]) => n >= 2).map(([k, label, n]) => btn('m', k, label, n)).join('')}</div></div></div>
 <p class="tr-live" data-tr-live aria-live="polite"></p>
 <ul class="tr-rgrid" data-tr-reviews>${tagged.map(card).join('')}<li class="tr-gt tr-gt--a${(3 - (REVIEWS.length % 3)) % 3 || 3} tr-gt--b${REVIEWS.length % 2 ? 1 : 2}" data-tr-gt><a href="${SITE.mapUrl}" rel="noopener" target="_blank">${G}<span><b>${esc(RATING.value)} on ${esc(RATING.source)}, from ${esc(RATING.count)} reviews</b><span>Read every review on our ${esc(RATING.source)} listing ${ARROW}</span></span><span class="sr"> (opens in a new tab)</span></a></li></ul>
 <div class="tr-empty tr-rnone" data-tr-rnone hidden><p><b>No review matches both of those filters.</b> Clear them to see all <span class="n">${REVIEWS.length}</span>.</p><button type="button" class="tr-clr" data-tr-reset>Clear filters</button></div>
 <div class="tr-how"><h2>Where these come from</h2><p>These are reviews customers left on our Google listing. This page shows <span class="n">${REVIEWS.length}</span> of them; <a href="${SITE.mapUrl}" rel="noopener" target="_blank">read every one on Google<span class="sr"> (opens in a new tab)</span></a>.</p></div></div></section>
 ${band}${script}`;
-  return { path: '/preview/reviews/', quiz: false, noindex: true, ld: [crumbLD(trail)], title: 'Reviews (preview) | Southern Garage Co.', desc: 'Preview of a reviews page for Southern Garage Co. Not linked from the site.', body };
+  const font500 = '<link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>';
+  return { path: '/preview/reviews/', quiz: false, noindex: true, post: (html) => { if (!html.includes('</head>')) throw new Error('reviews: no </head>'); return html.replace('</head>', `${font500}\n</head>`); }, ld: [crumbLD(trail)], title: 'Reviews (preview) | Southern Garage Co.', desc: 'Preview of a reviews page for Southern Garage Co. Not linked from the site.', body };
 };
 
 // =============== FAQ ===============
@@ -179,30 +180,28 @@ const harvest = (pages, quoteCheck) => {
     return [q, a]; })]);
 };
 
-// "Most asked": six questions already in the list below, shown open at the top with the same answers. Ordered so that answers of
-// a like length share a row, in three columns and in two, so no card in a row is left with a tall empty band.
+// "Most asked": six questions already in the list below. Each card is a short link that jumps to its answer in the group below
+// and opens it (trust.js); the answer is not repeated.
 const TOP = ['How much does a steel building cost?', 'Do you pour the concrete slab, or do I have to find someone?', 'Are permits and plans included?', 'What do the two prices include?', 'How long is the price good?', 'Who installs it?'];
 const faqPage = (p) => {
   const trail = [['Home', '/'], ['Questions', '/preview/faq/']];
   const groups = harvest(p.pages, p.quoteCheck), all = groups.flatMap(([, , items]) => items);
   const top = TOP.map((q) => { const it = all.find(([x]) => x === q); if (!it) throw new Error('trust FAQ: most-asked question not in the list: ' + q); return it; });
-  // Each card gives the answer's opening sentences (plain text, about two lines) and links to the full answer in its group,
-  // so the six cards are close in height and none is left half empty.
-  const groupOf = (q) => groups.find(([, , items]) => items.some(([x]) => x === q))[0];
-  const short = (a) => { const t = a.replace(/<[^>]+>/g, ''), ss = t.match(/[^.!?]+[.!?]+(\s|$)/g) || [t]; let out = '';
-    for (const x of ss) { if (out.length >= 100 && (out + x).length > 190) break; out += x; } return out.trim(); };
-  const most = `<section class="tr-top" aria-labelledby="tr-top-h"><h2 id="tr-top-h" class="tr-top__h">Most asked</h2><ul class="tr-top__l">${top.map(([q, a]) => { const sh = short(a);
-    return `<li><h3>${q}</h3><p>${sh}</p><a class="tr-top__more" href="#${groupOf(q)}">Full answer<span class="sr">: ${q}</span> ${ARROW}</a></li>`; }).join('')}</ul></section>`;
+  // Every answer gets an id from its question, so a card can link straight to it.
+  const qid = (q) => 'q-' + q.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+  const ids = new Set(all.map(([q]) => qid(q))); if (ids.size !== all.length) throw new Error('trust FAQ: two questions share an id');
+  const block = (items) => { let h = faqBlock(items); for (const [q] of items) { const a = `<details><summary>${q}</summary>`; if (h.split(a).length !== 2) throw new Error('trust FAQ: question markup changed: ' + q); h = h.replace(a, `<details id="${qid(q)}"><summary>${q}</summary>`); } return h; };
+  const most = `<section class="tr-top" aria-labelledby="tr-top-h"><h2 id="tr-top-h" class="tr-top__h">Most asked</h2><ul class="tr-top__l">${top.map(([q]) => `<li><a class="tr-top__q" href="#${qid(q)}" data-tr-open><span>${q}</span>${ARROW}</a></li>`).join('')}</ul></section>`;
   const plain = all.map(([q, a]) => [q, a.replace(/<[^>]+>/g, '')]);
   const body = `${css('fq')}${hero(trail, 'Questions', 'Straight answers, <span class="o">all in one place.</span>', `The <span class="n">${all.length}</span> questions we answer across this site, sorted into <span class="n">${groups.length}</span> groups. Can’t find yours? Call <a class="tr-lk" href="${SITE.phoneHref}">${SITE.phone}</a>. You’ll reach a person.`)}
 <section class="sec tr-fq" id="questions"><div class="wrap">${most}<div class="tr-fq__tools">
-<div class="tr-find" data-tr-find hidden><label for="tr-q">Filter the questions</label><div class="tr-find__box">${SEARCH}<input id="tr-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try slab, permit or price" aria-describedby="tr-q-hint"><button type="button" class="tr-find__clr" data-tr-clear hidden>Clear</button></div><p class="sr" id="tr-q-hint">The list below narrows as you type.</p></div>
-<nav class="tr-toc" aria-label="Question groups"><ul>${groups.map(([id, name, items]) => `<li><a href="#${id}" data-tr-toc="${id}">${name} <span class="n">${items.length}</span></a></li>`).join('')}</ul></nav></div>
+<div class="tr-find" data-tr-find hidden><label for="tr-q">Filter the questions</label><div class="tr-find__box">${SEARCH}<input id="tr-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try slab, permit or price" aria-describedby="tr-q-hint"><button type="button" class="tr-find__clr" data-tr-clear hidden>Clear</button></div><p class="sr" id="tr-q-hint">The list below narrows as you type.</p></div></div>
+<nav class="tr-toc" aria-label="Question groups"><ul>${groups.map(([id, name, items]) => `<li><a href="#${id}" data-tr-toc="${id}">${name} <span class="n">${items.length}</span></a></li>`).join('')}</ul></nav>
 <p class="tr-live" data-tr-live aria-live="polite"></p><p class="tr-empty" data-tr-none hidden>No question matches those words. Call <a href="${SITE.phoneHref}">${SITE.phone}</a> and ask us.</p>
-<div data-tr-faq>${groups.map(([id, name, items]) => `<section class="tr-grp" id="${id}" data-tr-grp aria-labelledby="${id}-h"><div class="tr-grp__h"><h2 id="${id}-h">${name}</h2><p><span class="n">${items.length}</span> question${items.length === 1 ? '' : 's'}</p></div>${faqBlock(items)}</section>`).join('\n')}</div>
+<div data-tr-faq>${groups.map(([id, name, items]) => `<section class="tr-grp" id="${id}" data-tr-grp aria-labelledby="${id}-h"><div class="tr-grp__h"><h2 id="${id}-h">${name}</h2><p><span class="n">${items.length}</span> question${items.length === 1 ? '' : 's'}</p></div>${block(items)}</section>`).join('\n')}</div>
 <p class="note tr-fq__note">${PRICE_INFO.line} Every price is plus tax. Standard-size prices effective ${PRICE_DATE}.</p></div></section>
 ${band}${script}`;
-  // "Most asked" puts body text in the first phone screen, so the body weight is preloaded to stop it reflowing when the font arrives.
+  // The body weight is preloaded so the first phone screen does not reflow when the font arrives.
   const font500 = '<link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>';
   return { path: '/preview/faq/', quiz: false, noindex: true, post: (html) => { if (!html.includes('</head>')) throw new Error('faq: no </head>'); return html.replace('</head>', `${font500}\n</head>`); }, ld: [crumbLD(trail), faqLD(plain)], title: 'Questions, answered (preview) | Southern Garage Co.', desc: 'Preview of a questions page for Southern Garage Co. Not linked from the site.', body };
 };

@@ -158,7 +158,15 @@
   }
 
   /* The price list marks the standard size you searched */
-  function hit(k) { $$('[data-hv-size]').forEach(function (r) { r.classList.toggle('is-hit', r.getAttribute('data-hv-size') === k); }); }
+  function hit(k) { $$('[data-hv-size]').forEach(function (r) { var on = r.getAttribute('data-hv-size') === k; r.classList.toggle('is-hit', on); if (on) ladOpen(r); }); }
+  /* On phones the price list opens with five rows; a searched size further down opens the whole list */
+  function ladOpen(r) { var l = r.closest('[data-hv-lad]'); if (!l || l.classList.contains('is-open') || getComputedStyle(r).display !== 'none') return; ladSet(l, true); }
+  function ladSet(l, on) { l.classList.toggle('is-open', on); var b = l.parentNode.querySelector('[data-hv-lad-more]'); if (b) { b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.textContent = on ? 'Show fewer sizes' : b.getAttribute('data-hv-all'); } }
+  $$('[data-hv-lad-more]').forEach(function (b) {
+    var l = b.parentNode.querySelector('[data-hv-lad]'); if (!l) return;
+    b.setAttribute('data-hv-all', b.textContent);
+    b.addEventListener('click', function () { ladSet(l, !l.classList.contains('is-open')); });
+  });
 
   /* Returns { msg, html, foot } */
   function search(d, raw) {
@@ -398,12 +406,24 @@
   /* ---------- Rails: arrows scroll a card-width at a time; hidden when there is nothing to scroll ---------- */
   $$('[data-hv-rail-track]').forEach(function (tr) {
     var sec = tr.closest('section'), nav = $('[data-hv-railnav]', sec), bs = $$('[data-hv-rail]', sec);
+    /* Rails with a count also show where you are: a thin bar and "1–3 of 9" (the cards at least 60% in view) */
+    var n = +tr.getAttribute('data-hv-count') || 0, bar = n && $('[data-hv-prog-bar]', sec), pos = n && $('[data-hv-prog]', sec), raf = 0;
+    function gap() { return parseFloat(getComputedStyle(tr).columnGap) || 0; }
+    function prog() {
+      raf = 0;
+      var sw = tr.scrollWidth, cw = tr.clientWidth, r = tr.getBoundingClientRect(), a = 0, z = 0;
+      bar.style.width = Math.min(100, cw / sw * 100) + '%'; bar.style.left = (tr.scrollLeft / sw * 100) + '%';
+      [].slice.call(tr.children, 0, n).forEach(function (c, i) { var b = c.getBoundingClientRect(), vis = Math.min(b.right, r.right) - Math.max(b.left, r.left); if (vis >= b.width * .6) { if (!a) a = i + 1; z = i + 1; } });
+      if (!a) a = z = n;
+      pos.textContent = (a === z ? a : a + '–' + z) + ' of ' + n;
+    }
     function upd() {
       var max = tr.scrollWidth - tr.clientWidth - 2;
       if (nav) nav.style.visibility = max > 0 ? '' : 'hidden';
       bs.forEach(function (b) { b.disabled = +b.getAttribute('data-hv-rail') < 0 ? tr.scrollLeft <= 2 : tr.scrollLeft >= max; });
+      if (bar && pos && !raf) raf = requestAnimationFrame(prog);
     }
-    bs.forEach(function (b) { b.addEventListener('click', function () { var c = tr.firstElementChild; var step = c ? c.getBoundingClientRect().width + 24 : tr.clientWidth * .8; tr.scrollBy({ left: step * +b.getAttribute('data-hv-rail'), behavior: BEH }); }); });
+    bs.forEach(function (b) { b.addEventListener('click', function () { var c = tr.firstElementChild; var step = c ? c.getBoundingClientRect().width + gap() : tr.clientWidth * .8; tr.scrollBy({ left: step * +b.getAttribute('data-hv-rail'), behavior: BEH }); }); });
     tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
   });
 

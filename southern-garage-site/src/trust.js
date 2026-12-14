@@ -67,8 +67,41 @@
     inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && inp.value) { inp.value = ''; run(); } });
     clr.addEventListener('click', function () { inp.value = ''; run(); inp.focus(); });
     toc.forEach(function (a) { a.addEventListener('click', function () { if (a.classList.contains('tr-off')) { inp.value = ''; run(); } }); });
-    // Phones: the chip row scrolls sideways; its edge fade and arrow go once it is scrolled to the end (trust.css)
+    // Phones: the chip row scrolls sideways; its edge fade goes once it is scrolled to the end (trust.css)
     var nav = $('.tr-toc'), row = nav && $('ul', nav);
     if (row) { var edge = function () { nav.classList.toggle('tr-end', row.scrollLeft >= row.scrollWidth - row.clientWidth - 2); }; row.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge); edge(); }
+    // The chips stay under the header; the group headings stick just below them
+    var tall = function () { if (nav) document.documentElement.style.setProperty('--tr-toc', nav.offsetHeight + 'px'); };
+    tall(); window.addEventListener('resize', tall);
+    // Scroll-spy: the chip of the group on screen is marked (and brought into view in the phone row, without moving the page)
+    var cur = '';
+    var mark = function (id) {
+      if (id === cur) return; cur = id;
+      toc.forEach(function (a) { var on = a.getAttribute('data-tr-toc') === id; a.classList.toggle('tr-on', on); if (on) { a.setAttribute('aria-current', 'true'); if (row && row.scrollWidth > row.clientWidth) { var l = a.offsetLeft - row.offsetLeft - 16; row.scrollTo({ left: Math.max(0, l), behavior: 'auto' }); } } else a.removeAttribute('aria-current'); });
+    };
+    var spy = function () {
+      var line = (nav ? nav.getBoundingClientRect().bottom : 0) + 40, id = '';
+      groups.forEach(function (g) { if (!g.hidden && g.getBoundingClientRect().top <= line) id = g.id; });
+      if (id && groups.length && groups[groups.length - 1].getBoundingClientRect().bottom < line) id = '';
+      // at the very end of the page the last group on screen is the one marked, even if it is too short to reach the line
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) { var vis = groups.filter(function (g) { var r = g.getBoundingClientRect(); return !g.hidden && r.top < innerHeight && r.bottom > line; }); if (vis.length) id = vis[vis.length - 1].id; }
+      mark(id);
+    };
+    var tick = 0; window.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(function () { tick = 0; spy(); }); }, { passive: true }); spy();
+    // "Most asked": each link opens its answer below (clearing the filter first if the filter hides it)
+    $$('[data-tr-open]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var d = document.getElementById(a.getAttribute('href').slice(1)); if (!d) return;
+        e.preventDefault();
+        if (d.hidden || (d.closest('[data-tr-grp]') || {}).hidden) { inp.value = ''; run(); }
+        d.open = true;
+        d.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        var sm = $('summary', d); if (sm) sm.focus({ preventScroll: true });
+        if (history.replaceState) history.replaceState(null, '', '#' + d.id);
+      });
+    });
+    // Arriving on the page with an answer's address opens that answer
+    var h = location.hash && document.getElementById(location.hash.slice(1));
+    if (h && h.tagName === 'DETAILS') h.open = true;
   }
 })();

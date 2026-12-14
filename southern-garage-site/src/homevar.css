@@ -187,6 +187,10 @@ html:not(.js) svg[data-hv-svg]{display:none}
   .hv-xh .hero__tag{position:static;display:grid;width:auto;max-width:none;margin:0;padding:10px var(--gut);border-width:0 0 2px;border-radius:0;box-shadow:none}
 }
 
+/* Short phones (320 × 568 and the like): the headline and the search come first and the picture (whole, as above) follows
+   right under them, so the search box is on the first screen */
+@media(max-width:640px) and (max-height:700px){.hv-xh .hero__media{order:0}.hv-xh .hero__copy{padding-bottom:20px}}
+
 /*@hc*/
 /* C's hero: copy and search on the left, a finished job from the owner's posts on the right, whole (square, as posted) with its
    label under it. Phones and tablets: the photo small, its label beside it, then the two-line headline and the search. */
@@ -199,7 +203,7 @@ html:not(.js) svg[data-hv-svg]{display:none}
 .hv-hc__alt a{display:inline-flex;align-items:center;min-height:44px}
 .hv-hc .hv-proof{margin-top:16px}
 .hv-hc__ph{margin:0}
-.hv-hc__ph img{display:block;width:100%;height:auto;aspect-ratio:1/1;border:2px solid var(--t1);border-radius:16px;box-shadow:0 6px 0 var(--t1);background:#F6F4F1}
+.hv-hc__ph img{display:block;width:100%;height:auto;aspect-ratio:1600/1707;border:2px solid var(--t1);border-radius:16px;box-shadow:0 6px 0 var(--t1);background:#F6F4F1}
 .hv-hc__ph figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:14px;color:var(--t2);font-size:14px;font-weight:600;line-height:1.4}
 .hv-hc__ph figcaption small{color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 @media(min-width:1600px){.hv-hc__grid{grid-template-columns:minmax(0,1fr) minmax(0,640px)}}
@@ -216,6 +220,9 @@ html:not(.js) svg[data-hv-svg]{display:none}
   .hv-hc .lead{font-size:16px}
   .hv-hc .hv-find{margin-top:16px}
 }
+
+/* Short phones: the job photo beside its caption is a little smaller, so the search box is on the first screen */
+@media(max-width:640px) and (max-height:700px){.hv-hc__ph{grid-template-columns:min(130px,40vw) minmax(0,1fr)}}
 
 /*@q*/
 .hv-q__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(32px,5vw,80px);align-items:start}
@@ -236,16 +243,57 @@ html:not(.js) svg[data-hv-svg]{display:none}
 @media(max-width:1000px){.hv-q__grid{grid-template-columns:minmax(0,1fr)}.hv-q__card .sgq{margin-inline:0}.hv-q__copy{padding-top:0}.hv-q__next{display:none}}
 @media(max-width:640px){.hv-q__copy .checks,.hv-q--lean .hv-q__copy .lead{display:none}.hv-q__call{margin-top:14px}}
 
+/*@pr*/
+/* Our buildings: the live product cards (site.css, untouched inside) in one sideways rail. About 3.3 cards show on a big screen,
+   2.2 on a tablet and 1.15 on a phone, so the next card peeks in at the right edge. A card is never narrower than 322px: below
+   that the live card's "Building + slab" label no longer fits its price box. On phones the rail runs to the screen's edges so
+   the next card still shows beside a 322px card. Every card in the rail is the same height (one grid row). The native
+   scrollbar is replaced by a thin progress bar and "1–3 of 9" under the rail. */
+.hv-pr .hv-prail{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max(322px,calc((100% - 60px) / 3.3));align-items:stretch;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:6px;margin-inline:-6px;padding:6px 6px 14px;scrollbar-width:none}
+.hv-pr .hv-prail::-webkit-scrollbar{display:none}
+.hv-pr .hv-prail>.card{min-width:0;scroll-snap-align:start}
+/* The live cards fade in as the page scrolls; in a rail they are simply there, as the live cards look once shown */
+.js .hv-prail>.rv{opacity:1;transform:none}
+.hv-prail:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.hv-prail>.card:has(:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
+.hv-prail>.card--ask{justify-content:center;gap:18px}
+.hv-prail>.card--ask .btn{margin-top:0}
+.hv-pr__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:10px}
+.hv-pr__prog{display:flex;align-items:center;gap:14px;flex:1 1 220px;max-width:420px;min-height:24px}
+.hv-pr__bar{position:relative;flex:1;height:4px;overflow:hidden;border-radius:99px;background:var(--line)}
+.hv-pr__bar i{position:absolute;top:0;bottom:0;left:0;width:30%;border-radius:99px;background:var(--t1)}
+.hv-pr__pos{flex:none;min-width:7.5ch;color:var(--t3);font-size:13px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.hv-pr__all{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--t1);font-size:14px;font-weight:800;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
+.hv-pr__all svg{flex:none;width:15px;height:15px;color:var(--orange)}
+.hv-pr__note{margin-top:6px}
+.hv-pr__note a{font-weight:800}
+html:not(.js) .hv-pr__prog{visibility:hidden}
+@media(max-width:1000px){.hv-pr .hv-prail{grid-auto-columns:max(322px,calc((100% - 40px) / 2.2))}}
+@media(max-width:640px){.hv-pr .hv-prail{grid-auto-columns:max(322px,calc((100vw - var(--gut) - 10px) / 1.15));gap:10px;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scroll-padding-inline:var(--gut)}.hv-pr__foot{margin-top:6px}}
+
+/*@stk*/
+/* "Six things. One invoice." (pages.mjs): the heading and its buttons on top, then the six items as a calm 3 x 2 grid of white
+   cards with ink icons (no coloured tiles). Two columns on tablets, one on phones. */
+.hv-stk .split{display:block}
+.hv-stk .split>div:first-child{position:static;max-width:640px;margin-bottom:clamp(28px,3.5vw,40px)}
+.hv-stk .stack{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hv-stk .stack__it{grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:22px}
+.hv-stk .stack__ic{width:auto;height:auto;place-items:start;border-radius:0;background:none;color:var(--t1);box-shadow:none}
+.hv-stk .stack__ic svg{width:30px;height:30px}
+.hv-stk .stack__n{display:none}
+@media(max-width:1000px){.hv-stk .stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.hv-stk .stack{grid-template-columns:minmax(0,1fr);gap:12px}.hv-stk .stack__it{grid-template-columns:32px minmax(0,1fr);align-items:start;padding:16px}.hv-stk .stack__ic svg{width:26px;height:26px}}
+
 /*@lad*/
 /* The price list: one calm row per size on one white card. The size leads in heavy type, what it is and its floor area sit
    quietly under it, the two prices line up in columns, and the arrow button is the only colour in the row. Hairlines between
    rows. The row of a searched size is marked in orange. */
 .hv-lad{overflow:hidden;border:2px solid var(--t1);border-radius:16px;background:#fff;box-shadow:0 5px 0 var(--t1)}
 .hv-lad ol{margin:0;padding:0 clamp(20px,2.6vw,36px)}
-.hv-lad__h,.hv-lad__r{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;gap:24px;align-items:center}
+/* Each price sits close to its size: fixed-width columns from the left, the round arrow at the far right */
+.hv-lad__h,.hv-lad__r{display:grid;grid-template-columns:minmax(0,300px) minmax(0,240px) minmax(0,240px) minmax(48px,1fr);gap:24px;align-items:center}
+.hv-lad__r .hv-lad__go{justify-self:end}
 .hv-lad__h{padding:16px clamp(20px,2.6vw,36px) 14px;border-bottom:1px solid var(--line2);color:var(--t3);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.hv-lad__h span:nth-child(2),.hv-lad__h span:nth-child(3){text-align:right}
-.hv-lad__h span:last-child{width:212px}
 .hv-lad__r{position:relative;padding:20px 0;border-top:1px solid var(--line)}
 .hv-lad__r:first-child{border-top:0}
 .hv-lad__r::before{content:"";position:absolute;inset:-1px calc(clamp(20px,2.6vw,36px) * -1) 0;z-index:-1;background:transparent;transition:background .15s}
@@ -256,28 +304,37 @@ html:not(.js) svg[data-hv-svg]{display:none}
 .hv-lad__sz b{font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
 .hv-lad__sz>span{color:var(--t3);font-size:13.5px;font-weight:600;line-height:1.3}
 .hv-lad__sz:hover b{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:5px}
-.hv-lad__p{display:grid;justify-items:end;font-variant-numeric:tabular-nums}
+.hv-lad__p{display:grid;justify-items:start;font-variant-numeric:tabular-nums}
 .hv-lad__p small{display:none;color:var(--t3);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .hv-lad__p>span{white-space:nowrap}
 .hv-lad__p b{color:var(--t1);font-size:22px;font-weight:900;letter-spacing:-.015em}
 .hv-lad__p i{margin-left:5px;color:var(--t3);font-size:12px;font-style:normal;font-weight:700}
-.hv-lad__go{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:212px;min-height:46px;padding:0 16px;border:2px solid var(--t1);border-radius:12px;background:var(--orange);color:var(--t1);box-shadow:0 3px 0 var(--t1);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
-.hv-lad__go:hover{background:#FF7A3D}.hv-lad__go svg{flex:none;width:14px;height:14px}
+/* Each row's action is a quiet round arrow (ink ring, orange arrow); the one orange button sits under the list */
+.hv-lad__go{display:grid;place-items:center;width:48px;height:48px;padding:0;border:2px solid var(--t1);border-radius:50%;background:#fff;color:var(--orange);cursor:pointer}
+.hv-lad__go:hover{background:#FFF1EA}.hv-lad__go svg{width:18px;height:18px}
+.hv-lad__gt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hv-lad__go:focus-visible,.hv-lad__sz:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-@media(max-width:1100px){.hv-lad__go{width:auto}.hv-lad__h span:last-child{width:48px}.hv-lad__gt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hv-lad__go{width:48px;height:48px;padding:0}.hv-lad__go svg{width:18px;height:18px}}
+.hv-lad__cta{display:flex;justify-content:center;margin-top:20px}
 @media(max-width:860px){
   .hv-lad__h{display:none}
   /* Phones and tablets: the size on top, the two prices under it in two columns, the arrow beside them */
   .hv-lad ol{padding:0 16px}
-  .hv-lad__r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"sz sz go" "p1 p2 go";gap:4px 12px;padding:13px 0}
+  .hv-lad__r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px;grid-template-areas:"sz sz go" "p1 p2 go";gap:4px 12px;padding:13px 0}
   .hv-lad__r::before{inset:-1px -16px 0}
   .hv-lad__sz{grid-area:sz;min-height:44px;gap:1px}.hv-lad__p1{grid-area:p1}.hv-lad__p2{grid-area:p2}
   .hv-lad__sz b{font-size:22px}.hv-lad__sz>span{font-size:12.5px}
-  .hv-lad__go{grid-area:go;align-self:center;width:44px;height:44px;min-height:44px;border-radius:12px}
+  .hv-lad__go{grid-area:go;align-self:center}
   .hv-lad__p{justify-items:start}.hv-lad__p small{display:block;margin-bottom:0;line-height:1.3}.hv-lad__p>span{line-height:1.2}
   .hv-lad__p b{font-size:19px}.hv-lad__p i{margin-left:4px;font-size:11px}
 }
 @media(max-width:360px){.hv-lad__r{gap:8px 8px}.hv-lad__p b{font-size:17px}.hv-lad__p i{margin-left:3px;font-size:10.5px}.hv-lad__p small{font-size:10px;letter-spacing:.06em}}
+
+/* Phones: the list opens with its first five rows (the 6 below) and a "Show all 9 sizes" button (with JavaScript; without it every row shows) */
+.hv-lad__more{display:none}
+@media(max-width:640px){
+  html.js .hv-lad:not(.is-open) .hv-lad__r:nth-child(n+6){display:none}
+  html.js .hv-lad__more{display:flex;width:100%;min-height:44px;margin-top:14px}
+}
 
 /*@lay*/
 .hv-lc{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;border:2px solid var(--t1);border-radius:16px;background:#fff;color:var(--t1);box-shadow:0 5px 0 var(--t1);transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
@@ -298,6 +355,7 @@ html:not(.js) svg[data-hv-svg]{display:none}
 .hv-lc__pr b{font-size:20px;font-weight:900;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .hv-lc__pr i{color:var(--t3);font-size:12px;font-style:normal;font-weight:700}
 .hv-lc__act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.hv-lc__act .btn{min-height:44px}
 .hv-lc__more{display:inline-flex;align-items:center;min-height:44px;color:var(--t1);font-size:14px;font-weight:800;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
 .hv-lay__foot{max-width:92ch;margin-top:26px}
 .hv-rail__nav{display:flex;gap:10px}

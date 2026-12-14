@@ -33,6 +33,9 @@ html,body{overflow-x:clip}
 .band__in{flex-direction:column;align-items:center;text-align:center}
 .band__in h2,.band__in p{margin-inline:auto}
 .band__btns{justify-content:center}
+/* Its call button is solid ink with white text, so it reads as a button on the orange band */
+.band__btns .btn--ghost{background:var(--t1);border-color:var(--t1);color:#fff}
+.band__btns .btn--ghost:hover{background:#000;color:#fff}
 @media(prefers-reduced-motion:reduce){[class*="tr-"],[class*="tr-"] *{transition:none!important;animation:none!important}}
 
 /*@rv*/
@@ -51,6 +54,11 @@ html,body{overflow-x:clip}
 .tr-rate .btn{align-self:flex-start;margin-top:6px;padding:12px 22px;white-space:normal;text-align:center;line-height:1.3}
 .tr-rv{padding-top:clamp(56px,7vw,96px)}
 .tr-rv__tools{display:grid;gap:18px;margin-bottom:8px}
+/* Big screens: the filters sit on the heading's row, to its right */
+.tr-rv .sh{align-items:flex-end;flex-wrap:wrap}
+.tr-rv .sh>div:first-child{max-width:520px}
+.tr-rv .sh>.tr-rv__tools{flex:0 1 600px;margin-bottom:0}
+@media(max-width:1100px){.tr-rv .sh>.tr-rv__tools{flex:1 1 100%}}
 .tr-rv__tools[hidden]{display:none}
 .tr-rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:14px}
 .tr-rgrid>li{display:flex;min-width:0}
@@ -75,7 +83,7 @@ html,body{overflow-x:clip}
 
 /*@fq*/
 .tr-fq{padding-top:clamp(40px,5vw,72px)}
-.tr-fq__tools{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:clamp(28px,4vw,44px);border-bottom:2px solid var(--t1)}
+.tr-fq__tools{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-bottom:12px}
 .tr-find[hidden]{display:none}
 .tr-find label{display:block;margin-bottom:10px;color:var(--t1);font-size:14px;font-weight:800}
 .tr-find__box{display:flex;align-items:center;gap:8px;max-width:640px;min-height:60px;padding:0 6px 0 18px;border:2px solid var(--t1);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--t1)}
@@ -92,39 +100,37 @@ html,body{overflow-x:clip}
 .tr-toc a:hover{background:#FFF1EA}
 .tr-toc a .n{color:var(--t3);font-size:12px}
 .tr-toc a.tr-off{border-style:dashed;color:var(--t3)}
+.tr-toc a.tr-on{background:var(--t1);color:#fff}.tr-toc a.tr-on .n{color:#E4DDD5}
+/* The chips stay in view under the header while the groups scroll by, and the group on screen is marked (trust.js) */
+.tr-toc{position:sticky;top:var(--hdr);z-index:4;margin-inline:calc(var(--gut) * -1);padding:12px var(--gut);border-bottom:1px solid var(--line);background:#fff}
 .tr-grp{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px clamp(32px,5vw,80px);padding:clamp(40px,5vw,64px) 0;border-bottom:1px solid var(--line)}
 .tr-grp[hidden]{display:none}
-.tr-grp__h{position:sticky;top:calc(var(--hdr) + 24px);align-self:start}
+.tr-grp__h{position:sticky;top:calc(var(--hdr) + var(--tr-toc,72px) + 24px);align-self:start}
 .tr-grp__h h2{font-size:clamp(26px,2.6vw,34px)}
 .tr-grp__h p{margin-top:10px;color:var(--t3);font-size:14px;font-weight:700}
 .tr-grp .faq{max-width:none}
 .tr-grp details:first-child{border-top:0}.tr-grp details:last-child{border-bottom:0}
 .tr-top{margin-bottom:clamp(36px,5vw,56px)}
 .tr-top__h{font-size:clamp(26px,2.6vw,34px)}
-/* Six cards in even rows: each card as tall as its row, the "Full answer" link pinned to its foot */
-.tr-top__l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:20px}
-.tr-top__l li{display:flex;flex-direction:column;padding:22px;border:2px solid var(--t1);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--t1)}
-.tr-top__l .tr-top__more{display:inline-flex;align-items:center;align-self:flex-start;gap:8px;min-height:44px;margin-top:auto;padding-top:6px;font-size:14px}
-.tr-top__more svg{width:15px;height:15px;color:var(--orange)}
-.tr-top__l h3{color:var(--t1);font-size:18px;font-weight:900;line-height:1.25}
-.tr-top__l p{margin-top:10px;color:var(--t2);font-size:15px;line-height:1.55}
-.tr-top__l a{color:var(--t1);font-weight:800;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+/* Six short links, one per question, each opening its answer below */
+.tr-top__l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.tr-top__q{display:flex;align-items:center;justify-content:space-between;gap:14px;height:100%;min-height:64px;padding:14px 18px;border:2px solid var(--t1);border-radius:16px;background:#fff;color:var(--t1);box-shadow:0 4px 0 var(--t1);font-size:16px;font-weight:800;line-height:1.3}
+.tr-top__q:hover{background:#FFF1EA}
+.tr-top__q:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.tr-top__q svg{flex:none;width:18px;height:18px;color:var(--orange)}
 .tr-grp details[hidden]{display:none}
+.tr-grp,.tr-grp details{scroll-margin-top:calc(var(--hdr) + var(--tr-toc,72px) + 16px)}
 .tr-grp details p a{color:var(--t1);font-weight:800;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
 .tr-fq__note{margin-top:28px;max-width:72ch}
 @media(max-width:1000px){.tr-top__l{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.tr-grp{grid-template-columns:minmax(0,1fr)}.tr-grp__h{position:static}}
-@media(max-width:640px){.tr-top__l{grid-template-columns:minmax(0,1fr);gap:14px}.tr-top__l li{padding:18px}}
-/* Phones: the group chips are one row that scrolls sideways. The row fades out at the right edge and a round arrow sits on the
-   fade, so it reads as "more this way"; both go once the row is scrolled to its end (trust.js), and the end padding lets the last
-   chip come fully into view. */
+@media(max-width:640px){.tr-top__l{grid-template-columns:minmax(0,1fr);gap:10px}}
+/* Phones: the group chips are one row that scrolls sideways inside the page gutters. The row fades out at its right edge
+   ("more this way"); the fade goes once the row is scrolled to its end (trust.js). Nothing sits on top of the chips. */
 @media(max-width:640px){
-  .tr-toc{position:relative;margin-inline:calc(var(--gut) * -1)}
-  .tr-toc ul{flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px calc(var(--gut) + 8px) 8px var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 88px),rgba(0,0,0,.12) calc(100% - 20px),rgba(0,0,0,.12));mask-image:linear-gradient(90deg,#000 calc(100% - 88px),rgba(0,0,0,.12) calc(100% - 20px),rgba(0,0,0,.12))}
+  .tr-toc ul{flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),rgba(0,0,0,.15));mask-image:linear-gradient(90deg,#000 calc(100% - 56px),rgba(0,0,0,.15))}
   .tr-toc ul::-webkit-scrollbar{display:none}
   .tr-toc li{flex:none}
-  .tr-toc::after{content:"";position:absolute;right:calc(var(--gut) - 4px);top:7px;width:34px;height:34px;border:2px solid var(--t1);border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/16px no-repeat;pointer-events:none;transition:opacity .15s}
   .tr-toc.tr-end ul{-webkit-mask-image:none;mask-image:none}
-  .tr-toc.tr-end::after{opacity:0}
   .tr-toc a{padding:0 12px;font-size:13px}.tr-hero h1{font-size:clamp(34px,9.4vw,44px)}.tr-grp summary{font-size:16.5px}
 }
