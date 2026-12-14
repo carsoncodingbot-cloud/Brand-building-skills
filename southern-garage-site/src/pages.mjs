@@ -809,6 +809,8 @@ welcomePages({ GLOGO, STAR, cardPrice, priceFoot, bundleFoot, reviewsSection, fi
 
 // ---- Home page drafts for the owner to pick from (noindex, not linked) ---- (their own module: src/homevar.mjs)
 homeVariations({ GLOGO, STAR, WARRANTY, reviewsSection, financeCalc, coverageMap, localBar, slabSection, stackSection, buildingsSection, threeD, faqSection, ctaBand }).forEach(add);
+import { trustPages } from './trust.mjs';
+trustPages({ pages, quoteCheck, rcard, GLOGO, STAR }).forEach(add);
 
 // ---- Blog ----
 add({ path: '/blog/', ld: [crumbLD([['Home', '/'], ['Blog', '/blog/']])], title: 'Steel Building Guides & Advice | Southern Garage Co.', desc: 'Plain-English guides on steel garage costs, gauge, slabs, permits and sizing, from the crew that builds them.',
