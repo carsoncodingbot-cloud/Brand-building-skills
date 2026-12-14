@@ -67,5 +67,8 @@
     inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && inp.value) { inp.value = ''; run(); } });
     clr.addEventListener('click', function () { inp.value = ''; run(); inp.focus(); });
     toc.forEach(function (a) { a.addEventListener('click', function () { if (a.classList.contains('tr-off')) { inp.value = ''; run(); } }); });
+    // Phones: the chip row scrolls sideways; its edge fade and arrow go once it is scrolled to the end (trust.css)
+    var nav = $('.tr-toc'), row = nav && $('ul', nav);
+    if (row) { var edge = function () { nav.classList.toggle('tr-end', row.scrollLeft >= row.scrollWidth - row.clientWidth - 2); }; row.addEventListener('scroll', edge, { passive: true }); window.addEventListener('resize', edge); edge(); }
   }
 })();

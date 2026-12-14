@@ -12,6 +12,7 @@
 //     The rating line is RATING as given, with its source. The Google link is SITE.mapUrl, the link the site already uses for
 //     "Read all our reviews on Google". No Review or AggregateRating markup (self-serving review markup breaks Google's rules).
 //   - "Mentions" filters: a review counts for a topic only when its own text contains one of the words listed in MENTIONS below.
+//     A topic is offered as a filter only when at least two reviews mention it.
 //     The cards carry no per-card "Mentions" line (not every review mentions a topic, and the line has to be on all or none).
 //   - FAQ: questions the site already answers, read at build time from the FAQPage data of the pages that publish them
 //     (and the "quote check" list on /sizes-and-prices/), so an answer changed there changes here. Where an answer is
@@ -22,12 +23,12 @@ import { fileURLToPath } from 'node:url';
 import { SITE, PRICE_INFO } from './data.mjs';
 import { esc, ARROW, breadcrumbs, crumbLD, faqLD, faqBlock, ctaBand, PRICE_DATE } from './lib.mjs';
 import { REVIEWS, RATING } from './proof.mjs';
-import { gMono } from './homevar.mjs';
+import { gDeco, CTA_LINE } from './homevar.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
 // ---------- Styles: one file, cut into named blocks (same guard as homevar.mjs) ----------
-const SHARED = new Set(['btn', 'n', 'g', 'stars', 'stars__off', 'rcard', 'faq', 'lead', 'crumbs']);
+const SHARED = new Set(['btn', 'n', 'g', 'stars', 'stars__off', 'rcard', 'faq', 'lead', 'crumbs', 'band__in', 'band__btns']);
 const CSS_SRC = readFileSync(join(here, 'trust.css'), 'utf8');
 {
   const bad = [];
@@ -44,6 +45,8 @@ const JS_SRC = readFileSync(join(here, 'trust.js'), 'utf8').replace(/^\s*\/\/.*$
 const script = `<script>${JS_SRC}</script>`;
 
 const SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>';
+// The closing band, worded as on the home page drafts ("A few taps, your ZIP and your contact. …").
+const band = ctaBand(undefined, CTA_LINE, ['/#sg-quote', 'See what my building costs']);
 const hero = (trail, eyebrow, h1, lead, aside = '') => `<section class="phero tr-hero"><div class="wrap ${aside ? 'tr-rh__grid' : ''}"><div>${breadcrumbs(trail)}<div class="eyebrow">${eyebrow}</div><h1>${h1}</h1><p class="lead">${lead}</p></div>${aside}</div></section>`;
 
 // =============== Reviews ===============
@@ -64,26 +67,27 @@ const reviewsPage = (p) => {
   const trail = [['Home', '/'], ['Reviews', '/preview/reviews/']];
   const tagged = REVIEWS.map((r, i) => ({ r, i, m: mentionsOf(r) }));
   const stars = [...new Set(REVIEWS.map((r) => r.rating))].sort((a, b) => b - a);
-  // One avatar style on the drafts (ink circle, white initial, from trust.css): the per-card colour is dropped here. No Google
-  // mark on each card: one ink mark in the rating tile and one on the Google tile say where they come from.
-  const G = gMono(p.GLOGO);
-  const card = ({ r, i, m }) => { const c0 = p.rcard(r, i), c = c0.replace(/<i aria-hidden="true" style="background:[^"]*">/, '<i aria-hidden="true">').replace(p.GLOGO, '');
-    if (!c.endsWith('</figure>') || c.includes('style=') || c.length > c0.length - p.GLOGO.length) throw new Error('trust: review card markup changed');
+  // One avatar style on the drafts (ink circle, white initial, from trust.css): the per-card colour is dropped here. The Google
+  // mark is the live four-colour one: named once in the rating tile, and on each card and the Google tile as decoration
+  // (hidden from screen readers, as the words beside it already say Google), the way the live cards carry it.
+  const G = gDeco(p.GLOGO);
+  const card = ({ r, i, m }) => { const c0 = p.rcard(r, i), c = c0.replace(/<i aria-hidden="true" style="background:[^"]*">/, '<i aria-hidden="true">').replace(p.GLOGO, G);
+    if (!c.endsWith('</figure>') || c.includes('style=') || !c.includes(G)) throw new Error('trust: review card markup changed');
     return `<li data-tr-r="${r.rating}" data-tr-m="${m.map(([k]) => k).join(' ')}">${c}</li>`; };
   const btn = (k, v, label, n, on = false) => `<button type="button" class="tr-flt__b" data-tr-f="${k}" data-tr-v="${v}" aria-pressed="${on}">${label} <span class="n">${n}</span></button>`;
-  const rate = `<aside class="tr-rate" aria-label="Our ${esc(RATING.source)} rating"><div class="tr-rate__top">${G}<p class="tr-rate__src">${esc(RATING.source)} rating<small>${esc(SITE.name)}, ${esc(SITE.city)}, ${esc(SITE.region)}</small></p></div>
+  const rate = `<aside class="tr-rate" aria-label="Our ${esc(RATING.source)} rating"><div class="tr-rate__top">${p.GLOGO}<p class="tr-rate__src">${esc(RATING.source)} rating<small>${esc(SITE.name)}, ${esc(SITE.city)}, ${esc(SITE.region)}</small></p></div>
 <p class="tr-rate__big"><b class="n">${esc(RATING.value)}</b><span class="stars" aria-hidden="true">${p.STAR.repeat(5)}</span></p>
 <p class="tr-rate__line">Rated <span class="n">${esc(RATING.value)}</span> on ${esc(RATING.source)}, from <span class="n">${esc(RATING.count)}</span> reviews.</p>
 <a class="btn btn--ghost" href="${SITE.mapUrl}" rel="noopener" target="_blank">Read our reviews on ${esc(RATING.source)} ${ARROW}<span class="sr"> (opens in a new tab)</span></a></aside>`;
   const body = `${css('rv')}${hero(trail, 'Reviews', 'What owners say <span class="o">on Google.</span>', `These are reviews customers left on our ${esc(RATING.source)} listing${REVIEWS.some((r) => r.rating < 5) ? ', the four-star ones included' : ''}.`, rate)}
-<section class="sec tr-rv" id="reviews"><div class="wrap"><div class="sh"><div><div class="eyebrow">Reviews</div><h2><span class="n">${REVIEWS.length}</span> reviews from our ${esc(RATING.source)} listing.</h2></div></div>
+<section class="sec tr-rv" id="reviews"><div class="wrap"><div class="sh"><div><div class="eyebrow">In their words</div><h2><span class="n">${REVIEWS.length}</span> reviews from our ${esc(RATING.source)} listing.</h2></div></div>
 <div class="tr-rv__tools" data-tr-tools hidden><div class="tr-flt" role="group" aria-label="Show reviews by stars"><span class="tr-flt__k" aria-hidden="true">Stars</span>${btn('r', '', 'All', REVIEWS.length, true)}${stars.map((s) => btn('r', s, `${s} stars`, REVIEWS.filter((r) => r.rating === s).length)).join('')}</div>
-<div class="tr-flt" role="group" aria-label="Show reviews that mention a topic"><span class="tr-flt__k" aria-hidden="true">Mentions</span>${btn('m', '', 'Any topic', REVIEWS.length, true)}${MENTIONS.map(([k, label]) => [k, label, tagged.filter((t) => t.m.some(([x]) => x === k)).length]).filter(([, , n]) => n).map(([k, label, n]) => btn('m', k, label, n)).join('')}</div></div>
+<div class="tr-flt" role="group" aria-label="Show reviews that mention a topic"><span class="tr-flt__k" aria-hidden="true">Mentions</span>${btn('m', '', 'Any topic', REVIEWS.length, true)}${MENTIONS.map(([k, label]) => [k, label, tagged.filter((t) => t.m.some(([x]) => x === k)).length]).filter(([, , n]) => n >= 2).map(([k, label, n]) => btn('m', k, label, n)).join('')}</div></div>
 <p class="tr-live" data-tr-live aria-live="polite"></p>
 <ul class="tr-rgrid" data-tr-reviews>${tagged.map(card).join('')}<li class="tr-gt tr-gt--a${(3 - (REVIEWS.length % 3)) % 3 || 3} tr-gt--b${REVIEWS.length % 2 ? 1 : 2}" data-tr-gt><a href="${SITE.mapUrl}" rel="noopener" target="_blank">${G}<span><b>${esc(RATING.value)} on ${esc(RATING.source)}, from ${esc(RATING.count)} reviews</b><span>Read every review on our ${esc(RATING.source)} listing ${ARROW}</span></span><span class="sr"> (opens in a new tab)</span></a></li></ul>
 <div class="tr-empty tr-rnone" data-tr-rnone hidden><p><b>No review matches both of those filters.</b> Clear them to see all <span class="n">${REVIEWS.length}</span>.</p><button type="button" class="tr-clr" data-tr-reset>Clear filters</button></div>
 <div class="tr-how"><h2>Where these come from</h2><p>These are reviews customers left on our Google listing. This page shows <span class="n">${REVIEWS.length}</span> of them; <a href="${SITE.mapUrl}" rel="noopener" target="_blank">read every one on Google<span class="sr"> (opens in a new tab)</span></a>.</p></div></div></section>
-${ctaBand(undefined, undefined, ['/#sg-quote', 'See what my building costs'])}${script}`;
+${band}${script}`;
   return { path: '/preview/reviews/', quiz: false, noindex: true, ld: [crumbLD(trail)], title: 'Reviews (preview) | Southern Garage Co.', desc: 'Preview of a reviews page for Southern Garage Co. Not linked from the site.', body };
 };
 
@@ -197,7 +201,7 @@ const faqPage = (p) => {
 <p class="tr-live" data-tr-live aria-live="polite"></p><p class="tr-empty" data-tr-none hidden>No question matches those words. Call <a href="${SITE.phoneHref}">${SITE.phone}</a> and ask us.</p>
 <div data-tr-faq>${groups.map(([id, name, items]) => `<section class="tr-grp" id="${id}" data-tr-grp aria-labelledby="${id}-h"><div class="tr-grp__h"><h2 id="${id}-h">${name}</h2><p><span class="n">${items.length}</span> question${items.length === 1 ? '' : 's'}</p></div>${faqBlock(items)}</section>`).join('\n')}</div>
 <p class="note tr-fq__note">${PRICE_INFO.line} Every price is plus tax. Standard-size prices effective ${PRICE_DATE}.</p></div></section>
-${ctaBand(undefined, undefined, ['/#sg-quote', 'See what my building costs'])}${script}`;
+${band}${script}`;
   // "Most asked" puts body text in the first phone screen, so the body weight is preloaded to stop it reflowing when the font arrives.
   const font500 = '<link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>';
   return { path: '/preview/faq/', quiz: false, noindex: true, post: (html) => { if (!html.includes('</head>')) throw new Error('faq: no </head>'); return html.replace('</head>', `${font500}\n</head>`); }, ld: [crumbLD(trail), faqLD(plain)], title: 'Questions, answered (preview) | Southern Garage Co.', desc: 'Preview of a questions page for Southern Garage Co. Not linked from the site.', body };

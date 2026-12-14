@@ -17,7 +17,8 @@
 //     slab guide, PRICE_INFO.extras, the permit guide's summary, and the financing page's own lines. Each is looked up at
 //     build time and the build stops if its source text is gone.
 //   - Pictures: size covers, layout views and the hero are made from our 3D drawings and say "Illustration" on the picture.
-//     Slab photos are our crew's jobs and say "Job photo".
+//     Slab photos are our crew's jobs, and C's finished buildings are the owner's own job posts (BUILDS in proof.mjs, pictures
+//     the live site already shows, whole as posted); all say "Job photo".
 //   - People: only from TEAM in src/team.mjs, which is empty until the owner sends a real roster.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -26,7 +27,7 @@ import { createHash } from 'node:crypto';
 import { SITE, PHOTOS, TYPES, SIZES, STATES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, CARPORTS, POSTS, BARN_LAYOUT, FAQ_CORE } from './data.mjs';
 import { esc, num, ARROW, quizCard, priceOf, PRICE_DATE, page } from './lib.mjs';
 import { PLACES, heroSpots, shot, padRatio } from './local.mjs';
-import { RATING, REVIEWS } from './proof.mjs';
+import { RATING, REVIEWS, BUILDS, JOBS } from './proof.mjs';
 import { MAP } from './usmap.mjs';
 import { TEAM, teamCards, teamPageBody, DEMO_TEAM } from './team.mjs';
 import { minifyJS, minifyCSS } from '../tools/minify.mjs';
@@ -37,7 +38,7 @@ const rv = ' rv';
 // ---------- Styles: one file, cut into named blocks. Each page inlines only the blocks it uses. ----------
 // Guard (same idea as tools/css-guard.mjs): every class this file styles must start with "hv-" or be one of the
 // shared classes below, which it only ever touches inside an hv- block.
-const SHARED = new Set(['rcard', 'rwall__foot', 'rwall__more', 'rsum__line', 'cov', 'cov__grid', 'cov__side', 'cov__map', 'zip', 'map__panels', 'map__st', 'sel', 'btn', 'btn--ghost', 'btn--sm', 'btn--lg', 'n', 'x', 'o', 'sr', 'rv', 'in', 'eyebrow', 'lead', 'gchip', 'sgq', 'qcard', 'stars', 'g', 'hero', 'hero__copy', 'hero__tag', 'hero__media', 'hero__grid', 'spot', 'seal', 'obar', 'hdr__bar', 'hdr__cta', 'hdr__tel', 'js', 'on', 'is-on', 'is-act', 'is-open', 'is-shut', 'is-hit', 'checks', 'note', 'sec', 'wrap', 'sh', 'slab__grid', 'shot', 'slab__pair', 'map__city', 'fin__more', 'qhead', 'band__in', 'band__btns', 'split', 'faq', 'slab__checks']);
+const SHARED = new Set(['rcard', 'rwall__foot', 'rwall__more', 'rsum__line', 'cov', 'cov__grid', 'cov__side', 'cov__map', 'zip', 'map__panels', 'map__st', 'sel', 'btn', 'btn--ghost', 'btn--sm', 'btn--lg', 'n', 'x', 'o', 'sr', 'rv', 'in', 'eyebrow', 'lead', 'gchip', 'sgq', 'qcard', 'stars', 'g', 'hero', 'hero__copy', 'hero__tag', 'hero__media', 'hero__grid', 'spot', 'seal', 'obar', 'hdr__bar', 'hdr__cta', 'hdr__tel', 'js', 'on', 'is-on', 'is-act', 'is-open', 'is-shut', 'is-hit', 'checks', 'note', 'sec', 'wrap', 'sh', 'slab__grid', 'shot', 'slab__pair', 'map__city', 'fin__more', 'qhead', 'band__in', 'band__btns', 'split', 'faq', 'slab__checks', 'fin__term', 'fin__ck', 'fin__zero', 'fin__lead', 'fin__intro', 'fin__hr', 'hlock', 'slab']);
 const CSS_SRC = readFileSync(join(here, 'homevar.css'), 'utf8');
 {
   const bad = [];
@@ -69,6 +70,8 @@ const XS = (w, l, h) => `${w}×${l}${h ? `×${h}` : ''}`;
 const PRICE_LINE = PRICE_INFO.line;
 const qAttr = (o) => esc(JSON.stringify(o));
 const BY_AREA = [...SIZES].filter((s) => PRICES[s.slug]).sort((a, b) => a.w * a.l - b.w * b.l);
+// The price table lists the sizes by width, then length (it does not promise that each price is higher than the one above it).
+const BY_WL = [...BY_AREA].sort((a, b) => a.w - b.w || a.l - b.l);
 const PRICED_LAYOUTS = LAYOUTS.filter((l) => l.prices.length);
 const OPEN_PHOTO = SIZES.find((s) => s.slug === '30x35');
 const OPEN_P = priceOf(OPEN_PHOTO.slug);
@@ -80,13 +83,10 @@ const dollars = (p) => +String(p).replace(/[^\d.]/g, '');
 
 // Facts quoted from elsewhere on the site. Each lookup fails the build if its source moved, so nothing here goes stale quietly.
 const need = (v, what) => { if (!v) throw new Error(`homevar: source text not found: ${what}`); return v; };
-// The Google "G" in one colour (ink), so orange stays the only accent: its four coloured fills become one fill on the <svg>.
-const INK = '#1A1A1A';
-export const gMono = (svg) => { const out = svg.replace(/ fill="#[0-9A-Fa-f]{6}"/g, '').replace('<svg class="g"', `<svg class="g" fill="${INK}"`);
-  if (out === svg || /fill="#(?!1A1A1A)/.test(out)) throw new Error('gMono: Google mark markup changed'); return out; };
-// Inside <main> only (the header, menu, popup and footer are not the drafts' to change).
-const monoG = (p) => (html) => { const a = html.indexOf('<main'), b = html.indexOf('</main>'); if (a < 0 || b < a) throw new Error('monoG: no <main>');
-  return html.slice(0, a) + html.slice(a, b).split(p.GLOGO).join(gMono(p.GLOGO)) + html.slice(b); };
+// The Google "G" exactly as the live site draws it (pages.mjs GLOGO, four colours). Where it repeats next to words that already
+// say "Google" it is decorative: same artwork, hidden from screen readers, so the name "Google" is read once per component.
+export const gDeco = (svg) => { const out = svg.replace(' role="img" aria-label="Google"', ' aria-hidden="true" focusable="false"');
+  if (out === svg || !/fill="#4285F4"/.test(out)) throw new Error('gDeco: Google mark markup changed'); return out; };
 const typeFaq = (slug, q) => need((TYPES.find((t) => t.slug === slug)?.faq || []).find(([x]) => x.startsWith(q)), `${slug} FAQ "${q}"`)[1];
 const coreFaq = (q) => need(FAQ_CORE.find(([x]) => x.startsWith(q)), `FAQ_CORE "${q}"`)[1];
 const post = (slug) => need(POSTS.find((p) => p.slug === slug), `post ${slug}`);
@@ -200,11 +200,10 @@ const layoutsRail = ({ eyebrow = 'Layouts with prices', h = 'Real layouts. Real 
 <div class="hv-rail" data-hv-rail-track tabindex="0" role="region" aria-label="Priced layouts, scroll sideways for more">${RAIL.map((x) => layCard(need(LAYOUTS.find((l) => l.id === x), x))).join('')}<a class="hv-rail__all" href="/metal-garage-layouts/"><b class="n">${PRICED_LAYOUTS.length}</b><span>layouts with prices</span><i>See every one ${ARROW}</i></a></div>
 ${layFoot()}</div></section>`;
 
-// ---------- The 9 standard sizes, each footprint drawn to the same scale on a 10-foot grid ----------
-const ladder = ({ head = true } = {}) => `<div class="hv-lad${rv}">${head ? `<div class="hv-lad__h" aria-hidden="true"><span>To scale</span><span>Size</span><span>Building only</span><span>Building + slab</span><span></span></div>` : ''}
-<ol>${BY_AREA.map((s) => { const p = priceOf(s.slug);
-  return `<li class="hv-lad__r" data-hv-size="${s.w}x${s.l}"><span class="hv-lad__fp" style="--w:${s.w};--l:${s.l}" role="img" aria-label="${s.w} by ${s.l} foot plan, drawn to scale"></span><a class="hv-lad__sz" href="/steel-buildings/${s.slug}/"><b class="n">${XS(s.w, s.l, s.h)}</b><span>${esc(s.label)} · <span class="n">${num(s.w * s.l)}</span> sq ft</span></a><span class="hv-lad__p hv-lad__p1"><small>Building only</small><b class="n">${p.only}</b><i>+ tax</i></span><span class="hv-lad__p hv-lad__p2"><small>Building + slab</small><b class="n">${p.slab}</b><i>+ tax</i></span><a class="hv-lad__go" href="#sg-quote" data-hv-quote="${qAttr({ building_type: 'Garage', size: `${s.w}x${s.l}x${s.h}` })}" aria-label="${BTN}: ${s.w} by ${s.l}">${BTN} ${ARROW}</a></li>`; }).join('')}</ol>
-<p class="hv-lad__tax">Each grid square is 10′ × 10′.</p></div>`;
+// ---------- The 9 standard sizes: one calm row each (size, what it is, both prices, one button), hairlines between rows ----------
+const ladder = ({ head = true } = {}) => `<div class="hv-lad${rv}">${head ? `<div class="hv-lad__h" aria-hidden="true"><span>Size</span><span>Building only</span><span>Building + slab</span><span></span></div>` : ''}
+<ol>${BY_WL.map((s) => { const p = priceOf(s.slug);
+  return `<li class="hv-lad__r" data-hv-size="${s.w}x${s.l}"><a class="hv-lad__sz" href="/steel-buildings/${s.slug}/"><b class="n">${XS(s.w, s.l, s.h)}</b><span>${esc(s.label)} · <span class="n">${num(s.w * s.l)}</span> sq ft</span></a><span class="hv-lad__p hv-lad__p1"><small>Building only</small><span><b class="n">${p.only}</b><i>+ tax</i></span></span><span class="hv-lad__p hv-lad__p2"><small>Building + slab</small><span><b class="n">${p.slab}</b><i>+ tax</i></span></span><a class="hv-lad__go" href="#sg-quote" data-hv-quote="${qAttr({ building_type: 'Garage', size: `${s.w}x${s.l}x${s.h}` })}" aria-label="${BTN}: ${s.w} by ${s.l}"><span class="hv-lad__gt">${BTN}</span> ${ARROW}</a></li>`; }).join('')}</ol></div>`;
 // What each price covers, as one table, so both columns line up at every width.
 const INC_ROWS = [['The size shown', 1, 1], ['Two garage doors', 1, 1], ['One walk-in door', 1, 1], ['Delivery and install', 1, 1], ['The concrete slab, poured by our crew', 0, 1]];
 const TICK = `<svg ${S} stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
@@ -213,9 +212,14 @@ const INCLUDES = `<div class="hv-inc${rv}"><table><caption class="sr">What each 
 // lines under the narrower photo); the big photo keeps the full label. Its quiz button stays on this page.
 const slabPair = (h) => { const n = (h.match(/<small>Southern Garage Co\. · Job photo<\/small>/g) || []).length; if (n < 3) throw new Error('slab pair labels');
   if (h.split('href="/#sg-quote"').length !== 2) throw new Error('slab quiz link');
+  // Picture sizes as the drafts lay them out (the big photo is 530px wide above 1100px, the small ones 360px), with smaller
+  // copies of the same photos, so a desktop visit does not fetch 800px files for 360px boxes.
+  const PADS = [['crew', 'srcset="/pads/crew-800.webp 800w, /pads/crew-1600.webp 1600w" sizes="(max-width:900px) 100vw, 46vw"', 'srcset="/pads/crew-640.webp 640w, /pads/crew-800.webp 800w, /pads/crew-1600.webp 1600w" sizes="(max-width:900px) 100vw, (max-width:1100px) 800px, 530px"'],
+    ...['trowel', 'joints'].map((k) => [k, `srcset="/pads/${k}-800.webp 800w, /pads/${k}-1600.webp 1600w" sizes="(max-width:900px) 50vw, 24vw"`, `srcset="/pads/${k}-480.webp 480w, /pads/${k}-800.webp 800w, /pads/${k}-1600.webp 1600w" sizes="(max-width:1100px) 50vw, 360px"`])];
+  for (const [k, a, b] of PADS) { if (h.split(a).length !== 2) throw new Error(`slab photo ${k}`); h = h.replace(a, b); }
   return h.replace('href="/#sg-quote"', 'href="#sg-quote"').replace(/<small>Southern Garage Co\. · Job photo<\/small>/g, '<small><em class="hv-by">Southern Garage Co. ·&nbsp;</em>Job photo</small>'); };
 const priceFoot = () => `<p class="note">${PRICE_LINE} Every price is plus tax. Building only covers the size shown, its two garage doors, one walk-in door, delivery and install. Building + slab adds the concrete. ${PRICE_INFO.extras} Prices effective ${PRICE_DATE}.</p>`;
-const ladderSection = ({ dark = true, inc = false, id = 'prices' } = {}) => `<section class="sec${dark ? ' sec--dark2' : ''} hv-sp hv-sp--a" id="${id}"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">All ${BY_AREA.length} standard sizes</div><h2>Every standard size,<br>drawn to scale, with its price.</h2></div><p class="lead">Smallest to largest. Every plan is drawn at the same scale, so you can compare them at a glance.</p></div>${ladder()}${inc ? INCLUDES : ''}${priceFoot()}</div></section>`;
+const ladderSection = ({ dark = true, inc = false, id = 'prices' } = {}) => `<section class="sec${dark ? ' sec--dark2' : ''} hv-sp hv-sp--a" id="${id}"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">All ${BY_AREA.length} standard sizes</div><h2>Every standard size.<br>Every price, up front.</h2></div><p class="lead">Listed by width, then length, with both typical prices.</p></div>${ladder()}${inc ? INCLUDES : ''}${priceFoot()}</div></section>`;
 
 // ---------- By the numbers: only figures already in the data, each with one short caption saying where it comes from ----------
 // Delivery: the owner's figure of Dec 12, 2026 (SITE.deliveryWeeks). Prices: PRICES, effective PRICE_DATE. Slab: the slab spec the
@@ -243,7 +247,7 @@ const STEPS4 = [
 ];
 // Every row is built the same way (number, step, what happens, who), so the four rows line up and come out the same height.
 const steps = () => `<ol class="hv-tl__ol">${STEPS4.map(([h, p, who, flag], i) => `<li class="hv-tl__s${rv}"><span class="hv-tl__n n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${h}</h3><p>${p}${flag ? ` <b>${flag}</b>` : ''}</p><small>${who}</small></li>`).join('')}</ol>`;
-const timeline = ({ dark = false, fig = false } = {}) => `<section class="sec hv-tl${dark ? ' sec--dark2' : ''}${fig ? ' hv-tl--fig' : ''}" id="process"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">How it goes</div><h2>From quote to walk-around.<br>One crew.</h2></div><p class="lead">You can sit out most of it. Here is each step, and who does it.</p></div>${fig ? `<div class="hv-tl__grid">${steps()}${steelFig()}</div>` : steps()}</div></section>`;
+const timeline = ({ dark = false, fig = false } = {}) => `<section class="sec hv-tl${dark ? ' sec--dark2' : ''}${fig ? ' hv-tl--fig' : ''}" id="process"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">How it goes</div><h2>From quote to walk-around.<br>One crew.</h2></div><p class="lead">You can sit out most of it. Here is each step, and who does it.</p></div>${fig ? `<div class="hv-tl__grid">${steps()}${jobFigs()}</div>` : steps()}</div></section>`;
 // ---------- Who you'll talk to. People only from TEAM (src/team.mjs); with no one listed, the office and the line. ----------
 const AL_SVG = (() => { const d = MAP.states.AL.d, pts = [...d.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map((m) => [+m[1], +m[2]]).filter(([x]) => x > 600);
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x0 = Math.min(...xs) - 6, y0 = Math.min(...ys) - 6, w = Math.max(...xs) - x0 + 6, h = Math.max(...ys) - y0 + 6;
@@ -252,7 +256,7 @@ const officeCard = () => `<aside class="hv-office${rv}" aria-label="Our office">
 <a class="btn hv-office__call" href="${SITE.phoneHref}">${IC.phone}Call ${SITE.phone}</a>
 <div class="hv-office__row"><a class="btn btn--ghost btn--sm" href="${SITE.smsHref}">${IC.text}Text us</a><a class="btn btn--ghost btn--sm" href="${SITE.mapUrl}" rel="noopener" target="_blank">${IC.pin}Directions</a></div></aside>`;
 const CALL_STEPS = [
-  ['You talk to a person.', 'Someone who knows steel buildings and your area. Not a call center.'],
+  ['You talk to a person.', 'Someone who knows steel buildings and your area.'],
   ['Tell us the size and your ZIP.', 'Or send us your 3D design. Either works.'],
   ['You get one number, in writing.', `Slab, steel, delivery and install, priced for where it goes and locked for ${SITE.priceLockMonths} months.`],
 ];
@@ -264,17 +268,19 @@ ${officeCard()}</div></div></section>`;
 // ---------- Reviews: every review in REVIEWS (as src/proof.mjs holds them), in one even grid ----------
 // The live wall (pages.mjs) prints each review twice for its scrolling columns and draws every star and Google mark in full.
 // Here each card is drawn once, in rows of equal height, and the star is drawn once and reused (<use>). The Google mark shows
-// once, in ink, in the header. Avatars are one neutral style (ink circle, white initial) and the stars are the brand orange,
+// in its own four colours, as on the live site: once with its name in the header, and on each card (hidden from screen readers
+// there, as the header already says Google). Avatars are one neutral style (ink circle, white initial) and the stars are the brand orange,
 // so orange stays the only accent.
 const reviewsSection = (p) => {
   if (!REVIEWS.length) throw new Error('homevar: REVIEWS is empty');
-  const gInner = need((gMono(p.GLOGO).match(/^<svg[^>]*>([\s\S]*)<\/svg>$/) || [])[1], 'Google mark markup');
+  const gInner = need((p.GLOGO.match(/^<svg[^>]*>([\s\S]*)<\/svg>$/) || [])[1], 'Google mark markup');
   const starPath = need((p.STAR.match(/<path d="([^"]+)"/) || [])[1], 'star markup');
   const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hv-star"/></svg>';
-  const g = `<svg class="g" viewBox="0 0 48 48" fill="${INK}" role="img" aria-label="Google"><use href="#hv-g"/></svg>`;
+  const g = '<svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#hv-g"/></svg>';
+  const gCard = '<svg class="g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#hv-g"/></svg>';
   const n = REVIEWS.length, fill3 = (3 - (n % 3)) % 3;
-  // No Google mark on each card: one ink mark in the section header says where they all come from.
-  const card = (r) => `<li><figure class="rcard"><figcaption><i aria-hidden="true">${esc(r.name[0])}</i><b>${esc(r.name)}</b></figcaption><span class="stars" role="img" aria-label="${r.rating} out of 5 stars">${star.repeat(r.rating)}<span class="stars__off">${star.repeat(5 - r.rating)}</span></span><blockquote>${esc(r.text)}</blockquote></figure></li>`;
+  // Each card carries the mark, as the live cards do (pages.mjs rcard).
+  const card = (r) => `<li><figure class="rcard"><figcaption><i aria-hidden="true">${esc(r.name[0])}</i><b>${esc(r.name)}</b>${gCard}</figcaption><span class="stars" role="img" aria-label="${r.rating} out of 5 stars">${star.repeat(r.rating)}<span class="stars__off">${star.repeat(5 - r.rating)}</span></span><blockquote>${esc(r.text)}</blockquote></figure></li>`;
   return `<section class="sec rwall-sec hv-rv" id="reviews"><svg class="hv-defs" aria-hidden="true" focusable="false"><defs><symbol id="hv-star" viewBox="0 0 24 24"><path d="${starPath}"/></symbol><symbol id="hv-g" viewBox="0 0 48 48">${gInner}</symbol></defs></svg><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Reviews</div><h2>What owners say on Google.</h2></div><a class="rsum__g" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="See our reviews on Google">${g}<span><b>Google Reviews</b><span class="rsum__line"><b class="n">${RATING.value}</b><span class="stars">${star.repeat(5)}</span><small>${RATING.count} reviews</small></span></span></a></div>
 <ul class="hv-rw" data-rwall>${REVIEWS.map(card).join('')}<li class="hv-rw__all hv-rw__all--${fill3 || 3} hv-rw__all--b${n % 2 ? 1 : 2}"><a href="${SITE.mapUrl}" rel="noopener" target="_blank"><b>${RATING.value} on Google, from ${RATING.count} reviews</b><span>Read every review on our Google listing ${ARROW}</span></a></li></ul>
 <p class="note rwall__foot"><button type="button" class="btn btn--ghost rwall__more" data-rwall-more>Show all ${n} reviews</button><a href="${SITE.mapUrl}" rel="noopener" target="_blank" class="o hv-rw__g">Read all our reviews on Google <span aria-hidden="true">→</span></a></p></div></section>`; };
@@ -289,7 +295,7 @@ const AFTER = `<div class="hv-q__next"><p class="hv-q__nh">After you send it</p>
 const NOJS_Q = `<noscript><p class="hv-nojs">This quick form needs JavaScript. To get your price, call <a href="${SITE.phoneHref}">${SITE.phone}</a>. You’ll reach a person.</p></noscript>`;
 const quoteSection = ({ eyebrow, h, lead, checks = QUIZ_CHECKS, id = 'quote', paper = false, lean = false }) => `<section class="sec hv-q${paper ? ' sec--paper' : ''}${lean ? ' hv-q--lean' : ''}" id="${id}"><div class="wrap hv-q__grid"><div class="hv-q__copy${rv}"><div class="eyebrow">${eyebrow}</div><h2>${h}</h2><p class="lead">${lead}</p>
 <ul class="checks">${checks.map((c) => `<li><span>${c}</span></li>`).join('')}</ul>${AFTER}<p class="hv-q__call">Rather talk? <a class="o" href="${SITE.phoneHref}">Call ${SITE.phone}</a>. You’ll reach a person.</p></div><div class="hv-q__card">${NOJS_Q}${quizCard()}</div></div></section>`;
-const CTA_LINE = `A few taps, your ZIP and your contact. Your price is locked in writing for ${SITE.priceLockMonths} months.`;
+export const CTA_LINE = `A few taps, your ZIP and your contact. Your price is locked in writing for ${SITE.priceLockMonths} months.`;
 const QUIZ_CHECKS = ['<b>Slab, steel, delivery and install</b> on one invoice.', '<b>Priced for your ZIP,</b> sent in writing by a builder.', `<b>Locked for ${SITE.priceLockMonths} months.</b> The number doesn’t move.`];
 
 // =============== The full-bleed photo hero (A and E): the live home's treatment, with the search as the main action ===============
@@ -305,8 +311,8 @@ const heroFull = ({ copy, cls = '' }) => `<section class="hero hv-xh${cls ? ` ${
 
 // The hero picture is the first thing painted: ask for it from the head, at the size the page will use.
 const PRELOAD_FULL = `<link rel="preload" as="image" media="(max-width:900px)" imagesrcset="${HERO_M}" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="image" media="(min-width:901px)" imagesrcset="${PHOTOS.hero.small} 700w, ${PHOTOS.hero.src} 1400w" imagesizes="${HERO_D_SIZES}" fetchpriority="high">`;
-// C's hero is the crew's slab photo: ask for it from the head at the size the page will use.
-const PRELOAD_C = `<link rel="preload" as="image" imagesrcset="/pads/crew-400.webp 400w, /pads/crew-640.webp 640w, /pads/crew-720.webp 720w, /pads/crew-800.webp 800w, /pads/crew-1600.webp 1600w" imagesizes="(max-width:900px) calc(100vw - 32px), 44vw" fetchpriority="high"><link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>`;
+// C's hero is a finished job from the owner's posts: ask for it from the head.
+const PRELOAD_C = `<link rel="preload" as="image" href="/builds/05.webp" fetchpriority="high"><link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>`;
 
 // =============== A: Find your size ===============
 const heroA = (p) => heroFull({ cls: 'hv-xh--a', copy: `<p class="hv-kick"><span>Family owned in ${SITE.city}, Alabama</span></p>
@@ -317,9 +323,13 @@ ${finder({ id: 'hva', variant: 'hero', go: 'See my price', chips: true, placehol
 ${proofRow(p)}` });
 
 // =============== C: One crew, one invoice ===============
-// One large picture: our crew's slab job photo, whole (its own 15:16 shape, never cropped), with the headline beside it on big
-// screens and under it on phones. The steel illustration moved down into "How it goes", where it is labelled Illustration.
-const CREW_SET = '/pads/crew-400.webp 400w, /pads/crew-640.webp 640w, /pads/crew-720.webp 720w, /pads/crew-800.webp 800w, /pads/crew-1600.webp 1600w', CREW_SIZES = '(max-width:900px) calc(100vw - 32px), 44vw';
+// One large picture: a finished building from the owner's own job posts (BUILDS in src/proof.mjs, the photos the live home
+// page and the Huntsville page already show), whole and square as posted, labelled "Job photo". Phones get it small beside its
+// caption, so the headline and the search are on the first screen. The crew's slab photo moved down into "How it goes".
+const JOB = (img) => need(BUILDS.find((b) => b.img === img), `job post ${img}`);
+const HERO_JOB = JOB('/builds/05.webp'), LEAN_JOB = JOB('/builds/07.webp');
+need(HERO_JOB.caption.includes('outside Huntsville') && HERO_JOB.caption.includes('lean-to') && HERO_JOB.caption.includes('insulation'), 'Huntsville job post (05)');
+need(LEAN_JOB.caption.includes('did it all at once') && (JOBS.huntsville || []).some((j) => j.img === LEAN_JOB.img && j.text.includes('Enclosed, same slab as the main building. One job, one invoice.')), 'Huntsville lean-to post (07)');
 const heroC = (p) => `<section class="hv-hc"><div class="wrap hv-hc__grid"><div class="hv-hc__copy">
 <p class="hv-kick"><span>Family owned in ${SITE.city}, Alabama · ${STATES.length} states</span></p>
 <h1>Slab and steel, <span class="o">one crew.</span></h1>
@@ -327,9 +337,12 @@ const heroC = (p) => `<section class="hv-hc"><div class="wrap hv-hc__grid"><div 
 ${finder({ id: 'hvc', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}
 <p class="hv-xh__alt hv-hc__alt"><a class="o" href="#sg-quote">Not sure of the size? Answer a few quick questions</a><a class="o hv-hc__tel" href="${SITE.phoneHref}">Or call ${SITE.phone}</a></p>
 ${proofRow(p)}</div>
-<figure class="hv-hc__ph"><img src="/pads/crew-800.webp" srcset="${CREW_SET}" sizes="${CREW_SIZES}" width="800" height="853" alt="Southern Garage crew working a formed concrete pad cut into red clay under a blue sky" fetchpriority="high"><figcaption><small>Job photo</small><span>Our crew on a slab, before the steel arrives.</span></figcaption></figure></div></section>`;
-// The steel, in "How it goes": the hero illustration, whole, labelled on the picture and under it.
-const steelFig = () => `<figure class="hv-tl__fig${rv}"><div class="hv-tl__ph"><img src="/covers/hero-800.webp" srcset="/covers/hero-480.webp 480w, /covers/hero-760.webp 760w, /covers/hero-1600.webp 1600w" sizes="(max-width:900px) calc(100vw - 32px), 36vw" width="1600" height="1000" alt="${esc(PHOTOS.hero.alt)}" loading="lazy" decoding="async">${ILL()}</div><figcaption><b>The steel</b> Illustration of a ${OPEN_PHOTO.w}×${OPEN_PHOTO.l}×${OPEN_PHOTO.h}, made from our 3D drawings. Your building is made to order.</figcaption></figure>`;
+<figure class="hv-hc__ph"><img src="${HERO_JOB.img}" width="720" height="720" alt="Finished 30×50×12 steel building with three roll-up doors and an enclosed lean-to, outside Huntsville, from our post about the job" fetchpriority="high"><figcaption><small>Job photo</small><span>Just finished outside Huntsville: the slab, the steel and the insulation, by one crew.</span></figcaption></figure></div></section>`;
+// "How it goes" on C: two of our job photos beside the steps, each whole at its own shape. The slab photo sits next to the first
+// steps, the Huntsville lean-to next to the steel.
+const jobFig = (cls, img, w, h, alt, word, line, set = '', sizes = '') => `<figure class="hv-jf ${cls}${rv}"><div class="hv-jf__ph" style="--ar:${w}/${h}"><img src="${img}"${set ? ` srcset="${set}" sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"></div><figcaption><small>Job photo</small><b>${word}</b> ${line}</figcaption></figure>`;
+const jobFigs = () => `<div class="hv-jfs">${jobFig('hv-jf--slab', '/pads/crew-640.webp', 800, 853, 'Southern Garage crew working a formed concrete pad cut into red clay under a blue sky', 'The slab.', 'Our crew on a slab, before the steel arrives.', '/pads/crew-400.webp 400w, /pads/crew-640.webp 640w, /pads/crew-800.webp 800w', '(max-width:640px) 44vw, (max-width:1100px) 40vw, 240px')}
+${jobFig('hv-jf--steel', LEAN_JOB.img, 720, 720, 'The enclosed lean-to on the Huntsville building, from our post about the job', 'The steel.', 'The Huntsville lean-to: enclosed, on the same slab as the main building. One job, one invoice.')}</div>`;
 
 // =============== E: the FAQ, built around what buyers worry about. Every answer is a line the site already says. ===============
 const FAQ_E = (warranty) => [
@@ -378,7 +391,8 @@ const critical = (css, html) => {
     return keep.length ? `${keep.join(',')}{${body}}` : ''; }).join('');
   return walk(css); };
 // While the full sheets load, nothing below the hero can widen the page (a phone would zoom out to fit it).
-const FIRST_GUARD = 'html,body{overflow-x:clip}';
+const FIRST_GUARD = 'html,body{overflow-x:clip}img[data-hv-src]{color:transparent;background:#F6F4F1}';
+const TILE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='425'%3E%3Crect width='640' height='425' fill='%23F6F4F1'/%3E%3C/svg%3E";
 // While the sheets load, what lies under the hero is never hidden: it stays in the page, in the accessibility tree and in
 // find-in-page. Sections off screen are only skipped by the browser (content-visibility:auto) and hold a fixed estimate of their
 // height (and their icons a small fixed size), so the page does not grow to tens of thousands of pixels while it is still
@@ -401,7 +415,9 @@ const fastPaint = (slug) => (html) => {
   // before the hero. Without it, a <noscript> copy of each picture shows instead (the held-back one is hidden by the page CSS).
   const qn = (html.match(/<img loading="lazy" src="/g) || []).length;
   if (qn !== 2) throw new Error('fastPaint: quiz pictures not found');
-  html = html.replace(/(<img loading="lazy" )src="([^"]+)" srcset="([^"]+)"([^>]*>)/g, (m, a, src, set, rest) => `${a}data-hv-src="${src}" data-hv-srcset="${set}"${rest}<noscript>${a}src="${src}" srcset="${set}"${rest}</noscript>`);
+  // Until hv.js swaps in the real picture, each tile shows a plain paper-coloured block of the same shape (a real src, so no alt
+  // text and no broken-image box shows while the scripts are slow).
+  html = html.replace(/(<img loading="lazy" )src="([^"]+)" srcset="([^"]+)"([^>]*>)/g, (m, a, src, set, rest) => `${a}src="${TILE}" data-hv-src="${src}" data-hv-srcset="${set}"${rest}<noscript>${a}src="${src}" srcset="${set}"${rest}</noscript>`);
   // The loader. It asks for the two sheets right after the first paint, lifts the hold above (the fade at 1.5 s at the latest,
   // the height estimate once both sheets are in), then adds the page's scripts in their usual order.
   // If site.js fails, or has not run 2.5 s after the page's load event, every block that waits for it to fade in (.rv, hidden
@@ -475,7 +491,7 @@ const teamPage = (p, team, common) => ({ ...common, path: '/preview/meet-the-tea
 
 // ================= Pages =================
 // Each draft's own styles: the blocks of homevar.css it uses, as one file (/assets/hv-<page>.css), written by build.mjs.
-const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'lad', 'sp', 'num', 'lay', 'slab', 'rv', 'map', 'team', 'fq'], 'home-c': ['find', 'hc', 'q', 'lad', 'sp', 'num', 'lay', 'rv', 'map', 'team', 'tl', 'fq'], 'home-e': ['find', 'xh', 'q', 'lad', 'sp', 'inc', 'num', 'lay', 'slab', 'rv', 'map', 'team', 'fq', 'e'] };
+const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'lad', 'sp', 'num', 'lay', 'slab', 'rv', 'map', 'team', 'fq', 'a'], 'home-c': ['find', 'hc', 'q', 'lad', 'sp', 'num', 'lay', 'rv', 'map', 'team', 'tl', 'fq'], 'home-e': ['find', 'xh', 'q', 'lad', 'sp', 'inc', 'num', 'lay', 'slab', 'rv', 'map', 'team', 'fq', 'e'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).
@@ -491,6 +507,15 @@ const SLAB_COLS = `@media(min-width:0px){.slab__pair{grid-template-columns:minma
 const HV_CSS = {};
 const NEXT_Q = { eyebrow: 'Next step', h: 'Found your size?<br>Get it in writing.', lead: `A few taps, your ZIP and your contact. About 30 seconds. A builder sends your whole number, locked for ${SITE.priceLockMonths} months.`, paper: true, lean: true };
 const BAND_BTN = ['#sg-quote', 'See what my building costs'];
+// "Six things. One invoice." (pages.mjs), with its button pointing at the quiz on this page.
+const stack = (p) => { const h = p.stackSection(); if (h.split('href="/#sg-quote"').length !== 2) throw new Error('stack: quiz link not found'); return h.replace('href="/#sg-quote"', 'href="#sg-quote"'); };
+// The financing section (pages.mjs). Its term note ("84 months from $20,100.") is the estimate's rule from SITE.fin (data.mjs:
+// "The estimate runs `short` months under `longAt` dollars and `long` months from there up"). Here that rule is written out in
+// full once, in a line that is true for every amount, and the note site.js rewrites as the amount changes is kept but hidden.
+const fin = (p) => { const F = SITE.fin, usd = (v) => '$' + v.toLocaleString('en-US'), h = p.financeCalc();
+  const m = h.match(/<span data-fin-o="tnote">([^<]*)<\/span>/); if (!m || h.split('data-fin-o="tnote"').length !== 2) throw new Error('fin: term note not found');
+  need(readFileSync(join(here, 'data.mjs'), 'utf8').includes('`short` months under `longAt` dollars and `long` months from there up.'), 'the financing term rule');
+  return h.replace(m[0], `<span data-fin-o="tnote" hidden>${m[1]}</span><span class="hv-fin__tn">Amounts under ${usd(F.longAt)} are estimated over ${F.short} months; ${usd(F.longAt)} and up, over ${F.long}.</span>`); };
 export const homeVariations = (p) => {
   WARRANTY_YEARS = need((String(p.WARRANTY).match(/^(\d+)-year/) || [])[1], 'warranty years');
   assets(p.WARRANTY);
@@ -499,22 +524,22 @@ export const homeVariations = (p) => {
   const common = { noindex: true, ld: [], desc: 'Preview of a home page draft for Southern Garage Co. Not linked from the site.' };
   const band = () => p.ctaBand(undefined, CTA_LINE, BAND_BTN);
   const pages = [
-    { ...common, path: '/preview/home-a/', quiz: true, post: finish(inHead(PRELOAD_FULL), mapPost, sentence, monoG(p), fastPaint('home-a')), title: 'Home draft A: Find your size | Southern Garage Co.',
+    { ...common, path: '/preview/home-a/', quiz: true, post: finish(inHead(PRELOAD_FULL), mapPost, sentence, fastPaint('home-a')), title: 'Home draft A: Find your size | Southern Garage Co.',
       body: `${heroA(p)}
 ${quoteSection(NEXT_Q)}
-${slabPair(p.slabSection())}${ladderSection()}${reviewsSection(p)}${numbers()}${layoutsRail({ h: 'Want more doors?<br>A lean-to? It’s priced.' })}${p.coverageMap()}${p.financeCalc()}${faqWith(p.faqSection(), { office: true })}${band()}${script()}` },
-    { ...common, path: '/preview/home-c/', quiz: true, post: finish(inHead(PRELOAD_C), mapPost, sentence, monoG(p), fastPaint('home-c')), title: 'Home draft C: One crew, one invoice | Southern Garage Co.',
+${ladderSection()}${slabPair(p.slabSection())}${reviewsSection(p)}${numbers()}${layoutsRail({ h: 'Want more doors?<br>A lean-to? It’s priced.' })}${stack(p)}${p.coverageMap()}${fin(p)}${faqWith(p.faqSection(), { office: true })}${band()}${script()}` },
+    { ...common, path: '/preview/home-c/', quiz: true, post: finish(inHead(PRELOAD_C), mapPost, sentence, fastPaint('home-c')), title: 'Home draft C: One crew, one invoice | Southern Garage Co.',
       body: `${heroC(p)}
 ${quoteSection({ eyebrow: 'Your number', h: 'Tell us the size and where.<br>A builder prices it.', lead: 'About 30 seconds. A builder sends your price for the slab and the steel, in writing.', paper: true })}
 ${ladderSection({ id: 'prices' })}${reviewsSection(p)}${numbers()}${p.localBar()}${p.coverageMap({ eyebrow: 'Where we build', h: `${SITE.city} is home.<br>We install in ${STATES.length} states.`, lead: 'Pick your state for local wind, soil and permit notes, or type your ZIP and we’ll tell you straight, yes or no.' })}${teamBand()}${timeline({ dark: true, fig: true })}${layoutsRail()}${faqWith(p.faqSection())}${band()}${script()}` },
-    { ...common, path: '/preview/home-e/', quiz: true, post: finish(inHead(PRELOAD_FULL), mapPost, sentence, monoG(p), fastPaint('home-e')), title: 'Home draft E: See your price | Southern Garage Co.',
+    { ...common, path: '/preview/home-e/', quiz: true, post: finish(inHead(PRELOAD_FULL), mapPost, sentence, fastPaint('home-e')), title: 'Home draft E: See your price | Southern Garage Co.',
       body: `${heroFull({ cls: 'hv-xh--e', copy: `<h1>See your price. <span class="o">Slab and all.</span></h1>
 <p class="lead">Type a size like 30x40. See the price for the building, and with the slab our own crew pours. Then get your exact number in writing, locked for ${SITE.priceLockMonths} months.</p>
 ${finder({ id: 'hve', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}
 <p class="hv-xh__alt"><a class="o" href="#sg-quote">Not sure of the size? Answer a few quick questions</a></p>
 ${proofRow(p)}` })}
 ${quoteSection(NEXT_Q)}
-${reviewsSection(p)}${ladderSection({ inc: true })}${slabPair(p.slabSection())}${numbers({ paper: true })}${layoutsRail()}${p.stackSection().replace('href="/#sg-quote"', 'href="#sg-quote"')}${p.coverageMap()}${p.financeCalc()}${faqWith(p.faqSection(FAQ_E(p.WARRANTY), true, 'The questions people ask before they buy.'), { office: true })}${band()}${script()}` },
+${reviewsSection(p)}${ladderSection({ inc: true })}${slabPair(p.slabSection())}${numbers({ paper: true })}${layoutsRail()}${stack(p)}${p.coverageMap()}${fin(p)}${faqWith(p.faqSection(FAQ_E(p.WARRANTY), true, 'The questions people ask before they buy.'), { office: true })}${band()}${script()}` },
   ];
   // The team page waits for real people. Until then there is no page and nothing links to it.
   if (TEAM.length) pages.push(teamPage(p, TEAM, common));

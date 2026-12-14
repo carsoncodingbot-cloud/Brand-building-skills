@@ -157,7 +157,7 @@
     return html;
   }
 
-  /* The scale table marks the standard size you searched */
+  /* The price list marks the standard size you searched */
   function hit(k) { $$('[data-hv-size]').forEach(function (r) { r.classList.toggle('is-hit', r.getAttribute('data-hv-size') === k); }); }
 
   /* Returns { msg, html, foot } */
@@ -318,8 +318,16 @@
       var n = opts.length, text = $$('p:not(.hv-ans__l)', msg).map(function (x) { return x.textContent.trim(); }).join(' ');
       say((text ? text + ' ' : '') + (r.none || (r.answer && !n) ? '' : n + (n === 1 ? ' result.' : ' results.')));
     }
-    /* go: once the results are in, open the first one with a price (its quiz hand-off); with none, the list stays open */
-    function first() { var o = opts.filter(function (x) { return x.hasAttribute('data-hv-quote'); })[0]; if (o) { o.click(); return true; } return false; }
+    /* go: once the results are in, open the first result. A size or layout with a price opens its quiz hand-off (as before);
+       a town, page or guide opens that page. Suggestions ("Try one") and "See all" rows are not results, so with only those
+       the list stays open. */
+    function first() {
+      var o = opts.filter(function (x) { return !x.hasAttribute('data-hv-fill') && !x.classList.contains('hv-o--more'); })[0];
+      if (!o) return false;
+      var row = o.closest('.hv-row'), q = o.hasAttribute('data-hv-quote') ? o : row && $('[data-hv-quote]', row);
+      (q || o).click();
+      return true;
+    }
     function run(go) {
       var v = inp.value, me = ++seq;
       clr.hidden = !v;

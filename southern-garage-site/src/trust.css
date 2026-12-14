@@ -29,6 +29,10 @@ html,body{overflow-x:clip}
 .tr-hero .crumbs ol{align-items:center}
 .tr-hero .crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .tr-hero .crumbs li{display:inline-flex;align-items:center;min-height:44px}
+/* The closing band: one centred block, as on the home page drafts, so its right half is never an empty orange field */
+.band__in{flex-direction:column;align-items:center;text-align:center}
+.band__in h2,.band__in p{margin-inline:auto}
+.band__btns{justify-content:center}
 @media(prefers-reduced-motion:reduce){[class*="tr-"],[class*="tr-"] *{transition:none!important;animation:none!important}}
 
 /*@rv*/
@@ -111,4 +115,16 @@ html,body{overflow-x:clip}
 @media(max-width:1000px){.tr-top__l{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.tr-grp{grid-template-columns:minmax(0,1fr)}.tr-grp__h{position:static}}
 @media(max-width:640px){.tr-top__l{grid-template-columns:minmax(0,1fr);gap:14px}.tr-top__l li{padding:18px}}
-@media(max-width:640px){.tr-toc ul{flex-wrap:nowrap;gap:6px;overflow-x:auto;margin-inline:calc(var(--gut) * -1);padding:2px 48px 8px var(--gut);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}.tr-toc ul::-webkit-scrollbar{display:none}.tr-toc a{padding:0 12px;font-size:13px}.tr-hero h1{font-size:clamp(34px,9.4vw,44px)}.tr-grp summary{font-size:16.5px}}
+/* Phones: the group chips are one row that scrolls sideways. The row fades out at the right edge and a round arrow sits on the
+   fade, so it reads as "more this way"; both go once the row is scrolled to its end (trust.js), and the end padding lets the last
+   chip come fully into view. */
+@media(max-width:640px){
+  .tr-toc{position:relative;margin-inline:calc(var(--gut) * -1)}
+  .tr-toc ul{flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px calc(var(--gut) + 8px) 8px var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 88px),rgba(0,0,0,.12) calc(100% - 20px),rgba(0,0,0,.12));mask-image:linear-gradient(90deg,#000 calc(100% - 88px),rgba(0,0,0,.12) calc(100% - 20px),rgba(0,0,0,.12))}
+  .tr-toc ul::-webkit-scrollbar{display:none}
+  .tr-toc li{flex:none}
+  .tr-toc::after{content:"";position:absolute;right:calc(var(--gut) - 4px);top:7px;width:34px;height:34px;border:2px solid var(--t1);border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/16px no-repeat;pointer-events:none;transition:opacity .15s}
+  .tr-toc.tr-end ul{-webkit-mask-image:none;mask-image:none}
+  .tr-toc.tr-end::after{opacity:0}
+  .tr-toc a{padding:0 12px;font-size:13px}.tr-hero h1{font-size:clamp(34px,9.4vw,44px)}.tr-grp summary{font-size:16.5px}
+}

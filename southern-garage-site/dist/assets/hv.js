@@ -280,7 +280,13 @@ if (r.empty) { say(''); return; }
 var n = opts.length, text = $$('p:not(.hv-ans__l)', msg).map(function (x) { return x.textContent.trim(); }).join(' ');
 say((text ? text + ' ' : '') + (r.none || (r.answer && !n) ? '' : n + (n === 1 ? ' result.' : ' results.')));
 }
-function first() { var o = opts.filter(function (x) { return x.hasAttribute('data-hv-quote'); })[0]; if (o) { o.click(); return true; } return false; }
+function first() {
+var o = opts.filter(function (x) { return !x.hasAttribute('data-hv-fill') && !x.classList.contains('hv-o--more'); })[0];
+if (!o) return false;
+var row = o.closest('.hv-row'), q = o.hasAttribute('data-hv-quote') ? o : row && $('[data-hv-quote]', row);
+(q || o).click();
+return true;
+}
 function run(go) {
 var v = inp.value, me = ++seq;
 clr.hidden = !v;

@@ -38,8 +38,20 @@
 .sgq .qhead h2:focus{outline:none}
 /* Nothing on a draft can drag the page sideways on a phone (the menu drawer's top edge included) */
 html,body{overflow-x:clip}
-/* Financing: the left column reads from the top down, with no floating chip in the middle */
-@media(min-width:1024px){.fin__more{justify-content:flex-start;gap:36px}}
+/* Financing: the left column reads from the top down, with no floating chip in the middle, and is spaced so it ends near the
+   foot of the calculator card beside it */
+@media(min-width:1024px){
+  .fin__more{justify-content:flex-start;gap:56px}
+  .fin__intro .hlock{margin-bottom:36px}.fin__lead{margin-top:28px}
+  .fin__hr{margin-top:6px}
+  .checks.fin__ck{margin-top:20px}.fin__ck li{padding:22px 0}
+  .fin__zero{margin-top:8px;padding:20px 0 21px}
+}
+/* Between 1024 and 1279 the calculator card is narrower, so taller: a little more air on the left */
+@media(min-width:1024px) and (max-width:1279px){.fin__more{gap:72px}.fin__ck li{padding:27px 0}}
+/* The term note: the estimate's rule written out once (homevar.mjs); the short note the calculator rewrites stays hidden */
+.fin__term [data-fin-o=tnote][hidden]{display:none}
+.fin__term .hv-fin__tn{display:block;white-space:normal}
 /* While a draft's search results are open, the bottom bar steps aside so it never covers them (the bar itself is unchanged). */
 body.hv-popopen .obar{visibility:hidden}
 /* Phones: a slightly tighter rhythm between sections than the live pages' 64px, so the drafts read as one scroll */
@@ -80,7 +92,7 @@ html:not(.js) svg[data-hv-svg]{display:none}
 .hv-find__try{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .hv-find__try>span{margin-right:4px;color:var(--t3);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 @media(max-width:640px){.hv-find__try{flex-wrap:nowrap;gap:6px}.hv-find__try .hv-chip{padding:0 12px;font-size:13px}.hv-find__try .hv-chip:nth-of-type(n+4){display:none}}
-.hv-pop{position:absolute;left:0;top:calc(100% + 12px);z-index:90;width:max(100%,560px);max-width:calc(100vw - 2 * var(--gut));max-height:var(--hv-maxh,min(70vh,640px));overflow:auto;overscroll-behavior:contain;padding:8px;border:2px solid var(--t1);border-radius:16px;background:#fff;box-shadow:0 6px 0 var(--t1),0 30px 60px -24px rgba(20,16,12,.45);text-align:left}
+.hv-pop{position:absolute;left:0;right:0;top:calc(100% + 12px);z-index:90;width:auto;max-height:var(--hv-maxh,min(70vh,640px));overflow:auto;overscroll-behavior:contain;padding:8px;border:2px solid var(--t1);border-radius:16px;background:#fff;box-shadow:0 6px 0 var(--t1),0 30px 60px -24px rgba(20,16,12,.45);text-align:left}
 .hv-pop::after{content:"";position:sticky;bottom:-8px;display:block;height:28px;margin:-28px -8px -8px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
 .hv-pop[hidden]{display:none}
 .hv-pop__msg:empty{display:none}
@@ -126,7 +138,7 @@ html:not(.js) svg[data-hv-svg]{display:none}
   /* Phones: the button is the arrow alone (its name is still "See my price"), so the field keeps its width */
   .hv-find__go{display:grid;place-items:center;width:48px;padding:0}.hv-find__gt{display:none}.hv-find__go svg{width:20px;height:20px;margin:0}
   .hv-find--hero .hv-find__box{min-height:62px;padding-left:14px}.hv-find--hero .hv-find__in{font-size:18px}
-  .hv-pop{width:auto;right:0;padding:6px;max-height:min(var(--hv-maxh,70vh),calc(100dvh - 180px))}
+  .hv-pop{padding:6px;max-height:min(var(--hv-maxh,70vh),calc(100dvh - 180px))}
   /* On a phone the row itself is the link; the quote button is a 44px orange arrow beside it, never a full-width bar */
   .hv-o--q:not(.hv-o--wide){min-width:0;width:44px;height:44px;padding:0;font-size:0;letter-spacing:0}
   .hv-o--q:not(.hv-o--wide) svg{width:18px;height:18px}
@@ -176,8 +188,8 @@ html:not(.js) svg[data-hv-svg]{display:none}
 }
 
 /*@hc*/
-/* C's hero: copy and search on the left, our crew's slab job photo on the right, whole (its own 15:16 shape) with its label under
-   it. Phones: the photo first, the two-line headline and the search under it. */
+/* C's hero: copy and search on the left, a finished job from the owner's posts on the right, whole (square, as posted) with its
+   label under it. Phones and tablets: the photo small, its label beside it, then the two-line headline and the search. */
 .hv-hc{padding:clamp(24px,3.2vw,48px) 0 clamp(40px,4.5vw,64px);border-bottom:1px solid var(--line);background:#fff}
 .hv-hc__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(44vw,600px));gap:clamp(32px,4.5vw,72px);align-items:center}
 .hv-hc h1{margin:18px 0 16px;font-size:clamp(38px,4.4vw,64px)}
@@ -187,15 +199,15 @@ html:not(.js) svg[data-hv-svg]{display:none}
 .hv-hc__alt a{display:inline-flex;align-items:center;min-height:44px}
 .hv-hc .hv-proof{margin-top:16px}
 .hv-hc__ph{margin:0}
-.hv-hc__ph img{display:block;width:100%;height:auto;aspect-ratio:800/853;border:2px solid var(--t1);border-radius:16px;box-shadow:0 6px 0 var(--t1);background:#F6F4F1}
+.hv-hc__ph img{display:block;width:100%;height:auto;aspect-ratio:1/1;border:2px solid var(--t1);border-radius:16px;box-shadow:0 6px 0 var(--t1);background:#F6F4F1}
 .hv-hc__ph figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:14px;color:var(--t2);font-size:14px;font-weight:600;line-height:1.4}
 .hv-hc__ph figcaption small{color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 @media(min-width:1600px){.hv-hc__grid{grid-template-columns:minmax(0,1fr) minmax(0,640px)}}
 @media(max-width:900px){
   .hv-hc__grid{grid-template-columns:minmax(0,1fr);gap:18px}
-  .hv-hc__ph{order:-1}
+  .hv-hc__ph{order:-1;display:grid;grid-template-columns:min(280px,50vw) minmax(0,1fr);gap:14px;align-items:end}
   .hv-hc__ph img{border-radius:14px;box-shadow:0 4px 0 var(--t1)}
-  .hv-hc__ph figcaption{margin-top:10px;font-size:13px}
+  .hv-hc__ph figcaption{display:grid;gap:4px;margin:0 0 4px;font-size:13px}
 }
 @media(max-width:640px){
   .hv-hc{padding:12px 0 40px}
@@ -225,39 +237,47 @@ html:not(.js) svg[data-hv-svg]{display:none}
 @media(max-width:640px){.hv-q__copy .checks,.hv-q--lean .hv-q__copy .lead{display:none}.hv-q__call{margin-top:14px}}
 
 /*@lad*/
+/* The price list: one calm row per size on one white card. The size leads in heavy type, what it is and its floor area sit
+   quietly under it, the two prices line up in columns, and the arrow button is the only colour in the row. Hairlines between
+   rows. The row of a searched size is marked in orange. */
 .hv-lad{overflow:hidden;border:2px solid var(--t1);border-radius:16px;background:#fff;box-shadow:0 5px 0 var(--t1)}
-.hv-lad__h,.hv-lad__r{display:grid;grid-template-columns:120px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 206px;gap:20px;align-items:center;padding:0 22px}
-.hv-lad__h{padding-block:14px;border-bottom:2px solid var(--t1);color:var(--t3);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.hv-lad__h span:nth-child(3),.hv-lad__h span:nth-child(4){text-align:right}
-.hv-lad__r{padding-block:14px;border-top:1px solid var(--line);transition:background .15s}
+.hv-lad ol{margin:0;padding:0 clamp(20px,2.6vw,36px)}
+.hv-lad__h,.hv-lad__r{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;gap:24px;align-items:center}
+.hv-lad__h{padding:16px clamp(20px,2.6vw,36px) 14px;border-bottom:1px solid var(--line2);color:var(--t3);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hv-lad__h span:nth-child(2),.hv-lad__h span:nth-child(3){text-align:right}
+.hv-lad__h span:last-child{width:212px}
+.hv-lad__r{position:relative;padding:20px 0;border-top:1px solid var(--line)}
 .hv-lad__r:first-child{border-top:0}
-.hv-lad__r:hover,.hv-lad__r.is-hit{background:#FFF8F3}
-/* Plans drawn in ink on paper; the row you point at, or the size you searched, fills orange */
-.hv-lad__fp{justify-self:start;width:calc(var(--l) * 1.15px);height:calc(var(--w) * 1.15px);border:1.5px solid var(--t1);border-radius:2px;background-color:#fff;background-image:linear-gradient(90deg,rgba(20,16,12,.14) 1px,transparent 1px),linear-gradient(rgba(20,16,12,.14) 1px,transparent 1px);background-size:11.5px 11.5px;background-position:-1px -1px;transition:background-color .15s}
-.hv-lad__r:hover .hv-lad__fp,.hv-lad__r.is-hit .hv-lad__fp{background-color:var(--orange)}
-.hv-lad__sz{display:grid;gap:2px;min-height:44px;align-content:center;color:var(--t1)}
-.hv-lad__sz b{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
-.hv-lad__sz>span{color:var(--t3);font-size:13px;font-weight:600}
-.hv-lad__sz:hover b{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:4px}
-.hv-lad__p{text-align:right;font-variant-numeric:tabular-nums}
-.hv-lad__p small{display:none;color:var(--t3);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.hv-lad__p b{color:var(--t1);font-size:20px;font-weight:900;letter-spacing:-.01em}
-.hv-lad__p i{margin-left:5px;color:var(--t3);font-size:12px;font-style:normal;font-weight:700;white-space:nowrap}
-.hv-lad__go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--t1);border-radius:12px;background:#fff;color:var(--t1);box-shadow:0 3px 0 var(--t1);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
-.hv-lad__go:hover{background:var(--orange)}.hv-lad__go svg{width:14px;height:14px}
-.hv-lad__tax{padding:12px 22px;border-top:2px solid var(--t1);background:#F6F4F1;color:var(--t3);font-size:13px;font-weight:600}
+.hv-lad__r::before{content:"";position:absolute;inset:-1px calc(clamp(20px,2.6vw,36px) * -1) 0;z-index:-1;background:transparent;transition:background .15s}
+.hv-lad__r:hover::before{background:#FAF8F5}
+.hv-lad__r.is-hit::before{background:#FFF1EA;box-shadow:inset 4px 0 0 var(--orange)}
+.hv-lad ol{position:relative;z-index:0}
+.hv-lad__sz{display:grid;gap:4px;min-height:44px;align-content:center;color:var(--t1)}
+.hv-lad__sz b{font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.hv-lad__sz>span{color:var(--t3);font-size:13.5px;font-weight:600;line-height:1.3}
+.hv-lad__sz:hover b{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:5px}
+.hv-lad__p{display:grid;justify-items:end;font-variant-numeric:tabular-nums}
+.hv-lad__p small{display:none;color:var(--t3);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hv-lad__p>span{white-space:nowrap}
+.hv-lad__p b{color:var(--t1);font-size:22px;font-weight:900;letter-spacing:-.015em}
+.hv-lad__p i{margin-left:5px;color:var(--t3);font-size:12px;font-style:normal;font-weight:700}
+.hv-lad__go{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:212px;min-height:46px;padding:0 16px;border:2px solid var(--t1);border-radius:12px;background:var(--orange);color:var(--t1);box-shadow:0 3px 0 var(--t1);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.hv-lad__go:hover{background:#FF7A3D}.hv-lad__go svg{flex:none;width:14px;height:14px}
+.hv-lad__go:focus-visible,.hv-lad__sz:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(max-width:1100px){.hv-lad__go{width:auto}.hv-lad__h span:last-child{width:48px}.hv-lad__gt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hv-lad__go{width:48px;height:48px;padding:0}.hv-lad__go svg{width:18px;height:18px}}
 @media(max-width:860px){
   .hv-lad__h{display:none}
-  /* Phones and tablets: size and plan on top, the two prices under them with the quote arrow beside them */
-  .hv-lad__r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px;grid-template-areas:"sz sz fp" "p1 p2 go";gap:10px 12px;padding:16px 18px}
-  .hv-lad__sz{grid-area:sz}.hv-lad__fp{grid-area:fp;justify-self:end;align-self:start}.hv-lad__p1{grid-area:p1}.hv-lad__p2{grid-area:p2}
-  .hv-lad__go{grid-area:go;align-self:end;justify-self:end;width:48px;height:48px;padding:0;font-size:0;letter-spacing:0;gap:0;background:var(--orange)}
-  .hv-lad__go svg{width:18px;height:18px}
-  .hv-lad__p{text-align:left}.hv-lad__p small{display:block}
-  .hv-lad__tax{padding:12px 18px}
+  /* Phones and tablets: the size on top, the two prices under it in two columns, the arrow beside them */
+  .hv-lad ol{padding:0 16px}
+  .hv-lad__r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"sz sz go" "p1 p2 go";gap:4px 12px;padding:13px 0}
+  .hv-lad__r::before{inset:-1px -16px 0}
+  .hv-lad__sz{grid-area:sz;min-height:44px;gap:1px}.hv-lad__p1{grid-area:p1}.hv-lad__p2{grid-area:p2}
+  .hv-lad__sz b{font-size:22px}.hv-lad__sz>span{font-size:12.5px}
+  .hv-lad__go{grid-area:go;align-self:center;width:44px;height:44px;min-height:44px;border-radius:12px}
+  .hv-lad__p{justify-items:start}.hv-lad__p small{display:block;margin-bottom:0;line-height:1.3}.hv-lad__p>span{line-height:1.2}
+  .hv-lad__p b{font-size:19px}.hv-lad__p i{margin-left:4px;font-size:11px}
 }
-@media(min-width:561px) and (max-width:860px){.hv-lad__r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.hv-lad__go{width:auto;padding:0 16px;font-size:12px;letter-spacing:.04em;gap:8px}}
-@media(max-width:400px){.hv-lad__fp{width:calc(var(--l) * .95px);height:calc(var(--w) * .95px);background-size:9.5px 9.5px}.hv-lad__p b{font-size:18px}.hv-lad__r{gap:10px;padding:14px}}
+@media(max-width:360px){.hv-lad__r{gap:8px 8px}.hv-lad__p b{font-size:17px}.hv-lad__p i{margin-left:3px;font-size:10.5px}.hv-lad__p small{font-size:10px;letter-spacing:.06em}}
 
 /*@lay*/
 .hv-lc{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;border:2px solid var(--t1);border-radius:16px;background:#fff;color:var(--t1);box-shadow:0 5px 0 var(--t1);transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
@@ -304,8 +324,9 @@ html:not(.js) svg[data-hv-svg]{display:none}
 .hv-num__star{color:var(--orange);font-size:30px;-webkit-text-stroke:1.5px var(--t1)}
 .hv-num__t>span{margin-top:10px;color:var(--t3);font-size:14.5px;font-weight:600;line-height:1.45}
 /* Where each number can be checked, pinned to the bottom of its tile */
-.hv-num__src{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:14px;color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.hv-num__src::before{content:"";flex:none;width:14px;height:2px;background:currentColor}
+.hv-num__src{display:flex;align-items:flex-start;gap:6px;margin-top:auto;padding-top:14px;color:var(--t1);font-size:12px;font-weight:800;line-height:1.4;letter-spacing:.06em;text-transform:uppercase}
+/* The dash sits on the first line of the caption (centred on that line), however many lines the caption wraps to */
+.hv-num__src::before{content:"";flex:none;width:14px;height:2px;margin-top:calc(.7em - 1px);background:currentColor}
 .hv-num__t>span+.hv-num__src{margin-top:auto}
 .hv-num__big .hv-num__src{padding-top:16px}
 .hv-num__big{grid-column:1/3;grid-row:1/4;background:var(--orange);box-shadow:0 6px 0 var(--t1)}
@@ -367,16 +388,18 @@ html:not(.js) svg[data-hv-svg]{display:none}
 .hv-tl__s p{color:var(--t3);font-size:15px;line-height:1.5}
 .hv-tl__s p b{color:var(--t1);font-weight:800}
 .hv-tl__s small{justify-self:end;color:var(--t3);font-size:12px;font-weight:800;letter-spacing:.12em;text-align:right;text-transform:uppercase}
-/* With the steel illustration beside the steps (C) */
-.hv-tl__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:center}
+/* With our job photos beside the steps (C): the slab photo level with the first step, the steel next to it */
+.hv-tl__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:start}
 .hv-tl--fig .hv-tl__s{grid-template-columns:46px minmax(0,1fr) auto;align-content:center;gap:4px 20px}
 .hv-tl--fig .hv-tl__s>h3{grid-column:2;grid-row:1}.hv-tl--fig .hv-tl__s>p{grid-column:2;grid-row:2}.hv-tl--fig .hv-tl__s>small{grid-column:3;grid-row:1/3}.hv-tl--fig .hv-tl__n{grid-row:1/3}
-.hv-tl__fig{margin:0}
-.hv-tl__ph{position:relative;overflow:hidden;aspect-ratio:16/10;border:2px solid var(--t1);border-radius:16px;background:#F6F4F1;box-shadow:0 5px 0 var(--t1)}
-.hv-tl__ph img{display:block;width:100%;height:100%;object-fit:contain}
-.hv-tl__fig figcaption{margin-top:14px;color:var(--t3);font-size:14.5px;font-weight:600;line-height:1.5}
-.hv-tl__fig figcaption b{color:var(--t1);font-weight:900}
-@media(max-width:1100px){.hv-tl__grid{grid-template-columns:minmax(0,1fr)}.hv-tl__fig{max-width:640px}}
+.hv-jfs{display:grid;gap:22px}
+.hv-jf{display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:16px;align-items:end;margin:0}
+.hv-jf__ph{overflow:hidden;aspect-ratio:var(--ar);border:2px solid var(--t1);border-radius:16px;background:#F6F4F1;box-shadow:0 4px 0 var(--t1)}
+.hv-jf__ph img{display:block;width:100%;height:100%;object-fit:contain}
+.hv-jf figcaption{color:var(--t3);font-size:14px;font-weight:600;line-height:1.45}
+.hv-jf figcaption small{display:block;margin-bottom:4px;color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hv-jf figcaption b{color:var(--t1);font-weight:900}
+@media(max-width:1100px){.hv-tl__grid{grid-template-columns:minmax(0,1fr)}.hv-jfs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;max-width:760px}.hv-jf{grid-template-columns:minmax(0,1fr);gap:10px}.hv-jf figcaption{font-size:13.5px}}
 @media(max-width:900px){
   .hv-tl__ol{grid-auto-rows:auto}
   .hv-tl__s,.hv-tl--fig .hv-tl__s{grid-template-columns:46px minmax(0,1fr);gap:8px 16px;align-items:center;padding:20px 18px}
@@ -413,12 +436,13 @@ html:not(.js) svg[data-hv-svg]{display:none}
 .slab__pair .shot img{object-fit:contain;background:#F6F4F1}
 .slab__pair .shot figcaption small{letter-spacing:.08em}
 .hv-by{font-style:normal}
-.slab__pair .hv-by{display:none}
+/* One label under every job photo in the section: "Job photo" */
+.slab .hv-by{display:none}
 .slab__pair .shot figcaption small{white-space:nowrap}
 
 /*@inc*/
 /* What each price covers: one table, both columns lined up at every width */
-.hv-inc{margin-top:20px;overflow:hidden;border:2px solid var(--t1);border-radius:16px;background:#fff}
+.hv-inc{margin-top:24px;overflow:hidden;border:2px solid var(--t1);border-radius:16px;background:#fff}
 .hv-inc table{width:100%;border-collapse:collapse;color:var(--t1);font-size:15px}
 .hv-inc th,.hv-inc td{padding:11px 20px;border-top:1px solid var(--line);text-align:left;font-weight:700}
 .hv-inc thead th{border-top:0;border-bottom:2px solid var(--t1);background:#F6F4F1;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
@@ -449,6 +473,7 @@ html:not(.js) .hv-rv .rwall__more{display:none}
 .hv-rw__all span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800}
 .hv-rw__all span svg{width:16px;height:16px;color:var(--orange)}
 .hv-rv .rwall__foot{margin-top:26px}
+.hv-rw__g{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .hv-rv .rwall__more{display:inline-flex}
 .hv-rw.is-open~.rwall__foot .rwall__more{display:none}
 @media(max-width:1100px){
@@ -486,6 +511,12 @@ html:not(.js) .hv-rv .rwall__more{display:none}
 /* Draft E only: a tighter rhythm between sections, so the whole page reads in fewer screens */
 main>.sec{padding-block:clamp(48px,5vw,72px)}
 @media(max-width:640px){main>.sec{padding-block:44px}.slab__checks{display:none}.hv-num__big .hv-num__st{display:none}.hv-num__big>div{margin-bottom:4px}}
+
+/*@a*/
+/* Draft A: the same tighter rhythm between sections as E, so the price list starts about two screens down */
+main>.sec{padding-block:clamp(48px,5vw,72px)}
+#quote .hv-q__copy{padding-top:0}
+@media(max-width:640px){main>.sec{padding-block:44px}}
 
 /*@tp*/
 .hv-tp{padding:clamp(24px,3.5vw,44px) 0 clamp(56px,7vw,96px);border-bottom:1px solid var(--line);background:var(--ink2)}
