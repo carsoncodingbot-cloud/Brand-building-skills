@@ -20,15 +20,10 @@ pk.innerHTML = '<span>Pricing</span><b data-hv-pk-t></b><button type="button" da
 q.parentNode.insertBefore(pk, q);
 $('[data-hv-pk-back]', pk).addEventListener('click', function () {
 var t = back;
-if (!t || !document.contains(t)) t = $('.hv-find__in') || $('[data-hv-tile]');
+if (!t || !document.contains(t)) t = $('.hv-find__in');
 if (!t) return;
 var f = t.closest && t.closest('[data-hv-finder]');
-if (f || t.matches('.hv-find__in')) {
-var inp = f ? $('.hv-find__in', f) : t;
-inp.scrollIntoView({ behavior: BEH, block: 'center' }); inp.focus({ preventScroll: true }); return;
-}
-var pan = t.closest && t.closest('.hv-dpan');
-if (pan && !pan.hidden) { pan.scrollIntoView({ behavior: BEH, block: 'center' }); t.focus({ preventScroll: true }); return; }
+if (f) t = $('.hv-find__in', f);
 t.scrollIntoView({ behavior: BEH, block: 'center' }); t.focus({ preventScroll: true });
 });
 return pk;
@@ -123,7 +118,7 @@ return '<div class="hv-gr' + (cls ? ' ' + cls : '') + '" role="group" aria-label
 }
 function sugGroup(d, label) { return group(label || 'Try one', d.q.slice(0, 5).map(function (s) { return '<button type="button" class="hv-o hv-o--sug" role="option" data-hv-fill="' + esc(s) + '">' + esc(s) + '</button>'; }), 'hv-gr--sug'); }
 function foot(d) {
-return d.line + ' Every price is plus tax. Standard sizes are priced as of ' + d.pd + ', and layouts and carports (building only) as of ' + d.ld + '.';
+return d.line + ' Every price is plus tax. Standard-size prices effective ' + d.pd + '.';
 }
 var TYPES = [['g', 'Garages', '/metal-garage-layouts/'], ['s', 'Shops and RV bays', '/metal-garage-layouts/#big-door'], ['w', 'Walk-in door buildings', '/metal-garage-layouts/#walk-in'], ['c', 'Carports', '/steel-carports/'], ['b', 'Barns', '/steel-barns/']];
 function byType(ys, first, w, l) {
@@ -169,7 +164,7 @@ hit(w + 'x' + l);
 return { msg: msg + hNote, html: byType(lays, stdRow(std, true, realH ? h : 0), w, l), foot: foot(d) };
 }
 if (lays.length) {
-msg = '<p><b class="n">' + sz(w, l) + '</b> is not one of our nine standard sizes, but we have a price for it below.</p>';
+msg = '<p><b class="n">' + sz(w, l) + '</b> is not one of our ' + d.s.length + ' standard sizes, but we have a price for it below.</p>';
 return { msg: msg + hNote, html: byType(lays, null, w, l), foot: foot(d) };
 }
 var near = d.s.slice().sort(function (a, b) { return Math.hypot(a[0] - w, a[1] - l) - Math.hypot(b[0] - w, b[1] - l); }).slice(0, 3);
@@ -248,12 +243,14 @@ var phL = inp.getAttribute('placeholder'), phS = inp.getAttribute('data-hv-short
 if (phS && window.matchMedia) { var mq = matchMedia('(max-width:480px)'), ph = function () { inp.setAttribute('placeholder', mq.matches ? phS : phL); }; ph(); if (mq.addEventListener) mq.addEventListener('change', ph); }
 var api = { root: root, inp: inp, isOpen: function () { return open; } };
 function setOpen(v) {
+var was = open;
 open = v; inp.setAttribute('aria-expanded', v ? 'true' : 'false');
 root.classList.toggle('is-open', v);
 if (v) fit();
 pop.hidden = !v;
 if (!v) setAct(-1);
 barState();
+if (v && !was) lift();
 }
 function setAct(i) {
 if (opts[act]) { opts[act].classList.remove('is-act'); opts[act].setAttribute('aria-selected', 'false'); }
@@ -308,6 +305,7 @@ window.addEventListener('scrollend', done);
 }
 }
 inp.addEventListener('focus', function () { load().catch(function () {}); lift(); if (!open && inp.value) run(); else if (!open && !hero) run(); });
+inp.addEventListener('click', function () { if (!open && (inp.value || !hero)) run(); else lift(); });
 inp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 60); });
 inp.addEventListener('keydown', function (e) {
 var k = e.key;
@@ -322,7 +320,7 @@ else if (k === 'Tab') setOpen(false);
 else if (k === 'Home' || k === 'End') setAct(-1);
 });
 clr.addEventListener('click', function () { inp.value = ''; inp.focus(); run(); });
-if (go) go.addEventListener('click', function () { inp.focus(); if (inp.value) run(); });
+root.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); inp.focus({ preventScroll: true }); if (inp.value) run(); else lift(); });
 pop.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
 pop.addEventListener('mousemove', function (e) { var o = e.target.closest('[role=option]'); if (o && opts.indexOf(o) !== act) setAct(opts.indexOf(o)); });
 pop.addEventListener('click', function (e) {
@@ -342,21 +340,6 @@ e.preventDefault();
 var fid = c.getAttribute('data-hv-for'), f = finders.filter(function (x) { return fid ? x.root.getAttribute('data-hv-finder') === fid : x.root.contains(c); })[0] || finders[0];
 if (f) f.fill(c.getAttribute('data-hv-fill'));
 });
-var tiles = $$('[data-hv-tile]');
-tiles.forEach(function (a) {
-a.addEventListener('click', function (e) {
-var pan = document.getElementById(a.getAttribute('aria-controls'));
-if (!pan) return;
-e.preventDefault();
-var on = a.getAttribute('aria-expanded') !== 'true';
-tiles.forEach(function (x) { var p2 = document.getElementById(x.getAttribute('aria-controls')); x.setAttribute('aria-expanded', x === a && on ? 'true' : 'false'); if (p2) p2.hidden = !(x === a && on); });
-if (on) {
-var r = pan.getBoundingClientRect();
-if (r.bottom > innerHeight || r.top < 0) pan.scrollIntoView({ behavior: BEH, block: 'nearest' });
-var f = $('[data-hv-quote]', pan); if (f) f.focus({ preventScroll: true });
-}
-});
-});
 $$('[data-hv-rail-track]').forEach(function (tr) {
 var sec = tr.closest('section'), nav = $('[data-hv-railnav]', sec), bs = $$('[data-hv-rail]', sec);
 function upd() {
@@ -366,5 +349,66 @@ bs.forEach(function (b) { b.disabled = +b.getAttribute('data-hv-rail') < 0 ? tr.
 }
 bs.forEach(function (b) { b.addEventListener('click', function () { var c = tr.firstElementChild; var step = c ? c.getBoundingClientRect().width + 24 : tr.clientWidth * .8; tr.scrollBy({ left: step * +b.getAttribute('data-hv-rail'), behavior: BEH }); }); });
 tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+});
+$$('img[data-hv-src]').forEach(function (img) { img.srcset = img.getAttribute('data-hv-srcset'); img.src = img.getAttribute('data-hv-src'); img.removeAttribute('data-hv-src'); img.removeAttribute('data-hv-srcset'); });
+var SVGNS = 'http://www.w3.org/2000/svg';
+$$('[data-hv-dots]').forEach(function (g) {
+var svg = g.ownerSVGElement, rows = window.HV_MAP && window.HV_MAP.dots;
+if (!rows) return;
+function draw() {
+var sel = svg.querySelector('.map__st.sel'), ab = sel ? sel.getAttribute('data-ab') : '', frag = document.createDocumentFragment();
+rows.forEach(function (c) {
+var a = document.createElementNS(SVGNS, 'a');
+a.setAttribute('href', c[0]); a.setAttribute('class', 'map__city' + (c[1] === ab ? ' in' : '')); a.setAttribute('data-in', c[1]);
+a.setAttribute('tabindex', '-1'); a.setAttribute('aria-hidden', 'true');
+a.innerHTML = '<circle cx="' + c[3] + '" cy="' + c[4] + '" r="9" class="map__hit"/><circle cx="' + c[3] + '" cy="' + c[4] + '" r="3.4"/><title>' + esc(c[2]) + '</title>';
+frag.appendChild(a);
+});
+g.appendChild(frag);
+}
+if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); draw(); } }, { rootMargin: '600px 0px' }); io.observe(svg); }
+else draw();
+});
+$$('[data-map] svg').forEach(function (svg) {
+var sts = $$('.map__st.on', svg);
+if (!sts.length) return;
+var mid = sts.map(function (s) { var b = s.getBBox(); return [b.x + b.width / 2, b.y + b.height / 2]; });
+var ring = null;
+function stop(s) { sts.forEach(function (x) { x.setAttribute('tabindex', x === s ? '0' : '-1'); }); }
+function unring() { if (ring) { ring.remove(); ring = null; } }
+function draw(s) {
+unring();
+ring = document.createElementNS(SVGNS, 'g'); ring.setAttribute('class', 'hv-mapring'); ring.setAttribute('aria-hidden', 'true');
+['hv-mapring__h', 'hv-mapring__o'].forEach(function (c) { var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', s.getAttribute('d')); p.setAttribute('class', c); ring.appendChild(p); });
+svg.appendChild(ring);
+}
+function next(i, dx, dy) {
+var best = -1, bs = Infinity, o = mid[i];
+mid.forEach(function (m, j) {
+if (j === i) return;
+var x = m[0] - o[0], y = m[1] - o[1], along = x * dx + y * dy, across = Math.abs(x * dy - y * dx);
+if (along <= 0) return;
+var sc = along + across * 2;
+if (sc < bs) { bs = sc; best = j; }
+});
+return best;
+}
+var KEYS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+sts.forEach(function (s, i) {
+s.addEventListener('keydown', function (e) {
+var j = -1;
+if (KEYS[e.key]) j = next(i, KEYS[e.key][0], KEYS[e.key][1]);
+else if (e.key === 'Home') j = 0;
+else if (e.key === 'End') j = sts.length - 1;
+else return;
+e.preventDefault();
+if (j < 0) return;
+stop(sts[j]); sts[j].focus();
+});
+s.addEventListener('focus', function () { stop(s); var kb = true; try { kb = s.matches(':focus-visible'); } catch (err) {} if (kb) draw(s); });
+s.addEventListener('blur', unring);
+});
+var mo = new MutationObserver(function () { if (svg.contains(document.activeElement)) return; var sel = svg.querySelector('.map__st.on[aria-pressed="true"]'); if (sel) stop(sel); });
+sts.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['aria-pressed'] }); });
 });
 })();

@@ -1,4 +1,5 @@
-/* Home page drafts (/preview/). Cut into named blocks; src/homevar.mjs inlines "base" plus the blocks each page uses.
+/* Home page drafts (/preview/). Cut into named blocks; src/homevar.mjs puts "base" plus the blocks each page uses into that
+   page's own file (/assets/hv-<page>.css), and inlines the rules its first screen needs.
    Every class here starts with hv- (the build checks), and every radius is one of the site's tokens: cards 16px,
    inputs and buttons 12 to 14px, pills 99px. Same look as the rest of the site: white cards, 2px ink edges, hard ink shadows. */
 /*@base*/
@@ -35,8 +36,8 @@
 /* The quiz card takes focus after a hand-off without the square ring; its heading carries the focus */
 #sg-quote:focus{outline:none}
 .sgq .qhead h2:focus{outline:none}
-/* The map's city dots are for the mouse only on these drafts (see quietMap in homevar.mjs); touch goes through the state panel */
-@media(hover:none),(max-width:900px){.map__city{pointer-events:none}}
+/* Nothing on a draft can drag the page sideways on a phone (the menu drawer's top edge included) */
+html,body{overflow-x:clip}
 /* Financing: the left column reads from the top down, with no floating chip in the middle */
 @media(min-width:1024px){.fin__more{justify-content:flex-start;gap:36px}}
 /* While a draft's search results are open, the bottom bar steps aside so it never covers them (the bar itself is unchanged). */
@@ -44,7 +45,8 @@ body.hv-popopen .obar{visibility:hidden}
 /* Phones: a slightly tighter rhythm between sections than the live pages' 64px, so the drafts read as one scroll */
 @media(max-width:640px){main>.sec{padding-block:52px}}
 /* Without JavaScript nothing visible is dead: search fields and rail arrows hide; every "Get my exact price" is a link to the quiz */
-html:not(.js) .hv-find,html:not(.js) .hv-sp__find,html:not(.js) .hv-rail__nav{display:none}
+/* Without JavaScript the search is a plain form that opens the sizes and prices page; only the "Try" chips need the script */
+html:not(.js) .hv-find__try,html:not(.js) .hv-rail__nav{display:none}
 .hv-sp__more .btn{max-width:100%;white-space:normal;text-align:center}
 @media(prefers-reduced-motion:reduce){[class*="hv-"],[class*="hv-"] img{transition:none!important;animation:none!important}}
 
@@ -56,7 +58,8 @@ html:not(.js) .hv-find,html:not(.js) .hv-sp__find,html:not(.js) .hv-rail__nav{di
 .hv-find__box{display:flex;align-items:center;gap:8px;min-height:60px;padding:0 6px 0 16px;border:2px solid var(--t1);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--t1)}
 .hv-find__box:focus-within{outline:3px solid var(--orange);outline-offset:3px}
 .hv-find__box>svg{flex:none;width:22px;height:22px;color:var(--t1)}
-.hv-find__in{flex:1;min-width:0;height:56px;border:0;background:none;outline:none;color:var(--t1);font-size:18px;font-weight:700}
+.hv-find__in{flex:1;min-width:0;height:56px;border:0;background:none;outline:none;color:var(--t1);font-size:18px;font-weight:700;-webkit-appearance:none;appearance:none}
+.hv-find__in::-webkit-search-cancel-button,.hv-find__in::-webkit-search-decoration{-webkit-appearance:none;display:none}
 .hv-find__in::placeholder{color:#7A6E63;font-weight:600}
 .hv-find__clr{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:var(--t1);cursor:pointer}
 .hv-find__clr[hidden]{display:none}.hv-find__clr svg{width:18px;height:18px}.hv-find__clr:hover{background:#F3EFEA}
@@ -94,8 +97,8 @@ html:not(.js) .hv-find,html:not(.js) .hv-sp__find,html:not(.js) .hv-rail__nav{di
 .hv-o__pr b{color:var(--t1);font-size:15px;font-weight:900;white-space:nowrap}
 .hv-o__pr>span{white-space:nowrap}
 .hv-o--q{flex:none;align-self:center;justify-content:center;gap:6px;min-width:96px;padding:8px 12px;border-color:var(--t1);background:var(--orange);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 3px 0 var(--t1)}
-.hv-o--q:hover{background:#FF7A45}
-.hv-o--q.is-act{outline:3px solid var(--t1);outline-offset:2px;background:#FF7A45}
+.hv-o--q:hover{background:#FF7A3D}
+.hv-o--q.is-act{outline:3px solid var(--t1);outline-offset:2px;background:#FF7A3D}
 .hv-o--q svg{width:14px;height:14px}
 .hv-o--wide{width:100%;min-height:52px;font-size:13px}
 .hv-o--big{align-items:flex-start;padding:12px}
@@ -120,25 +123,36 @@ html:not(.js) .hv-find,html:not(.js) .hv-sp__find,html:not(.js) .hv-rail__nav{di
 }
 
 /*@xh*/
-/* The full-bleed photo hero (A, B, E): the live home hero's treatment, with the search as the main action. */
+/* The photo hero (A and E): the live home hero's look, with the search as the main action. The picture is never cropped:
+   phones get the 16:10 cut in a 16:10 frame, big screens the square picture in a square frame beside the copy. */
 .hv-xh{z-index:3;overflow:visible;background:#fff}
 .hv-xh .hero__media{overflow:hidden}
-.hv-xh .hero__grid{display:flex;align-items:center;min-height:clamp(600px,calc(100vh - var(--hdr) - 30px),780px)}
+.hv-xh .hero__media img{object-fit:contain;background:#F6F4F1}
 .hv-xh .hero__copy{max-width:520px}
 .hv-xh h1{max-width:14ch}
 .hv-xh .lead{max-width:470px}
 .hv-xh .hv-find{margin-top:6px}
-.hv-xh .hv-ill--hero{left:86px;right:auto;bottom:auto;top:26px}
 .hv-xh__alt{margin-top:16px;font-size:15px;font-weight:700}
 .hv-xh__alt a{display:inline-flex;align-items:center;min-height:44px}
 .hv-xh .sgq{margin-top:22px}
 /* The photo's tips stay closed until someone points at one */
 .hv-xh .spot.on span{opacity:0}
 .hv-xh .spot.on:is(:hover,:focus-visible) span{opacity:1}
-@media(min-width:1600px){.hv-xh .hero__copy{max-width:560px}}
+@media(min-width:901px){
+  .hv-xh{--hv-h:clamp(600px,calc(100vh - var(--hdr) - 30px),780px);--hv-side:min(var(--hv-h),calc(100vw - max(var(--gut),(100vw - var(--wrap)) / 2) - 560px))}
+  .hv-xh .hero__grid{display:flex;align-items:center;min-height:var(--hv-h)}
+  .hv-xh .hero__media{left:auto;right:0;top:0;bottom:0;width:var(--hv-side);height:var(--hv-side);min-height:0;margin-block:auto;-webkit-mask-image:none;mask-image:none;border:2px solid var(--t1);border-right:0;border-radius:16px 0 0 16px}
+  .hv-xh .hv-ill--hero{left:14px;right:auto;bottom:auto;top:14px}
+  .hv-xh .hero__tag{left:auto;right:14px;top:14px;width:min(300px,calc(100% - 140px))}
+  .hv-xh .seal{right:auto;left:14px;bottom:14px;width:108px;height:108px}
+  .hv-xh .seal b{font-size:32px}
+}
+@media(min-width:1600px){.hv-xh{--hv-h:clamp(600px,calc(100vh - var(--hdr) - 30px),900px)}.hv-xh .hero__copy{max-width:560px}}
 @media(max-width:900px){
+  .hv-xh{display:flex;flex-direction:column}
+  .hv-xh .hero__media{order:-1}
   .hv-xh .hero__grid{display:block;min-height:0}
-  .hv-xh .hv-ill--hero{left:10px;top:10px}
+  .hv-xh .hv-ill--hero{left:10px;right:auto;bottom:auto;top:10px}
   .hv-xh .hero__tag{left:10px;right:auto;top:auto;bottom:10px;max-width:calc(100% - 20px)}
   .hv-xh .hero__copy{max-width:none}
 }
@@ -150,84 +164,45 @@ html:not(.js) .hv-find,html:not(.js) .hv-sp__find,html:not(.js) .hv-rail__nav{di
 }
 
 /*@hc*/
-.hv-hc{padding:clamp(28px,4.5vw,64px) 0 clamp(72px,8vw,112px);border-bottom:1px solid var(--line);background:#fff}
-.hv-hc__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
-.hv-hc__media{margin-top:54px}
-.hv-hc h1{margin:22px 0 18px;font-size:clamp(40px,5vw,68px)}
+/* C's hero: copy and search on the left; on the right the work in order, 01 the slab (job photo) beside a line on who pours
+   it, then 02 the steel (illustration) across the full width. Both pictures whole, labels under them. */
+.hv-hc{padding:clamp(24px,3.2vw,48px) 0 clamp(40px,4.5vw,64px);border-bottom:1px solid var(--line);background:#fff}
+.hv-hc__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,4.5vw,72px);align-items:stretch}
+.hv-hc h1{margin:18px 0 16px;font-size:clamp(38px,4.2vw,60px)}
 .hv-hc .lead{max-width:48ch}
-.hv-hc .hv-find{margin-top:30px;max-width:560px}
-.hv-hc__media{position:relative;padding:0 0 64px}
-.hv-hc__steel{position:relative}
-.hv-hc__steel img{width:100%;height:auto;border:2px solid var(--t1);border-radius:16px;box-shadow:0 6px 0 var(--t1)}
-.hv-hc .hv-ill--br{right:auto;left:12px;bottom:16px}
-.hv-hc__slab{position:absolute;right:12px;bottom:0;width:40%;transform:rotate(2deg)}
-.hv-hc__slab img{width:100%;height:auto;border:2px solid var(--t1);border-radius:16px;box-shadow:0 6px 0 var(--t1)}
-.hv-hc figcaption{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:2px solid var(--t1);border-radius:12px;background:#fff;color:var(--t1);font-size:13px;font-weight:900;line-height:1.15}
-.hv-hc figcaption small{display:block;color:var(--t3);font-size:12px;font-weight:700}
-.hv-hc figcaption .n{display:grid;place-items:center;flex:none;width:28px;height:28px;border:2px solid var(--t1);border-radius:12px;background:var(--orange);font-size:12px}
-@media(max-width:900px){.hv-hc__grid{grid-template-columns:minmax(0,1fr)}.hv-hc__media{order:-1;margin-top:0;padding-bottom:48px}.hv-hc__slab{right:10px;width:38%}.hv-hc figcaption .n{display:none}.hv-hc figcaption{padding-left:12px}}
-/* The seasonal bar is 68px tall on a phone: leave room for it under the hero so it never covers the buttons */
-@media(max-width:640px){.hv-hc{padding-bottom:92px}.hv-hc h1{font-size:clamp(34px,9.4vw,44px);margin:16px 0 12px}.hv-hc .lead{font-size:16px}.hv-hc .hv-cta .btn{flex:1 1 100%}.hv-hc .hv-kick span{font-size:12px}.hv-hc figcaption{font-size:12px}}
-
-/*@hd*/
-.hv-hd{padding:clamp(28px,4vw,56px) 0 clamp(48px,6vw,80px);border-bottom:1px solid var(--line);background:var(--ink2)}
-.hv-hd__grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(32px,4vw,64px);align-items:center}
-.hv-hd h1{margin:20px 0 14px;font-size:clamp(40px,5vw,68px)}
-.hv-hd .lead{max-width:44ch}
-.hv-hd__alt{margin-top:18px;color:var(--t2);font-size:15px;font-weight:600}
-.hv-hd__alt a{display:inline-flex;align-items:center;min-height:44px}
-.hv-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.hv-tile{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;border:2px solid var(--t1);border-radius:16px;background:#fff;color:var(--t1);box-shadow:0 4px 0 var(--t1);transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
-.hv-tile:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--t1)}
-.hv-tile[aria-expanded=true]{background:#FFF1EA;outline:3px solid var(--orange);outline-offset:2px}
-/* 3:2 fits the size covers exactly and the layout drawings with a thin band of their own pale ground: nothing is cut off */
-.hv-tile__ph{position:relative;display:block;aspect-ratio:3/2;border-bottom:2px solid var(--t1);background:#EEF0F0;overflow:hidden;flex:none}
-.hv-tile__ph img,.hv-tile__ph picture{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
-.hv-tile__ph .hv-ill{right:8px;bottom:8px;font-size:12px}
-.hv-tile__bd{display:block;padding:10px 46px 12px 12px}
-.hv-tile__bd b{display:block;font-size:16.5px;font-weight:900;letter-spacing:-.01em;line-height:1.15}
-.hv-tile__bd small{display:block;margin-top:2px;color:var(--t3);font-size:13px;font-weight:600;line-height:1.4}
-.hv-tile__go{position:absolute;right:10px;bottom:12px;display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--t1);border-radius:50%;background:var(--orange);color:var(--t1);transition:transform .2s var(--ease)}
-.hv-tile[aria-expanded=true] .hv-tile__go{transform:rotate(90deg)}
-.hv-tile__go svg{width:16px;height:16px}
-.hv-dpan{margin-top:28px;padding:22px;border:2px solid var(--t1);border-radius:16px;background:#fff;box-shadow:0 5px 0 var(--t1)}
-.hv-dpan[hidden]{display:none}
-.hv-dpan__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;margin-bottom:14px}
-.hv-dpan__top p{color:var(--t2);font-size:16px;font-weight:600}.hv-dpan__top p b{color:var(--t1);font-weight:900}
-.hv-dpan__top a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:800}
-.hv-dpan__l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.hv-dop{position:relative;display:grid;gap:2px;width:100%;height:100%;min-height:44px;padding:14px 52px 14px 16px;border:2px solid var(--t1);border-radius:14px;background:#fff;color:var(--t1);text-align:left;cursor:pointer;box-shadow:0 3px 0 var(--t1)}
-.hv-dop:hover{background:#FFF1EA}
-.hv-dop b{font-size:19px;font-weight:900;letter-spacing:-.01em}
-.hv-dop span{color:var(--t3);font-size:13px;font-weight:600}
-.hv-dop em{color:var(--t2);font-size:13px;font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}.hv-dop em b{font-size:16px;color:var(--t1)}
-.hv-dop i{position:absolute;right:12px;top:50%;display:grid;place-items:center;width:30px;height:30px;margin-top:-15px;border:2px solid var(--t1);border-radius:50%;background:var(--orange)}
-.hv-dop i svg{width:14px;height:14px}
-.hv-dop--any{background:#F6F4F1}
-/* The strip under D's first screen: two of our slab job photos and who we are */
-.hv-dpr{padding:clamp(28px,3.5vw,44px) 0;border-bottom:1px solid var(--line);background:#fff}
-.hv-dpr__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hv-dpr__ph{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.hv-dpr .shot img{aspect-ratio:3/2;object-fit:cover}
-.hv-dpr h2{margin-top:14px;font-size:clamp(26px,2.6vw,36px);line-height:1.12}
-.hv-dpr__f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
-.hv-dpr__f li{display:flex}
-.hv-dpr__f li>a,.hv-dpr__f li:not(:has(a)){display:grid;align-content:start;gap:4px;width:100%;padding:14px 16px;border:2px solid var(--t1);border-radius:14px;background:#fff;color:var(--t1)}
-.hv-dpr__f li>a:hover{background:#FFF1EA}
-.hv-dpr__f b{font-size:17px;font-weight:900;line-height:1.2}
-.hv-dpr__f span{color:var(--t3);font-size:13px;font-weight:600;line-height:1.4}
-@media(max-width:1000px){.hv-dpr__in{grid-template-columns:minmax(0,1fr)}.hv-dpr__ph{order:2}}
-@media(max-width:640px){.hv-dpr__f{grid-template-columns:minmax(0,1fr)}.hv-dpr__f li>a,.hv-dpr__f li:not(:has(a)){grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:4px 10px;padding:12px 14px}.hv-dpr__ph{gap:12px}}
-@media(max-width:1000px){.hv-hd__grid{grid-template-columns:minmax(0,1fr)}.hv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-dpan__l{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Phone and tablet: the type tiles come right after the heading, the proof chips and size link follow them */
-@media(max-width:1000px){.hv-hd__grid{row-gap:0}.hv-hd__head{display:contents}.hv-hd__head>*{order:0}.hv-hd .hv-tiles{order:1;margin-top:20px}.hv-hd .hv-proof{order:2;margin-top:22px}.hv-hd__alt{order:3}}
-@media(max-width:640px){
-  .hv-hd h1{font-size:clamp(36px,10.4vw,46px);margin:16px 0 10px}.hv-hd .lead{font-size:16px}
-  .hv-tiles{gap:12px}
-  .hv-tile__bd{padding:10px 40px 12px 12px}.hv-tile__bd b{font-size:15.5px}.hv-tile__bd small{font-size:12.5px}
-  .hv-tile__go{right:8px;bottom:10px;width:26px;height:26px}.hv-tile__go svg{width:14px;height:14px}
-  .hv-dpan{padding:16px}.hv-dpan__l{grid-template-columns:minmax(0,1fr)}
+.hv-hc .hv-find{margin-top:24px;max-width:560px}
+.hv-hc__alt{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:12px;font-size:15px;font-weight:700}
+.hv-hc__alt a{display:inline-flex;align-items:center;min-height:44px}
+.hv-hc .hv-proof{margin-top:16px}
+.hv-hc__media{display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,.6fr);gap:16px;align-content:space-between}
+.hv-hc__media figure{margin:0}
+.hv-hc__media img{display:block;width:100%;height:auto;border:2px solid var(--t1);border-radius:16px;box-shadow:0 5px 0 var(--t1);background:#F6F4F1}
+.hv-hc__slab{grid-column:1;grid-row:1}
+.hv-hc__note{grid-column:2;grid-row:1;align-self:center;padding:20px 22px;border:2px solid var(--t1);border-radius:16px;background:#F6F4F1;color:var(--t2);font-size:15px;font-weight:600;line-height:1.55}
+.hv-hc__note b{display:block;margin-bottom:6px;color:var(--t1);font-size:18px;font-weight:900;line-height:1.25}
+.hv-hc__steel{grid-column:1/-1;grid-row:2}
+.hv-hc figcaption{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--t1);font-size:14px;font-weight:900;line-height:1.2}
+.hv-hc figcaption small{display:block;color:var(--t3);font-size:12.5px;font-weight:700}
+.hv-hc figcaption .n{display:grid;place-items:center;flex:none;width:30px;height:30px;border:2px solid var(--t1);border-radius:12px;background:var(--orange);font-size:12.5px}
+@media(max-width:900px){
+  .hv-hc__grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  /* Phones and tablets: the two pictures side by side above the copy, the same height, so the search is still on the first screen */
+  .hv-hc__media{order:-1;grid-template-columns:minmax(0,.9379fr) minmax(0,1.6fr);gap:12px;align-content:start}
+  .hv-hc__note{display:none}
+  .hv-hc__steel{grid-column:2;grid-row:1}
+  .hv-hc__media img{border-radius:12px;box-shadow:0 3px 0 var(--t1)}
+  .hv-hc figcaption{gap:8px;margin-top:8px;font-size:13px}
+  .hv-hc figcaption .n{width:26px;height:26px;font-size:12px}
 }
+@media(max-width:640px){
+  .hv-hc{padding:14px 0 40px}
+  .hv-hc .hv-kick,.hv-hc__more{display:none}
+  .hv-hc h1{font-size:clamp(30px,8.6vw,40px);margin:4px 0 10px}
+  .hv-hc .lead{font-size:16px}
+  .hv-hc .hv-find{margin-top:16px}
+  .hv-hc figcaption{font-size:12.5px}.hv-hc figcaption small{font-size:12px}
+}
+@media(max-width:400px){.hv-hc figcaption .n{display:none}}
 
 /*@q*/
 .hv-q__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(32px,5vw,80px);align-items:start}
@@ -262,11 +237,6 @@ html:not(.js) .hv-find,html:not(.js) .hv-sp__find,html:not(.js) .hv-rail__nav{di
 .hv-lad__go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--t1);border-radius:12px;background:#fff;color:var(--t1);box-shadow:0 3px 0 var(--t1);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 .hv-lad__go:hover{background:var(--orange)}.hv-lad__go svg{width:14px;height:14px}
 .hv-lad__tax{padding:12px 22px;border-top:2px solid var(--t1);background:#F6F4F1;color:var(--t3);font-size:13px;font-weight:600}
-.hv-inc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-.hv-inc>div{padding:18px 20px;border:2px solid var(--t1);border-radius:16px;background:#fff;color:var(--t1)}
-.hv-inc__h{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.hv-inc ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.hv-inc li{padding:4px 10px;border:1.5px solid var(--line2);border-radius:99px;color:var(--t2);font-size:13.5px;font-weight:700}
 @media(max-width:860px){
   .hv-lad__h{display:none}
   /* Phones and tablets: size and plan on top, the two prices under them with the quote arrow beside them */
@@ -276,7 +246,6 @@ html:not(.js) .hv-find,html:not(.js) .hv-sp__find,html:not(.js) .hv-rail__nav{di
   .hv-lad__go svg{width:18px;height:18px}
   .hv-lad__p{text-align:left}.hv-lad__p small{display:block}
   .hv-lad__tax{padding:12px 18px}
-  .hv-inc{grid-template-columns:minmax(0,1fr)}
 }
 @media(min-width:561px) and (max-width:860px){.hv-lad__r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.hv-lad__go{width:auto;padding:0 16px;font-size:12px;letter-spacing:.04em;gap:8px}}
 @media(max-width:400px){.hv-lad__fp{width:calc(var(--l) * .95px);height:calc(var(--w) * .95px);background-size:9.5px 9.5px}.hv-lad__p b{font-size:18px}.hv-lad__r{gap:10px;padding:14px}}
@@ -325,23 +294,22 @@ html:not(.js) .hv-find,html:not(.js) .hv-sp__find,html:not(.js) .hv-rail__nav{di
 .hv-num__t b small{font-size:17px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .hv-num__star{color:var(--orange);font-size:30px;-webkit-text-stroke:1.5px var(--t1)}
 .hv-num__t>span{margin-top:10px;color:var(--t3);font-size:14.5px;font-weight:600;line-height:1.45}
+/* Where each number can be checked, pinned to the bottom of its tile */
+.hv-num__src{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:14px;color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.hv-num__src::before{content:"";flex:none;width:14px;height:2px;background:currentColor}
+.hv-num__t>span+.hv-num__src{margin-top:auto}
+.hv-num__big .hv-num__src{padding-top:16px}
 .hv-num__big{grid-column:1/3;grid-row:1/4;background:var(--orange);box-shadow:0 6px 0 var(--t1)}
 .hv-num__big b{display:block;font-size:clamp(110px,12vw,168px);font-weight:900;letter-spacing:-.05em;line-height:.85}
 .hv-num__big span{display:block;text-wrap:balance;margin-top:14px;font-size:24px;font-weight:900;letter-spacing:-.01em;line-height:1.15}
 .hv-num__st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-top:auto;padding-top:22px}
+.hv-num__big .hv-num__st{margin-top:22px;padding-top:0}
 .hv-num__st li{padding:6px 0;border-top:2px solid rgba(20,16,12,.85);font-size:14px;font-weight:800;line-height:1.25}
+/* Big screens: the states list in two roomy columns, so the orange tile is filled to its foot */
+@media(min-width:1001px){.hv-num__big .hv-num__st{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}.hv-num__big .hv-num__st li{padding:9px 0;font-size:15.5px}}
 @media(max-width:1000px){.hv-num__grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.hv-num__big{grid-row:auto}.hv-num__st{margin-top:0}}
-@media(max-width:640px){.hv-num__st{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:18px}.hv-num__st li{padding:4px 0;font-size:13px}}
+@media(max-width:640px){.hv-num__src{letter-spacing:.03em;font-size:11.5px}.hv-num__st{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:18px}.hv-num__st li{padding:4px 0;font-size:13px}}
 @media(max-width:560px){.hv-num__grid{gap:12px}.hv-num__t{padding:16px 14px 18px}.hv-num__t b{font-size:34px}.hv-num__t b small{font-size:14px}.hv-num__star{font-size:22px}.hv-num__t>span{font-size:13px}.hv-num__big{padding:20px}.hv-num__big span{font-size:20px}}
-
-/*@crew*/
-.hv-crew__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,24px);align-items:start}
-.hv-crew__side{display:grid;gap:clamp(16px,2vw,24px)}
-.hv-crew__pair{display:grid;grid-template-columns:1fr 1fr;gap:inherit;align-items:start}
-.hv-crew__pair .shot img{aspect-ratio:3/2;object-fit:cover}
-.hv-crew__pair .shot figcaption small,.slab__pair .shot figcaption small,.hv-dpr .shot figcaption small{letter-spacing:.08em}
-.hv-crew__h{margin:clamp(40px,5vw,64px) 0 22px;font-size:22px}
-@media(max-width:1000px){.hv-crew__grid{grid-template-columns:minmax(0,1fr)}}
 
 /*@team*/
 .hv-team__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,3vw,32px);align-items:stretch}
@@ -381,17 +349,22 @@ html:not(.js) .hv-find,html:not(.js) .hv-sp__find,html:not(.js) .hv-rail__nav{di
 @media(max-width:560px){.hv-call{padding:18px 16px 6px}.hv-office{padding:20px}.hv-ppl,.hv-ppl--few{grid-template-columns:minmax(0,1fr)}}
 
 /*@tl*/
-.hv-tl__ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.hv-tl__s{position:relative;display:flex;flex-direction:column;padding:24px 22px 22px;border:2px solid var(--t1);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--t1)}
-.hv-tl__s:not(:last-child)::after{content:"";position:absolute;top:44px;right:-22px;width:22px;height:2px;background:var(--t1)}
+/* Four steps. Big screens: one row each (number, step, what happens, who does it), so no card is left half empty. */
+.hv-tl__ol{display:grid;gap:14px}
+.hv-tl__s{position:relative;display:grid;grid-template-columns:46px minmax(0,.7fr) minmax(0,1.6fr) minmax(0,.7fr);gap:6px 28px;align-items:center;padding:20px 24px;border:2px solid var(--t1);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--t1)}
 .hv-tl__n{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--t1);border-radius:12px;background:var(--orange);color:var(--t1);font-size:17px;font-weight:900}
-.hv-tl__s h3{margin:18px 0 8px;font-size:21px}
+.hv-tl__s h3{margin:0;font-size:21px}
 .hv-tl__s p{color:var(--t3);font-size:15px;line-height:1.5}
-.hv-tl__flag{width:fit-content;margin-top:14px;margin-bottom:0;padding:6px 10px;border:2px solid var(--t1);border-radius:12px;background:#FFF1EA;color:var(--t1)!important;font-size:13.5px!important;font-weight:800}
-.hv-tl__s>p:last-of-type{margin-bottom:18px}
-.hv-tl__s small{display:block;margin-top:auto;padding-top:12px;border-top:2px dashed var(--line);color:var(--t3);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:1000px){.hv-tl__ol{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-tl__s::after{display:none}}
-@media(max-width:560px){.hv-tl__ol{grid-template-columns:minmax(0,1fr);gap:14px}.hv-tl__s{padding:20px 18px}}
+.hv-tl__flag{grid-column:3;width:fit-content;margin:0;padding:5px 10px;border:2px solid var(--t1);border-radius:12px;background:#FFF1EA;color:var(--t1)!important;font-size:13.5px!important;font-weight:800}
+.hv-tl__s small{grid-column:4;grid-row:1/3;justify-self:end;color:var(--t3);font-size:12px;font-weight:800;letter-spacing:.12em;text-align:right;text-transform:uppercase}
+.hv-tl__s>.hv-tl__n{grid-row:1/3}.hv-tl__s>h3{grid-row:1/3}
+.hv-tl__s>p:not(.hv-tl__flag){grid-column:3}
+@media(max-width:900px){
+  .hv-tl__s{grid-template-columns:46px minmax(0,1fr);gap:8px 16px;align-items:start;padding:20px 18px}
+  .hv-tl__s>.hv-tl__n{grid-row:1/2}.hv-tl__s>h3{grid-row:auto;align-self:center}
+  .hv-tl__s>p:not(.hv-tl__flag),.hv-tl__flag,.hv-tl__s small{grid-column:2;grid-row:auto}
+  .hv-tl__s small{justify-self:start;text-align:left}
+}
 
 /*@sp*/
 .hv-sp__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,72px);align-items:end;margin-bottom:clamp(32px,4vw,48px)}
@@ -405,9 +378,84 @@ html:not(.js) .hv-find,html:not(.js) .hv-sp__find,html:not(.js) .hv-rail__nav{di
 @media(max-width:560px){.hv-sp__find{padding:16px}}
 
 /*@slab*/
+/* Both job photos whole, at their own shape: the columns are sized by each photo's width-to-height ratio (homevar.mjs adds
+   the numbers), so the two pictures come out the same height with nothing cut off. */
 .slab__pair{align-items:start}
-.slab__pair .shot img{aspect-ratio:3/2;object-fit:cover}
+.slab__pair .shot img{object-fit:contain;background:#F6F4F1}
 .slab__pair .shot figcaption small{letter-spacing:.08em}
+.slab__pair .hv-by{font-style:normal}
+@media(max-width:640px){.slab__pair .hv-by{display:none}}
+
+/*@inc*/
+/* What each price covers: one table, both columns lined up at every width */
+.hv-inc{margin-top:20px;overflow:hidden;border:2px solid var(--t1);border-radius:16px;background:#fff}
+.hv-inc table{width:100%;border-collapse:collapse;color:var(--t1);font-size:15px}
+.hv-inc th,.hv-inc td{padding:11px 20px;border-top:1px solid var(--line);text-align:left;font-weight:700}
+.hv-inc thead th{border-top:0;border-bottom:2px solid var(--t1);background:#F6F4F1;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hv-inc thead th+th,.hv-inc td{width:22%;text-align:center}
+.hv-inc tbody tr:first-child th,.hv-inc tbody tr:first-child td{border-top:0}
+.hv-inc td svg{width:20px;height:20px;color:var(--t1);vertical-align:middle}
+.hv-inc td>span[aria-hidden]{color:var(--t3);font-weight:800}
+.hv-inc__note{padding:12px 20px;border-top:2px solid var(--t1);background:#FFF1EA;color:var(--t1);font-size:14px;font-weight:700}
+@media(max-width:560px){.hv-inc th,.hv-inc td{padding:10px 12px;font-size:14px}.hv-inc thead th{font-size:11px;letter-spacing:.06em}.hv-inc thead th+th,.hv-inc td{width:26%}.hv-inc__note{padding:12px}}
+
+/*@rv*/
+/* Reviews: every review once, in rows of equal height. Collapsed, the first two rows show; "Show all" opens the rest and a
+   Google tile fills what is left of the last row, so no card stands alone. One avatar style and orange stars. */
+.hv-defs{position:absolute;width:0;height:0;overflow:hidden}
+.hv-rv .stars{color:var(--orange)}
+.hv-rv .rsum__line .stars svg{width:17px;height:17px}
+.hv-rw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.hv-rw>li{display:flex;min-width:0}
+.hv-rw .rcard{flex:1 1 auto;min-width:0;margin:0}
+.hv-rw .rcard figcaption i{background:#1A1A1A;color:#fff}
+.hv-rw .rcard .g{flex:none;width:22px;height:22px}
+.hv-rw:not(.is-open)>li:nth-child(n+7){display:none}
+.hv-rw__all{grid-column:span 1}
+.hv-rw__all--2{grid-column:span 2}.hv-rw__all--3{grid-column:1/-1}
+.hv-rw__all a{display:flex;flex:1;flex-direction:column;justify-content:center;gap:8px;min-height:120px;padding:24px 26px;border:2px solid var(--t1);border-radius:16px;background:#F6F4F1;color:var(--t1);box-shadow:0 4px 0 var(--t1)}
+.hv-rw__all a:hover{background:#FFF1EA}
+.hv-rw__all b{font-size:22px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
+.hv-rw__all span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800}
+.hv-rw__all span svg{width:16px;height:16px;color:var(--orange)}
+.hv-rv .rwall__foot{margin-top:26px}
+.hv-rv .rwall__more{display:inline-flex}
+.hv-rw.is-open~.rwall__foot .rwall__more{display:none}
+@media(max-width:1100px){
+  .hv-rw{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hv-rw:not(.is-open)>li:nth-child(n+5){display:none}
+  .hv-rw__all--b1{grid-column:span 1}.hv-rw__all--b2{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .hv-rw{grid-template-columns:minmax(0,1fr);gap:14px}
+  .hv-rw:not(.is-open)>li:nth-child(n+4){display:none}
+  .hv-rw .hv-rw__all{grid-column:auto}
+}
+
+/*@map*/
+/* The coverage map on the drafts: one Tab stop, arrow keys between states (hv.js), a 3px orange ring on the focused state,
+   one pale hover tint. City dots arrive with hv.js and are for the mouse only; touch goes through the state panel. */
+.cov .map__st.on:hover{fill:#FFF1EA}
+.cov .map__st.on.sel:hover{fill:var(--orange)}
+.cov .map__st.on:focus-visible{stroke:#fff;stroke-width:1.2}
+.hv-mapring{pointer-events:none}
+.hv-mapring path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.hv-mapring__h{stroke:#fff;stroke-width:7px}
+.hv-mapring__o{stroke:var(--orange);stroke-width:3px}
+@media(hover:none),(max-width:900px){.map__city{pointer-events:none}}
+/* Big screens: the ZIP check sits under the map, so the map column and the state panel end near the same line */
+@media(min-width:1101px){
+  .cov__grid{grid-template-rows:auto 1fr}
+  .cov__side{display:contents}
+  .cov__map{grid-column:1;grid-row:1}
+  .cov__side>.zip{grid-column:1;grid-row:2;align-self:start}
+  .cov__side>.map__panels{grid-column:2;grid-row:1/3}
+}
+
+/*@e*/
+/* Draft E only: a tighter rhythm between sections, so the whole page reads in fewer screens */
+main>.sec{padding-block:clamp(48px,5.5vw,80px)}
+@media(max-width:640px){main>.sec{padding-block:44px}.hv-num__big .hv-num__st{display:none}.hv-num__big>div{margin-bottom:4px}}
 
 /*@tp*/
 .hv-tp{padding:clamp(24px,3.5vw,44px) 0 clamp(56px,7vw,96px);border-bottom:1px solid var(--line);background:var(--ink2)}

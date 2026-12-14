@@ -17,13 +17,13 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, PRICE_INFO } from './data.mjs';
-import { esc, ARROW, breadcrumbs, crumbLD, faqLD, faqBlock, ctaBand } from './lib.mjs';
+import { esc, ARROW, breadcrumbs, crumbLD, faqLD, faqBlock, ctaBand, PRICE_DATE } from './lib.mjs';
 import { REVIEWS, RATING } from './proof.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
 // ---------- Styles: one file, cut into named blocks (same guard as homevar.mjs) ----------
-const SHARED = new Set(['btn', 'n', 'g', 'stars', 'rcard', 'faq', 'lead']);
+const SHARED = new Set(['btn', 'n', 'g', 'stars', 'stars__off', 'rcard', 'faq', 'lead']);
 const CSS_SRC = readFileSync(join(here, 'trust.css'), 'utf8');
 {
   const bad = [];
@@ -60,8 +60,9 @@ const reviewsPage = (p) => {
   const trail = [['Home', '/'], ['Reviews', '/preview/reviews/']];
   const tagged = REVIEWS.map((r, i) => ({ r, i, m: mentionsOf(r) }));
   const stars = [...new Set(REVIEWS.map((r) => r.rating))].sort((a, b) => b - a);
-  const card = ({ r, i, m }) => { const c = p.rcard(r, i);
-    if (!c.endsWith('</figure>')) throw new Error('trust: review card markup changed');
+  // One avatar style on the drafts (ink circle, white initial, from trust.css): the per-card colour is dropped here.
+  const card = ({ r, i, m }) => { const c = p.rcard(r, i).replace(/<i aria-hidden="true" style="background:[^"]*">/, '<i aria-hidden="true">');
+    if (!c.endsWith('</figure>') || c.includes('style=')) throw new Error('trust: review card markup changed');
     const tag = m.length ? `<p class="tr-m"><b>Mentions:</b> ${m.map(([, label]) => label.toLowerCase()).join(', ')}</p>` : '';
     return `<li data-tr-r="${r.rating}" data-tr-m="${m.map(([k]) => k).join(' ')}">${c.slice(0, -'</figure>'.length)}${tag}</figure></li>`; };
   const btn = (k, v, label, n, on = false) => `<button type="button" class="tr-flt__b" data-tr-f="${k}" data-tr-v="${v}" aria-pressed="${on}">${label} <span class="n">${n}</span></button>`;
@@ -74,10 +75,10 @@ const reviewsPage = (p) => {
 <div class="tr-rv__tools" data-tr-tools hidden><div class="tr-flt" role="group" aria-label="Show reviews by stars"><span class="tr-flt__k" aria-hidden="true">Stars</span>${btn('r', '', 'All', REVIEWS.length, true)}${stars.map((s) => btn('r', s, `${s} stars`, REVIEWS.filter((r) => r.rating === s).length)).join('')}</div>
 <div class="tr-flt" role="group" aria-label="Show reviews that mention a topic"><span class="tr-flt__k" aria-hidden="true">Mentions</span>${btn('m', '', 'Any topic', REVIEWS.length, true)}${MENTIONS.map(([k, label]) => [k, label, tagged.filter((t) => t.m.some(([x]) => x === k)).length]).filter(([, , n]) => n).map(([k, label, n]) => btn('m', k, label, n)).join('')}</div></div>
 <p class="tr-live" data-tr-live aria-live="polite"></p>
-<ul class="tr-rgrid" data-tr-reviews>${tagged.map(card).join('')}</ul>
+<ul class="tr-rgrid" data-tr-reviews>${tagged.map(card).join('')}<li class="tr-gt tr-gt--a${(3 - (REVIEWS.length % 3)) % 3 || 3} tr-gt--b${REVIEWS.length % 2 ? 1 : 2}" data-tr-gt><a href="${SITE.mapUrl}" rel="noopener" target="_blank">${p.GLOGO}<span><b>${esc(RATING.value)} on ${esc(RATING.source)}, from ${esc(RATING.count)} reviews</b><span>Read every review on our ${esc(RATING.source)} listing ${ARROW}</span></span><span class="sr"> (opens in a new tab)</span></a></li></ul>
 <div class="tr-empty tr-rnone" data-tr-rnone hidden><p><b>No review matches both of those filters.</b> Clear them to see all <span class="n">${REVIEWS.length}</span>.</p><button type="button" class="tr-clr" data-tr-reset>Clear filters</button></div>
 <div class="tr-how"><h2>How we collect reviews</h2><p>These are Google reviews, copied from our Google listing. We do not edit them. This page shows <span class="n">${REVIEWS.length}</span> of them; <a href="${SITE.mapUrl}" rel="noopener" target="_blank">read every one on Google<span class="sr"> (opens in a new tab)</span></a>.</p></div></div></section>
-${ctaBand()}${script}`;
+${ctaBand(undefined, undefined, ['/#sg-quote', 'See what my building costs'])}${script}`;
   return { path: '/preview/reviews/', quiz: false, noindex: true, ld: [crumbLD(trail)], title: 'Reviews (preview) | Southern Garage Co.', desc: 'Preview of a reviews page for Southern Garage Co. Not linked from the site.', body };
 };
 
@@ -163,6 +164,9 @@ const harvest = (pages, quoteCheck) => {
     for (const [from, to] of o.fix || []) { if (!a.includes(from)) throw new Error(`trust FAQ: "${from}" not found in the answer to "${q0}"`); a = a.replace(from, to); }
     const q = o.q || q0, key = q.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     if (seen.has(key)) throw new Error('trust FAQ: duplicate question ' + q); seen.add(key);
+    // One effective date on the page: the size table's (PRICE_DATE), in the note at the foot. An answer that carries a different
+    // date (layout and carport prices) keeps its price and drops the date line, as the layout notes on the home drafts do.
+    a = a.replace(/ ?Prices? effective ([A-Z][a-z]+ \d{1,2}, \d{4})\./g, (m, d) => (d === PRICE_DATE ? m : ''));
     return [q, a]; })]);
 };
 
@@ -172,7 +176,13 @@ const faqPage = (p) => {
   const trail = [['Home', '/'], ['Questions', '/preview/faq/']];
   const groups = harvest(p.pages, p.quoteCheck), all = groups.flatMap(([, , items]) => items);
   const top = TOP.map((q) => { const it = all.find(([x]) => x === q); if (!it) throw new Error('trust FAQ: most-asked question not in the list: ' + q); return it; });
-  const most = `<section class="tr-top" aria-labelledby="tr-top-h"><h2 id="tr-top-h" class="tr-top__h">Most asked</h2><ul class="tr-top__l">${top.map(([q, a]) => `<li><h3>${q}</h3><p>${a}</p></li>`).join('')}</ul></section>`;
+  // Each card gives the answer's opening sentences (plain text, about two lines) and links to the full answer in its group,
+  // so the six cards are close in height and none is left half empty.
+  const groupOf = (q) => groups.find(([, , items]) => items.some(([x]) => x === q))[0];
+  const short = (a) => { const t = a.replace(/<[^>]+>/g, ''), ss = t.match(/[^.!?]+[.!?]+(\s|$)/g) || [t]; let out = '';
+    for (const x of ss) { if (out.length >= 100 && (out + x).length > 190) break; out += x; } return out.trim(); };
+  const most = `<section class="tr-top" aria-labelledby="tr-top-h"><h2 id="tr-top-h" class="tr-top__h">Most asked</h2><ul class="tr-top__l">${top.map(([q, a]) => { const sh = short(a);
+    return `<li><h3>${q}</h3><p>${sh}</p>${sh.length < a.replace(/<[^>]+>/g, '').trim().length ? `<a class="tr-top__more" href="#${groupOf(q)}">Full answer<span class="sr">: ${q}</span> ${ARROW}</a>` : ''}</li>`; }).join('')}</ul></section>`;
   const plain = all.map(([q, a]) => [q, a.replace(/<[^>]+>/g, '')]);
   const body = `${css('fq')}${hero(trail, 'Questions', 'Straight answers, <span class="o">all in one place.</span>', `The <span class="n">${all.length}</span> questions we answer across this site, sorted into <span class="n">${groups.length}</span> groups. Can’t find yours? Call <a class="tr-lk" href="${SITE.phoneHref}">${SITE.phone}</a>. You’ll reach a person.`)}
 <section class="sec tr-fq" id="questions"><div class="wrap">${most}<div class="tr-fq__tools">
@@ -180,8 +190,8 @@ const faqPage = (p) => {
 <nav class="tr-toc" aria-label="Question groups"><ul>${groups.map(([id, name, items]) => `<li><a href="#${id}" data-tr-toc="${id}">${name} <span class="n">${items.length}</span></a></li>`).join('')}</ul></nav></div>
 <p class="tr-live" data-tr-live aria-live="polite"></p><p class="tr-empty" data-tr-none hidden>No question matches those words. Call <a href="${SITE.phoneHref}">${SITE.phone}</a> and ask us.</p>
 <div data-tr-faq>${groups.map(([id, name, items]) => `<section class="tr-grp" id="${id}" data-tr-grp aria-labelledby="${id}-h"><div class="tr-grp__h"><h2 id="${id}-h">${name}</h2><p><span class="n">${items.length}</span> question${items.length === 1 ? '' : 's'}</p></div>${faqBlock(items)}</section>`).join('\n')}</div>
-<p class="note tr-fq__note">${PRICE_INFO.line} Every price is plus tax.</p></div></section>
-${ctaBand()}${script}`;
+<p class="note tr-fq__note">${PRICE_INFO.line} Every price is plus tax. Standard-size prices effective ${PRICE_DATE}.</p></div></section>
+${ctaBand(undefined, undefined, ['/#sg-quote', 'See what my building costs'])}${script}`;
   // "Most asked" puts body text in the first phone screen, so the body weight is preloaded to stop it reflowing when the font arrives.
   const font500 = '<link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>';
   return { path: '/preview/faq/', quiz: false, noindex: true, post: (html) => { if (!html.includes('</head>')) throw new Error('faq: no </head>'); return html.replace('</head>', `${font500}\n</head>`); }, ld: [crumbLD(trail), faqLD(plain)], title: 'Questions, answered (preview) | Southern Garage Co.', desc: 'Preview of a questions page for Southern Garage Co. Not linked from the site.', body };

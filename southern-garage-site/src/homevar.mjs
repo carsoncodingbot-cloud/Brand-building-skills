@@ -1,15 +1,15 @@
-// Home page drafts (/preview/home-a/ to /preview/home-e/) for the owner to choose from, and the team page
+// Home page drafts (/preview/home-a/, /preview/home-c/, /preview/home-e/) for the owner to choose from, and the team page
 // (/preview/meet-the-team/), which is only built once src/team.mjs holds real people. None is in the sitemap (noindex),
 // and the live home page is untouched.
 //
-// Like the welcome page (src/welcome.mjs), everything new travels with these pages: the styles are inlined from
-// src/homevar.css (only the blocks each page uses), the script is /assets/hv.js and the search index is
-// /assets/hv-search.json, both written by build.mjs and asked for by content hash (?v=), like site.css.
-// site.css, site.js, quiz.js and the live sections are not touched. Every new class starts "hv-".
+// Each draft's styles are the blocks of src/homevar.css it uses, written as /assets/hv-<page>.css; the rules its first screen
+// needs are inlined (fastPaint), and site.css, that file and the page's scripts load right after the first paint. The script is
+// /assets/hv.js, the search index /assets/hv-search.json and the map's city dots /assets/hv-map.json, all written by build.mjs
+// and asked for by content hash (?v=). site.css, site.js, quiz.js and the live sections are not touched. New classes start "hv-".
 //
 // What is said here and where it comes from (no new claims):
 //   - Prices: PRICES (sizes, via priceOf), LAYOUTS, LAYOUT_GROUPS[].also and CARPORTS (strings exactly as the owner wrote
-//     them), PRICE_INFO.line and .extras, and the two effective dates. Nothing is rounded or added up. "From" is used only
+//     them), PRICE_INFO.line and .extras, and one effective date (PRICE_DATE, the size table's). Nothing is rounded or added up. "From" is used only
 //     where a layout has more than one price, and then names the lowest of them. Every price shows "+ tax".
 //   - Proof chips and numbers: RATING (Google), SITE.deliveryWeeks, SITE.priceLockMonths, STATES.length, the count of
 //     standard sizes and priced layouts, and the warranty line the live pages already carry (WARRANTY in pages.mjs).
@@ -23,13 +23,13 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { SITE, PHOTOS, TYPES, SIZES, STATES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, LAYOUT_PRICE, CARPORTS, POSTS, BARN_LAYOUT, FAQ_CORE } from './data.mjs';
+import { SITE, PHOTOS, TYPES, SIZES, STATES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, CARPORTS, POSTS, BARN_LAYOUT, FAQ_CORE } from './data.mjs';
 import { esc, num, ARROW, quizCard, priceOf, PRICE_DATE, page } from './lib.mjs';
-import { PLACES, heroSpots, shot } from './local.mjs';
-import { RATING } from './proof.mjs';
+import { PLACES, heroSpots, shot, padRatio } from './local.mjs';
+import { RATING, REVIEWS } from './proof.mjs';
 import { MAP } from './usmap.mjs';
 import { TEAM, teamCards, teamPageBody, DEMO_TEAM } from './team.mjs';
-import { minifyJS } from '../tools/minify.mjs';
+import { minifyJS, minifyCSS } from '../tools/minify.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const rv = ' rv';
@@ -37,7 +37,7 @@ const rv = ' rv';
 // ---------- Styles: one file, cut into named blocks. Each page inlines only the blocks it uses. ----------
 // Guard (same idea as tools/css-guard.mjs): every class this file styles must start with "hv-" or be one of the
 // shared classes below, which it only ever touches inside an hv- block.
-const SHARED = new Set(['btn', 'btn--ghost', 'btn--sm', 'btn--lg', 'n', 'x', 'o', 'sr', 'rv', 'in', 'eyebrow', 'lead', 'gchip', 'sgq', 'qcard', 'stars', 'g', 'hero', 'hero__copy', 'hero__tag', 'hero__media', 'hero__grid', 'spot', 'seal', 'obar', 'hdr__bar', 'hdr__cta', 'hdr__tel', 'js', 'on', 'is-on', 'is-act', 'is-open', 'is-shut', 'is-hit', 'checks', 'note', 'sec', 'wrap', 'sh', 'slab__grid', 'shot', 'slab__pair', 'map__city', 'fin__more', 'qhead']);
+const SHARED = new Set(['rcard', 'rwall__foot', 'rwall__more', 'rsum__line', 'cov', 'cov__grid', 'cov__side', 'cov__map', 'zip', 'map__panels', 'map__st', 'sel', 'btn', 'btn--ghost', 'btn--sm', 'btn--lg', 'n', 'x', 'o', 'sr', 'rv', 'in', 'eyebrow', 'lead', 'gchip', 'sgq', 'qcard', 'stars', 'g', 'hero', 'hero__copy', 'hero__tag', 'hero__media', 'hero__grid', 'spot', 'seal', 'obar', 'hdr__bar', 'hdr__cta', 'hdr__tel', 'js', 'on', 'is-on', 'is-act', 'is-open', 'is-shut', 'is-hit', 'checks', 'note', 'sec', 'wrap', 'sh', 'slab__grid', 'shot', 'slab__pair', 'map__city', 'fin__more', 'qhead']);
 const CSS_SRC = readFileSync(join(here, 'homevar.css'), 'utf8');
 {
   const bad = [];
@@ -66,8 +66,6 @@ const IC = {
   pin: `<svg ${S}><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>`,
 };
 const XS = (w, l, h) => `${w}×${l}${h ? `×${h}` : ''}`;
-const dateOf = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const LAY_DATE = dateOf(LAYOUT_PRICE.effective);
 const PRICE_LINE = PRICE_INFO.line;
 const qAttr = (o) => esc(JSON.stringify(o));
 const BY_AREA = [...SIZES].filter((s) => PRICES[s.slug]).sort((a, b) => a.w * a.l - b.w * b.l);
@@ -92,15 +90,16 @@ need(readFileSync(join(here, 'local.mjs'), 'utf8').includes(SLAB_LEAD), 'Concret
 const FIN = need((readFileSync(join(here, 'pages.mjs'), 'utf8') + readFileSync(join(here, 'lib.mjs'), 'utf8')).includes('subject to approved credit; payment varies') && 'Pay monthly for your steel building with Hearth. Check your options in about 60 seconds, with no impact to your credit score. Financing is subject to approved credit; payment varies.', 'financing lines');
 
 // ---------- The search field (combobox). The index is fetched the first time it is used. ----------
+// A real form: without JavaScript, the button opens the sizes and prices page (the query rides along and is ignored there).
 const SUGGEST = ['30x40', '40 by 60', '30x50x14', 'Carports', 'Warranty', 'Huntsville'];
 const finder = ({ id, variant, label = 'Search sizes, prices, towns and guides', placeholder = 'Type a size, like 30x40', short = 'Like 30x40', go = '', chips = false }) =>
-  `<div class="hv-find hv-find--${variant}" data-hv-finder="${id}">
+  `<form class="hv-find hv-find--${variant}" data-hv-finder="${id}" action="/sizes-and-prices/" method="get" role="search">
 <label class="hv-find__lab${variant === 'hero' ? ' sr' : ''}" for="${id}-q">${label}</label>
-<div class="hv-find__box">${IC.search}<input id="${id}-q" class="hv-find__in" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-lb" aria-describedby="${id}-hint" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${placeholder}"${short && short !== placeholder ? ` data-hv-short="${esc(short)}"` : ''}><button type="button" class="hv-find__clr" data-hv-clear aria-label="Clear the search" hidden>${IC.close}</button>${go ? `<button type="button" class="btn hv-find__go" data-hv-go aria-label="${esc(go)}"><span class="hv-find__gt">${go}</span> ${ARROW}</button>` : ''}</div>
+<div class="hv-find__box">${IC.search}<input id="${id}-q" name="q" class="hv-find__in" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-lb" aria-describedby="${id}-hint" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${placeholder}"${short && short !== placeholder ? ` data-hv-short="${esc(short)}"` : ''}><button type="button" class="hv-find__clr" data-hv-clear aria-label="Clear the search" hidden>${IC.close}</button>${go ? `<button type="submit" class="btn hv-find__go" data-hv-go aria-label="${esc(go)}"><span class="hv-find__gt">${go}</span> ${ARROW}</button>` : ''}</div>
 <p class="sr" id="${id}-hint">Results show as you type. Use the up and down arrow keys to move through them and Enter to open one.</p>
 <div class="hv-pop" data-hv-pop hidden><div class="hv-pop__msg" data-hv-msg></div><div class="hv-pop__lb" role="listbox" id="${id}-lb" aria-label="Search results"></div><p class="hv-pop__foot" data-hv-foot hidden></p></div>
 <p class="sr" aria-live="polite" data-hv-live></p>
-${chips ? `<p class="hv-find__try"><span>Try</span>${SUGGEST.slice(0, 4).map((s) => `<button type="button" class="hv-chip" data-hv-fill="${esc(s)}">${esc(s)}</button>`).join('')}</p>` : ''}</div>`;
+${chips ? `<p class="hv-find__try"><span>Try</span>${SUGGEST.slice(0, 4).map((s) => `<button type="button" class="hv-chip" data-hv-fill="${esc(s)}">${esc(s)}</button>`).join('')}</p>` : ''}</form>`;
 
 // ---------- Search index: one small JSON file, built from the same data the pages print. ----------
 const doorLine = (l) => { const m = Object.fromEntries(l.spec);
@@ -122,7 +121,7 @@ const layQuote = (l, k) => ({ building_type: QTYPE[k], size: `${l.w}x${l.l}x${l.
 const onePrice = (prices) => { if (prices.length < 2) return prices; const lo = prices.reduce((a, b) => (dollars(b[1]) < dollars(a[1]) ? b : a)); return [['From', lo[1]]]; };
 const ALSO = LAYOUT_GROUPS.flatMap((g) => (g.also || []).map(([n, d, pr]) => { const [w, l, h] = n.split('×').map(Number); return { id: `${g.id}-${w}x${l}`, group: g.id, w, l, h, n, d, pr }; }));
 const KEY_PAGES = [
-  ['Sizes & prices', 'All 9 standard sizes with both prices', '/sizes-and-prices/', 'price prices cost list table sizes'],
+  ['Sizes & prices', `All ${BY_AREA.length} standard sizes with both prices`, '/sizes-and-prices/', 'price prices cost list table sizes'],
   ['Layouts with prices', 'Three doors, lean-tos, camper bays, insulated', '/metal-garage-layouts/', 'layout layouts three door lean to camper rv insulated walk in'],
   ['Bundles', 'Slab, steel, doors, delivery and install', '/bundles/', 'bundle bundles package slab concrete'],
   ['Concrete slabs', 'We pour the slab, too', '/concrete-slabs/', 'slab slabs concrete foundation footing pad pour'],
@@ -139,7 +138,7 @@ const ids = (group) => PRICED_LAYOUTS.filter((l) => l.group === group).map((l) =
 // Questions people type instead of a size. [keys, heading, answer, links, rows to show]
 const intents = (warranty) => [
   [['warranty', 'warrantee', 'guarantee'], 'The warranty', `${cap(warranty)}. Ask us for the full terms before you order.`, [['How it’s built', '/how-its-built/']]],
-  [['2 car', 'two car', '2car', 'double garage', '2 bay', 'two bay'], 'Two-car garages', `${typeFaq('steel-garages', 'How wide is a two-car')} Each of our nine standard sizes comes with two garage doors.`, [['All sizes and prices', '/sizes-and-prices/']], { s: TYPES.find((t) => t.slug === 'steel-garages').sizes }],
+  [['2 car', 'two car', '2car', 'double garage', '2 bay', 'two bay'], 'Two-car garages', `${typeFaq('steel-garages', 'How wide is a two-car')} Each of our ${num(BY_AREA.length)} standard sizes comes with two garage doors.`, [['All sizes and prices', '/sizes-and-prices/']], { s: TYPES.find((t) => t.slug === 'steel-garages').sizes }],
   [['3 car', 'three car', '3car', 'triple', '3 bay', 'three bay', 'three door'], 'Three-car garages', typeFaq('steel-garages', 'How wide is a two-car'), [['Three-door layouts', '/metal-garage-layouts/#three-door']], { y: ids('three-door') }],
   [['rv', 'camper', 'motorhome', 'motor home', 'boat', 'rv cover', 'rv covers'], 'RVs and campers', typeFaq('rv-covers', 'How tall does an RV'), [['RV & boat covers', '/rv-covers/']], { y: [...ids('big-door'), ...ALSO.filter((a) => a.group === 'big-door').map((a) => a.id)] }],
   [['delivery', 'deliver', 'how long', 'lead time', 'install', 'installation', 'weeks'], 'Delivery and install', `${DELIVERY} ${coreFaq('Do I have to be there')}`, [['How it’s built', '/how-its-built/']]],
@@ -149,7 +148,7 @@ const intents = (warranty) => [
   [['level', 'slope', 'sloped', 'grading', 'site prep', 'uneven'], 'Ground that is not level', `${PREP} ${PRICE_LINE}`, [['Slab, footing or gravel?', '/blog/slab-footing-or-gravel/']]],
 ];
 export const searchIndex = (warranty) => JSON.stringify({
-  pd: PRICE_DATE, ld: LAY_DATE, line: PRICE_LINE, tel: SITE.phone, telHref: SITE.phoneHref,
+  pd: PRICE_DATE, line: PRICE_LINE, tel: SITE.phone, telHref: SITE.phoneHref,
   q: SUGGEST,
   // standard sizes: w, l, h, label, doors, building only, building + slab, slug
   s: BY_AREA.map((s) => { const p = priceOf(s.slug); return [s.w, s.l, s.h, s.label, s.doors, p.only, p.slab, s.slug]; }),
@@ -169,7 +168,7 @@ export const searchIndex = (warranty) => JSON.stringify({
 // Filled in by homeVariations (it needs the warranty line from pages.mjs), then written by build.mjs.
 let ASSETS = null;
 const assets = (warranty) => { if (!ASSETS) { const idx = searchIndex(warranty); ASSETS = { js: JS_OUT, idx, jv: hash(JS_OUT), iv: hash(idx) }; } return ASSETS; };
-export const hvAssets = () => { if (!ASSETS) throw new Error('hvAssets: homeVariations has not run'); return { 'hv.js': ASSETS.js, 'hv-search.json': ASSETS.idx }; };
+export const hvAssets = () => { if (!ASSETS || !ASSETS.map) throw new Error('hvAssets: homeVariations has not run'); return { 'hv.js': ASSETS.js, 'hv-search.json': ASSETS.idx, 'hv-map.json': ASSETS.map, ...Object.fromEntries(Object.entries(HV_CSS).map(([k, v]) => [`hv-${k}.css`, v])) }; };
 const script = () => `<script src="/assets/hv.js?v=${ASSETS.jv}" data-hv-index="/assets/hv-search.json?v=${ASSETS.iv}" defer></script>`;
 
 // ---------- Proof chips: the same four facts on every draft ----------
@@ -184,7 +183,7 @@ const layCard = (l, carport = false, eager = false) => { const v = l.views[0], s
 <div class="hv-lc__bd"><p class="hv-lc__k">${carport ? 'Carport' : esc(GROUP[l.group] || 'Layout')}<span>${esc(l.kicker)}</span></p><h3 class="hv-lc__sz n${sn.length > 9 ? ' hv-lc__sz--2' : ''}"><a href="${layHref(l, carport)}">${sn}<span class="sr">: ${esc(l.name)}</span></a></h3><p class="hv-lc__dr">${doorLine(l)}</p>
 <div class="hv-lc__price"><ul class="hv-lc__pr">${rows.map(([lb, p]) => `<li><span>${lb || (carport ? 'Carport only' : 'Building only')}</span><b class="n">${p}</b><i>+ tax</i></li>`).join('')}</ul>
 <div class="hv-lc__act"><a class="btn btn--sm" href="#sg-quote" data-hv-quote="${qAttr({ ...layQuote(l, k), layout: l.id })}" data-hv-pick="${esc(carport ? `${sn} carport` : `${sn} · ${GROUP[l.group] || 'Layout'}`)}" aria-label="${BTN}: ${esc(sn)} ${carport ? 'carport' : 'layout'}">${BTN} ${ARROW}</a><a class="hv-lc__more" href="${layHref(l, carport)}">${many ? `See all ${l.prices.length} options` : carport ? 'See the carport' : 'See the layout'}</a></div></div></div></article>`; };
-const layFoot = () => `<p class="note hv-lay__foot">${PRICE_LINE} Layout and carport prices are for the building only, delivered and installed, plus tax, effective ${LAY_DATE}. The concrete slab is a separate line on your written quote. The pictures are illustrations made from our 3D drawings, not photos of a customer’s job.</p>`;
+const layFoot = () => `<p class="note hv-lay__foot">${PRICE_LINE} Layout and carport prices are for the building only, delivered and installed, plus tax. The concrete slab is a separate line on your written quote. The pictures are illustrations made from our 3D drawings, not photos of a customer’s job.</p>`;
 
 // One of each kind, side by side, swipeable. The arrows only appear where they help.
 const RAIL = ['three-door-30x50', 'lean-to-30x40', 'camper-bay-30x50', 'three-door-40x60', 'one-door-26x30', 'two-door-24x40', 'insulated-30x50', 'walk-in-30x30'];
@@ -199,21 +198,28 @@ const ladder = ({ head = true } = {}) => `<div class="hv-lad${rv}">${head ? `<di
 <ol>${BY_AREA.map((s) => { const p = priceOf(s.slug);
   return `<li class="hv-lad__r" data-hv-size="${s.w}x${s.l}"><span class="hv-lad__fp" style="--w:${s.w};--l:${s.l}" role="img" aria-label="${s.w} by ${s.l} foot plan, drawn to scale"></span><a class="hv-lad__sz" href="/steel-buildings/${s.slug}/"><b class="n">${XS(s.w, s.l, s.h)}</b><span>${esc(s.label)} · <span class="n">${num(s.w * s.l)}</span> sq ft</span></a><span class="hv-lad__p hv-lad__p1"><small>Building only</small><b class="n">${p.only}</b><i>+ tax</i></span><span class="hv-lad__p hv-lad__p2"><small>Building + slab</small><b class="n">${p.slab}</b><i>+ tax</i></span><a class="hv-lad__go" href="#sg-quote" data-hv-quote="${qAttr({ building_type: 'Garage', size: `${s.w}x${s.l}x${s.h}` })}" aria-label="${BTN}: ${s.w} by ${s.l}">${BTN} ${ARROW}</a></li>`; }).join('')}</ol>
 <p class="hv-lad__tax">Each grid square is 10′ × 10′.</p></div>`;
-const INCLUDES = `<div class="hv-inc${rv}"><div><p class="hv-inc__h">Building only</p><ul><li>The size shown</li><li>Two garage doors</li><li>One walk-in door</li><li>Delivery and install</li></ul></div><div><p class="hv-inc__h">Building + slab</p><ul><li>All of that</li><li>The concrete slab, poured by our crew</li><li>One invoice</li></ul></div></div>`;
+// What each price covers, as one table, so both columns line up at every width.
+const INC_ROWS = [['The size shown', 1, 1], ['Two garage doors', 1, 1], ['One walk-in door', 1, 1], ['Delivery and install', 1, 1], ['The concrete slab, poured by our crew', 0, 1]];
+const TICK = `<svg ${S} stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const INCLUDES = `<div class="hv-inc${rv}"><table><caption class="sr">What each price covers</caption><thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Building only</th><th scope="col">Building + slab</th></tr></thead><tbody>${INC_ROWS.map(([t, a, b]) => `<tr><th scope="row">${t}</th>${[a, b].map((x) => `<td>${x ? `${TICK}<span class="sr">Included</span>` : '<span aria-hidden="true">–</span><span class="sr">Not included</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="hv-inc__note">Building + slab puts the slab and the steel on one invoice.</p></div>`;
+// The two small slab photos sit side by side on a phone, so their labels keep only "Job photo" there (the company name
+// stays on wider screens); without this the long label wraps to three lines under one photo and two under the other.
+const slabPair = (h) => { const n = (h.match(/<small>Southern Garage Co\. · Job photo<\/small>/g) || []).length; if (n < 2) throw new Error('slab pair labels'); return h.replace(/<small>Southern Garage Co\. · Job photo<\/small>/g, '<small><em class="hv-by">Southern Garage Co. ·&nbsp;</em>Job photo</small>'); };
 const priceFoot = () => `<p class="note">${PRICE_LINE} Every price is plus tax. Building only covers the size shown, its two garage doors, one walk-in door, delivery and install. Building + slab adds the concrete. ${PRICE_INFO.extras} Prices effective ${PRICE_DATE}.</p>`;
 const ladderSection = ({ dark = true, inc = false, id = 'prices' } = {}) => `<section class="sec${dark ? ' sec--dark2' : ''} hv-sp hv-sp--a" id="${id}"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">All ${BY_AREA.length} standard sizes</div><h2>Every standard size,<br>drawn to scale, with its price.</h2></div><p class="lead">Smallest to largest. Every plan is drawn at the same scale, so you can compare them at a glance.</p></div>${ladder()}${inc ? INCLUDES : ''}${priceFoot()}</div></section>`;
 
-// ---------- By the numbers: only figures already in the data. None of the tiles is a link. ----------
-const numbers = ({ h = `Family owned in ${SITE.city}.<br>Building in ${STATES.length} states.`, lead = 'Each number below counts something you can check on this site or on our Google listing.', paper = false } = {}) => {
-  const tile = (n, unit, what) => `<div class="hv-num__t${rv}"><b class="n">${n}${unit ? `<small>${unit}</small>` : ''}</b><span>${what}</span></div>`;
+// ---------- By the numbers: only figures already in the data. Each tile says where the number can be checked. ----------
+const CHK = { site: 'Check it on this site', google: 'Check it on our Google listing', quote: 'Written on your quote' };
+const numbers = ({ h = `Family owned in ${SITE.city}.<br>Building in ${STATES.length} states.`, lead = 'Under each number: where you can check it. Some you can see on this site or on our Google listing today; the rest are written on the quote we send you.', paper = false } = {}) => {
+  const tile = (n, unit, what, src) => `<div class="hv-num__t${rv}"><b class="n">${n}${unit ? `<small>${unit}</small>` : ''}</b><span>${what}</span><small class="hv-num__src">${CHK[src]}</small></div>`;
   return `<section class="sec hv-num${paper ? ' sec--paper' : ''}" id="numbers"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">By the numbers</div><h2>${h}</h2></div><p class="lead">${lead}</p></div>
-<div class="hv-num__grid"><div class="hv-num__big${rv}"><div><b class="n">${STATES.length}</b><span>states where we deliver and install</span></div><ul class="hv-num__st" aria-label="The states">${STATES.map((s) => `<li>${s.name}</li>`).join('')}</ul></div>
-${tile(`${RATING.value}<span class="hv-num__star" aria-hidden="true">★</span>`, '', `${RATING.source} rating, from ${RATING.count} reviews`)}
-${tile(SITE.priceLockMonths, 'months', 'your price stays locked, in writing')}
-${tile(SITE.deliveryWeeks.replace(' to ', '–'), 'weeks', 'typical delivery')}
-${tile(WARRANTY_YEARS, 'years', 'manufacturer-backed warranty')}
-${tile(BY_AREA.length, 'sizes', 'standard sizes, each with a typical price')}
-${tile(PRICED_LAYOUTS.length, 'layouts', 'published with a typical price')}</div></div></section>`; };
+<div class="hv-num__grid"><div class="hv-num__big${rv}"><div><b class="n">${STATES.length}</b><span>states where we deliver and install</span></div><ul class="hv-num__st" aria-label="The states">${STATES.map((s) => `<li>${s.name}</li>`).join('')}</ul><small class="hv-num__src">${CHK.site}</small></div>
+${tile(`${RATING.value}<span class="hv-num__star" aria-hidden="true">★</span>`, '', `${RATING.source} rating, from ${RATING.count} reviews`, 'google')}
+${tile(BY_AREA.length, 'sizes', 'standard sizes, each with a typical price', 'site')}
+${tile(PRICED_LAYOUTS.length, 'layouts', 'published with a typical price', 'site')}
+${tile(SITE.priceLockMonths, 'months', 'your price stays locked', 'quote')}
+${tile(SITE.deliveryWeeks.replace(' to ', '–'), 'weeks', 'typical delivery', 'quote')}
+${tile(WARRANTY_YEARS, 'years', 'manufacturer-backed warranty', 'quote')}</div></div></section>`; };
 
 // ---------- Process: quote, slab, steel, walk-around ----------
 const STEPS4 = [
@@ -224,12 +230,6 @@ const STEPS4 = [
 ];
 const steps = () => `<ol class="hv-tl__ol">${STEPS4.map(([h, p, who, flag], i) => `<li class="hv-tl__s${rv}"><span class="hv-tl__n n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${h}</h3><p>${p}</p>${flag ? `<p class="hv-tl__flag">${flag}</p>` : ''}<small>${who}</small></li>`).join('')}</ol>`;
 const timeline = ({ dark = false } = {}) => `<section class="sec hv-tl${dark ? ' sec--dark2' : ''}" id="process"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">How it goes</div><h2>From quote to walk-around.<br>One crew.</h2></div><p class="lead">You can sit out most of it. Here is each step, and who does it.</p></div>${steps()}</div></section>`;
-// One crew, one invoice: the slab (our own photos) and the four steps, as one section.
-const crewSection = () => `<section class="sec hv-crew" id="concrete"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">One crew, one invoice</div><h2>From quote to walk-around.<br>One crew.</h2></div><p class="lead">We pour the slab and put up the steel. ${SLAB_LEAD}</p></div>
-<div class="hv-crew__grid"><div class="hv-crew__main${rv}">${shot('crew', 'Poured by us.', 'Our crew on a slab, before the steel arrives.', { sizes: '(max-width:900px) 100vw, 46vw' })}</div>
-<div class="hv-crew__side${rv}"><ul class="checks"><li><span><b>4″ slab, 8″ × 8″ turn-down footing.</b> Poured as one piece.</span></li><li><span><b>Formed to the building’s plans.</b> Door openings and anchor lines land where the frame needs them.</span></li><li><span><b>Same crew stands the steel.</b> Nobody to chase, nothing to line up.</span></li></ul><div class="hv-crew__pair">${shot('trowel', '', 'Troweled smooth', { sizes: '(max-width:900px) 50vw, 24vw' })}${shot('joints', '', 'Joints cut', { sizes: '(max-width:900px) 50vw, 24vw' })}</div></div></div>
-<h3 class="hv-crew__h">The four steps, and who does each one</h3>${steps()}</div></section>`;
-
 // ---------- Who you'll talk to. People only from TEAM (src/team.mjs); with no one listed, the office and the line. ----------
 const AL_SVG = (() => { const d = MAP.states.AL.d, pts = [...d.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map((m) => [+m[1], +m[2]]).filter(([x]) => x > 600);
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x0 = Math.min(...xs) - 6, y0 = Math.min(...ys) - 6, w = Math.max(...xs) - x0 + 6, h = Math.max(...ys) - y0 + 6;
@@ -247,6 +247,22 @@ const teamBand = ({ h = 'You’ll reach a person,<br>not a call center.', eyebro
 ${teamCards(team)}<div class="hv-team__grid"><div class="hv-call${rv}"><p class="hv-call__h">What happens when you call</p><ol>${CALL_STEPS.map(([b, p], i) => `<li><span class="n" aria-hidden="true">${i + 1}</span><p><b>${b}</b> ${p}</p></li>`).join('')}</ol></div>
 ${officeCard()}</div></div></section>`;
 
+// ---------- Reviews: every review in REVIEWS, word for word, in one even grid ----------
+// The live wall (pages.mjs) prints each review twice for its scrolling columns and draws every star and Google mark in full.
+// Here each card is drawn once, in rows of equal height, and the star and the Google mark are drawn once and reused (<use>).
+// Avatars are one neutral style (ink circle, white initial) and the stars are the brand orange, so orange stays the only accent.
+const reviewsSection = (p) => {
+  if (!REVIEWS.length) throw new Error('homevar: REVIEWS is empty');
+  const gInner = need((p.GLOGO.match(/^<svg[^>]*>([\s\S]*)<\/svg>$/) || [])[1], 'Google mark markup');
+  const starPath = need((p.STAR.match(/<path d="([^"]+)"/) || [])[1], 'star markup');
+  const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#hv-star"/></svg>';
+  const g = '<svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#hv-g"/></svg>';
+  const n = REVIEWS.length, fill3 = (3 - (n % 3)) % 3;
+  const card = (r) => `<li><figure class="rcard"><figcaption><i aria-hidden="true">${esc(r.name[0])}</i><b>${esc(r.name)}</b>${g}</figcaption><span class="stars" role="img" aria-label="${r.rating} out of 5 stars">${star.repeat(r.rating)}<span class="stars__off">${star.repeat(5 - r.rating)}</span></span><blockquote>${esc(r.text)}</blockquote></figure></li>`;
+  return `<section class="sec rwall-sec hv-rv" id="reviews"><svg class="hv-defs" aria-hidden="true" focusable="false"><defs><symbol id="hv-star" viewBox="0 0 24 24"><path d="${starPath}"/></symbol><symbol id="hv-g" viewBox="0 0 48 48">${gInner}</symbol></defs></svg><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Reviews</div><h2>What owners say, in their own words.</h2></div><a class="rsum__g" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="See our reviews on Google">${g}<span><b>Google Reviews</b><span class="rsum__line"><b class="n">${RATING.value}</b><span class="stars">${star.repeat(5)}</span><small>${RATING.count} reviews</small></span></span></a></div>
+<ul class="hv-rw" data-rwall>${REVIEWS.map(card).join('')}<li class="hv-rw__all hv-rw__all--${fill3 || 3} hv-rw__all--b${n % 2 ? 1 : 2}"><a href="${SITE.mapUrl}" rel="noopener" target="_blank"><b>${RATING.value} on Google, from ${RATING.count} reviews</b><span>Read every review on our Google listing ${ARROW}</span></a></li></ul>
+<p class="note rwall__foot"><button type="button" class="btn btn--ghost rwall__more" data-rwall-more>Show all ${n} reviews</button><a href="${SITE.mapUrl}" rel="noopener" target="_blank" class="o hv-rw__g">Read all our reviews on Google <span aria-hidden="true">→</span></a></p></div></section>`; };
+
 // ---------- A section that holds the quiz, for pages whose hero does not ----------
 // lean: the lead only repeats the quiz card's own line ("About 30 seconds · a builder sends your price…"), so phones skip it
 const quoteSection = ({ eyebrow, h, lead, checks = QUIZ_CHECKS, id = 'quote', paper = false, lean = false }) => `<section class="sec hv-q${paper ? ' sec--paper' : ''}${lean ? ' hv-q--lean' : ''}" id="${id}"><div class="wrap hv-q__grid"><div class="hv-q__copy${rv}"><div class="eyebrow">${eyebrow}</div><h2>${h}</h2><p class="lead">${lead}</p>
@@ -254,24 +270,22 @@ const quoteSection = ({ eyebrow, h, lead, checks = QUIZ_CHECKS, id = 'quote', pa
 const CTA_LINE = `A few taps, your ZIP and your contact. Your price is locked in writing for ${SITE.priceLockMonths} months.`;
 const QUIZ_CHECKS = ['<b>Slab, steel, delivery and install</b> on one invoice.', '<b>Priced for your ZIP,</b> sent in writing by a builder.', `<b>Locked for ${SITE.priceLockMonths} months.</b> The number doesn’t move.`];
 
-// =============== The full-bleed photo hero (A, B and E): the live home's treatment, with the search as the main action ===============
+// =============== The full-bleed photo hero (A and E): the live home's treatment, with the search as the main action ===============
 // The tooltips on the photo stay closed until someone points at one (draft CSS); the live script that cycles them is unchanged.
+// The copy comes first in the page, so the search is the first stop after the menu; on phones CSS shows the picture above it.
 const SEAL = `<span class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="seal-c" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#seal-c" textLength="276">AMERICAN STEEL BUILDERS · CLANTON, ALABAMA ·</textPath></text></svg><b class="n">${STATES.length}<small>states</small></b></span>`;
-// Phones get a 760px cut of the same hero photo (44 KB instead of 85 KB); larger high-density phones still get the 1600px file.
+// Phones get a 760px cut of the same hero picture (16:10, shown whole in a 16:10 frame); big screens get the square picture in a
+// square frame, so the illustration is never cropped.
 const HERO_M = '/covers/hero-760.webp 760w, /covers/hero-1600.webp 1600w';
-const heroFull = ({ copy, cls = '' }) => `<section class="hero hv-xh${cls ? ` ${cls}` : ''}"><div class="hero__media"><picture><source media="(max-width:900px)" srcset="${HERO_M}" sizes="100vw"><img src="${PHOTOS.hero.src}" srcset="${PHOTOS.hero.small} 700w, ${PHOTOS.hero.src} 1400w" sizes="(max-width:1600px) 60vw, 1000px" alt="${esc(PHOTOS.hero.alt)}" width="1400" height="1400" fetchpriority="high"></picture>${ILL('hv-ill--hero')}<a class="hero__tag" href="/steel-buildings/${OPEN_PHOTO.slug}/"><b class="n">Shown: ${OPEN_PHOTO.w}′ × ${OPEN_PHOTO.l}′ × ${OPEN_PHOTO.h}′</b><span>Building only <span class="n">${OPEN_P.only}</span> + tax · With our slab <span class="n">${OPEN_P.slab}</span> + tax</span><i>See this size ${ARROW}</i></a>${heroSpots()}${SEAL}</div>
-<div class="wrap hero__grid"><div class="hero__copy">${copy}</div></div></section>`;
+const HERO_D_SIZES = '(max-width:1600px) 55vw, 900px';
+const heroFull = ({ copy, cls = '' }) => `<section class="hero hv-xh${cls ? ` ${cls}` : ''}"><div class="wrap hero__grid"><div class="hero__copy">${copy}</div></div>
+<div class="hero__media"><picture><source media="(max-width:900px)" srcset="${HERO_M}" sizes="100vw"><img src="${PHOTOS.hero.src}" srcset="${PHOTOS.hero.small} 700w, ${PHOTOS.hero.src} 1400w" sizes="${HERO_D_SIZES}" alt="${esc(PHOTOS.hero.alt)}" width="1400" height="1400" fetchpriority="high"></picture>${ILL('hv-ill--hero')}<a class="hero__tag" href="/steel-buildings/${OPEN_PHOTO.slug}/"><b class="n">Shown: ${OPEN_PHOTO.w}′ × ${OPEN_PHOTO.l}′ × ${OPEN_PHOTO.h}′</b><span>Building only <span class="n">${OPEN_P.only}</span> + tax · With our slab <span class="n">${OPEN_P.slab}</span> + tax</span><i>See this size ${ARROW}</i></a>${heroSpots()}${SEAL}</div></section>`;
 
 // The hero picture is the first thing painted: ask for it from the head, at the size the page will use.
-const PRELOAD_FULL = `<link rel="preload" as="image" media="(max-width:900px)" imagesrcset="${HERO_M}" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="image" media="(min-width:901px)" imagesrcset="${PHOTOS.hero.small} 700w, ${PHOTOS.hero.src} 1400w" imagesizes="(max-width:1600px) 60vw, 1000px" fetchpriority="high">`;
-const PRELOAD_C = `<link rel="preload" as="image" imagesrcset="/covers/hero-760.webp 760w, ${PHOTOS.hero.wide} 800w, /covers/hero-1600.webp 1600w" imagesizes="(max-width:900px) 100vw, 52vw" fetchpriority="high">`;
-const inHead = (tags) => (html) => { if (!html.includes('</head>')) throw new Error('preload: no </head>'); return html.replace('</head>', `${tags}\n</head>`); };
-// The coverage map's 269 city dots stay for the mouse, but leave the tab order and the screen reader: on these drafts the state
-// panel beside the map is the route to the town pages (one tab stop per state, 44px chips). The shared map code is unchanged.
-const quietMap = (html) => { const n = (html.match(/<a href="[^"]*" class="map__city"/g) || []).length;
-  if (html.includes('class="cov__grid') && n < 50) throw new Error('quietMap: city links not found');
-  return html.replace(/(<a href="[^"]*" class="map__city")/g, '$1 tabindex="-1" aria-hidden="true"'); };
-const finish = (...fns) => (html) => fns.reduce((h, f) => f(h), html);
+const PRELOAD_FULL = `<link rel="preload" as="image" media="(max-width:900px)" imagesrcset="${HERO_M}" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="image" media="(min-width:901px)" imagesrcset="${PHOTOS.hero.small} 700w, ${PHOTOS.hero.src} 1400w" imagesizes="${HERO_D_SIZES}" fetchpriority="high">`;
+// hero-480 and crew-400 are smaller cuts of the same pictures, for C's side-by-side pair on phones.
+const C_SET = `/covers/hero-480.webp 480w, /covers/hero-760.webp 760w, ${PHOTOS.hero.wide} 800w, /covers/hero-1600.webp 1600w`, C_SIZES = '(max-width:900px) 60vw, 44vw';
+const PRELOAD_C = `<link rel="preload" as="image" imagesrcset="${C_SET}" imagesizes="${C_SIZES}" fetchpriority="high">`;
 
 // =============== A: Find your size ===============
 const heroA = (p) => heroFull({ cls: 'hv-xh--a', copy: `<p class="hv-kick"><span>Real prices, on the page</span></p>
@@ -280,62 +294,19 @@ const heroA = (p) => heroFull({ cls: 'hv-xh--a', copy: `<p class="hv-kick"><span
 ${finder({ id: 'hva', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}
 ${proofRow(p)}` });
 
-// =============== B: Real prices first (the home hero, with the search and the quiz) ===============
-const heroB = (p) => heroFull({ cls: 'hv-xh--b', copy: `<h1>Real prices, <span class="o">before you call.</span></h1>
-<p class="lead">Typical prices for our ${BY_AREA.length} standard sizes and ${PRICED_LAYOUTS.length} popular layouts are on this site. Find yours, then get your exact number in writing, locked for ${SITE.priceLockMonths} months.</p>
-${finder({ id: 'hvb', variant: 'hero', go: 'See my price', placeholder: '30x40, 40 by 60, carport…' })}
-${proofRow(p)}` });
-
 // =============== C: One crew, one invoice ===============
+// The search is the first action. The two pictures read in the order the work happens: 01 the slab (our job photo), 02 the steel
+// (an illustration, labelled once). Both are shown whole, with their labels under them, never on the picture.
 const heroC = (p) => `<section class="hv-hc"><div class="wrap hv-hc__grid"><div class="hv-hc__copy">
 <p class="hv-kick"><span>Family owned in ${SITE.city}, Alabama · ${STATES.length} states</span></p>
 <h1>One crew pours the slab <span class="o">and puts up the steel.</span></h1>
-<p class="lead">No concrete contractor to find. No second schedule to line up. Slab, steel, delivery and install come on one invoice, with your price locked in writing for ${SITE.priceLockMonths} months.</p>
-<div class="hv-cta"><a class="btn btn--lg" href="#sg-quote">Get my price ${ARROW}</a><a class="btn btn--ghost btn--lg" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div>
-${finder({ id: 'hvc', variant: 'inline', label: 'Know your size? Type it to see its price.', placeholder: '30x40, Huntsville, slab…', go: 'See my price' })}
+<p class="lead">Slab, steel, delivery and install on one invoice. Type your size to see its price<span class="hv-hc__more">, then get your whole number in writing, locked for ${SITE.priceLockMonths} months</span>.</p>
+${finder({ id: 'hvc', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}
+<p class="hv-xh__alt hv-hc__alt"><a class="o" href="#sg-quote">Not sure of the size? Answer a few quick questions</a><a class="o hv-hc__tel" href="${SITE.phoneHref}">Or call ${SITE.phone}</a></p>
 ${proofRow(p)}</div>
-<div class="hv-hc__media"><figure class="hv-hc__steel"><img src="/covers/hero-1600.webp" srcset="/covers/hero-760.webp 760w, ${PHOTOS.hero.wide} 800w, /covers/hero-1600.webp 1600w" sizes="(max-width:900px) 100vw, 52vw" width="1600" height="1000" alt="${esc(PHOTOS.hero.alt)}" fetchpriority="high">${ILL('hv-ill--br')}<figcaption><span class="n">02</span>The steel<small>Illustration of a <span class="hv-nw">${OPEN_PHOTO.w}×${OPEN_PHOTO.l}×${OPEN_PHOTO.h}</span></small></figcaption></figure>
-<figure class="hv-hc__slab"><img src="/pads/crew-800.webp" srcset="/pads/crew-800.webp 800w, /pads/crew-1600.webp 1600w" sizes="(max-width:900px) 40vw, 230px" width="800" height="853" fetchpriority="low" decoding="async" alt="Southern Garage crew working a formed concrete pad cut into red clay under a blue sky"><figcaption><span class="n">01</span>The slab<small>Job photo, our crew</small></figcaption></figure></div></div></section>`;
-
-// =============== D: Guided path. Pick a type, then one of its own sizes; the quiz opens past both. ===============
-const view = (id) => need(LAYOUTS.find((l) => l.id === id), id).views[0];
-const TILES = {
-  'steel-garages': ['/covers/s30x35-640.webp', 640, 425, 'A 30×35 garage'],
-  'steel-workshops': ['/covers/s30x60x14-640.webp', 640, 425, 'A 30×60×14 workshop'],
-  'steel-barns': [BARN_LAYOUT.views[0].small, 640, 360, 'A 44′ raised-center barn'],
-  'steel-carports': [CARPORTS[0].views[0].small, 640, 360, 'A 24×40 carport'],
-  'rv-covers': [view('camper-bay-30x50').small, 640, 360, 'A 30×50 camper bay'],
-  'commercial-steel-buildings': ['/covers/c40x60x16-charcoal-640.webp', 640, 425, 'A 40×60×16 commercial building'],
-};
-// The RV tile shows what its picture and its sizes are: enclosed camper bays and big-door shops (the "RV & big doors" layouts),
-// not an open cover. It hands off the same building type the search gives those layouts, and links to them.
-const TILE_AS = { 'rv-covers': { name: 'RV & camper bays', short: 'big-door layouts', blurb: '14′ walls and 12′ doors', href: '/metal-garage-layouts/#big-door', type: QTYPE.s } };
-const tileOf = (t) => ({ name: t.name, short: t.short.toLowerCase(), blurb: t.blurb, href: `/${t.slug}/`, type: t.quiz, ...(TILE_AS[t.slug] || {}) });
-const opt = (t, size, title, sub, price, layout = '') => { const type = tileOf(t).type;
-  return `<li><a class="hv-dop" href="#sg-quote" data-hv-quote="${qAttr({ building_type: type, size, ...(layout ? { layout } : {}) })}" data-hv-pick="${esc(`${title} · ${tileOf(t).name}`)}"><b class="n">${title}</b><span>${esc(sub)}</span><em>${price}</em><i aria-hidden="true">${ARROW}</i></a></li>`; };
-const plus = (p, lb = '') => `${lb ? `${lb} ` : ''}<b class="n">${p}</b> + tax`;
-const tileOptions = (t) => {
-  const T = tileOf(t), type = T.type;
-  let rows;
-  if (t.slug === 'steel-carports') rows = CARPORTS.map((c) => opt(t, `${c.w}x${c.l}x${c.h}`, XS(c.w, c.l, c.h), c.kicker, plus(c.prices[0][1], 'Carport only'), c.id));
-  else if (t.slug === 'steel-barns') rows = [opt(t, `${BARN_LAYOUT.w}x${BARN_LAYOUT.l}x${BARN_LAYOUT.h}`, XS(BARN_LAYOUT.w, BARN_LAYOUT.l, BARN_LAYOUT.h), BARN_LAYOUT.kicker, 'Priced on your written quote', BARN_LAYOUT.id)];
-  else if (t.slug === 'rv-covers') rows = PRICED_LAYOUTS.filter((l) => l.group === 'big-door').map((l) => opt(t, `${l.w}x${l.l}x${l.h}`, sizeName(l), l.kicker, plus(onePrice(l.prices)[0][1], onePrice(l.prices)[0][0] || 'Building only'), l.id));
-  else rows = t.sizes.filter((sl) => PRICES[sl]).map((sl) => { const s = SIZES.find((x) => x.slug === sl), p = priceOf(sl); return opt(t, `${s.w}x${s.l}x${s.h}`, XS(s.w, s.l, s.h), s.label, plus(p.only, 'Building only')); });
-  return `<div class="hv-dpan" id="hvd-${t.slug}" role="region" aria-label="${esc(T.name)}: pick a size" hidden><div class="hv-dpan__top"><p><b>${esc(T.name)}.</b> Pick a size. Your price comes in writing.</p><a class="o" href="${T.href}">See ${esc(T.short)}</a></div>
-<ul class="hv-dpan__l">${rows.join('')}<li><a class="hv-dop hv-dop--any" href="#sg-quote" data-hv-quote="${qAttr({ building_type: type })}" data-hv-pick="${esc(`${T.name}, size to be decided`)}"><b>Another size</b><span>Or not sure yet. We will help you pick.</span><i aria-hidden="true">${ARROW}</i></a></li></ul></div>`; };
-const heroD = (p) => { const tiles = TYPES.filter((t) => TILES[t.slug]);
-  return `<section class="hv-hd"><div class="wrap"><div class="hv-hd__grid"><div class="hv-hd__head"><p class="hv-kick"><span>Start here</span></p><h1>What are you building?</h1><p class="lead">Tap one, then pick a size. Add your timing and ZIP, and a builder sends your price in writing, locked for ${SITE.priceLockMonths} months.</p>${proofRow(p)}<p class="hv-hd__alt">Know the size already? <a class="o" href="#prices">See every standard size with its price</a></p></div>
-<ul class="hv-tiles" id="hvd-types">${tiles.map((t, i) => { const pic = TILES[t.slug];
-  const T = tileOf(t);
-  return `<li><a class="hv-tile" href="${T.href}" role="button" aria-expanded="false" aria-controls="hvd-${t.slug}" data-hv-tile><span class="hv-tile__ph"><img src="${pic[0]}" width="${pic[1]}" height="${pic[2]}" alt="${esc(pic[3])}, illustration" loading="lazy" fetchpriority="low" decoding="async">${ILL()}</span><span class="hv-tile__bd"><b>${esc(T.name)}</b><small>${esc(T.blurb)}</small></span><i class="hv-tile__go" aria-hidden="true">${ARROW}</i></a></li>`; }).join('')}</ul></div>
-${tiles.map(tileOptions).join('')}</div></section>`; };
-// Right under D's first screen: who builds it, with two of our own slab job photos. Facts only from the site's own lines.
-const proofD = () => `<section class="hv-dpr" aria-labelledby="hvd-pr-h"><div class="wrap hv-dpr__in"><div class="hv-dpr__ph${rv}">${shot('edge', '', '', { sizes: '(max-width:640px) 46vw, 230px' })}${shot('stubs', '', '', { sizes: '(max-width:640px) 46vw, 230px' })}</div>
-<div class="hv-dpr__tx${rv}"><p class="hv-kick"><span>Family owned in ${SITE.city}, Alabama</span></p><h2 id="hvd-pr-h">Our own crew pours the slab, <span class="hv-nw">then puts up the steel.</span></h2>
-<ul class="hv-dpr__f"><li><b>One invoice</b><span>Slab, steel, delivery and install</span></li><li><b class="n">${STATES.length} states</b><span>Where we deliver and install</span></li><li><a href="${SITE.mapUrl}" rel="noopener" target="_blank"><b class="n">${RATING.value} on Google</b><span>From ${RATING.count} reviews</span></a></li></ul></div></div></section>`;
-const sizesD = () => `<section class="sec hv-sp" id="prices"><div class="wrap"><div class="hv-sp__top"><div class="${rv.trim()}"><div class="eyebrow">Sizes &amp; prices</div><h2>Know the size?<br>Type it.</h2><p class="lead">Our ${BY_AREA.length} standard sizes, ${PRICED_LAYOUTS.length} layouts and ${CARPORTS.length} carports each have a typical price. Type a size to see it, or scan the list below.</p></div>
-<div class="hv-sp__find${rv}">${finder({ id: 'hvd', variant: 'inline', label: 'Find a size, price or page' })}<p class="hv-sp__try">Try <button type="button" class="hv-chip" data-hv-fill="30x40" data-hv-for="hvd">30x40</button><button type="button" class="hv-chip" data-hv-fill="30 x 50 x 14" data-hv-for="hvd">30 x 50 x 14</button><button type="button" class="hv-chip" data-hv-fill="Carport" data-hv-for="hvd">Carport</button></p></div></div>
-${ladder()}${priceFoot()}<p class="hv-sp__more${rv}"><a class="btn btn--ghost" href="/metal-garage-layouts/">See ${PRICED_LAYOUTS.length} layouts with prices ${ARROW}</a></p></div></section>`;
+<div class="hv-hc__media"><figure class="hv-hc__slab"><img src="/pads/crew-800.webp" srcset="/pads/crew-400.webp 400w, /pads/crew-800.webp 800w, /pads/crew-1600.webp 1600w" sizes="(max-width:900px) 34vw, 280px" width="800" height="853" decoding="async" alt="Southern Garage crew working a formed concrete pad cut into red clay under a blue sky"><figcaption><span class="n">01</span><span><b>The slab</b><small>Job photo</small></span></figcaption></figure>
+<p class="hv-hc__note"><b>Same crew stands the steel.</b> ${SLAB_LEAD} Nobody to chase, nothing to line up.</p>
+<figure class="hv-hc__steel"><img src="/covers/hero-1600.webp" srcset="${C_SET}" sizes="${C_SIZES}" width="1600" height="1000" alt="${esc(PHOTOS.hero.alt)}" fetchpriority="high"><figcaption><span class="n">02</span><span><b>The steel</b><small>Illustration, <span class="hv-nw">${OPEN_PHOTO.w}×${OPEN_PHOTO.l}×${OPEN_PHOTO.h}</span></small></span></figcaption></figure></div></div></section>`;
 
 // =============== E: the FAQ, built around what buyers worry about. Every answer is a line the site already says. ===============
 const FAQ_E = (warranty) => [
@@ -347,6 +318,100 @@ const FAQ_E = (warranty) => [
   ['What does the warranty cover?', `Your building comes with a ${warranty}. Ask us for the full terms before you order, and read them before you sign.`],
   ...FAQ_CORE.filter(([q]) => q.startsWith('What if I am just looking')),
 ];
+
+// =============== Fast first paint (A, C, E) ===============
+// The first screen is drawn from CSS inlined in the head: the rules of site.css and of the page's own styles that can match the
+// header, the hero and the bottom bar (picked by class and id from that markup). The full site.css and the page's styles
+// (/assets/hv-<page>.css) are asked for right after the first paint (once the hero picture has loaded and painted), with a <noscript> copy for browsers without JavaScript, and
+// the page's scripts follow them in their usual order. Everything below the hero is styled by the time anyone scrolls to it.
+const SITE_CSS = minifyCSS(readFileSync(join(here, 'site.css'), 'utf8').replace('/*QUIZ_CSS*/', readFileSync(join(here, 'quiz.css'), 'utf8')));
+// Top-level rules of minified CSS: [{ pre, body }], body null for a statement such as @import.
+const cssRules = (t) => { const out = []; let i = 0, start = 0; const n = t.length;
+  const skipStr = (j) => { const q = t[j]; j++; while (j < n && t[j] !== q) { if (t[j] === '\\') j++; j++; } return j + 1; };
+  while (i < n) { const c = t[i];
+    if (c === '"' || c === "'") { i = skipStr(i); continue; }
+    if (c === '{') { let d = 1, j = i + 1; while (j < n && d) { const k = t[j]; if (k === '"' || k === "'") { j = skipStr(j); continue; } if (k === '{') d++; else if (k === '}') d--; j++; }
+      out.push({ pre: t.slice(start, i).trim(), body: t.slice(i + 1, j - 1) }); i = start = j; continue; }
+    if (c === ';' && t.slice(start, i).trim().startsWith('@')) { out.push({ pre: t.slice(start, i).trim(), body: null }); start = i + 1; }
+    i++; }
+  return out; };
+const splitSel = (s) => { const r = []; let d = 0, cur = ''; for (const c of s) { if (c === '(') d++; if (c === ')') d--; if (c === ',' && !d) { r.push(cur); cur = ''; } else cur += c; } r.push(cur); return r; };
+// Classes that scripts add to first-screen elements after the first paint (site.js, local.js, quiz.js, popup.js, hv.js, the head script)
+const LIVE = ['js', 'xmas', 'obar__snow', 'obar__lights', 'obar__sleigh', 'obar__xmas', 'obar__offer', 'xhat', 'done', 'err', 'flip', 'hit', 'hov', 'in', 'is-act', 'is-all', 'is-bad', 'is-geo', 'is-hit', 'is-in', 'is-live', 'is-menu', 'is-on', 'is-open', 'is-set', 'is-swap', 'is-touched', 'is-vis', 'new', 'on', 'open', 'picked', 'sel', 'show', 'was', 'hv-popopen'];
+const critical = (css, html) => {
+  const C = new Set(LIVE), I = new Set();
+  for (const m of html.matchAll(/\sclass="([^"]*)"/g)) m[1].split(/\s+/).forEach((c) => c && C.add(c));
+  for (const m of html.matchAll(/\sid="([^"]*)"/g)) I.add(m[1]);
+  const ok = (sel) => { const s = sel.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '').replace(/\[[^\]]*\]/g, '').replace(/"[^"]*"|'[^']*'/g, '');
+    for (const m of s.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) if (!C.has(m[1])) return false;
+    for (const m of s.matchAll(/#(-?[_a-zA-Z][\w-]*)/g)) if (!I.has(m[1])) return false;
+    return true; };
+  const walk = (t) => cssRules(t).map(({ pre, body }) => {
+    if (body === null) return '';
+    if (/^@(font-face|keyframes|-webkit-keyframes)/.test(pre)) return `${pre}{${body}}`;
+    if (/^@(media|supports|layer|container)/.test(pre)) { const inner = walk(body); return inner ? `${pre}{${inner}}` : ''; }
+    if (pre.startsWith('@')) return '';
+    const keep = splitSel(pre).filter(ok);
+    return keep.length ? `${keep.join(',')}{${body}}` : ''; }).join('');
+  return walk(css); };
+// While the full sheets load, nothing below the hero can widen the page (a phone would zoom out to fit it).
+const FIRST_GUARD = 'html,body{overflow-x:clip}';
+// Until both sheets are in, what lies under the hero stays invisible (it keeps its place), so nothing on screen moves when its
+// styles arrive. Only with JavaScript on (html.js, set by the head script); the loader lifts it as soon as the sheets load.
+const HOLD = '<style data-hv-hold>html.js main>:not(:first-child),html.js body>footer{visibility:hidden}</style>';
+const SITE_LINK = '<link rel="stylesheet" href="/assets/site.css">';
+const fastPaint = (slug) => (html) => {
+  const hvText = HV_CSS[slug], hvUrl = `/assets/hv-${slug}.css?v=${hash(hvText)}`;
+  if (html.split(SITE_LINK).length !== 2) throw new Error('fastPaint: site.css link not found once');
+  const main = html.indexOf('<main'), heroEnd = html.indexOf('</section>', main) + 10, bar = html.indexOf('<div class="obar"'), cfg = html.indexOf('<script>window.SG_CONFIG');
+  if (main < 0 || heroEnd < 10 || bar < 0 || cfg < bar) throw new Error('fastPaint: page markup changed');
+  const first = html.slice(html.indexOf('<body'), heroEnd) + html.slice(bar, cfg);
+  html = html.replace(SITE_LINK, () => `<style>${critical(SITE_CSS, first)}</style><noscript>${SITE_LINK}<link rel="stylesheet" href="${hvUrl}"></noscript><style data-hv-crit>${FIRST_GUARD}${critical(hvText, first)}</style>${HOLD}`);
+  const js = [];
+  html = html.replace(/<script src="([^"]+)"(?: data-hv-index="([^"]*)")? defer><\/script>\n?/g, (m, u, d) => { js.push([u, d || '']); return ''; });
+  if (js.length !== 6) throw new Error('fastPaint: expected 6 scripts, found ' + js.length);
+  // The quiz's two picture tiles sit just under the hero: they are fetched once the page is up (hv.js), not before the hero.
+  const qn = (html.match(/<img loading="lazy" src="/g) || []).length;
+  if (qn !== 2) throw new Error('fastPaint: quiz pictures not found');
+  html = html.replace(/<img loading="lazy" src="([^"]+)" srcset="([^"]+)"/g, '<img loading="lazy" data-hv-src="$1" data-hv-srcset="$2"');
+  const loader = `(function(d){var C=${JSON.stringify(['/assets/site.css', hvUrl])},J=${JSON.stringify(js)},done=0;function go(){if(done)return;done=1;var a=d.querySelector('style[data-hv-crit]'),n=C.length,lift=function(){var h=d.querySelector('style[data-hv-hold]');if(h)h.remove()},one=function(){if(!--n)lift()};setTimeout(lift,4000);C.forEach(function(u,i){var l=d.createElement('link');l.rel='stylesheet';l.onload=l.onerror=one;l.href=u;if(i)d.head.appendChild(l);else d.head.insertBefore(l,a)});var js=function(){J.forEach(function(x){var s=d.createElement('script');s.src=x[0];s.async=false;if(x[1])s.setAttribute('data-hv-index',x[1]);d.body.appendChild(s)})},M=d.querySelector('svg[data-hv-svg]');if(!M||!window.fetch)return js();fetch(M.getAttribute('data-hv-svg')).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){M.innerHTML=j.svg;window.HV_MAP=j}).catch(function(){}).then(js)}var w=2,later=function(){if(!--w)setTimeout(go,0)},im=d.querySelector('img[fetchpriority=high]');if(location.hash)return go();setTimeout(go,3000);if(im&&!im.complete){im.addEventListener('load',later);im.addEventListener('error',later)}else later();try{new PerformanceObserver(function(l,o){if(l.getEntriesByName('first-contentful-paint').length){o.disconnect();requestAnimationFrame(later)}}).observe({type:'paint',buffered:true})}catch(e){requestAnimationFrame(function(){requestAnimationFrame(later)})}})(document)`;
+  return html.replace('</body>', () => `<script>${loader}</script>\n</body>`); };
+
+// The coverage map: its 268 city dots are drawn by hv.js from /assets/hv-map.json when the map comes near the screen (they are
+// for the mouse only; the state panel is the route to the town pages). The whole map is one tab stop: the selected state.
+let MAP_DOTS = null;
+const DOT_RE = /<a href="([^"]+)" class="map__city" data-in="([A-Z]{2})" aria-label="([^"]+)"><circle cx="([\d.]+)" cy="([\d.]+)" r="9" class="map__hit"\/><circle cx="\4" cy="\5" r="3\.4"\/><title>\3<\/title><\/a>/g;
+const mapDots = (mapHtml) => { const rows = [...mapHtml.matchAll(DOT_RE)].map((m) => [m[1], m[2], m[3], +m[4], +m[5]]);
+  if (rows.length < 50 || rows.length !== (mapHtml.match(/class="map__city"/g) || []).length) throw new Error('homevar: map city dots changed');
+  return rows; };
+// The map's drawing (17 state shapes and their neighbours, about 19 KB compressed) is not in the page either: the loader fetches
+// /assets/hv-map.json ({ svg, dots }) right after the first paint, puts the shapes into the empty <svg>, which already holds its
+// place by its viewBox, and only then adds the page's scripts, so local.js finds the map as before.
+const MAP_SVG_RE = /(<svg class="map" viewBox="[^"]+" role="group" aria-label="[^"]+")>([\s\S]*?)<\/svg>/;
+const mapInner = (html) => {
+  const all = [...html.matchAll(DOT_RE)];
+  if (all.length < 50 || all.length !== (html.match(/class="map__city"/g) || []).length) throw new Error('mapPost: city dots not found');
+  let first = true;
+  html = html.replace(DOT_RE, () => { if (!first) return ''; first = false; return '<g data-hv-dots></g>'; });
+  const sel = (html.match(/<div class="cov__grid[^"]*" data-map(?:="([A-Z]{2})")?/) || [])[1] || 'AL';
+  let n = 0;
+  html = html.replace(/(<path class="map__st on" data-ab="([A-Z]{2})" d="[^"]*") tabindex="0" role="button"/g, (m, a, ab) => { n++; return `${a} tabindex="${ab === sel ? 0 : -1}" role="button"`; });
+  if (n < 10) throw new Error('mapPost: state paths not found');
+  if (html.split('class="map__hq"').length !== 2) throw new Error('mapPost: home-base link not found');
+  html = html.replace('class="map__hq"', 'class="map__hq" tabindex="-1" aria-hidden="true"');
+  const m = html.match(MAP_SVG_RE);
+  if (!m || m[2].includes('<svg')) throw new Error('mapPost: map drawing not found');
+  return { html, open: m[1], inner: m[2] }; };
+let MAP_SVG = null;
+const mapPost = (html) => {
+  if (!html.includes('class="cov__grid')) return html;
+  const r = mapInner(html);
+  if (r.inner !== MAP_SVG) throw new Error('mapPost: this page\'s map differs from /assets/hv-map.json');
+  return r.html.replace(MAP_SVG_RE, () => `${r.open} data-hv-svg="/assets/hv-map.json?v=${ASSETS.mv}"></svg>`); };
+const inHead = (tags) => (html) => { if (!html.includes('</head>')) throw new Error('preload: no </head>'); return html.replace('</head>', `${tags}\n</head>`); };
+// The quiz card's heading in sentence case, like every other heading on these drafts (the card itself is unchanged)
+const sentence = (html) => { const a = '<h2>See What Your Building Costs</h2>'; if (html.split(a).length !== 2) throw new Error('sentence: quiz heading not found'); return html.replace(a, '<h2>See what your building costs</h2>'); };
+const finish = (...fns) => (html) => fns.reduce((h, f) => f(h), html);
 
 // =============== Team page (built only when TEAM holds real people) ===============
 const teamHero = () => `<section class="hv-tp"><div class="wrap hv-tp__in"><nav class="hv-tp__crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>The people behind your building</span></nav>
@@ -364,34 +429,39 @@ const teamPage = (p, team, common) => ({ ...common, path: '/preview/meet-the-tea
   body: `${css('tp', 'team', 'tl', 'num')}${teamHero()}${teamPageBody(team)}${teamBand({ team: [], eyebrow: 'Reach us', h: 'Call, text<br>or stop by.' })}${howWeWork()}${timeline({ dark: true })}${numbers()}${p.reviewsSection()}${p.ctaBand(undefined, CTA_LINE)}${script()}` });
 
 // ================= Pages =================
+// Each draft's own styles: the blocks of homevar.css it uses, as one file (/assets/hv-<page>.css), written by build.mjs.
+const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'lad', 'sp', 'num', 'lay', 'slab', 'rv', 'map'], 'home-c': ['find', 'hc', 'q', 'lad', 'sp', 'num', 'lay', 'rv', 'map', 'team', 'tl'], 'home-e': ['find', 'xh', 'q', 'lad', 'sp', 'inc', 'num', 'lay', 'rv', 'map', 'e'] };
+const cssText = (names) => minifyCSS(['base', ...names].map((n) => { if (!(n in BLOCKS)) throw new Error('homevar.css: no block ' + n); return BLOCKS[n]; }).join(''));
+// The two slab thumbnails (trowel, joints) share a row: each column is as wide as its photo's width-to-height ratio, so both
+// photos show whole at the same height.
+const SLAB_COLS = `@media(min-width:0px){.slab__pair{grid-template-columns:minmax(0,${padRatio('trowel').toFixed(4)}fr) minmax(0,${padRatio('joints').toFixed(4)}fr)}}`;
+const HV_CSS = {};
+const NEXT_Q = { eyebrow: 'Next step', h: 'Found your size?<br>Get it in writing.', lead: `A few taps, your ZIP and your contact. About 30 seconds. A builder sends your whole number, locked for ${SITE.priceLockMonths} months.`, paper: true, lean: true };
+const BAND_BTN = ['#sg-quote', 'See what my building costs'];
 export const homeVariations = (p) => {
   WARRANTY_YEARS = need((String(p.WARRANTY).match(/^(\d+)-year/) || [])[1], 'warranty years');
   assets(p.WARRANTY);
+  if (!MAP_DOTS) { const cm = p.coverageMap(); MAP_DOTS = mapDots(cm); MAP_SVG = mapInner(cm).inner; ASSETS.map = JSON.stringify({ svg: MAP_SVG, dots: MAP_DOTS }); ASSETS.mv = hash(ASSETS.map); }
+  for (const [slug, names] of Object.entries(PAGE_CSS)) HV_CSS[slug] = cssText(names) + (names.includes('slab') ? SLAB_COLS : '');
   const common = { noindex: true, ld: [], desc: 'Preview of a home page draft for Southern Garage Co. Not linked from the site.' };
+  const band = () => p.ctaBand(undefined, CTA_LINE, BAND_BTN);
   const pages = [
-    { ...common, path: '/preview/home-a/', quiz: true, post: finish(inHead(PRELOAD_FULL), quietMap), title: 'Home draft A: Find your size | Southern Garage Co.',
-      body: `${css('find', 'xh', 'q', 'lad', 'sp', 'num', 'lay', 'slab')}${heroA(p)}
-${quoteSection({ eyebrow: 'Next step', h: 'Found your size?<br>Get it in writing.', lead: `A few taps, your ZIP and your contact. About 30 seconds. A builder sends your whole number, locked for ${SITE.priceLockMonths} months.`, paper: true, lean: true })}
-${ladderSection()}${p.reviewsSection()}${numbers()}${layoutsRail({ h: 'Want more doors?<br>A lean-to? It’s priced.' })}${p.slabSection()}${p.coverageMap()}${p.financeCalc()}${p.faqSection()}${p.ctaBand(undefined, CTA_LINE)}${script()}` },
-    { ...common, path: '/preview/home-b/', quiz: true, post: finish(inHead(PRELOAD_FULL), quietMap), title: 'Home draft B: Real prices first | Southern Garage Co.',
-      body: `${css('find', 'xh', 'q', 'lay', 'lad', 'sp', 'num', 'slab')}${heroB(p)}
-${quoteSection({ eyebrow: 'Next step', h: 'Found your size?<br>Get it in writing.', lead: `A few taps, your ZIP and your contact. About 30 seconds. A builder sends your whole number, locked for ${SITE.priceLockMonths} months.`, paper: true, lean: true })}
-${ladderSection({ dark: false })}${layoutsRail({ h: 'Every popular layout,<br>with its price.' })}${p.reviewsSection()}${p.slabSection()}${numbers({ paper: true })}${p.stackSection()}${p.financeCalc()}${p.localBar()}${p.coverageMap()}${p.faqSection()}${p.ctaBand(undefined, CTA_LINE)}${script()}` },
-    { ...common, path: '/preview/home-c/', quiz: true, post: finish(inHead(PRELOAD_C), quietMap), title: 'Home draft C: One crew, one invoice | Southern Garage Co.',
-      body: `${css('find', 'hc', 'lad', 'sp', 'num', 'team', 'tl', 'lay', 'q')}${heroC(p)}${ladderSection({ id: 'prices' })}${numbers()}${p.reviewsSection()}${p.localBar()}${p.coverageMap({ eyebrow: 'Where we build', h: `${SITE.city} is home.<br>We install in ${STATES.length} states.`, lead: 'Pick your state for local wind, soil and permit notes, or type your ZIP and we’ll tell you straight, yes or no.' })}${teamBand()}${timeline({ dark: true })}${layoutsRail()}
-${quoteSection({ eyebrow: 'Your number', h: 'Get your whole number<br>in writing.', lead: 'Tell us what you are building and where. About 30 seconds. A builder sends your price.', paper: true })}${p.faqSection()}${p.ctaBand(undefined, CTA_LINE)}${script()}` },
-    { ...common, path: '/preview/home-d/', quiz: true, post: quietMap, title: 'Home draft D: Guided path | Southern Garage Co.',
-      body: `${css('find', 'hd', 'q', 'lad', 'sp', 'slab')}${heroD(p)}${proofD()}
-${quoteSection({ eyebrow: 'Your price', h: 'Get it in writing.', lead: 'Picked a size above? The quiz starts after it: your timing, then your ZIP, so we can price your building for where it goes. Not sure yet? Start here and we will help you decide.', paper: true })}
-${sizesD()}${p.reviewsSection()}${p.stackSection()}${p.slabSection()}${p.financeCalc()}${p.coverageMap()}${p.faqSection()}${p.ctaBand(undefined, CTA_LINE)}${script()}` },
-    { ...common, path: '/preview/home-e/', quiz: true, post: finish(inHead(PRELOAD_FULL), quietMap), title: 'Home draft E: See your price | Southern Garage Co.',
-      body: `${css('find', 'xh', 'q', 'lad', 'sp', 'num', 'lay', 'crew', 'tl', 'team')}${heroFull({ cls: 'hv-xh--e', copy: `<h1>See your price. <span class="o">Slab and all.</span></h1>
+    { ...common, path: '/preview/home-a/', quiz: true, post: finish(inHead(PRELOAD_FULL), mapPost, sentence, fastPaint('home-a')), title: 'Home draft A: Find your size | Southern Garage Co.',
+      body: `${heroA(p)}
+${quoteSection(NEXT_Q)}
+${ladderSection()}${reviewsSection(p)}${numbers()}${layoutsRail({ h: 'Want more doors?<br>A lean-to? It’s priced.' })}${slabPair(p.slabSection())}${p.coverageMap()}${p.financeCalc()}${p.faqSection()}${band()}${script()}` },
+    { ...common, path: '/preview/home-c/', quiz: true, post: finish(inHead(PRELOAD_C), mapPost, sentence, fastPaint('home-c')), title: 'Home draft C: One crew, one invoice | Southern Garage Co.',
+      body: `${heroC(p)}${ladderSection({ id: 'prices' })}
+${quoteSection({ eyebrow: 'Your number', h: 'Tell us the size and where.<br>A builder prices it.', lead: 'About 30 seconds. A builder sends your price for the slab and the steel, in writing.', paper: true })}
+${reviewsSection(p)}${numbers()}${p.localBar()}${p.coverageMap({ eyebrow: 'Where we build', h: `${SITE.city} is home.<br>We install in ${STATES.length} states.`, lead: 'Pick your state for local wind, soil and permit notes, or type your ZIP and we’ll tell you straight, yes or no.' })}${teamBand()}${timeline({ dark: true })}${layoutsRail()}${p.faqSection()}${band()}${script()}` },
+    { ...common, path: '/preview/home-e/', quiz: true, post: finish(inHead(PRELOAD_FULL), mapPost, sentence, fastPaint('home-e')), title: 'Home draft E: See your price | Southern Garage Co.',
+      body: `${heroFull({ cls: 'hv-xh--e', copy: `<h1>See your price. <span class="o">Slab and all.</span></h1>
 <p class="lead">Type a size like 30x40. See the price for the building, and with the slab our own crew pours. Then get your exact number in writing, locked for ${SITE.priceLockMonths} months.</p>
 ${finder({ id: 'hve', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}
 <p class="hv-xh__alt"><a class="o" href="#sg-quote">Not sure of the size? Answer a few quick questions</a></p>
 ${proofRow(p)}` })}
-${quoteSection({ eyebrow: 'Next step', h: 'Found your size?<br>Get it in writing.', lead: `A few taps, your ZIP and your contact. About 30 seconds. A builder sends your whole number, locked for ${SITE.priceLockMonths} months.`, paper: true, lean: true })}
-${p.reviewsSection()}${ladderSection({ inc: true })}${numbers({ paper: true })}${layoutsRail()}${crewSection()}${teamBand({ paper: false })}${p.coverageMap()}${p.financeCalc()}${p.faqSection(FAQ_E(p.WARRANTY), true, 'The questions people ask before they buy.')}${p.ctaBand(undefined, CTA_LINE)}${script()}` },
+${quoteSection(NEXT_Q)}
+${reviewsSection(p)}${ladderSection({ inc: true })}${numbers({ paper: true })}${layoutsRail()}${p.stackSection().replace('href="/#sg-quote"', 'href="#sg-quote"')}${p.coverageMap()}${p.financeCalc()}${p.faqSection(FAQ_E(p.WARRANTY), true, 'The questions people ask before they buy.')}${band()}${script()}` },
   ];
   // The team page waits for real people. Until then there is no page and nothing links to it.
   if (TEAM.length) pages.push(teamPage(p, TEAM, common));

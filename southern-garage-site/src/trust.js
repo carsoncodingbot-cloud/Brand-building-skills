@@ -5,15 +5,28 @@
   // Reviews: star rating AND one "mentions" word group. Both come from the review data; nothing is added.
   var rv = $('[data-tr-reviews]');
   if (rv) {
-    var tools = $('[data-tr-tools]'), live = $('[data-tr-live]'), cards = $$('[data-tr-r]', rv), on = { r: '', m: '' }, none = $('[data-tr-rnone]');
-    var show = function () {
-      var n = 0, last = null;
-      cards.forEach(function (c) {
-        var ok = (!on.r || c.getAttribute('data-tr-r') === on.r) && (!on.m || (' ' + c.getAttribute('data-tr-m') + ' ').indexOf(' ' + on.m + ' ') > -1);
-        c.hidden = !ok; c.classList.remove('tr-solo'); if (ok) { n++; last = c; }
+    var tools = $('[data-tr-tools]'), live = $('[data-tr-live]'), cards = $$('[data-tr-r]', rv), on = { r: '', m: '' }, none = $('[data-tr-rnone]'), gt = $('[data-tr-gt]', rv), n = 0;
+    var fits = function (c, k, v) { return k === 'r' ? (!v || c.getAttribute('data-tr-r') === v) : (!v || (' ' + c.getAttribute('data-tr-m') + ' ').indexOf(' ' + v + ' ') > -1); };
+    // The Google tile takes what is left of the last row, at whatever number of columns the grid has
+    var tile = function () {
+      if (!gt) return;
+      var cols = getComputedStyle(rv).gridTemplateColumns.split(' ').filter(Boolean).length || 1, left = n % cols;
+      gt.hidden = n === 0;
+      gt.style.gridColumn = cols === 1 ? 'auto' : left ? 'span ' + (cols - left) : '1 / -1';
+    };
+    // Each button's count is what it would show with the other filter as it is now; a choice that would show nothing is disabled
+    var counts = function () {
+      $$('[data-tr-f]', tools).forEach(function (b) {
+        var k = b.getAttribute('data-tr-f'), o = k === 'r' ? 'm' : 'r', v = b.getAttribute('data-tr-v');
+        var c = cards.filter(function (x) { return fits(x, k, v) && fits(x, o, on[o]); }).length;
+        $('.n', b).textContent = c;
+        b.disabled = c === 0 && b.getAttribute('aria-pressed') !== 'true';
       });
-      // three across: a lone card in the last row sits in the middle column
-      if (last && n % 3 === 1 && n > 1) last.classList.add('tr-solo');
+    };
+    var show = function () {
+      n = 0;
+      cards.forEach(function (c) { var ok = fits(c, 'r', on.r) && fits(c, 'm', on.m); c.hidden = !ok; if (ok) n++; });
+      tile(); counts();
       none.hidden = n > 0;
       // the box below says it on screen; the line stays for screen readers only, so it is not shown twice
       live.classList.toggle('sr', n === 0);
@@ -23,6 +36,7 @@
     $('[data-tr-reset]').addEventListener('click', function () { set('r', ''); set('m', ''); show(); var a = $('[data-tr-f="r"]', tools); if (a) a.focus(); });
     show(); live.textContent = '';
     tools.hidden = false;
+    window.addEventListener('resize', tile);
     $$('[data-tr-f]', tools).forEach(function (b) {
       b.addEventListener('click', function () {
         set(b.getAttribute('data-tr-f'), b.getAttribute('data-tr-v'));
