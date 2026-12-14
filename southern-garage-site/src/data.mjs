@@ -443,6 +443,7 @@ export const LAYOUTS = [
     spec: [['Building', '40′ × 40′ × 14′'], ['Floor area', '1,600 sq ft, no posts'], ['Roll-up doors', '(2) black 12′ × 12′ on the side wall'], ['Also on that wall', 'Black 9-lite walk-in door, black 24″ × 36″ window']],
     prices: [['', '$23,699']], shown: 'gray vertical panels, black roof, trim and doors',
     views: [LV('shop-40x40x14-two-12x12-doors-1', 'Front and right side', 'a 40 by 40 steel shop with 14-foot walls seen from its front right corner: the plain front gable wall, and the right side wall with a walk-in door, a window and two 12 by 12 roll-up doors'),
+      LV('shop-40x40x14-two-12x12-doors-2', 'Back and right side', 'a 40 by 40 steel shop with 14-foot walls seen from its back right corner: the plain back gable wall, and the right side wall with a walk-in door, a window and two 12 by 12 roll-up doors'),
       LV('shop-40x40x14-two-12x12-doors-3', 'Back and left side', 'a 40 by 40 steel shop with 14-foot walls seen from its back left corner: the plain back gable wall, and the plain left side wall')] },
   { id: 'shop-40x50', group: 'big-door', size: '', w: 40, l: 50, h: 14, kicker: '40 feet wide, 50 feet long', name: '40×50×14 with two 12×12 doors',
     pitch: 'Ten feet longer than the 40×40, with the same two 12-foot roll-up doors, walk-in door and window on the side wall. 2,000 square feet with no posts.',
