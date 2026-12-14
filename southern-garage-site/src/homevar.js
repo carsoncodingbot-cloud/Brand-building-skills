@@ -71,7 +71,18 @@
     var f = b.closest('[data-hv-finder]'), from = f ? $('.hv-find__in', f) : b;
     handoff(o, b.getAttribute('data-hv-pick'), from);
   });
-
+/*@r10*/
+  /* Round 10 pages: the live product card's "Price this building" (data-quote-size) ends like every other hand-off: the
+     quiz at the right step with the full size, the "Pricing" line, focus on the quiz heading. Caught before site.js's own
+     listener on the button; the hero's controls are left to the live scripts. */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-quote-size]');
+    if (!b || b.hasAttribute('data-hv-quote') || b.closest('.hero')) return;
+    e.preventDefault(); e.stopPropagation();
+    var s = b.getAttribute('data-quote-size');
+    handoff({ building_type: 'Garage', size: s }, s.replace(/x/g, '×') + ' garage', b);
+  }, true);
+/*@r10end*/
   /* ---------- Search index: fetched once, on first use; a failed fetch is tried again next time ---------- */
   var SCR = document.currentScript || $('script[data-hv-index]');
   var IDX_URL = SCR && SCR.getAttribute('data-hv-index');
@@ -272,6 +283,70 @@
     return { msg: '<p>Nothing matched <b>“' + esc(q) + '”</b>.</p><p>Try a size like 30x40, a town name, or a word like slab, warranty or carport. Or call <a class="o" href="' + esc(d.telHref) + '">' + esc(d.tel) + '</a> and ask a person.</p>', html: sugGroup(d, 'Try one of these'), foot: '', none: true };
   }
 
+/*@r10*/
+  /* ---------- Round 10: the price panel beside a search field ----------
+     A size typed in the field shows its two prices at once, in the panel (or, on page 3, in the strip over the product rail,
+     which also scrolls to that size's card). Words still open the usual results list. Enter on a size hands it to the quiz
+     with its wall height; Enter on a building type alone ("carport") hands over the type and the quiz asks the size. */
+  var TYPEQ = { carport: 'Carport', carports: 'Carport', barn: 'Barn', barns: 'Barn', garage: 'Garage', garages: 'Garage', shop: 'Workshop / Shop', shops: 'Workshop / Shop', workshop: 'Workshop / Shop', workshops: 'Workshop / Shop' };
+  function typeGo(v, from) { var t = TYPEQ[norm(v)]; if (!t) return false; handoff({ building_type: t, size: '', layout: '' }, null, from); return true; }
+  var plain = function (s) { return String(s).replace(/x/g, ' by '); };
+  function mkPanel(id) {
+    var el = $('[data-hv-panel="' + id + '"]'); if (!el) return null;
+    var rail = el.getAttribute('data-hv-mode') === 'rail', def = el.getAttribute('data-hv-default') || '';
+    var sec = el.closest('section'), tr = sec && $('[data-hv-rail-track]', sec), other = $('[data-st="other"]', el), one = $('[data-st="std"]', el);
+    function show(k) { $$('[data-st]', el).forEach(function (x) { x.hidden = x.getAttribute('data-st') !== k; }); el.setAttribute('data-hv-state', k || 'empty'); }
+    function mark(c) {
+      if (!tr) return;
+      $$('.is-hv', tr).forEach(function (x) { x.classList.remove('is-hv'); });
+      if (!c) return;
+      c.classList.add('is-hv');
+      var pad = parseFloat(getComputedStyle(tr).scrollPaddingLeft) || 0;
+      tr.scrollBy({ left: c.getBoundingClientRect().left - tr.getBoundingClientRect().left - pad, behavior: BEH });
+    }
+    function reset() { hit(''); el.classList.toggle('is-ex', !!def); show(def || 'empty'); mark(null); }
+    function quoteBtn(o, name, txt, cls) { return '<button type="button" class="btn' + (cls ? ' ' + cls : '') + '" data-hv-quote="' + esc(JSON.stringify(o)) + '" data-hv-pick="' + esc(name) + '">' + txt + ' ' + ARROW + '</button>'; }
+    function run(d, v) {
+      var p = parseSize(v.trim());
+      if (!p || p.w === undefined || !sane(p)) { reset(); return null; }
+      el.classList.remove('is-ex');
+      var hs = {}; d.s.forEach(function (s) { hs[s[2]] = 1; }); d.y.forEach(function (y) { hs[y[2]] = 1; });
+      var real = !p.h || !!hs[p.h], w = p.w, l = p.l;
+      var s = d.s.filter(function (x) { return x[0] === w && x[1] === l; })[0];
+      if (s) {
+        var h = p.h && real ? p.h : s[2], o = { building_type: 'Garage', size: w + 'x' + l + 'x' + h }, name = w + '×' + l + '×' + h + ' garage';
+        var note = h !== s[2] ? 'These prices are for ' + s[2] + '′ walls. Your quote will be for the ' + h + '′ walls you typed.' : (p.h && !real ? 'We don’t list ' + p.h + '′ walls, so these prices are for ' + s[2] + '′ walls.' : '');
+        hit(w + 'x' + l);
+        if (rail) {
+          one.innerHTML = '<p class="hv-strip__t"><b class="n">' + sz(w, l, s[2]) + '</b><span>' + esc(s[3]) + '</span></p><p class="hv-strip__p"><span><small>Building only</small><b class="n">' + esc(s[5]) + '</b> + tax</span><span><small>Building + slab</small><b class="n">' + esc(s[6]) + '</b> + tax</span></p>' + quoteBtn(o, name, 'Price this building', 'hv-strip__go') + (note ? '<p class="hv-strip__n">' + note + '</p>' : '');
+          show('std'); mark($$('[data-quote-size]', tr).map(function (b) { return b.getAttribute('data-quote-size') === s[0] + 'x' + s[1] + 'x' + s[2] ? b.closest('.card') : null; }).filter(Boolean)[0]);
+        } else {
+          var art = $('[data-st="' + w + 'x' + l + '"]', el);
+          $$('[data-hv-quote]', art).forEach(function (b) { b.setAttribute('data-hv-quote', JSON.stringify(o)); b.setAttribute('data-hv-pick', name); });
+          var hn = $('[data-hv-hnote]', art); if (hn) { hn.textContent = note; hn.hidden = !note; }
+          show(w + 'x' + l);
+        }
+        return { say: plain(w + 'x' + l + 'x' + s[2]) + ', ' + s[3] + ': building only ' + s[5] + ' plus tax; building plus slab ' + s[6] + ' plus tax.' + (note ? ' ' + note : ''), o: o, name: name };
+      }
+      hit('');
+      var key = new RegExp('(?:^|\\D)' + w + '×' + l + '×');
+      var lays = d.y.filter(function (y) { return (y[0] === w && y[1] === l) || key.test(y[3]); }).sort(function (a, b) { return ((b[2] === p.h) - (a[2] === p.h)) || ((b[8] === 'g') - (a[8] === 'g')); }).slice(0, 3);
+      var near = d.s.slice().sort(function (a, b) { return Math.hypot(a[0] - w, a[1] - l) - Math.hypot(b[0] - w, b[1] - l); }).slice(0, 3);
+      var lo = function (y) { var m = y[3].match(new RegExp('(?:^|\\D)' + w + '×' + l + '×(\\d+)')); return { building_type: y[10].building_type, size: m ? w + 'x' + l + 'x' + m[1] : y[10].size, layout: y[11] }; };
+      var lname = function (y, o) { return o.size.replace(/x/g, '×') + (y[8] === 'c' ? ' carport' : y[8] === 'b' ? ' barn' : ' · ' + y[4]); };
+      var exact = { building_type: 'Garage', size: w + 'x' + l + (p.h && real ? 'x' + p.h : '') }, ename = exact.size.replace(/x/g, '×') + ' garage';
+      var html = '<p class="hv-res__h"><b class="n">' + sz(w, l, p.h) + '</b> is not one of our ' + d.s.length + ' standard sizes.</p>' +
+        (lays.length ? '<p class="hv-res__m">' + (lays.length === 1 ? 'It has a typical price as a layout:' : 'It has typical prices as a layout:') + '</p><ul class="hv-res__ly">' + lays.map(function (y) { var o = lo(y); return '<li><span class="hv-res__lt">' + xs(y[3]) + ' · ' + esc(y[4]) + '</span>' + priceRow(y[6], y[8]) + quoteBtn(o, lname(y, o), 'Price this ' + KIND[y[8]], 'btn--sm') + '</li>'; }).join('') + '</ul>'
+          : '<p class="hv-res__m">There is no listed price for it, but we price any size. Send it and a builder prices this exact size for you.</p>' + quoteBtn(exact, ename, 'Price ' + exact.size.replace(/x/g, '×'), 'hv-res__go')) +
+        '<p class="hv-res__nh">Closest standard sizes</p><p class="hv-res__near">' + near.map(function (n) { return '<button type="button" class="hv-chip" data-hv-fill="' + n[0] + 'x' + n[1] + '" data-hv-for="' + id + '">' + sz(n[0], n[1]) + '</button>'; }).join('') + '</p>';
+      other.innerHTML = html; show('other'); mark(null);
+      var go = lays.length ? lo(lays[0]) : exact;
+      return { say: plain(w + 'x' + l) + ' is not one of our standard sizes. ' + (lays.length ? lays.length + (lays.length === 1 ? ' layout has' : ' layouts have') + ' a typical price.' : 'There is no listed price for it.'), o: go, name: lays.length ? lname(lays[0], go) : ename };
+    }
+    reset();
+    return { run: run, reset: reset };
+  }
+/*@r10end*/
   /* ---------- One search field (combobox + listbox) ---------- */
   var finders = [];
   function closeAll() { finders.forEach(function (f) { f.close(); }); }
@@ -285,7 +360,8 @@
     var phL = inp.getAttribute('placeholder'), phS = inp.getAttribute('data-hv-short');
     if (phS && window.matchMedia) { var mq = matchMedia('(max-width:480px)'), ph = function () { inp.setAttribute('placeholder', mq.matches ? phS : phL); }; ph(); if (mq.addEventListener) mq.addEventListener('change', ph); }
     var api = { root: root, inp: inp, isOpen: function () { return open; } };
-    function setOpen(v) {
+/*@r10*/    var pan = mkPanel(id);
+/*@r10end*/    function setOpen(v) {
       var was = open;
       open = v; inp.setAttribute('aria-expanded', v ? 'true' : 'false');
       root.classList.toggle('is-open', v);
@@ -339,10 +415,11 @@
     function run(go) {
       var v = inp.value, me = ++seq;
       clr.hidden = !v;
-      if (!v && hero) { setOpen(false); return; }
+/*@r10*/      if (!v && pan) pan.reset();
+/*@r10end*/      if (!v && hero) { setOpen(false); return; }
       clearTimeout(busyT);
       if (!IDX) busyT = setTimeout(function () { if (me !== seq) return; pop.setAttribute('aria-busy', 'true'); msg.innerHTML = '<p>Loading…</p>'; lb.innerHTML = ''; opts = []; ft.hidden = true; setOpen(true); }, 300);
-      load().then(function (d) { if (me !== seq || inp.value !== v) return; paint(search(d, v)); setOpen(true); if (go === true) first(); })
+      load().then(function (d) { if (me !== seq || inp.value !== v) return; /*@r10*/var pr = pan && pan.run(d, v); if (pr) { clearTimeout(busyT); setOpen(false); say(pr.say); if (go === true) handoff(pr.o, pr.name, inp); return; } paint(search(d, v)); setOpen(true); if (go === true && !typeGo(v, inp)) first(); })/*@r10else*/paint(search(d, v)); setOpen(true); if (go === true) first(); })/*@r10end*/
         .catch(function () {
           clearTimeout(busyT); if (me !== seq || inp.value !== v) return;
           pop.removeAttribute('aria-busy');
@@ -378,7 +455,8 @@
       else if (k === 'Tab') setOpen(false);
       else if (k === 'Home' || k === 'End') setAct(-1);
     });
-    clr.addEventListener('click', function () { inp.value = ''; inp.focus(); run(); });
+/*@r10*/    inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !inp.value && pan) pan.reset(); });
+/*@r10end*/    clr.addEventListener('click', function () { inp.value = ''; inp.focus(); run(); });
     /* The form posts nowhere with JavaScript on: "See my price" opens the first result with a price, like Enter (without
        JavaScript it opens the sizes page); with nothing typed it brings the field into view */
     root.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); if (inp.value) run(true); else { inp.focus({ preventScroll: true }); lift(); } });

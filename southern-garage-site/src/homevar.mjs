@@ -40,7 +40,7 @@ const rv = ' rv';
 // ---------- Styles: one file, cut into named blocks. Each page inlines only the blocks it uses. ----------
 // Guard (same idea as tools/css-guard.mjs): every class this file styles must start with "hv-" or be one of the
 // shared classes below, which it only ever touches inside an hv- block.
-const SHARED = new Set(['rcard', 'rwall__foot', 'rwall__more', 'rsum__line', 'cov', 'cov__grid', 'cov__side', 'cov__map', 'zip', 'map__panels', 'map__st', 'sel', 'btn', 'btn--ghost', 'btn--sm', 'btn--lg', 'n', 'x', 'o', 'sr', 'rv', 'in', 'eyebrow', 'lead', 'gchip', 'sgq', 'qcard', 'stars', 'g', 'hero', 'hero__copy', 'hero__tag', 'hero__media', 'hero__grid', 'spot', 'seal', 'obar', 'hdr__bar', 'hdr__cta', 'hdr__tel', 'js', 'on', 'is-on', 'is-act', 'is-open', 'is-shut', 'is-hit', 'checks', 'note', 'sec', 'wrap', 'sh', 'slab__grid', 'shot', 'slab__pair', 'map__city', 'fin__more', 'qhead', 'band__in', 'band__btns', 'split', 'faq', 'slab__checks', 'fin__term', 'fin__ck', 'fin__zero', 'fin__lead', 'fin__intro', 'fin__hr', 'hlock', 'slab', 'cards', 'card', 'card--ask', 'card__ph', 'stack', 'stack__it', 'stack__ic', 'stack__n', 'stk']);
+const SHARED = new Set(['rcard', 'rwall__foot', 'rwall__more', 'rsum__line', 'cov', 'cov__grid', 'cov__side', 'cov__map', 'zip', 'map__panels', 'map__st', 'sel', 'btn', 'btn--ghost', 'btn--sm', 'btn--lg', 'n', 'x', 'o', 'sr', 'rv', 'in', 'eyebrow', 'lead', 'gchip', 'sgq', 'qcard', 'stars', 'g', 'hero', 'hero__copy', 'hero__tag', 'hero__media', 'hero__grid', 'spot', 'seal', 'obar', 'hdr__bar', 'hdr__cta', 'hdr__tel', 'js', 'on', 'is-on', 'is-act', 'is-open', 'is-shut', 'is-hit', 'checks', 'note', 'sec', 'wrap', 'sh', 'slab__grid', 'shot', 'slab__pair', 'map__city', 'fin__more', 'qhead', 'band__in', 'band__btns', 'split', 'faq', 'slab__checks', 'fin__term', 'fin__ck', 'fin__zero', 'fin__lead', 'fin__intro', 'fin__hr', 'hlock', 'slab', 'cards', 'card', 'card--ask', 'card__ph', 'stack', 'stack__it', 'stack__ic', 'stack__n', 'stk', 'is-hv', 'is-ex']);
 const CSS_SRC = readFileSync(join(here, 'homevar.css'), 'utf8');
 {
   const bad = [];
@@ -56,7 +56,13 @@ const CSS_SRC = readFileSync(join(here, 'homevar.css'), 'utf8');
 }
 const BLOCKS = Object.fromEntries(CSS_SRC.split(/\/\*@(\w+)\*\//).slice(1).reduce((a, x, i, arr) => (i % 2 ? a : [...a, [x, arr[i + 1]]]), []));
 const css = (...names) => `<style>${['base', ...names].map((n) => { if (!(n in BLOCKS)) throw new Error('homevar.css: no block ' + n); return BLOCKS[n]; }).join('').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim()}</style>`;
-const JS_OUT = minifyJS(readFileSync(join(here, 'homevar.js'), 'utf8'));
+// homevar.js holds the round 10 additions between /*@r10*/ and /*@r10end*/ (with the older text after /*@r10else*/ where a line
+// differs). /assets/hv.js (the earlier drafts) is built without them, so those pages and their script stay exactly as they were;
+// /assets/hv10.js (the round 10 pages) is built with them.
+const JS_SRC = readFileSync(join(here, 'homevar.js'), 'utf8');
+const r10 = (src, on) => src.replace(/\/\*@r10\*\/([\s\S]*?)\/\*@r10end\*\//g, (m, body) => { const [a, b = ''] = body.split('/*@r10else*/'); return on ? a : b; });
+const JS_OUT = minifyJS(r10(JS_SRC, false));
+const JS10 = minifyJS(r10(JS_SRC, true));
 const hash = (t) => createHash('sha256').update(t).digest('hex').slice(0, 10);
 
 // ---------- Small helpers ----------
@@ -177,9 +183,10 @@ export const searchIndex = (warranty) => JSON.stringify({
 });
 // Filled in by homeVariations (it needs the warranty line from pages.mjs), then written by build.mjs.
 let ASSETS = null;
-const assets = (warranty) => { if (!ASSETS) { const idx = searchIndex(warranty); ASSETS = { js: JS_OUT, idx, jv: hash(JS_OUT), iv: hash(idx) }; } return ASSETS; };
-export const hvAssets = () => { if (!ASSETS || !ASSETS.map) throw new Error('hvAssets: homeVariations has not run'); return { 'hv.js': ASSETS.js, 'hv-search.json': ASSETS.idx, 'hv-map.json': ASSETS.map, 'hv-map.svg': ASSETS.mapSvg, ...Object.fromEntries(Object.entries(HV_CSS).map(([k, v]) => [`hv-${k}.css`, v])) }; };
+const assets = (warranty) => { if (!ASSETS) { const idx = searchIndex(warranty); ASSETS = { js: JS_OUT, idx, jv: hash(JS_OUT), iv: hash(idx), j10: hash(JS10) }; } return ASSETS; };
+export const hvAssets = () => { if (!ASSETS || !ASSETS.map) throw new Error('hvAssets: homeVariations has not run'); return { 'hv.js': ASSETS.js, 'hv10.js': JS10, 'hv-search.json': ASSETS.idx, 'hv-map.json': ASSETS.map, 'hv-map.svg': ASSETS.mapSvg, ...Object.fromEntries(Object.entries(HV_CSS).map(([k, v]) => [`hv-${k}.css`, v])) }; };
 const script = () => `<script src="/assets/hv.js?v=${ASSETS.jv}" data-hv-index="/assets/hv-search.json?v=${ASSETS.iv}" defer></script>`;
+const script10 = () => `<script src="/assets/hv10.js?v=${ASSETS.j10}" data-hv-index="/assets/hv-search.json?v=${ASSETS.iv}" defer></script>`;
 
 // ---------- Proof chips: the same four facts on every draft ----------
 let WARRANTY_YEARS = '';
@@ -258,16 +265,16 @@ const ladderSection = ({ dark = true, inc = false, id = 'prices' } = {}) => `<se
 const SMALLEST = BY_AREA[0], SMALLEST_P = priceOf(SMALLEST.slug);
 need(POSTS.some((x) => x.body.includes('3,000 PSI')), 'slab spec (3,000 PSI) in the slab guide');
 need(readFileSync(join(here, 'data.mjs'), 'utf8').includes(`deliveryWeeks: '${SITE.deliveryWeeks}',   // owner, Dec 12 2026`), 'the date of the delivery figure');
-const numbers = ({ h = `Family owned in ${SITE.city}.<br>Building in ${STATES.length} states.`, lead = `We pour the slab and put up the steel ourselves, with one crew and one invoice, from ${SITE.city}, Alabama.`, paper = false } = {}) => {
-  const tile = (n, unit, what, src) => `<div class="hv-num__t${rv}"><b class="n">${n}${unit ? `<small>${unit}</small>` : ''}</b><span>${what}</span><small class="hv-num__src">${src}</small></div>`;
+const numbers = ({ h = `Family owned in ${SITE.city}.<br>Building in ${STATES.length} states.`, lead = `We pour the slab and put up the steel ourselves, with one crew and one invoice, from ${SITE.city}, Alabama.`, paper = false, ids = false } = {}) => {
+  const tile = (n, unit, what, src, id = '') => `<div class="hv-num__t${rv}"${ids && id ? ` id="${id}"` : ''}><b class="n">${n}${unit ? `<small>${unit}</small>` : ''}</b><span>${what}</span><small class="hv-num__src">${src}</small></div>`;
   return `<section class="sec hv-num${paper ? ' sec--paper' : ''}" id="numbers"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">By the numbers</div><h2>${h}</h2></div><p class="lead">${lead}</p></div>
 <div class="hv-num__grid"><div class="hv-num__big${rv}"><div><b class="n">${STATES.length}</b><span>states where we deliver and install</span></div><ul class="hv-num__st" aria-label="The states">${STATES.map((s) => `<li>${s.name}</li>`).join('')}</ul><small class="hv-num__src">Our service areas</small></div>
 ${tile(`${RATING.value}<span class="hv-num__star" aria-hidden="true">★</span>`, '', `${RATING.source} rating, from ${RATING.count} reviews`, `${RATING.source} listing`)}
 ${tile(SITE.priceLockMonths, 'months', 'your written price stays locked', 'On your written quote')}
 ${tile(SMALLEST_P.only, '+ tax', `a <span class="hv-nw">${XS(SMALLEST.w, SMALLEST.l, SMALLEST.h)}</span>, our smallest standard size, installed`, `Our price list, ${PRICE_DATE}`)}
-${tile('3,000', 'PSI', 'concrete in the 4″ slab our own crew pours', 'Our standard slab')}
-${tile(SITE.deliveryWeeks.replace(' to ', '–'), 'weeks', 'typical delivery', 'Typical as of Dec 12, 2026')}
-${tile(WARRANTY_YEARS, 'years', 'manufacturer-backed warranty', 'Terms on your quote')}</div></div></section>`; };
+${tile('3,000', 'PSI', `concrete in the 4″ slab ${ids ? 'our crew' : 'our own crew'} pours`, 'Our standard slab')}
+${tile(SITE.deliveryWeeks.replace(' to ', '–'), 'weeks', 'typical delivery', 'Typical as of Dec 12, 2026', 'num-delivery')}
+${tile(WARRANTY_YEARS, 'years', 'manufacturer-backed warranty', 'Terms on your quote', 'num-warranty')}</div></div></section>`; };
 
 // ---------- Process: quote, slab, steel, walk-around ----------
 const STEPS4 = [
@@ -495,7 +502,7 @@ const TILE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width
 // lifts when the sheets load, or after 1.5 s at the latest, whatever the network does. Only with JavaScript on (html.js).
 const HOLD = '<style data-hv-cv>html.js main>:not(:first-child),html.js body>footer{content-visibility:auto;contain-intrinsic-size:1px 900px}html.js main>:not(:first-child) svg{max-width:28px;max-height:28px}</style><style data-hv-hold>html.js main>:nth-child(2){opacity:0}</style>';
 const SITE_LINK = '<link rel="stylesheet" href="/assets/site.css">';
-const fastPaint = (slug) => (html) => {
+const fastPaint = (slug, { tiles = true } = {}) => (html) => {
   const hvText = HV_CSS[slug], hvUrl = `/assets/hv-${slug}.css?v=${hash(hvText)}`;
   if (html.split(SITE_LINK).length !== 2) throw new Error('fastPaint: site.css link not found once');
   const main = html.indexOf('<main'), heroEnd = html.indexOf('</section>', main) + 10, bar = html.indexOf('<div class="obar"'), cfg = html.indexOf('<script>window.SG_CONFIG');
@@ -509,6 +516,12 @@ const fastPaint = (slug) => (html) => {
   // before the hero. Without it, a <noscript> copy of each picture shows instead (the held-back one is hidden by the page CSS).
   const qn = (html.match(/<img loading="lazy" src="/g) || []).length;
   if (qn !== 2) throw new Error('fastPaint: quiz pictures not found');
+  // Without the swap (the round-10 pages keep the hero's markup byte for byte) the same wait is done with a style alone: the
+  // two lazy tile pictures (and the lazy pictures of the two sections under the hero, each in a box of its own size, so nothing moves) are
+  // not laid out, so not fetched, until the loader below drops this style after the first paint.
+  // Each tile keeps its own sized box meanwhile, so nothing moves. Only with JavaScript on.
+  if (!tiles) html = html.replace('</head>', () => '<style data-hv-tiles>html.js .hero .qpick__ph img,html.js main>:nth-child(-n+3) img[loading=lazy]{display:none}</style>\n</head>');
+  if (tiles)
   // Until hv.js swaps in the real picture, each tile shows a plain paper-coloured block of the same shape (a real src, so no alt
   // text and no broken-image box shows while the scripts are slow).
   html = html.replace(/(<img loading="lazy" )src="([^"]+)" srcset="([^"]+)"([^>]*>)/g, (m, a, src, set, rest) => `${a}src="${TILE}" data-hv-src="${src}" data-hv-srcset="${set}"${rest}<noscript>${a}src="${src}" srcset="${set}"${rest}</noscript>`);
@@ -522,7 +535,7 @@ function fade(){drop('style[data-hv-hold]')}setTimeout(fade,1500);
 function shown(){[].forEach.call(d.querySelectorAll('.rv:not(.in)'),function(e){e.classList.add('in')})}
 function check(){setTimeout(function(){if(!ran)shown()},2500)}if(d.readyState==='complete')check();else addEventListener('load',check);
 function js(){if(inj)return;inj=1;J.forEach(function(x){var s=d.createElement('script');s.src=x[0];s.async=false;if(x[1])s.setAttribute('data-hv-index',x[1]);if(x[0].indexOf('/assets/site.js')===0){s.onload=function(){ran=1};s.onerror=shown}d.body.appendChild(s)})}
-function go(){if(done)return;done=1;var a=q('style[data-hv-crit]'),n=C.length,bad=0,one=function(e){if(e&&e.type==='error')bad=1;if(--n)return;fade();if(!bad)drop('style[data-hv-cv]')};C.forEach(function(u,i){var l=d.createElement('link');l.rel='stylesheet';l.onload=l.onerror=one;l.href=u;if(i)d.head.appendChild(l);else d.head.insertBefore(l,a)});var M=q('svg[data-hv-svg]');if(!M||!window.fetch)return js();setTimeout(js,4000);fetch(M.getAttribute('data-hv-svg')).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!inj){M.innerHTML=j.svg;window.HV_MAP=j}}).catch(function(){}).then(js)}
+function go(){if(done)return;done=1;${tiles ? '' : "drop('style[data-hv-tiles]');"}var a=q('style[data-hv-crit]'),n=C.length,bad=0,one=function(e){if(e&&e.type==='error')bad=1;if(--n)return;fade();if(!bad)drop('style[data-hv-cv]')};C.forEach(function(u,i){var l=d.createElement('link');l.rel='stylesheet';l.onload=l.onerror=one;l.href=u;if(i)d.head.appendChild(l);else d.head.insertBefore(l,a)});var M=q('svg[data-hv-svg]');if(!M||!window.fetch)return js();setTimeout(js,4000);fetch(M.getAttribute('data-hv-svg')).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!inj){M.innerHTML=j.svg;window.HV_MAP=j}}).catch(function(){}).then(js)}
 var w=2,later=function(){if(!--w)setTimeout(go,0)},im=q('img[fetchpriority=high]');if(location.hash)return go();setTimeout(go,2000);if(im&&!im.complete){im.addEventListener('load',later);im.addEventListener('error',later)}else later();try{new PerformanceObserver(function(l,o){if(l.getEntriesByName('first-contentful-paint').length){o.disconnect();requestAnimationFrame(later)}}).observe({type:'paint',buffered:true})}catch(e){requestAnimationFrame(function(){requestAnimationFrame(later)})}})(document)`.replace(/\n/g, '');
   return html.replace('</body>', () => `<script>${loader}</script>\n</body>`); };
 
@@ -583,12 +596,88 @@ const howWeWork = () => `<section class="sec hv-how"><div class="wrap"><div clas
 const teamPage = (p, team, common) => ({ ...common, path: '/preview/meet-the-team/', quiz: false, title: 'The people behind your building (preview) | Southern Garage Co.', desc: 'Preview of the team page for Southern Garage Co. Not linked from the site.',
   body: `${css('tp', 'team', 'tl', 'num')}${teamHero()}${teamPageBody(team)}${teamBand({ team: [], eyebrow: 'Reach us', h: 'Call, text<br>or stop by.' })}${howWeWork()}${timeline({ dark: true })}${numbers()}${p.reviewsSection()}${p.ctaBand(undefined, CTA_LINE)}${script()}` });
 
+// =============== Round 10: /preview/home-1/, /preview/home-2/, /preview/home-3/ ===============
+// The owner's order: the live home page's hero with the quiz funnel, exactly as the live home builds it (pages.mjs homeHero, same
+// function, same markup, no draft CSS on it); then the four proof boxes; then "See your price. Slab and all." with the size search;
+// then every section of the live home, plus the product rail, the price list, the numbers and the layouts rail.
+// The four boxes say the same four facts in the same words as the proof chips above (proofRow): RATING, the warranty years,
+// SITE.deliveryWeeks and STATES.length. Each page has its own way of joining the funnel, the boxes and the search:
+//   1 · the boxes are a plate fixed under the quiz card; a dark price section shows the size you type as a large card.
+//   2 · the boxes are a band of big numerals, each linked to the section that backs it; the price section shows an example first.
+//   3 · the boxes run down a line into the search, and the search drives the product rail itself (one section, id "sizes").
+// The hand-off from every price button is the same everywhere (hv10.js): quiz at the right step, full size, "Pricing" line, focus.
+const FACTS = () => [
+  { g: true, num: RATING.value, unit: '', label: `${RATING.count} Google reviews`, href: '#reviews', go: 'Read the reviews' },
+  { num: `${WARRANTY_YEARS}-year`, unit: '', label: 'warranty', href: '#num-warranty', go: 'See the details' },
+  { num: SITE.deliveryWeeks, unit: 'weeks', label: 'typical delivery', href: '#num-delivery', go: 'See the details' },
+  { num: String(STATES.length), unit: 'states', label: 'we install in', href: '#areas', go: 'See the map' },
+];
+const gMark = (p) => gDeco(p.GLOGO);
+// 1 · The plate under the quiz card: four cells, one ink frame, the same width as the card.
+const plate = (p) => `<div class="hv-lk" data-hv-r10><div class="wrap"><ul class="hv-lk__plate" aria-label="At a glance">${FACTS().map((f) => {
+  const inner = `<b class="n">${f.g ? gMark(p) : ''}${f.num}</b><span>${f.unit ? `${f.unit} ` : ''}${f.label}</span>`;
+  return `<li>${f.g ? `<a href="${SITE.mapUrl}" rel="noopener" target="_blank">${inner}</a>` : inner}</li>`; }).join('')}</ul></div></div>`;
+// 2 · The band: big numerals, one quiet line each, and a link to the section on this page that backs the number up.
+const band2 = (p) => `<section class="hv-pb" aria-label="At a glance" data-hv-r10><div class="wrap"><ul class="hv-pb__l">${FACTS().map((f) =>
+  `<li><a class="hv-pb__i" href="${f.href}"><b class="n">${f.g ? gMark(p) : ''}${f.num}${f.unit ? ` <small>${f.unit}</small>` : ''}</b><span>${f.label}</span><i>${f.go} <span aria-hidden="true">↓</span></i></a></li>`).join('')}</ul></div></section>`;
+// 3 · The line: the four facts as stops on one line that runs on into the search.
+const spine = (p) => `<ol class="hv-sp4" aria-label="At a glance">${FACTS().map((f) => `<li><b class="n">${f.g ? gMark(p) : ''}${f.num}${f.unit ? ` ${f.unit}` : ''}</b><span>${f.label}</span></li>`).join('')}<li class="hv-sp4__end" aria-hidden="true"><b>Your size</b><span>Both prices, at once</span></li></ol>`;
+
+// The result panel beside the search (pages 1 and 2): one card per standard size, made at build time from the same data as the
+// product cards, shown when its size is typed; an empty state (page 1) or an example (page 2) before anything is typed; and a
+// box hv10.js fills for a size that is not standard (its layout prices, if any, and the nearest standard sizes).
+const resItem = (s) => { const pr = priceOf(s.slug), ph = PHOTOS[s.photo], o = { building_type: 'Garage', size: `${s.w}x${s.l}x${s.h}` };
+  need(existsSync(join(here, '..', 'public', `covers/${s.photo}-480.webp`)), s.photo);
+  return `<article class="hv-res__s" data-st="${s.w}x${s.l}" hidden><div class="hv-res__ph"><img src="${ph.small}" srcset="/covers/${s.photo}-480.webp 480w, ${ph.small} 640w, ${ph.mid} 960w" sizes="(max-width:640px) calc(100vw - 72px), 520px" width="1280" height="850" alt="${esc(ph.alt)}" loading="lazy" decoding="async"></div>
+<div class="hv-res__bd"><p class="hv-res__k"><span class="hv-res__ex">Example</span><span class="hv-res__you">Your size</span><span>${esc(s.label)}</span></p><h3 class="hv-res__sz n">${XS(s.w, s.l, s.h)}</h3><p class="hv-res__meta"><span class="n">${num(s.w * s.l)} sq ft</span><span>${s.doors}</span></p>
+<dl class="hv-res__pr"><div><dt>Building only</dt><dd><b class="n">${pr.only}</b> + tax</dd></div><div><dt>Building + slab</dt><dd><b class="n">${pr.slab}</b> + tax</dd></div></dl>
+<p class="hv-res__hn" data-hv-hnote hidden></p><p class="hv-res__cov">Building only covers the size shown, its two garage doors, one walk-in door, delivery and install. Building + slab adds the concrete.</p>
+<div class="hv-res__act"><button type="button" class="btn" data-hv-quote="${qAttr(o)}" data-hv-pick="${XS(s.w, s.l, s.h)} garage">Price this building ${ARROW}</button><a class="hv-res__more" href="/steel-buildings/${s.slug}/">See the specs <span class="sr">of the ${s.w} by ${s.l}</span>${ARROW}</a></div></div></article>`; };
+const resPanel = ({ id, cls, def = '' }) => `<div class="hv-res ${cls}" data-hv-panel="${id}" data-hv-mode="panel"${def ? ` data-hv-default="${def}"` : ''}>
+${def ? '' : `<div class="hv-res__empty" data-st="empty"><div class="hv-res__plan" aria-hidden="true">${PLAN}</div><div class="hv-res__eb"><p class="hv-res__eh">Type a size. Both prices show here.</p><dl class="hv-res__pr hv-res__pr--ghost" aria-hidden="true"><div><dt>Building only</dt><dd><b>$ –</b></dd></div><div><dt>Building + slab</dt><dd><b>$ –</b></dd></div></dl></div></div>`}
+${BY_AREA.map(resItem).join('')}<div class="hv-res__o" data-st="other" hidden></div></div>`;
+const PM_LEAD = 'Type a width and length, like 30x40. You see two typical prices at once: the building on its own, and the building with the slab our crew pours.';
+const pmNote = () => `<p class="note hv-pm__note">Typical prices, plus tax. Pictures are illustrations of each size. <a class="o" href="#prices-note">What each price covers</a></p>`;
+// 1 · Dark, full width. The search on the left, the large result card on the right (under it on phones).
+const price1 = () => `<section class="sec hv-pm hv-pm--1" id="price"><div class="wrap hv-pm__grid"><div class="hv-pm__copy"><div class="eyebrow">Your price</div><h2>See your price. <span class="o">Slab and all.</span></h2><p class="lead">${PM_LEAD}</p>
+${finder({ id: 'hv1', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}<div class="hv-pm__inc">${INCLUDES}</div></div>
+<div class="hv-pm__out">${resPanel({ id: 'hv1', cls: 'hv-res--card' })}${pmNote()}</div></div></section>`;
+// 2 · Split. The search and its chips on one side; on the other, a standard size already priced, so the answer shows first.
+const EXAMPLE = '30x40';
+need(BY_AREA.some((s) => `${s.w}x${s.l}` === EXAMPLE), 'example size');
+const price2 = () => `<section class="sec hv-pm hv-pm--2" id="price"><div class="wrap hv-pm__grid"><div class="hv-pm__copy"><div class="eyebrow">Your price</div><h2>See your price. <span class="o">Slab and all.</span></h2><p class="lead">${PM_LEAD}</p>
+${finder({ id: 'hv2', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}
+<ol class="hv-pm__how"><li><span class="n" aria-hidden="true">1</span>Type a size, or tap one above.</li><li><span class="n" aria-hidden="true">2</span>Read both prices.</li><li><span class="n" aria-hidden="true">3</span>Send it to a builder for your exact number.</li></ol></div>
+<div class="hv-pm__out">${resPanel({ id: 'hv2', cls: 'hv-res--tag', def: EXAMPLE }).replace(`data-st="${EXAMPLE}" hidden`, `data-st="${EXAMPLE}"`).replace('class="hv-res hv-res--tag"', 'class="hv-res hv-res--tag is-ex"')}${pmNote()}</div></div></section>`;
+// 3 · One section: the facts down the side, the search, and the live product rail under it. Typing a size scrolls the rail to
+// that card, marks it, and shows both prices in the strip over the rail.
+const railArrows = `<div class="hv-rail__nav" data-hv-railnav><button type="button" class="hv-rail__b" data-hv-rail="-1" aria-label="Previous buildings"><svg ${S}><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hv-rail__b" data-hv-rail="1" aria-label="Next buildings"><svg ${S}><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+// Round 10: the card's own picture loads when it nears the screen (the live card loads it at once, as the home page shows it
+// first); the card is otherwise the live one, unchanged.
+const lazy10 = (h) => h.replace(/(<figure class="ph [^"]*"[^>]*><img src="[^"]+")/g, '$1 loading="lazy"');
+const story3 = (p) => { const n = BY_AREA.length;
+  return `<section class="sec hv-st hv-pr" id="sizes" data-hv-r10><div class="wrap hv-st__grid"><aside class="hv-st__side">${spine(p)}</aside>
+<div class="hv-st__main"><div class="hv-st__head"><div><div class="eyebrow">Our buildings · your price</div><h2>See your price. <span class="o">Slab and all.</span></h2></div>${railArrows}</div>
+<p class="lead hv-st__lead">Type a size, or swipe the ${n} standard buildings. Each one shows its price on its own and with our slab.</p>
+${finder({ id: 'hv3', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}
+<div class="hv-strip" data-hv-panel="hv3" data-hv-mode="rail"><div class="hv-strip__e" data-st="empty"><p>Swipe the buildings, or type a size above and the rail goes to it.</p></div><div class="hv-strip__s" data-st="std" hidden></div><div class="hv-res__o hv-strip__o" data-st="other" hidden></div></div>
+<div class="cards hv-prail" data-hv-rail-track data-hv-count="${n}" tabindex="0" role="region" aria-label="Our ${n} standard buildings, scroll sideways for more">${BY_AREA.map((s) => lazy10(productCard(p, s))).join('')}${ASK9}</div>
+<div class="hv-pr__foot"><div class="hv-pr__prog" aria-hidden="true"><span class="hv-pr__bar"><i data-hv-prog-bar></i></span><span class="hv-pr__pos n" data-hv-prog>1 of ${n}</span></div><a class="hv-pr__all" href="#prices">See all sizes and prices ${ARROW}</a></div>
+<p class="note hv-pr__note">Typical prices, plus tax. Pictures are illustrations of each size. <a class="o" href="#prices-note">What each price covers</a></p></div></div></section>`; };
+
+// The live hero's picture is the first thing painted: ask for it from the head, with the sources and sizes the hero itself uses.
+const heroPreload = (h) => { const m = h.match(/<source media="\(max-width:900px\)" srcset="([^"]+)" sizes="([^"]+)"><img src="[^"]+" srcset="([^"]+)" sizes="([^"]+)"/);
+  if (!m) throw new Error('round 10: live hero picture markup changed');
+  return `<link rel="preload" as="image" media="(max-width:900px)" imagesrcset="${m[1]}" imagesizes="${m[2]}" fetchpriority="high"><link rel="preload" as="image" media="(min-width:901px)" imagesrcset="${m[3]}" imagesizes="${m[4]}" fetchpriority="high">`; };
+
 // ================= Pages =================
 // Each draft's own styles: the blocks of homevar.css it uses, as one file (/assets/hv-<page>.css), written by build.mjs.
 const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a'], 'home-c': ['find', 'hc', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'rv', 'map', 'team', 'tl', 'fq'], 'home-e': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'inc', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'e'],
   // Round 9: A's blocks, then the hero's own (hv-hp for the photo) and h9 (the hero line with the phone, the rail at 360 and below)
   'hero-picture': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
-  'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'] };
+  'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
+  // Round 10: no "base" (it restyles the hero's Google chip and the closing band); r10base carries what these blocks need.
+  'home-1': ['find', 'pr', 'lad', 'inc', 'num', 'lay', 'slab', 'map', 'h9', 'r10', 'v1'], 'home-2': ['find', 'pr', 'lad', 'num', 'lay', 'slab', 'map', 'h9', 'r10', 'v2'], 'home-3': ['find', 'pr', 'lad', 'num', 'lay', 'slab', 'map', 'h9', 'r10', 'v3'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).
@@ -600,7 +689,7 @@ const faqWith = (html, { office = false } = {}) => {
   const lead = /<p class="lead" style="margin-top:18px">Can’t find yours\? Call <a [^>]+>[^<]+<\/a>\. You’ll reach a person\.<\/p>/;
   if (!lead.test(html)) throw new Error('faqWith: FAQ lead changed');
   return html.replace(lead, '<p class="lead" style="margin-top:18px">Can’t find yours? Call, text or stop by. You’ll reach a person.</p>').replace(at, `</p>${officeCard()}</div><div class="rv"><div class="faq">`); };
-const cssText = (names) => minifyCSS(['base', ...names].map((n) => { if (!(n in BLOCKS)) throw new Error('homevar.css: no block ' + n); return BLOCKS[n]; }).join(''));
+const cssText = (names) => minifyCSS([names.includes('r10') ? 'r10base' : 'base', ...names].map((n) => { if (!(n in BLOCKS)) throw new Error('homevar.css: no block ' + n); return BLOCKS[n]; }).join(''));
 // The two slab thumbnails (trowel, joints) share a row: each column is as wide as its photo's width-to-height ratio, so both
 // photos show whole at the same height.
 const SLAB_COLS = `@media(min-width:0px){.slab__pair{grid-template-columns:minmax(0,${padRatio('trowel').toFixed(4)}fr) minmax(0,${padRatio('joints').toFixed(4)}fr)}}`;
@@ -646,6 +735,19 @@ ${productRail(p)}${reviewsSection(p)}${ladderSection({ inc: true })}${slabPair(p
 ${quoteSection(NEXT_Q)}
 ${productRail(p, { ask: ASK9 })}${ladderSection({ dark: false })}${slabPair(p.slabSection())}${reviewsSection(p)}${numbers()}${layoutsRail({ h: 'Want more doors?<br>A lean-to? It’s priced.' })}${stack(p)}${p.coverageMap()}${fin(p)}${faqWith(p.faqSection(), { office: true })}${band()}${script()}` })),
   ];
+  // Round 10: three home pages on the live hero (see "Round 10" above). Everything of the live home is on each, in each page's order.
+  const HERO = p.homeHero(), PRE10 = heroPreload(HERO);
+  const L = { rail: lazy10(productRail(p, { ask: ASK9 })), prices: ladderSection({ dark: false }), reviews: p.reviewsSection(), fin: fin(p), d3: p.threeD(), lbar: p.localBar(), map: p.coverageMap(), stk: stack(p), slab: slabPair(p.slabSection()), nums: numbers({ ids: true }), lays: layoutsRail({ h: 'Want more doors?<br>A lean-to? It’s priced.' }), what: p.whatWeBuild(), builds: p.buildsSection(), posts: p.postsTeaser(), faq: p.faqSection(), band: p.ctaBand(undefined, undefined, ['#sg-quote', 'See What My Building Costs']) };
+  const ORDER = {
+    1: [plate(p), price1(), 'rail', 'prices', 'reviews', 'fin', 'd3', 'lbar', 'map', 'stk', 'slab', 'nums', 'lays', 'what', 'builds', 'posts', 'faq', 'band'],
+    2: [band2(p), price2(), 'rail', 'reviews', 'prices', 'slab', 'stk', 'nums', 'fin', 'd3', 'lays', 'lbar', 'map', 'what', 'builds', 'posts', 'faq', 'band'],
+    3: [story3(p), 'prices', 'reviews', 'nums', 'stk', 'slab', 'lays', 'd3', 'fin', 'lbar', 'map', 'what', 'builds', 'posts', 'faq', 'band'],
+  };
+  // The quiz is on this page: links to the home page's quiz go to this one
+  const here10 = (h) => h.replace(/href="\/#sg-quote"/g, 'href="#sg-quote"');
+  const NAMES = { 1: 'Proof locked to the funnel', 2: 'Proof band, then a price machine', 3: 'One continuous story' };
+  for (const k of [1, 2, 3]) pages.push({ ...common, path: `/preview/home-${k}/`, quiz: true, post: finish(inHead(PRE10), mapPost, here10, fastPaint(`home-${k}`, { tiles: false })), title: `Home draft ${k}: ${NAMES[k]} | Southern Garage Co.`,
+    body: `${HERO}\n${ORDER[k].map((x) => (x in L ? L[x] : x)).join('')}${script10()}` });
   // The team page waits for real people. Until then there is no page and nothing links to it.
   if (TEAM.length) pages.push(teamPage(p, TEAM, common));
   // Layout sample for review only: HV_TEAM_DEMO=1 HV_TEAM_DEMO_OUT=<a folder outside this repo>. Fake entries, never written to dist.

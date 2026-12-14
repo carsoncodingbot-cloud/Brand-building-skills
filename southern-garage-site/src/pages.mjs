@@ -308,15 +308,18 @@ export const pages = [];
 const add = (p) => pages.push(p);
 
 // ---- Home ----
+// The live home page's hero (with the quiz funnel) and its "What we build" section, as functions so the home drafts reuse the same markup
+const homeHero = () => `<section class="hero"><div class="hero__media"><picture><source media="(max-width:900px)" srcset="${PHOTOS.hero.wide} 800w, /covers/hero-1600.webp 1600w" sizes="100vw"><img src="${PHOTOS.hero.src}" srcset="${PHOTOS.hero.small} 700w, ${PHOTOS.hero.src} 1400w" sizes="60vw" alt="${esc(PHOTOS.hero.alt)}" width="1400" height="1400" fetchpriority="high"></picture>${HERO_VIDEO ? '<video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-hero-video="/covers/hero-sq.mp4"></video>' : ''}<a class="hero__tag" href="#design-3d"><b class="n">30′ × 35′ × 12′</b><span>Pewter Gray · black roof and trim</span><i>Build yours in 3D ${ARROW}</i></a>${heroSpots()}<span class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="seal-c" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#seal-c" textLength="276">AMERICAN STEEL BUILDERS · CLANTON, ALABAMA ·</textPath></text></svg><b class="n">${STATES.length}<small>states</small></b></span></div>
+<div class="wrap hero__grid"><div class="hero__copy"><a class="gchip" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Rated ${RATING.value} on Google from ${RATING.count} reviews">${GLOGO}<b class="n">${RATING.value}</b><span class="stars">${STAR.repeat(5)}</span><small>${RATING.count} Google reviews</small></a>
+<h1>Steel garages &amp; shops, <span class="o">built on your land.</span></h1>
+<p class="lead">Garages, shops, barns and carports. Slab, steel, delivery and install on one invoice, from one crew, with your price locked in writing for ${SITE.priceLockMonths} months.</p>${quizCard()}</div></div></section>`;
+const whatWeBuild = () => `<section class="sec sec--dark2" id="buildings"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">What we build</div><h2>Steel built for how you use it.</h2></div><p class="lead">Each one drawn up for your site and put up by our own crew.</p></div>${typeTiles()}</div></section>`;
 add({ path: '/', quiz: true, ld: [localBusinessLD(), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: abs('/') }, faqLD(FAQ_CORE)],
   title: `Steel Garages, Shops & Barns in ${STATES.length} States | Southern Garage Co.`, ogImage: '/covers/og-hero.jpg',
   desc: 'Custom steel garages, shops and barns: slab, steel, delivery and install on one invoice. Price locked in writing for 6 months. Clanton, AL.',
-  body: `<section class="hero"><div class="hero__media"><picture><source media="(max-width:900px)" srcset="${PHOTOS.hero.wide} 800w, /covers/hero-1600.webp 1600w" sizes="100vw"><img src="${PHOTOS.hero.src}" srcset="${PHOTOS.hero.small} 700w, ${PHOTOS.hero.src} 1400w" sizes="60vw" alt="${esc(PHOTOS.hero.alt)}" width="1400" height="1400" fetchpriority="high"></picture>${HERO_VIDEO ? '<video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" data-hero-video="/covers/hero-sq.mp4"></video>' : ''}<a class="hero__tag" href="#design-3d"><b class="n">30′ × 35′ × 12′</b><span>Pewter Gray · black roof and trim</span><i>Build yours in 3D ${ARROW}</i></a>${heroSpots()}<span class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="seal-c" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#seal-c" textLength="276">AMERICAN STEEL BUILDERS · CLANTON, ALABAMA ·</textPath></text></svg><b class="n">${STATES.length}<small>states</small></b></span></div>
-<div class="wrap hero__grid"><div class="hero__copy"><a class="gchip" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Rated ${RATING.value} on Google from ${RATING.count} reviews">${GLOGO}<b class="n">${RATING.value}</b><span class="stars">${STAR.repeat(5)}</span><small>${RATING.count} Google reviews</small></a>
-<h1>Steel garages &amp; shops, <span class="o">built on your land.</span></h1>
-<p class="lead">Garages, shops, barns and carports. Slab, steel, delivery and install on one invoice, from one crew, with your price locked in writing for ${SITE.priceLockMonths} months.</p>${quizCard()}</div></div></section>
+  body: `${homeHero()}
 ${buildingsSection()}${reviewsSection()}${financeCalc()}${threeD()}${localBar()}${coverageMap()}${stackSection()}${slabSection()}
-<section class="sec sec--dark2" id="buildings"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">What we build</div><h2>Steel built for how you use it.</h2></div><p class="lead">Each one drawn up for your site and put up by our own crew.</p></div>${typeTiles()}</div></section>
+${whatWeBuild()}
 ${buildsSection()}${postsTeaser()}${faqSection(FAQ_CORE, true)}${ctaBand()}` });
 
 // ---- Buildings hub ----
@@ -808,7 +811,7 @@ add(dealerPage({ GLOGO }));
 welcomePages({ GLOGO, STAR, cardPrice, priceFoot, bundleFoot, reviewsSection, financeCalc, coverageMap }).forEach(add);
 
 // ---- Home page drafts for the owner to pick from (noindex, not linked) ---- (their own module: src/homevar.mjs)
-homeVariations({ GLOGO, STAR, WARRANTY, reviewsSection, financeCalc, coverageMap, localBar, slabSection, stackSection, buildingsSection, sizeCard, threeD, faqSection, ctaBand }).forEach(add);
+homeVariations({ homeHero, whatWeBuild, buildsSection, postsTeaser, GLOGO, STAR, WARRANTY, reviewsSection, financeCalc, coverageMap, localBar, slabSection, stackSection, buildingsSection, sizeCard, threeD, faqSection, ctaBand }).forEach(add);
 import { trustPages } from './trust.mjs';
 trustPages({ pages, quoteCheck, rcard, GLOGO, STAR }).forEach(add);
 import { newSizePages, newSizeHref, newSizeList } from './newsizes.mjs';
