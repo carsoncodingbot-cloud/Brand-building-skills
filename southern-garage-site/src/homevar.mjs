@@ -17,7 +17,7 @@
 //   - Answers in search and the FAQ: TYPES[].faq, FAQ_CORE, the slab and site-prep lines of the Concrete section and the
 //     slab guide, PRICE_INFO.extras, the permit guide's summary, and the financing page's own lines. Each is looked up at
 //     build time and the build stops if its source text is gone.
-//   - Pictures: size covers, layout views and the hero are made from our 3D drawings and say "Illustration" on the picture.
+//   - Pictures: size covers, layout views and the hero are made from our 3D drawings. No label sits on the picture (owner's call); the small print under the section says they are illustrations.
 //     Slab photos are our crew's jobs (public/pads, as the live Concrete section shows them, whole); all say "Job photo".
 //     The hero of /preview/hero-photo/ is a photograph whose origin is not confirmed: no "Illustration" label, and its caption
 //     only says what it shows (not "Job photo", not our work, no place).
@@ -77,7 +77,8 @@ const BY_WL = [...BY_AREA].sort((a, b) => a.w - b.w || a.l - b.l);
 const PRICED_LAYOUTS = LAYOUTS.filter((l) => l.prices.length);
 const OPEN_PHOTO = SIZES.find((s) => s.slug === '30x35');
 const OPEN_P = priceOf(OPEN_PHOTO.slug);
-const ILL = (cls = '') => `<span class="hv-ill${cls ? ` ${cls}` : ''}">Illustration</span>`;
+// Owner's call (Dec 14 2026): no "Illustration" label on top of any picture. The plain small-print line under each picture section says it instead.
+const ILL = () => '';
 const BTN = 'Get my exact price';
 const DELIVERY = `Typical delivery is ${SITE.deliveryWeeks} weeks.`;
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -352,7 +353,7 @@ const PRELOAD_FULL = `<link rel="preload" as="image" media="(max-width:900px)" i
 // order heroSpots() lists them; their words stay as they are). Two shapes are fixed by the frames the pictures sit in:
 //   - wide: square. Big screens show it whole in a square frame, and local.js places the hotspots on a square picture.
 //   - phone: 16:10. Phones and tablets show it whole in a 16:10 frame (no hotspots there).
-// "shown" is the standard size the pictured building is, for the "Shown: ..." card on the picture. The "Illustration" label stays.
+// "shown" is the standard size the pictured building is, for the "Shown: ..." card on the picture.
 const HERO_PICTURE = {
   wide: [['/covers/hero-sq-700.webp', 700, 700], ['/covers/hero-sq-1400.webp', 1400, 1400]],
   phone: [['/covers/hero-760.webp', 760, 475], ['/covers/hero-1600.webp', 1600, 1000]],
