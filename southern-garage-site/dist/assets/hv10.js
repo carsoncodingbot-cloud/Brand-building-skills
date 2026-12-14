@@ -64,6 +64,21 @@ e.preventDefault(); e.stopPropagation();
 var s = b.getAttribute('data-quote-size');
 handoff({ building_type: 'Garage', size: s }, s.replace(/x/g, '×') + ' garage', b);
 }, true);
+if (!RM && 'IntersectionObserver' in window) $$('.hv-pf__n>span').forEach(function (n) {
+var r = n.getBoundingClientRect(); if (!r.width || (r.top < innerHeight && r.bottom > 0)) return;
+var t = n.textContent, nums = t.match(/\d+(?:\.\d+)?/g); if (!nums) return;
+var io = new IntersectionObserver(function (es) {
+if (!es[0].isIntersecting) return; io.disconnect();
+n.style.minWidth = n.getBoundingClientRect().width + 'px'; n.setAttribute('aria-hidden', 'true');
+var t0 = performance.now(), D = 900;
+(function step(now) {
+var k = Math.min(1, Math.max(0, (now - t0) / D)), e = 1 - Math.pow(1 - k, 3), i = 0;
+n.textContent = t.replace(/\d+(?:\.\d+)?/g, function (m) { var d = (m.split('.')[1] || '').length; return (parseFloat(nums[i++]) * e).toFixed(d); });
+if (k < 1) requestAnimationFrame(step); else { n.textContent = t; n.style.minWidth = ''; n.removeAttribute('aria-hidden'); }
+})(t0);
+}, { threshold: 0.6 });
+io.observe(n);
+});
 var SCR = document.currentScript || $('script[data-hv-index]');
 var IDX_URL = SCR && SCR.getAttribute('data-hv-index');
 var IDX = null, loading = null;
@@ -250,8 +265,9 @@ function typeGo(v, from) { var t = TYPEQ[norm(v)]; if (!t) return false; handoff
 var plain = function (s) { return String(s).replace(/x/g, ' by '); };
 function mkPanel(id) {
 var el = $('[data-hv-panel="' + id + '"]'); if (!el) return null;
-var rail = el.getAttribute('data-hv-mode') === 'rail', def = el.getAttribute('data-hv-default') || '';
-var sec = el.closest('section'), tr = sec && $('[data-hv-rail-track]', sec), other = $('[data-st="other"]', el), one = $('[data-st="std"]', el);
+var def = el.getAttribute('data-hv-default') || '';
+var tr = $('[data-hv-rail-track]'), other = $('[data-st="other"]', el);
+var orig = $$('[data-hv-quote]', el).map(function (b) { return [b, b.getAttribute('data-hv-quote'), b.getAttribute('data-hv-pick'), b.innerHTML]; });
 function show(k) { $$('[data-st]', el).forEach(function (x) { x.hidden = x.getAttribute('data-st') !== k; }); el.setAttribute('data-hv-state', k || 'empty'); }
 function mark(c) {
 if (!tr) return;
@@ -261,31 +277,35 @@ c.classList.add('is-hv');
 var pad = parseFloat(getComputedStyle(tr).scrollPaddingLeft) || 0;
 tr.scrollBy({ left: c.getBoundingClientRect().left - tr.getBoundingClientRect().left - pad, behavior: BEH });
 }
-function reset() { hit(''); el.classList.toggle('is-ex', !!def); show(def || 'empty'); mark(null); }
+var cur = '';
+function pop(a) { if (RM || !a) return; a.classList.remove('hv-pop'); void a.offsetWidth; a.classList.add('hv-pop'); }
+function reset() {
+cur = ''; hit(''); mark(null);
+orig.forEach(function (o) { o[0].setAttribute('data-hv-quote', o[1]); o[0].setAttribute('data-hv-pick', o[2]); o[0].innerHTML = o[3]; });
+$$('[data-hv-hnote]', el).forEach(function (n) { n.textContent = ''; n.hidden = true; });
+other.innerHTML = '';
+el.classList.toggle('is-ex', !!def); show(def || 'empty');
+}
 function quoteBtn(o, name, txt, cls) { return '<button type="button" class="btn' + (cls ? ' ' + cls : '') + '" data-hv-quote="' + esc(JSON.stringify(o)) + '" data-hv-pick="' + esc(name) + '">' + txt + ' ' + ARROW + '</button>'; }
 function run(d, v) {
 var p = parseSize(v.trim());
 if (!p || p.w === undefined || !sane(p)) { reset(); return null; }
-el.classList.remove('is-ex');
 var hs = {}; d.s.forEach(function (s) { hs[s[2]] = 1; }); d.y.forEach(function (y) { hs[y[2]] = 1; });
 var real = !p.h || !!hs[p.h], w = p.w, l = p.l;
 var s = d.s.filter(function (x) { return x[0] === w && x[1] === l; })[0];
 if (s) {
 var h = p.h && real ? p.h : s[2], o = { building_type: 'Garage', size: w + 'x' + l + 'x' + h }, name = w + '×' + l + '×' + h + ' garage';
 var note = h !== s[2] ? 'These prices are for ' + s[2] + '′ walls. Your quote will be for the ' + h + '′ walls you typed.' : (p.h && !real ? 'We don’t list ' + p.h + '′ walls, so these prices are for ' + s[2] + '′ walls.' : '');
-hit(w + 'x' + l);
-if (rail) {
-one.innerHTML = '<p class="hv-strip__t"><b class="n">' + sz(w, l, s[2]) + '</b><span>' + esc(s[3]) + '</span></p><p class="hv-strip__p"><span><small>Building only</small><b class="n">' + esc(s[5]) + '</b> + tax</span><span><small>Building + slab</small><b class="n">' + esc(s[6]) + '</b> + tax</span></p>' + quoteBtn(o, name, 'Price this building', 'hv-strip__go') + (note ? '<p class="hv-strip__n">' + note + '</p>' : '');
-show('std'); mark($$('[data-quote-size]', tr).map(function (b) { return b.getAttribute('data-quote-size') === s[0] + 'x' + s[1] + 'x' + s[2] ? b.closest('.card') : null; }).filter(Boolean)[0]);
-} else {
+var was = cur; reset(); el.classList.remove('is-ex'); cur = 's' + w + 'x' + l;
 var art = $('[data-st="' + w + 'x' + l + '"]', el);
 $$('[data-hv-quote]', art).forEach(function (b) { b.setAttribute('data-hv-quote', JSON.stringify(o)); b.setAttribute('data-hv-pick', name); });
 var hn = $('[data-hv-hnote]', art); if (hn) { hn.textContent = note; hn.hidden = !note; }
-show(w + 'x' + l);
-}
+show(w + 'x' + l); if (cur !== was) pop(art);
+hit(w + 'x' + l);
+if (tr) mark($$('[data-quote-size]', tr).map(function (b) { return b.getAttribute('data-quote-size') === s[0] + 'x' + s[1] + 'x' + s[2] ? b.closest('.card') : null; }).filter(Boolean)[0]);
 return { say: plain(w + 'x' + l + 'x' + s[2]) + ', ' + s[3] + ': building only ' + s[5] + ' plus tax; building plus slab ' + s[6] + ' plus tax.' + (note ? ' ' + note : ''), o: o, name: name };
 }
-hit('');
+var was2 = cur; reset(); el.classList.remove('is-ex'); cur = 'o' + w + 'x' + l;
 var key = new RegExp('(?:^|\\D)' + w + '×' + l + '×');
 var lays = d.y.filter(function (y) { return (y[0] === w && y[1] === l) || key.test(y[3]); }).sort(function (a, b) { return ((b[2] === p.h) - (a[2] === p.h)) || ((b[8] === 'g') - (a[8] === 'g')); }).slice(0, 3);
 var near = d.s.slice().sort(function (a, b) { return Math.hypot(a[0] - w, a[1] - l) - Math.hypot(b[0] - w, b[1] - l); }).slice(0, 3);
@@ -296,7 +316,7 @@ var html = '<p class="hv-res__h"><b class="n">' + sz(w, l, p.h) + '</b> is not o
 (lays.length ? '<p class="hv-res__m">' + (lays.length === 1 ? 'It has a typical price as a layout:' : 'It has typical prices as a layout:') + '</p><ul class="hv-res__ly">' + lays.map(function (y) { var o = lo(y); return '<li><span class="hv-res__lt">' + xs(y[3]) + ' · ' + esc(y[4]) + '</span>' + priceRow(y[6], y[8]) + quoteBtn(o, lname(y, o), 'Price this ' + KIND[y[8]], 'btn--sm') + '</li>'; }).join('') + '</ul>'
 : '<p class="hv-res__m">There is no listed price for it, but we price any size. Send it and a builder prices this exact size for you.</p>' + quoteBtn(exact, ename, 'Price ' + exact.size.replace(/x/g, '×'), 'hv-res__go')) +
 '<p class="hv-res__nh">Closest standard sizes</p><p class="hv-res__near">' + near.map(function (n) { return '<button type="button" class="hv-chip" data-hv-fill="' + n[0] + 'x' + n[1] + '" data-hv-for="' + id + '">' + sz(n[0], n[1]) + '</button>'; }).join('') + '</p>';
-other.innerHTML = html; show('other'); mark(null);
+other.innerHTML = html; show('other'); mark(null); if (cur !== was2) pop(other);
 var go = lays.length ? lo(lays[0]) : exact;
 return { say: plain(w + 'x' + l) + ' is not one of our standard sizes. ' + (lays.length ? lays.length + (lays.length === 1 ? ' layout has' : ' layouts have') + ' a typical price.' : 'There is no listed price for it.'), o: go, name: lays.length ? lname(lays[0], go) : ename };
 }
@@ -444,64 +464,4 @@ bs.forEach(function (b) { b.addEventListener('click', function () { var c = tr.f
 tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
 });
 $$('img[data-hv-src]').forEach(function (img) { img.srcset = img.getAttribute('data-hv-srcset'); img.src = img.getAttribute('data-hv-src'); img.removeAttribute('data-hv-src'); img.removeAttribute('data-hv-srcset'); });
-var SVGNS = 'http://www.w3.org/2000/svg';
-$$('[data-hv-dots]').forEach(function (g) {
-var svg = g.ownerSVGElement, rows = window.HV_MAP && window.HV_MAP.dots;
-if (!rows) return;
-function draw() {
-var sel = svg.querySelector('.map__st.sel'), ab = sel ? sel.getAttribute('data-ab') : '', frag = document.createDocumentFragment();
-rows.forEach(function (c) {
-var a = document.createElementNS(SVGNS, 'a');
-a.setAttribute('href', c[0]); a.setAttribute('class', 'map__city' + (c[1] === ab ? ' in' : '')); a.setAttribute('data-in', c[1]);
-a.setAttribute('tabindex', '-1'); a.setAttribute('aria-hidden', 'true');
-a.innerHTML = '<circle cx="' + c[3] + '" cy="' + c[4] + '" r="9" class="map__hit"/><circle cx="' + c[3] + '" cy="' + c[4] + '" r="3.4"/><title>' + esc(c[2]) + '</title>';
-frag.appendChild(a);
-});
-g.appendChild(frag);
-}
-if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); draw(); } }, { rootMargin: '600px 0px' }); io.observe(svg); }
-else draw();
-});
-$$('[data-map] svg').forEach(function (svg) {
-var sts = $$('.map__st.on', svg);
-if (!sts.length) return;
-var mid = sts.map(function (s) { var b = s.getBBox(); return [b.x + b.width / 2, b.y + b.height / 2]; });
-var ring = null;
-function stop(s) { sts.forEach(function (x) { x.setAttribute('tabindex', x === s ? '0' : '-1'); }); }
-function unring() { if (ring) { ring.remove(); ring = null; } }
-function draw(s) {
-unring();
-ring = document.createElementNS(SVGNS, 'g'); ring.setAttribute('class', 'hv-mapring'); ring.setAttribute('aria-hidden', 'true');
-['hv-mapring__h', 'hv-mapring__o'].forEach(function (c) { var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', s.getAttribute('d')); p.setAttribute('class', c); ring.appendChild(p); });
-svg.appendChild(ring);
-}
-function next(i, dx, dy) {
-var best = -1, bs = Infinity, o = mid[i];
-mid.forEach(function (m, j) {
-if (j === i) return;
-var x = m[0] - o[0], y = m[1] - o[1], along = x * dx + y * dy, across = Math.abs(x * dy - y * dx);
-if (along <= 0) return;
-var sc = along + across * 2;
-if (sc < bs) { bs = sc; best = j; }
-});
-return best;
-}
-var KEYS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
-sts.forEach(function (s, i) {
-s.addEventListener('keydown', function (e) {
-var j = -1;
-if (KEYS[e.key]) j = next(i, KEYS[e.key][0], KEYS[e.key][1]);
-else if (e.key === 'Home') j = 0;
-else if (e.key === 'End') j = sts.length - 1;
-else return;
-e.preventDefault();
-if (j < 0) return;
-stop(sts[j]); sts[j].focus();
-});
-s.addEventListener('focus', function () { stop(s); var kb = true; try { kb = s.matches(':focus-visible'); } catch (err) {} if (kb) draw(s); });
-s.addEventListener('blur', unring);
-});
-var mo = new MutationObserver(function () { if (svg.contains(document.activeElement)) return; var sel = svg.querySelector('.map__st.on[aria-pressed="true"]'); if (sel) stop(sel); });
-sts.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ['aria-pressed'] }); });
-});
 })();
