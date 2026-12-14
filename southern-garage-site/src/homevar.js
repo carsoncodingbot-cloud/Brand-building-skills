@@ -19,27 +19,62 @@
      Every hand-off states all three answers it sets, so nothing from an earlier tap carries over:
      building_type (Garage, Workshop / Shop, Carport, Barn, RV cover, Commercial Garage), size (empty: the quiz asks it),
      layout (the layout id when one was picked, else empty). The quiz copies these keys as they are. */
-  function picked(name) {
-    var pk = $('[data-hv-picked]'), pt = $('[data-hv-picked-t]');
-    if (pk && pt && name) { pt.textContent = name; pk.hidden = false; }
+  /* What was handed over is shown in one line right above the quiz card ("Pricing: 30×40×12 garage · Change"), because the
+     quiz itself only ticks its first steps. "Change" goes back to where the choice was made. */
+  var WORD = { 'Garage': 'garage', 'Workshop / Shop': 'shop', 'Carport': 'carport', 'Barn': 'barn', 'Commercial Garage': 'commercial building' };
+  var pk = null, back = null;
+  function pickLine(q) {
+    if (pk) return pk;
+    pk = document.createElement('div');
+    pk.className = 'hv-pk'; pk.hidden = true;
+    pk.innerHTML = '<span>Pricing</span><b data-hv-pk-t></b><button type="button" data-hv-pk-back>Change</button><span class="sr" aria-live="polite" data-hv-pk-live></span>';
+    q.parentNode.insertBefore(pk, q);
+    $('[data-hv-pk-back]', pk).addEventListener('click', function () {
+      var t = back;
+      if (!t || !document.contains(t)) t = $('.hv-find__in') || $('[data-hv-tile]');
+      if (!t) return;
+      var f = t.closest && t.closest('[data-hv-finder]');
+      if (f || t.matches('.hv-find__in')) {
+        var inp = f ? $('.hv-find__in', f) : t;
+        inp.scrollIntoView({ behavior: BEH, block: 'center' }); inp.focus({ preventScroll: true }); return;
+      }
+      /* Draft D: back to the open type panel (its first size), or to the type tiles */
+      var pan = t.closest && t.closest('.hv-dpan');
+      if (pan && !pan.hidden) { pan.scrollIntoView({ behavior: BEH, block: 'center' }); t.focus({ preventScroll: true }); return; }
+      t.scrollIntoView({ behavior: BEH, block: 'center' }); t.focus({ preventScroll: true });
+    });
+    return pk;
   }
-  function handoff(o, name) {
+  function label(o, name) {
+    if (name) return name;
+    var s = o.size ? String(o.size).replace(/x/g, '×') : '';
+    var w = WORD[o.building_type] || String(o.building_type || 'building').toLowerCase();
+    return s ? s + ' ' + w : 'A ' + w + ', size to be decided';
+  }
+  function handoff(o, name, from) {
     closeAll();
     var q = $('#sg-quote');
     if (!window.SGQ || !q) { location.href = '/#sg-quote'; return; }
     window.SGQuizStarted = true;   /* the timed popup stays away once someone is on their way into the quiz */
     window.SGQ.preset({ building_type: o.building_type || 'Garage', size: o.size || '', layout: o.layout || '' });
-    picked(name);
-    q.scrollIntoView({ behavior: BEH, block: 'start' });
-    if (!q.hasAttribute('tabindex')) q.setAttribute('tabindex', '-1');
-    q.focus({ preventScroll: true });
+    var line = pickLine(q), txt = label(o, name);
+    back = from || null;
+    $('[data-hv-pk-t]', line).textContent = txt; line.hidden = false;
+    $('[data-hv-pk-live]', line).textContent = 'Pricing ' + txt + '.';
+    line.scrollIntoView({ behavior: BEH, block: 'start' });
+    /* Focus goes to the quiz heading (no ring: it is not a control), so the next Tab lands on the quiz's first answer */
+    var h = $('.qhead h2', q) || q;
+    if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+    h.focus({ preventScroll: true });
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-hv-quote]');
     if (!b) return;
     e.preventDefault();
     var o; try { o = JSON.parse(b.getAttribute('data-hv-quote')); } catch (err) { o = {}; }
-    handoff(o, b.getAttribute('data-hv-pick'));
+    /* where "Change" goes back to: the search field the row came from, the size panel in D, or the button itself */
+    var f = b.closest('[data-hv-finder]'), from = f ? $('.hv-find__in', f) : b;
+    handoff(o, b.getAttribute('data-hv-pick'), from);
   });
 
   /* ---------- Search index: fetched once, on first use; a failed fetch is tried again next time ---------- */
@@ -76,8 +111,8 @@
     if (!list.length) return '<span class="hv-o__pr"><span>Priced on your written quote</span></span>';
     return '<span class="hv-o__pr">' + list.map(function (p) { return '<span>' + esc(p[0] || (kind === 'c' ? 'Carport only' : 'Building only')) + ' <b class="n">' + esc(p[1]) + '</b> + tax</span>'; }).join('') + '</span>';
   }
-  function qBtn(o, what) {
-    return '<button type="button" class="hv-o hv-o--q" role="option" data-hv-quote="' + esc(JSON.stringify(o)) + '" aria-label="' + esc(BTN + ': ' + what) + '">' + BTN + ' ' + ARROW + '</button>';
+  function qBtn(o, what, pick) {
+    return '<button type="button" class="hv-o hv-o--q" role="option" data-hv-quote="' + esc(JSON.stringify(o)) + '"' + (pick ? ' data-hv-pick="' + esc(pick) + '"' : '') + ' aria-label="' + esc(BTN + ': ' + what) + '">' + BTN + ' ' + ARROW + '</button>';
   }
   /* h: the wall height to quote, when the visitor typed one we build */
   function stdRow(s, big, h) {
@@ -90,7 +125,7 @@
   function layRow(y, w, l) {
     var o = { building_type: y[10].building_type, size: y[10].size, layout: y[11] };
     if (w && !(y[0] === w && y[1] === l)) { var m = y[3].match(new RegExp('(?:^|\\D)' + w + '×' + l + '×(\\d+)')); if (m) o.size = w + 'x' + l + 'x' + m[1]; }
-    return '<div class="hv-row" role="none"><a class="hv-o" role="option" href="' + esc(y[7]) + '"><span class="hv-o__tx"><span class="hv-o__t">' + xs(y[3]) + ' · ' + esc(y[4]) + '</span><span class="hv-o__s">' + xs(y[5]) + '</span>' + priceRow(y[6], y[8]) + '</span></a>' + qBtn(o, 'this ' + KIND[y[8]] + ', ' + o.size.replace(/x/g, ' by ')) + '</div>';
+    return '<div class="hv-row" role="none"><a class="hv-o" role="option" href="' + esc(y[7]) + '"><span class="hv-o__tx"><span class="hv-o__t">' + xs(y[3]) + ' · ' + esc(y[4]) + '</span><span class="hv-o__s">' + xs(y[5]) + '</span>' + priceRow(y[6], y[8]) + '</span></a>' + qBtn(o, 'this ' + KIND[y[8]] + ', ' + o.size.replace(/x/g, ' by '), o.size.replace(/x/g, '×') + (y[8] === 'c' ? ' carport' : y[8] === 'b' ? ' barn' : ' · ' + y[4])) + '</div>';
   }
   var GICON = {
     t: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M7 20v-8h10v8"/></svg>',
@@ -243,9 +278,14 @@
     var inp = $('.hv-find__in', root), pop = $('[data-hv-pop]', root), lb = $('[role=listbox]', root), msg = $('[data-hv-msg]', root), ft = $('[data-hv-foot]', root), live = $('[data-hv-live]', root), clr = $('[data-hv-clear]', root), go = $('[data-hv-go]', root);
     var hero = root.classList.contains('hv-find--hero');
     var opts = [], act = -1, open = false, timer = null, liveT = null, busyT = null, seq = 0;
+    /* A shorter placeholder where the long one would be cut mid-word */
+    var phL = inp.getAttribute('placeholder'), phS = inp.getAttribute('data-hv-short');
+    if (phS && window.matchMedia) { var mq = matchMedia('(max-width:480px)'), ph = function () { inp.setAttribute('placeholder', mq.matches ? phS : phL); }; ph(); if (mq.addEventListener) mq.addEventListener('change', ph); }
     var api = { root: root, inp: inp, isOpen: function () { return open; } };
     function setOpen(v) {
       open = v; inp.setAttribute('aria-expanded', v ? 'true' : 'false');
+      root.classList.toggle('is-open', v);
+      if (v) fit();
       pop.hidden = !v;
       if (!v) setAct(-1);
       barState();
@@ -262,7 +302,10 @@
     /* The list ends above the bottom of the screen. The site's bottom bar is hidden while it is open (draft CSS). */
     function fit() {
       var vh = window.visualViewport ? visualViewport.height : innerHeight;
-      var top = root.querySelector('.hv-find__box').getBoundingClientRect().bottom + 12;
+      var bx = root.querySelector('.hv-find__box');
+      /* the list opens right under the field, over the "Try" chips (hidden while it is open) */
+      pop.style.top = (bx.offsetTop + bx.offsetHeight + 12) + 'px';
+      var top = bx.getBoundingClientRect().bottom + 12;
       pop.style.setProperty('--hv-maxh', Math.max(220, Math.min(vh * 0.7, 640, vh - top - 16)) + 'px');
     }
     function say(t) { clearTimeout(liveT); liveT = setTimeout(function () { live.textContent = t; }, 450); }
@@ -283,7 +326,7 @@
       if (!v && hero) { setOpen(false); return; }
       clearTimeout(busyT);
       if (!IDX) busyT = setTimeout(function () { if (me !== seq) return; pop.setAttribute('aria-busy', 'true'); msg.innerHTML = '<p>Loading…</p>'; lb.innerHTML = ''; opts = []; ft.hidden = true; setOpen(true); }, 300);
-      load().then(function (d) { if (me !== seq || inp.value !== v) return; paint(search(d, v)); setOpen(true); fit(); })
+      load().then(function (d) { if (me !== seq || inp.value !== v) return; paint(search(d, v)); setOpen(true); })
         .catch(function () {
           clearTimeout(busyT); if (me !== seq || inp.value !== v) return;
           pop.removeAttribute('aria-busy');

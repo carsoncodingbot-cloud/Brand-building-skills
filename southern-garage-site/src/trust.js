@@ -5,21 +5,27 @@
   // Reviews: star rating AND one "mentions" word group. Both come from the review data; nothing is added.
   var rv = $('[data-tr-reviews]');
   if (rv) {
-    var tools = $('[data-tr-tools]'), live = $('[data-tr-live]'), cards = $$('[data-tr-r]', rv), on = { r: '', m: '' };
+    var tools = $('[data-tr-tools]'), live = $('[data-tr-live]'), cards = $$('[data-tr-r]', rv), on = { r: '', m: '' }, none = $('[data-tr-rnone]');
     var show = function () {
-      var n = 0;
+      var n = 0, last = null;
       cards.forEach(function (c) {
         var ok = (!on.r || c.getAttribute('data-tr-r') === on.r) && (!on.m || (' ' + c.getAttribute('data-tr-m') + ' ').indexOf(' ' + on.m + ' ') > -1);
-        c.hidden = !ok; if (ok) n++;
+        c.hidden = !ok; c.classList.remove('tr-solo'); if (ok) { n++; last = c; }
       });
-      live.textContent = n === cards.length ? 'Showing all ' + n + ' reviews.' : 'Showing ' + n + ' of ' + cards.length + ' reviews.';
+      // three across: a lone card in the last row sits in the middle column
+      if (last && n % 3 === 1 && n > 1) last.classList.add('tr-solo');
+      none.hidden = n > 0;
+      // the box below says it on screen; the line stays for screen readers only, so it is not shown twice
+      live.classList.toggle('sr', n === 0);
+      live.textContent = n === 0 ? 'No review matches both of those filters. Use Clear filters to see all ' + cards.length + '.' : n === cards.length ? 'Showing all ' + n + ' reviews.' : 'Showing ' + n + ' of ' + cards.length + ' reviews.';
     };
+    var set = function (k, v) { on[k] = v; $$('[data-tr-f="' + k + '"]', tools).forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-tr-v') === v)); }); };
+    $('[data-tr-reset]').addEventListener('click', function () { set('r', ''); set('m', ''); show(); var a = $('[data-tr-f="r"]', tools); if (a) a.focus(); });
+    show(); live.textContent = '';
     tools.hidden = false;
     $$('[data-tr-f]', tools).forEach(function (b) {
       b.addEventListener('click', function () {
-        var k = b.getAttribute('data-tr-f'), v = b.getAttribute('data-tr-v');
-        on[k] = v;
-        $$('[data-tr-f="' + k + '"]', tools).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        set(b.getAttribute('data-tr-f'), b.getAttribute('data-tr-v'));
         show();
       });
     });

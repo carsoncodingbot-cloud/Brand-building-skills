@@ -75,6 +75,7 @@ const reviewsPage = (p) => {
 <div class="tr-flt" role="group" aria-label="Show reviews that mention a topic"><span class="tr-flt__k" aria-hidden="true">Mentions</span>${btn('m', '', 'Any topic', REVIEWS.length, true)}${MENTIONS.map(([k, label]) => [k, label, tagged.filter((t) => t.m.some(([x]) => x === k)).length]).filter(([, , n]) => n).map(([k, label, n]) => btn('m', k, label, n)).join('')}</div></div>
 <p class="tr-live" data-tr-live aria-live="polite"></p>
 <ul class="tr-rgrid" data-tr-reviews>${tagged.map(card).join('')}</ul>
+<div class="tr-empty tr-rnone" data-tr-rnone hidden><p><b>No review matches both of those filters.</b> Clear them to see all <span class="n">${REVIEWS.length}</span>.</p><button type="button" class="tr-clr" data-tr-reset>Clear filters</button></div>
 <div class="tr-how"><h2>How we collect reviews</h2><p>These are Google reviews, copied from our Google listing. We do not edit them. This page shows <span class="n">${REVIEWS.length}</span> of them; <a href="${SITE.mapUrl}" rel="noopener" target="_blank">read every one on Google<span class="sr"> (opens in a new tab)</span></a>.</p></div></div></section>
 ${ctaBand()}${script}`;
   return { path: '/preview/reviews/', quiz: false, noindex: true, ld: [crumbLD(trail)], title: 'Reviews (preview) | Southern Garage Co.', desc: 'Preview of a reviews page for Southern Garage Co. Not linked from the site.', body };
@@ -165,19 +166,25 @@ const harvest = (pages, quoteCheck) => {
     return [q, a]; })]);
 };
 
+// "Most asked": six questions already in the list below, shown open at the top with the same answers.
+const TOP = ['How much does a steel building cost?', 'What do the two prices include?', 'Do you pour the concrete slab, or do I have to find someone?', 'Are permits and plans included?', 'How long is the price good?', 'Who installs it?'];
 const faqPage = (p) => {
   const trail = [['Home', '/'], ['Questions', '/preview/faq/']];
   const groups = harvest(p.pages, p.quoteCheck), all = groups.flatMap(([, , items]) => items);
+  const top = TOP.map((q) => { const it = all.find(([x]) => x === q); if (!it) throw new Error('trust FAQ: most-asked question not in the list: ' + q); return it; });
+  const most = `<section class="tr-top" aria-labelledby="tr-top-h"><h2 id="tr-top-h" class="tr-top__h">Most asked</h2><ul class="tr-top__l">${top.map(([q, a]) => `<li><h3>${q}</h3><p>${a}</p></li>`).join('')}</ul></section>`;
   const plain = all.map(([q, a]) => [q, a.replace(/<[^>]+>/g, '')]);
   const body = `${css('fq')}${hero(trail, 'Questions', 'Straight answers, <span class="o">all in one place.</span>', `The <span class="n">${all.length}</span> questions we answer across this site, sorted into <span class="n">${groups.length}</span> groups. Can’t find yours? Call <a class="tr-lk" href="${SITE.phoneHref}">${SITE.phone}</a>. You’ll reach a person.`)}
-<section class="sec tr-fq" id="questions"><div class="wrap"><div class="tr-fq__tools">
+<section class="sec tr-fq" id="questions"><div class="wrap">${most}<div class="tr-fq__tools">
 <div class="tr-find" data-tr-find hidden><label for="tr-q">Filter the questions</label><div class="tr-find__box">${SEARCH}<input id="tr-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try slab, permit or price" aria-describedby="tr-q-hint"><button type="button" class="tr-find__clr" data-tr-clear hidden>Clear</button></div><p class="sr" id="tr-q-hint">The list below narrows as you type.</p></div>
 <nav class="tr-toc" aria-label="Question groups"><ul>${groups.map(([id, name, items]) => `<li><a href="#${id}" data-tr-toc="${id}">${name} <span class="n">${items.length}</span></a></li>`).join('')}</ul></nav></div>
 <p class="tr-live" data-tr-live aria-live="polite"></p><p class="tr-empty" data-tr-none hidden>No question matches those words. Call <a href="${SITE.phoneHref}">${SITE.phone}</a> and ask us.</p>
 <div data-tr-faq>${groups.map(([id, name, items]) => `<section class="tr-grp" id="${id}" data-tr-grp aria-labelledby="${id}-h"><div class="tr-grp__h"><h2 id="${id}-h">${name}</h2><p><span class="n">${items.length}</span> question${items.length === 1 ? '' : 's'}</p></div>${faqBlock(items)}</section>`).join('\n')}</div>
 <p class="note tr-fq__note">${PRICE_INFO.line} Every price is plus tax.</p></div></section>
 ${ctaBand()}${script}`;
-  return { path: '/preview/faq/', quiz: false, noindex: true, ld: [crumbLD(trail), faqLD(plain)], title: 'Questions, answered (preview) | Southern Garage Co.', desc: 'Preview of a questions page for Southern Garage Co. Not linked from the site.', body };
+  // "Most asked" puts body text in the first phone screen, so the body weight is preloaded to stop it reflowing when the font arrives.
+  const font500 = '<link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>';
+  return { path: '/preview/faq/', quiz: false, noindex: true, post: (html) => { if (!html.includes('</head>')) throw new Error('faq: no </head>'); return html.replace('</head>', `${font500}\n</head>`); }, ld: [crumbLD(trail), faqLD(plain)], title: 'Questions, answered (preview) | Southern Garage Co.', desc: 'Preview of a questions page for Southern Garage Co. Not linked from the site.', body };
 };
 
 // ================= Pages =================
