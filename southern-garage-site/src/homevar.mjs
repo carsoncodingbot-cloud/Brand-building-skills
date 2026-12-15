@@ -107,6 +107,7 @@ need(readFileSync(join(here, 'local.mjs'), 'utf8').includes(SLAB_LEAD), 'Concret
 const FIN = need((readFileSync(join(here, 'pages.mjs'), 'utf8') + readFileSync(join(here, 'lib.mjs'), 'utf8')).includes('subject to approved credit; payment varies') && 'Pay monthly for your steel building with Hearth. Check your options in about 60 seconds, with no impact to your credit score. Financing is subject to approved credit; payment varies.', 'financing lines');
 
 // ---------- The search field (combobox). The index is fetched the first time it is used. ----------
+// Round 14b: on the round-10 pages the four chips come in two pairs, so a row that must wrap breaks 2 + 2, never 3 + 1.
 // A real form: without JavaScript, the button opens the sizes and prices page (the query rides along and is ignored there).
 const SUGGEST = ['30x40', '40 by 60', '30x50x14', 'Carports', 'Warranty', 'Huntsville'];
 const finder = ({ id, variant, label = 'Search sizes, prices, towns and guides', placeholder = 'Type a size, like 30x40', short = 'Like 30x40', go = '', chips = false }) =>
@@ -116,7 +117,8 @@ const finder = ({ id, variant, label = 'Search sizes, prices, towns and guides',
 <p class="sr" id="${id}-hint">Results show as you type. Use the up and down arrow keys to move through them and Enter to open one.</p>
 <div class="hv-pop" data-hv-pop hidden><div class="hv-pop__msg" data-hv-msg></div><div class="hv-pop__lb" role="listbox" id="${id}-lb" aria-label="Search results"></div><p class="hv-pop__foot" data-hv-foot hidden></p></div>
 <p class="sr" aria-live="polite" data-hv-live></p>
-${chips ? `<p class="hv-find__try"><span>Try</span>${SUGGEST.slice(0, 4).map((s) => `<button type="button" class="hv-chip" data-hv-fill="${esc(s)}">${esc(s)}</button>`).join('')}</p>` : ''}</form>`;
+${chips ? `<p class="hv-find__try"><span>Try</span>${chips === 'pairs' ? [0, 2].map((i) => `<span class="hv-find__pair">${SUGGEST.slice(i, i + 2).map(chip).join('')}</span>`).join('') : SUGGEST.slice(0, 4).map(chip).join('')}</p>` : ''}</form>`;
+const chip = (s) => `<button type="button" class="hv-chip" data-hv-fill="${esc(s)}">${esc(s)}</button>`;
 
 // ---------- Search index: one small JSON file, built from the same data the pages print. ----------
 const doorLine = (l) => { const m = Object.fromEntries(l.spec);
@@ -187,9 +189,7 @@ let ASSETS = null;
 const assets = (warranty) => { if (!ASSETS) { const idx = searchIndex(warranty); ASSETS = { js: JS_OUT, idx, jv: hash(JS_OUT), iv: hash(idx), j10: hash(JS10) }; } return ASSETS; };
 export const hvAssets = () => { if (!ASSETS || !ASSETS.map) throw new Error('hvAssets: homeVariations has not run'); return { 'hv.js': ASSETS.js, 'hv10.js': JS10, 'hv-search.json': ASSETS.idx, 'hv-map.json': ASSETS.map, 'hv-map.svg': ASSETS.mapSvg, ...Object.fromEntries(Object.entries(HV_CSS).map(([k, v]) => [`hv-${k}.css`, v])) }; };
 const script = () => `<script src="/assets/hv.js?v=${ASSETS.jv}" data-hv-index="/assets/hv-search.json?v=${ASSETS.iv}" defer></script>`;
-// The drafts' own script is added once the page's own deferred scripts have run (DOMContentLoaded), so it never delays them:
-// quiz.js, popup.js, site.js and local.js load and run exactly as on the live page, and the quiz answers as soon as there.
-const script10 = () => `<script>document.addEventListener('DOMContentLoaded',function(){var s=document.createElement('script');s.src='/assets/hv10.js?v=${ASSETS.j10}';s.setAttribute('data-hv-index','/assets/hv-search.json?v=${ASSETS.iv}');document.body.appendChild(s)})</script>`;
+// The drafts' own script and full stylesheet are added by draftAssets (below): see PRE for when.
 
 // ---------- Proof chips: the same four facts on every draft ----------
 let WARRANTY_YEARS = '';
@@ -549,11 +549,72 @@ var w=2,later=function(){if(!--w)setTimeout(go,0)},im=q('img[fetchpriority=high]
 //     nothing on the first screen, which is the live hero), with a <noscript> copy;
 //   - its script, deferred, after the live ones.
 const LIVE_TAIL = '<script src="/assets/local.js" defer></script>';
-const draftAssets = (slug) => (html) => {
+// Round 14 (measured with a performance trace on slow 4G and a 4x slower CPU, see the round's report): the extra time before
+// the quiz answered on the drafts was the browser laying out and painting the drafts' own new sections on every pause of the
+// HTML parser, while those sections had no styles yet (their stylesheet came last) and sat below the screen. Now:
+//   - the rules that the drafts' own sections need as the page is served are in the head (the rest, the states the script
+//     sets, follow in the stylesheet, which still never blocks anything), so no draft section is ever seen unstyled;
+//   - those sections (and only those: no live section) are drawn by the browser only when they come near the screen
+//     (content-visibility: auto, with a remembered size), so the parser no longer waits on them.
+// The funnel's own files load exactly as on the live page.
+const splitRules = (css) => { const out = []; let i = 0;
+  while (i < css.length) { const o = css.indexOf('{', i); if (o < 0) break; let d = 1, j = o + 1; while (d && j < css.length) { if (css[j] === '{') d++; else if (css[j] === '}') d--; j++; } out.push([css.slice(i, o).trim(), css.slice(o + 1, j - 1)]); i = j; }
+  return out; };
+// Selector lists are split on their top-level commas only (a comma inside :is() or :has() belongs to that selector).
+const topSplit = (t) => { const o = []; let d = 0, cur = ''; for (const ch of t) { if (ch === '(') d++; else if (ch === ')') d--; if (ch === ',' && !d) { o.push(cur); cur = ''; } else cur += ch; } o.push(cur); return o; };
+const critRules = (css, used) => splitRules(css).map(([pre, body]) => {
+  if (/^@(media|container|supports)/.test(pre)) { const inner = critRules(body, used); return inner ? `${pre}{${inner}}` : ''; }
+  if (pre.startsWith('@')) return /^@keyframes/.test(pre) ? '' : `${pre}{${body}}`;
+  const keep = topSplit(pre).filter((sel) => [...sel.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].every((m) => used.has(m[1])));
+  return keep.length ? `${keep.join(',')}{${body}}` : ''; }).join('');
+/* Round 14. The drafts' own sections below the first screen are laid out and painted only as they come near the screen
+   (content-visibility), so the browser does not lay them out again on every pause of the page download while the visitor is
+   already tapping the quiz. Each keeps a placeholder height close to its real one at that width (measured), and the real
+   height is remembered once drawn, so nothing jumps and links to #sizes land where they should. */
+const CV = {
+  'home-1': '#proof{contain-intrinsic-block-size:auto 190px}#price{contain-intrinsic-block-size:auto 1300px}#sizes{contain-intrinsic-block-size:auto 1450px}@media(min-width:641px){#proof{contain-intrinsic-block-size:auto 144px}#price{contain-intrinsic-block-size:auto 1410px}#sizes{contain-intrinsic-block-size:auto 1260px}}@media(min-width:768px){#proof{contain-intrinsic-block-size:auto 134px}}@media(min-width:1024px){#proof{contain-intrinsic-block-size:auto 115px}#price{contain-intrinsic-block-size:auto 860px}#sizes{contain-intrinsic-block-size:auto 1300px}}',
+  'home-2': '#proof{contain-intrinsic-block-size:auto 184px}#price{contain-intrinsic-block-size:auto 580px}#sizes{contain-intrinsic-block-size:auto 1340px}@media(min-width:641px){#proof{contain-intrinsic-block-size:auto 139px}#price{contain-intrinsic-block-size:auto 1440px}#sizes{contain-intrinsic-block-size:auto 1250px}}@media(min-width:768px){#proof{contain-intrinsic-block-size:auto 172px}}@media(min-width:1024px){#price{contain-intrinsic-block-size:auto 770px}#sizes{contain-intrinsic-block-size:auto 1290px}}',
+  'home-3': '.hv-st__rail,.hv-st .hv-res{overflow-clip-margin:2000px}#proof{contain-intrinsic-block-size:auto 170px}#sizes{contain-intrinsic-block-size:auto 1830px}.hv-st__rail{contain-intrinsic-block-size:auto 1260px}.hv-st .hv-res{contain-intrinsic-block-size:auto 260px}@media(min-width:641px){#proof{contain-intrinsic-block-size:auto 124px}#sizes{contain-intrinsic-block-size:auto 1990px}.hv-st__rail{contain-intrinsic-block-size:auto 1120px}.hv-st .hv-res{contain-intrinsic-block-size:auto 430px}}@media(min-width:768px){#proof{contain-intrinsic-block-size:auto 158px}}@media(min-width:901px){#sizes{contain-intrinsic-block-size:auto 1810px}.hv-st .hv-res{contain-intrinsic-block-size:auto 400px}}' };
+const CV_SEL = { 'home-1': '#proof,#price,#sizes', 'home-2': '#proof,#price,#sizes', 'home-3': '#proof,#sizes,.hv-st__rail,.hv-st .hv-res' };
+/* Round 14b, page 2 only: its rail and price list stand right under the price block, close enough to the screen that the
+   browser lays them out again on every pause of the download (about 150 ms of the quiz's first seconds at 4x CPU, measured).
+   They are held back entirely (same placeholder height) until the page is scrolled to within 600px of them, a key is used,
+   or the page's first idle moment after its scripts (PRE adds hv-cv); never without JavaScript. */
+const CV_HOLD = { 'home-2': '.js:not(.hv-cv) #sizes{content-visibility:hidden}' };
+/* Round 14: the inline block above already holds every rule the page's own markup uses, so the full stylesheet (for the
+   states the script sets: a found size, the compact card, the ring, the entrances) is asked for together with hv10.js by PRE
+   (above), after the live scripts, so neither shares the quiz's first seconds. */
+/* Round 14b: the drafts' script and full stylesheet are asked for at the EARLIEST of: the first scroll of the page (not of a box inside it), touch move or key; the
+   price blocks coming within 1200px of the screen (then at the first idle moment, within 600 ms); focus going into them; an
+   address with a #part or a ?size=; or, failing all of these, the page's load plus a moment of idle. Never before the live
+   scripts have run (DOMContentLoaded: the quiz's own files are in by then), and never on a tap on the hero or the quiz. Until hv10.js is ready, a size typed, a chip, a
+   submit, the clear button or a rail arrow is kept (the form does not leave the page) and played back once it is, after the
+   stylesheet is in; the search index (12 KB) is fetched with them, or at once when the search is used. Without JavaScript the form still goes to
+   the sizes page. */
+const PRE = `(function(w,d){var on=0,Q=[],P=w.hvPre={q:Q,ready:0},io=null,T=['scroll','touchmove','keydown'],O={passive:true};
+function inj(){if(on>1)return;on=2;var l=d.createElement('link');l.rel='stylesheet';l.href='@CSS';d.head.appendChild(l);var s=d.createElement('script');s.fetchPriority='high';s.src='@JS';s.setAttribute('data-hv-index','@IX');d.body.appendChild(s);ix()}
+function cv(){d.documentElement.classList.add('hv-cv')}
+function go(e){if(!(e&&(e.type=='scroll'||e.type=='touchmove')))cv();if(on)return;on=1;if(io)io.disconnect();T.forEach(function(t){w.removeEventListener(t,go,O)});d.readyState=='loading'?d.addEventListener('DOMContentLoaded',inj):inj()}
+function soon(){var f=function(){w.requestIdleCallback?requestIdleCallback(go,{timeout:600}):setTimeout(go,200)};d.readyState=='loading'?d.addEventListener('DOMContentLoaded',f):f()}
+function ix(){if(!w.hvIdx){w.hvIdx=fetch('@IX').then(function(r){if(!r.ok)throw 0;return r.json()});w.hvIdx.catch(function(){})}}
+function q(e,k,el){if(P.ready)return;if(e.cancelable)e.preventDefault();Q.push([k,el]);if(k!='r')ix();go()}
+T.forEach(function(t){w.addEventListener(t,go,O)});
+d.addEventListener('focusin',function(e){var t=e.target;if(t.closest&&t.closest('#proof,#price,#sizes,[data-hv-finder]'))go()});
+d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-hv-fill],[data-hv-rail],[data-hv-clear]');if(t&&!t.closest('[data-hv-pop]'))q(e,t.hasAttribute('data-hv-rail')?'r':'c',t)},true);
+d.addEventListener('submit',function(e){var f=e.target.closest&&e.target.closest('[data-hv-finder]');if(f)q(e,'s',f)},true);
+d.addEventListener('input',function(e){var t=e.target;if(!P.ready&&t.classList&&t.classList.contains('hv-find__in')){Q.push(['i',t]);ix();go()}},true);
+if('IntersectionObserver' in w){io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();soon()}},{rootMargin:'1200px 0px'});['#proof','#price'].forEach(function(s){var e=d.querySelector(s);if(e)io.observe(e)});var h=d.querySelector('#sizes');if(h){var hio=new IntersectionObserver(function(es){if(es[0].isIntersecting){hio.disconnect();cv()}},{rootMargin:'600px 0px'});hio.observe(h)}}
+if(location.hash||/[?&]size=/.test(location.search)){if(/[?&]size=/.test(location.search))ix();go()}
+function idle(){w.requestIdleCallback?requestIdleCallback(go,{timeout:1200}):setTimeout(go,300)}
+d.readyState=='complete'?idle():w.addEventListener('load',idle)})(window,document)`.replace(/\n/g, '');
+const draftAssets = (slug, own) => (html) => {
   const hvUrl = `/assets/hv-${slug}.css?v=${hash(HV_CSS[slug])}`;
   if (html.split(SITE_LINK).length !== 2 || html.split(LIVE_TAIL).length !== 2 || html.split('</head>').length !== 2) throw new Error('draftAssets: page shell changed');
-  return html.replace('</head>', () => `<link rel="stylesheet" href="${hvUrl}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${hvUrl}"></noscript>\n</head>`)
-    .replace(LIVE_TAIL, () => `${LIVE_TAIL}\n${script10()}`); };
+  const used = new Set(['js', ...[...own.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/))]);
+  const crit = critRules(HV_CSS[slug], used);
+  if (!CV[slug] || crit.length < 2000) throw new Error('draftAssets: no critical rules for ' + slug);
+  return html.replace('</head>', () => `<style data-hv-crit>${CV_SEL[slug]}{content-visibility:auto}${CV[slug]}${CV_HOLD[slug] || ''}${crit}</style>\n<noscript><link rel="stylesheet" href="${hvUrl}"></noscript>\n</head>`)
+    .replace(LIVE_TAIL, () => `${LIVE_TAIL}\n<script>${PRE.replace('@CSS', hvUrl).replace('@JS', `/assets/hv10.js?v=${ASSETS.j10}`).replaceAll('@IX', `/assets/hv-search.json?v=${ASSETS.iv}`)}</script>`); };
 
 // The coverage map: its 268 city dots are drawn by hv.js from /assets/hv-map.json when the map comes near the screen (they are
 // for the mouse only; the state panel is the route to the town pages). The whole map is one tab stop: the selected state.
@@ -654,8 +715,20 @@ const factBox = (p, f, { src = false } = {}) => {
   // The label's last word and the arrow never part. A box that is not a link has no arrow.
   const words = `${f.unit ? `${f.unit} ` : ''}${f.label}`.replace(/(^| )(\S+)$/, f.href ? '$1<span class="hv-nw">$2<span class="hv-pf__go" aria-hidden="true">&nbsp;→</span></span>' : '$1$2');
   const inner = `<b class="hv-pf__n n">${f.g ? gMark(p) : ''}<span>${f.num}</span></b> <span class="hv-pf__t">${words}</span>${line}${f.ext ? '<span class="sr"> (opens Google)</span>' : ''}`;
-  return `<li class="hv-pf__i">${f.href ? `<a class="hv-pf__c" href="${esc(f.href)}"${f.ext ? ' rel="noopener" target="_blank"' : ''}>${inner}</a>` : `<p class="hv-pf__c hv-pf__c--txt">${inner}</p>`}</li>`; };
-const proof = (p, k) => `<section class="hv-pf hv-pf--${k}" id="proof" aria-label="At a glance" data-hv-r10><div class="wrap"><ul class="hv-pf__l">${FACTS().map((f) => factBox(p, f, { src: k === 2 })).join('')}</ul></div></section>`;
+  return `<li class="hv-pf__i hv-pf__a">${f.href ? `<a class="hv-pf__c" href="${esc(f.href)}"${f.ext ? ' rel="noopener" target="_blank"' : ''}>${inner}</a>` : `<p class="hv-pf__c hv-pf__c--txt">${inner}</p>`}</li>`; };
+// Round 14: three proof blocks that cannot be taken for one another, each from ink, paper, the brand orange and its pale tint.
+//   1 · one elevated card on the paper (ink edge, the site's hard offset shadow): the Google cell leads (wider, pale orange, the
+//       real G, 4.8 and five stars drawn in the brand orange, "345+ Google reviews"), then the three facts, split by hairlines.
+//   2 · the dark band of big numerals (round 13), each with its one source line from 600px up.
+//   3 · a full-width band in the pale tint between two ink rules, figures in ink, labels in tracked capitals, thin orange
+//       dividers, running straight into the white price section.
+// Each box (each card on page 1) rises into place as one unit, figure and words together (hv10.js), never one without the other.
+const proof1 = (p, k = 1) => { const f = FACTS(), g = f[0], stars = `<span class="hv-pf1__st" aria-hidden="true">${p.STAR.repeat(5)}</span>`;
+  return `<section class="hv-pf hv-pf--${k}" id="proof" aria-label="At a glance" data-hv-r10><div class="wrap"><div class="hv-pf1 hv-pf__a">
+<a class="hv-pf1__g" href="${esc(g.href)}" rel="noopener" target="_blank"><span class="hv-pf1__gr">${gMark(p)}<b class="n">${g.num}</b>${stars}</span><span class="hv-pf1__gt">${g.label.replace(/ (\S+)$/, ' <span class="hv-nw">$1<span class="hv-pf__go" aria-hidden="true">&nbsp;→</span></span>')}</span><span class="sr"> (opens Google)</span></a>
+<ul class="hv-pf__l">${f.slice(1).map((x) => factBox(p, x)).join('')}</ul></div></div></section>`; };
+// Round 14d: one proof block on all three pages (the owner's pick); the pages differ in its surface (homevar.css).
+const proof = (p, k) => proof1(p, k);
 
 // The result panel beside each search: one card per standard size, made at build time from the same data as the product cards.
 // Before anything is typed it shows a real size (EXAMPLE), labelled "Example"; a typed standard size shows its own card; a size
@@ -664,27 +737,37 @@ const proof = (p, k) => `<section class="hv-pf hv-pf--${k}" id="proof" aria-labe
 const EXAMPLE = '30x40';
 need(BY_AREA.some((s) => `${s.w}x${s.l}` === EXAMPLE), 'example size');
 const resItem = (s, sizes) => { const pr = priceOf(s.slug), ph = PHOTOS[s.photo], o = { building_type: 'Garage', size: `${s.w}x${s.l}x${s.h}` }, ex = `${s.w}x${s.l}` === EXAMPLE;
-  need(existsSync(join(here, '..', 'public', `covers/${s.photo}-480.webp`)), s.photo);
+  need(existsSync(join(here, '..', 'public', `covers/${s.photo}-480.webp`)) && existsSync(join(here, '..', 'public', `covers/${s.photo}-1280.webp`)), s.photo);
   const tax = (v) => `<dd><span class="hv-res__v"><b class="n">${v}</b> <span class="hv-res__tx">+ tax</span></span></dd>`;
-  return `<article class="hv-res__s" data-st="${s.w}x${s.l}"${ex ? '' : ' hidden'}><div class="hv-res__ph"><img src="${ph.small}" srcset="/covers/${s.photo}-480.webp 480w, ${ph.small} 640w, ${ph.mid} 960w" sizes="${sizes}" width="1280" height="850" alt="${esc(ph.alt)}" loading="lazy" decoding="async"></div>
+  return `<article class="hv-res__s" data-st="${s.w}x${s.l}"${ex ? '' : ' hidden'}><div class="hv-res__ph"><img src="${ph.small}" srcset="/covers/${s.photo}-480.webp 480w, ${ph.small} 640w, ${ph.mid} 960w, /covers/${s.photo}-1280.webp 1280w" sizes="${sizes}" width="1280" height="850" alt="${esc(ph.alt)}" loading="lazy" decoding="async"></div>
 <div class="hv-res__bd"><p class="hv-res__k"><span class="hv-res__ex">Example</span><span class="hv-res__you">Your size</span><span>${esc(s.label)}</span></p><h3 class="hv-res__sz n">${XS(s.w, s.l, s.h)}</h3><p class="hv-res__meta"><span class="n">${num(s.w * s.l)} sq ft</span><span>${s.doors}</span></p>
 <dl class="hv-res__pr"><div><dt>Building only</dt>${tax(pr.only)}</div><div><dt>Building + slab</dt>${tax(pr.slab)}</div></dl>
 <p class="hv-res__hn" data-hv-hnote hidden></p>
 <div class="hv-res__act"><button type="button" class="btn" data-hv-quote="${qAttr(o)}" data-hv-pick="${XS(s.w, s.l, s.h)} garage">Price this building ${ARROW}</button><a class="hv-res__more" href="/steel-buildings/${s.slug}/">See the specs <span class="sr">of the ${s.w} by ${s.l}</span>${ARROW}</a></div></div></article>`; };
-const resPanel = ({ id, cls, sizes }) => `<div class="hv-res is-ex ${cls}" data-hv-panel="${id}" data-hv-default="${EXAMPLE}" aria-live="off">
-${BY_AREA.map((s) => resItem(s, sizes)).join('')}<div class="hv-res__o" data-st="other" hidden></div></div>`;
+// Round 14: only the example's card is in the page (with JavaScript off it is the answer shown, and the rail and the price list
+// carry all nine sizes with both prices and their links). hv10.js makes the card for any other size from the example's own
+// markup and this list (data-hv-sizes: the same data the cards print), so the page carries one card, not nine.
+const resRows = () => BY_AREA.filter((s) => `${s.w}x${s.l}` !== EXAMPLE).map((s) => { const pr = priceOf(s.slug), ph = PHOTOS[s.photo];
+  need(existsSync(join(here, '..', 'public', `covers/${s.photo}-480.webp`)) && existsSync(join(here, '..', 'public', `covers/${s.photo}-1280.webp`)), s.photo);
+  return [`${s.w}x${s.l}`, s.h, s.slug, s.label, num(s.w * s.l), s.doors, pr.only, pr.slab, s.photo, ph.small, ph.mid, ph.alt]; });
+const resPanel = ({ id, cls, sizes }) => `<div class="hv-res is-ex ${cls}" data-hv-panel="${id}" data-hv-default="${EXAMPLE}" data-hv-sizes="${qAttr(resRows())}" aria-live="off">
+${BY_AREA.filter((s) => `${s.w}x${s.l}` === EXAMPLE).map((s) => resItem(s, sizes)).join('')}<div class="hv-res__o" data-st="other" hidden></div></div>`;
 const PM_LEAD = 'Type a width and length, like 30x40. You see two typical prices at once: the building on its own, and the building with the slab our crew pours.';
-const pmNote = () => `<p class="note hv-pm__note">Typical prices, plus tax. Pictures are illustrations of each size. <a class="o" href="#prices-note">What each price covers</a></p>`;
+// Round 14, page 1 on phones and tablets (the table is for big screens): the same rows as the table, as two short ticked lists.
+const COV = () => { const only = INC_ROWS.filter((r) => r[1]).map((r) => r[0]), slab = INC_ROWS.filter((r) => !r[1] && r[2]).map((r) => r[0]);
+  need(only.length === 4 && slab.length === 1, 'covers rows');
+  return `<div class="hv-cov" role="group" aria-label="What each price covers"><p class="hv-cov__h">What each price covers</p><div class="hv-cov__c"><p class="hv-cov__t">Building only</p><ul>${only.map((t) => `<li>${TICK}${t}</li>`).join('')}</ul></div><div class="hv-cov__c hv-cov__c--s"><p class="hv-cov__t">Building + slab</p><ul><li>${TICK}All of that, plus</li>${slab.map((t) => `<li>${TICK}${t}</li>`).join('')}</ul></div></div>`; };
+const pmNote = () => `<p class="note hv-pm__note">Typical prices, plus tax. Pictures are illustrations of each size. <a class="o" href="#prices-note">What each price&nbsp;covers</a></p>`;
 const PM_HEAD = '<div class="eyebrow">Your price</div><h2>See your price. <span class="o">Slab and all.</span></h2>';
 // 1 · Dark, full width. The search and what each price covers on the left; the example, large, on the right (under it on phones).
 const price1 = () => `<section class="sec hv-pm hv-pm--1" id="price"><div class="wrap hv-pm__grid"><div class="hv-pm__copy">${PM_HEAD}<p class="lead">${PM_LEAD}</p>
-${finder({ id: 'hv1', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}<div class="hv-pm__inc">${INCLUDES}</div></div>
-<div class="hv-pm__out rv">${resPanel({ id: 'hv1', cls: 'hv-res--card', sizes: '(max-width:900px) calc(100vw - 40px), 560px' })}${pmNote()}</div></div></section>`;
+${finder({ id: 'hv1', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40' })}<div class="hv-pm__inc">${INCLUDES}</div></div>
+<div class="hv-pm__out rv">${resPanel({ id: 'hv1', cls: 'hv-res--card', sizes: '(max-width:640px) calc(100vw - 24px), (max-width:900px) 640px, 610px' })}${pmNote()}${COV()}</div></div></section>`;
 // 2 · Split, on white. The search, its chips and three steps on one side; the example as a price tag on the other.
 const price2 = () => `<section class="sec hv-pm hv-pm--2" id="price"><div class="wrap hv-pm__grid"><div class="hv-pm__copy">${PM_HEAD}<p class="lead">${PM_LEAD}</p>
-${finder({ id: 'hv2', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}
+${finder({ id: 'hv2', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40' })}
 <ol class="hv-pm__how"><li><span class="n" aria-hidden="true">1</span>Type a size, or tap one above.</li><li><span class="n" aria-hidden="true">2</span>Read both prices.</li><li><span class="n" aria-hidden="true">3</span>Send it to a builder for your exact number.</li></ol></div>
-<div class="hv-pm__out rv">${resPanel({ id: 'hv2', cls: 'hv-res--tag', sizes: '(max-width:560px) calc(100vw - 72px), 260px' })}${pmNote()}</div></div></section>`;
+<div class="hv-pm__out rv">${resPanel({ id: 'hv2', cls: 'hv-res--tag', sizes: '(max-width:640px) calc(100vw - 24px), (max-width:900px) 640px, 610px' })}${pmNote()}</div></div></section>`;
 // 3 · One section: the search and its answer on the left, the live product rail on the right (under it below 1100px). Typing
 // a size shows its card on the left and brings the same card into view in the rail, marked.
 const railArrows = `<div class="hv-rail__nav" data-hv-railnav><button type="button" class="hv-rail__b" data-hv-rail="-1" aria-label="Previous buildings"><svg ${S}><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hv-rail__b" data-hv-rail="1" aria-label="Next buildings"><svg ${S}><path d="M9 5l7 7-7 7"/></svg></button></div>`;
@@ -694,6 +777,10 @@ const railArrows = `<div class="hv-rail__nav" data-hv-railnav><button type="butt
 // taken from the live sizes section byte for byte. The scroller is not a tab stop (every card inside is), and a skip link
 // lets keyboard users step over the 29 stops of the nine cards.
 const liveAsk = (p) => { const m = p.buildingsSection().match(/<article class="card card--ask rv">[\s\S]*?<\/article>/); if (!m) throw new Error('round 13: live "Need a different size?" card not found'); return m[0]; };
+// Round 14: the live "Need a different size?" card sits under the rail and its price list, not in the scroller, in a grid with
+// the live grid's own classes (cards cards--3), so the live rules give it the live look at every width: the full-width banner
+// from 641px, the stacked card on phones.
+const askRow = (p) => `<div class="cards cards--3 hv-askrow">${liveAsk(p)}</div>`;
 const CHEV = `<svg ${S} stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg>`;
 const priceTable = () => `<div class="hv-lad hv-lad--c is-open" data-hv-lad><div class="hv-lad__h" aria-hidden="true"><span>Size</span><span>Building only</span><span>Building + slab</span><span></span></div>
 <ol>${BY_WL.map((s) => { const p = priceOf(s.slug);
@@ -702,10 +789,11 @@ const priceFold = () => `<details class="hv-pl" id="prices" data-hv-pl><summary 
 <div class="hv-pl__body"><p class="hv-pl__lead">Listed by width, then length, with both typical prices.</p>${priceTable()}${priceFoot()}</div></details>`;
 const railBlock = (p, { kicker = '' } = {}) => { const n = BY_AREA.length;
   return `${kicker}<a class="hv-skip" href="#sizes-end">Skip the building cards</a>
-<div class="cards hv-prail" data-hv-rail-track data-hv-count="${n}" role="region" aria-label="Our ${n} standard buildings, scroll sideways for more">${BY_AREA.map((s) => productCard(p, s)).join('')}${liveAsk(p)}</div>
+<div class="cards hv-prail" data-hv-rail-track data-hv-count="${n}" role="region" aria-label="Our ${n} standard buildings, scroll sideways for more">${BY_AREA.map((s) => productCard(p, s)).join('')}</div>
 <div class="hv-pr__foot" id="sizes-end"><div class="hv-pr__prog" aria-hidden="true"><span class="hv-pr__bar"><i data-hv-prog-bar></i></span><span class="hv-pr__pos n" data-hv-prog>1 of ${n}</span></div></div>
+<p class="note hv-pr__note">Typical prices, plus tax. Pictures are illustrations of each size. <a class="o" href="#prices-note">What each price&nbsp;covers</a></p>
 ${priceFold()}
-<p class="note hv-pr__note">Typical prices, plus tax. Pictures are illustrations of each size. <a class="o" href="#prices-note">What each price covers</a></p>`; };
+${askRow(p)}`; };
 // Pages 1 and 2: the rail as its own section, under the live heading the owner kept ("Our buildings / Pick a building. See both prices.")
 const rail13 = (p) => { const n = BY_AREA.length;
   return `<section class="sec sec--dark2 hv-pr" id="sizes"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Our buildings</div><h2>Pick a building.<br>See both prices.</h2></div>${railArrows}</div>
@@ -717,8 +805,8 @@ ${railBlock(p)}</div></section>`; };
 const story3 = (p) => { const n = BY_AREA.length;
   return `<section class="sec hv-st hv-pr" id="sizes" data-hv-r10><div class="wrap"><div class="hv-st__top"><div class="hv-st__tool">${PM_HEAD}
 <p class="lead">Type a size, or pick one of our ${n} buildings below. Each shows its price on its own and with our slab.</p>
-${finder({ id: 'hv3', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}</div>
-${resPanel({ id: 'hv3', cls: 'hv-res--mini', sizes: '(max-width:900px) 1px, (max-width:1100px) 50vw, 760px' })}</div>
+${finder({ id: 'hv3', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40' })}</div>
+${resPanel({ id: 'hv3', cls: 'hv-res--mini', sizes: '(max-width:640px) calc(100vw - 24px), (max-width:1300px) 50vw, 640px' })}</div>
 <div class="hv-st__rail">${railBlock(p, { kicker: `<div class="hv-st__rh"><p class="hv-st__rk">Our ${n} standard buildings, smallest to largest</p>${railArrows}</div>` })}</div></div></section>`; };
 
 // ================= Pages =================
@@ -729,7 +817,7 @@ const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay'
   'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
   // Round 10: no "base" (it restyles the hero's Google chip and the closing band); r10base carries what these blocks need.
   // Round 11: none of the blocks that restyle a live section (map, slab), and no numbers or layouts block (those sections are gone).
-  'home-1': ['find', 'pr', 'lad', 'inc', 'h9', 'r10', 'v1'], 'home-2': ['find', 'pr', 'lad', 'h9', 'r10', 'v2'], 'home-3': ['find', 'pr', 'lad', 'h9', 'r10', 'v3'] };
+  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2'], 'home-3': ['find', 'pr', 'lad', 'r10', 'v3'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).
@@ -749,12 +837,13 @@ const ONE_ORANGE = (n, b) => { if (n !== 'find') return b; const out = b.replace
 //     happens to carry its class can take its position, height and scrolling (round 12's result card did, and vanished);
 //   - the rail's end card is the live "Need a different size?" card with the live styles: the older drafts' two rules that
 //     re-spaced it are left out.
+//   - round 14: nor the older drafts' extra ring round a rail card holding the focus: the live card's own focus style stays.
 const scopeOne = (b, from, to, what) => { const n = b.split(from).length - 1; if (!n) throw new Error(`homevar.css: ${what} not found`); return b.split(from).join(to); };
 const R10_FIX = (n, b) => {
   b = ONE_ORANGE(n, b);
   if (n === 'find') { for (const s of ['.hv-pop{', '.hv-pop::after{', '.hv-pop[hidden]{']) b = scopeOne(b, '\n' + s, '\n.hv-find>' + s, s); b = scopeOne(b, '  .hv-pop{', '  .hv-find>.hv-pop{', 'phone dropdown rule');
     if (/(^|[^>])\.hv-pop[{:[]/m.test(b.replace(/\.hv-find>\.hv-pop/g, ''))) throw new Error('homevar.css: an unscoped .hv-pop rule is left'); }
-  if (n === 'pr') { b = scopeOne(b, '.hv-prail>.card--ask{justify-content:center;gap:18px}\n', '', 'rail end-card spacing'); b = scopeOne(b, '.hv-prail>.card--ask .btn{margin-top:0}\n', '', 'rail end-card button'); }
+  if (n === 'pr') { b = scopeOne(b, '.hv-prail>.card--ask{justify-content:center;gap:18px}\n', '', 'rail end-card spacing'); b = scopeOne(b, '.hv-prail>.card--ask .btn{margin-top:0}\n', '', 'rail end-card button'); b = scopeOne(b, '.hv-prail>.card:has(:focus-visible){outline:3px solid var(--orange);outline-offset:2px}\n', '', 'rail card focus ring'); }
   return b; };
 const cssText = (names) => minifyCSS([names.includes('r10') ? 'r10base' : 'base', ...names].map((n) => { if (!(n in BLOCKS)) throw new Error('homevar.css: no block ' + n); return names.includes('r10') ? R10_FIX(n, BLOCKS[n]) : BLOCKS[n]; }).join(''));
 // The two slab thumbnails (trowel, joints) share a row: each column is as wide as its photo's width-to-height ratio, so both
@@ -823,10 +912,12 @@ ${productRail(p, { ask: ASK9 })}${ladderSection({ dark: false })}${slabPair(p.sl
   const NAMES = { 1: 'Price, then people', 2: 'The dark base', 3: 'One object' };
   // The head and the funnel's scripts are the live home page's, tag for tag (its description, picture, structured data with
   // the FAQ, site.css, then track, quiz, popup, site and local scripts): only the title, the canonical address and noindex
-  // differ, plus the draft's own two files, neither of which can hold anything up: its stylesheet is asked for without
-  // blocking the first paint or any script (nothing on the first screen uses it), and its script comes after the live ones.
+  // differ, plus the draft's own two files, neither of which can hold anything up: the rules its own first sections need
+  // are inline (every rule its own markup uses, so no draft section is ever drawn unstyled, even when the menu's "Sizes &
+  // Prices" link is followed at once), and its full stylesheet and script are asked for once the page has loaded and the
+  // browser is idle, or sooner when the visitor heads for the drafts' own blocks (PRE, draftAssets).
   const M = p.HOME_META;
-  for (const k of [1, 2, 3]) pages.push({ ...common, ld: M.ld, desc: M.desc, ogImage: M.ogImage, path: `/preview/home-${k}/`, quiz: true, post: draftAssets(`home-${k}`), title: `Home draft ${k}: ${NAMES[k]} | Southern Garage Co.`,
+  for (const k of [1, 2, 3]) pages.push({ ...common, ld: M.ld, desc: M.desc, ogImage: M.ogImage, path: `/preview/home-${k}/`, quiz: true, post: draftAssets(`home-${k}`, ORDER[k].filter((x) => !(x in L) || x === 'rail').map((x) => (x in L ? L[x] : x)).join('')), title: `Home draft ${k}: ${NAMES[k]} | Southern Garage Co.`,
     body: `${HERO}\n${ORDER[k].map((x) => (x in L ? L[x] : x)).join('')}` });
   // The team page waits for real people. Until then there is no page and nothing links to it.
   if (TEAM.length) pages.push(teamPage(p, TEAM, common));
