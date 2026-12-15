@@ -314,9 +314,12 @@ const homeHero = () => `<section class="hero"><div class="hero__media"><picture>
 <h1>Steel garages &amp; shops, <span class="o">built on your land.</span></h1>
 <p class="lead">Garages, shops, barns and carports. Slab, steel, delivery and install on one invoice, from one crew, with your price locked in writing for ${SITE.priceLockMonths} months.</p>${quizCard()}</div></div></section>`;
 const whatWeBuild = () => `<section class="sec sec--dark2" id="buildings"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">What we build</div><h2>Steel built for how you use it.</h2></div><p class="lead">Each one drawn up for your site and put up by our own crew.</p></div>${typeTiles()}</div></section>`;
-add({ path: '/', quiz: true, ld: [localBusinessLD(), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: abs('/') }, faqLD(FAQ_CORE)],
-  title: `Steel Garages, Shops & Barns in ${STATES.length} States | Southern Garage Co.`, ogImage: '/covers/og-hero.jpg',
-  desc: 'Custom steel garages, shops and barns: slab, steel, delivery and install on one invoice. Price locked in writing for 6 months. Clanton, AL.',
+// The home page's head data (structured data with its FAQ, description, picture), also used by the home drafts so their heads match
+const HOME_META = { ld: [localBusinessLD(), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: abs('/') }, faqLD(FAQ_CORE)], ogImage: '/covers/og-hero.jpg',
+  desc: 'Custom steel garages, shops and barns: slab, steel, delivery and install on one invoice. Price locked in writing for 6 months. Clanton, AL.' };
+add({ path: '/', quiz: true, ld: HOME_META.ld,
+  title: `Steel Garages, Shops & Barns in ${STATES.length} States | Southern Garage Co.`, ogImage: HOME_META.ogImage,
+  desc: HOME_META.desc,
   body: `${homeHero()}
 ${buildingsSection()}${reviewsSection()}${financeCalc()}${threeD()}${localBar()}${coverageMap()}${stackSection()}${slabSection()}
 ${whatWeBuild()}
@@ -811,7 +814,7 @@ add(dealerPage({ GLOGO }));
 welcomePages({ GLOGO, STAR, cardPrice, priceFoot, bundleFoot, reviewsSection, financeCalc, coverageMap }).forEach(add);
 
 // ---- Home page drafts for the owner to pick from (noindex, not linked) ---- (their own module: src/homevar.mjs)
-homeVariations({ homeHero, whatWeBuild, buildsSection, postsTeaser, GLOGO, STAR, WARRANTY, reviewsSection, financeCalc, coverageMap, localBar, slabSection, stackSection, buildingsSection, sizeCard, threeD, faqSection, ctaBand }).forEach(add);
+homeVariations({ HOME_META, homeHero, whatWeBuild, buildsSection, postsTeaser, GLOGO, STAR, WARRANTY, reviewsSection, financeCalc, coverageMap, localBar, slabSection, stackSection, buildingsSection, sizeCard, threeD, faqSection, ctaBand }).forEach(add);
 import { trustPages } from './trust.mjs';
 trustPages({ pages, quoteCheck, rcard, GLOGO, STAR }).forEach(add);
 import { newSizePages, newSizeHref, newSizeList } from './newsizes.mjs';

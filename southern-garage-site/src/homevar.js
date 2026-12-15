@@ -68,7 +68,12 @@
     e.preventDefault();
     var o; try { o = JSON.parse(b.getAttribute('data-hv-quote')); } catch (err) { o = {}; }
     /* where "Change" goes back to: the search field the row came from, or the button itself */
-    var f = b.closest('[data-hv-finder]'), from = f ? $('.hv-find__in', f) : b;
+/*@r10*/    /* a button in a result panel came from that panel's search field: "Change" goes back to the field */
+    var f = b.closest('[data-hv-finder]'), pn = !f && b.closest('[data-hv-panel]');
+    if (pn) f = $('[data-hv-finder="' + pn.getAttribute('data-hv-panel') + '"]');
+    var from = f ? $('.hv-find__in', f) : b;
+/*@r10else*/    var f = b.closest('[data-hv-finder]'), from = f ? $('.hv-find__in', f) : b;
+/*@r10end*/
     handoff(o, b.getAttribute('data-hv-pick'), from);
   });
 /*@r10*/
@@ -82,24 +87,41 @@
     var s = b.getAttribute('data-quote-size');
     handoff({ building_type: 'Garage', size: s }, s.replace(/x/g, '×') + ' garage', b);
   }, true);
-  /* Round 12: only the count of states counts up (1 to 17), once, the first time it scrolls into view; the rating, the warranty
-     and the delivery time never show a passing value. Never at load (a numeral already on screen keeps its value), never under
-     reduced motion. The numeral's width is held while it counts, so nothing moves. */
-  if (!RM && 'IntersectionObserver' in window) $$('[data-hv-countup]').forEach(function (n) {
-    var t = n.textContent, nums = t.match(/\d+(?:\.\d+)?/g), first = true; if (!nums) return;
-    // The observer's first report says where the numeral is at load (no layout read here): on screen or not shown, it stays put
+  /* Round 13: no number ever shows another value (no count-up). The four proof figures rise into place once, the first time
+     the block comes into view, each always showing its own true value; only their opacity and position move. Never at load
+     (a block already on screen is left as it is), never under reduced motion, never without the observer. */
+  if (!RM && 'IntersectionObserver' in window) $$('.hv-pf[data-hv-r10]').forEach(function (s) {
+    var first = true;
     var io = new IntersectionObserver(function (es) {
-      var e0 = es[0]; if (first) { first = false; if (e0.isIntersecting || !e0.boundingClientRect.width) { io.disconnect(); return; } }
+      var e0 = es[0];
+      if (first) { first = false; if (e0.isIntersecting || !e0.boundingClientRect.width) { io.disconnect(); return; } s.classList.add('hv-pf-wait'); return; }
       if (!e0.isIntersecting) return; io.disconnect();
-      n.style.minWidth = n.getBoundingClientRect().width + 'px'; n.setAttribute('aria-hidden', 'true');
-      var t0 = performance.now(), D = 700;
-      (function step(now) {
-        var k = Math.min(1, Math.max(0, (now - t0) / D)), e = 1 - Math.pow(1 - k, 3), i = 0;
-        n.textContent = t.replace(/\d+/g, function () { return String(Math.max(1, Math.round(+nums[i++] * e))); });
-        if (k < 1) requestAnimationFrame(step); else { n.textContent = t; n.style.minWidth = ''; n.removeAttribute('aria-hidden'); }
-      })(t0);
-    }, { threshold: 0.6 });
-    io.observe(n);
+      requestAnimationFrame(function () { s.classList.add('hv-pf-in'); s.classList.remove('hv-pf-wait'); setTimeout(function () { s.classList.remove('hv-pf-in'); }, 1200); });
+    }, { threshold: 0.35 });
+    io.observe(s);
+  });
+  /* The price list folded under the rail: a link to it, or into it, opens it first (the browser does this by itself for a
+     link into it, not for one to the fold itself). Its button keeps its words; the arrow turns. */
+  $$('[data-hv-pl]').forEach(function (d) {
+    var sum = $('summary', d);
+    function openTo(id) {
+      if (!d.open) d.open = true;
+      var t = document.getElementById(id) || d;
+      requestAnimationFrame(function () { t.scrollIntoView({ behavior: BEH, block: id === d.id ? 'start' : 'center' }); });
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      var id = a.getAttribute('href').slice(1); if (!id) return;
+      var t = document.getElementById(id); if (!t || (t !== d && !d.contains(t)) || t === sum) return;
+      e.preventDefault(); history.replaceState(null, '', '#' + id); openTo(id);
+    });
+    /* Opened by its button: the table shows under it; when the page is near the end of the screen, bring the table's top up */
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      var b = $('.hv-pl__body', d); if (!b) return;
+      var r = b.getBoundingClientRect(), bar = $('.obar'), bt = bar ? bar.getBoundingClientRect().top : innerHeight;
+      if (r.top > Math.min(innerHeight, bt) - 160) window.scrollBy({ top: r.top - Math.min(innerHeight, bt) + 260, behavior: BEH });
+    });
   });
 /*@r10end*/
   /* ---------- Search index: fetched once, on first use; a failed fetch is tried again next time ---------- */
@@ -319,19 +341,24 @@
     /* What each card says before anything is typed, so clearing the field puts every card back exactly as it was */
     var orig = $$('[data-hv-quote]', el).map(function (b) { return [b, b.getAttribute('data-hv-quote'), b.getAttribute('data-hv-pick'), b.innerHTML]; });
     function show(k) { $$('[data-st]', el).forEach(function (x) { x.hidden = x.getAttribute('data-st') !== k; }); el.setAttribute('data-hv-state', k || 'empty'); }
+    /* The rail's own card for the size found: it slides to the rail's start, lifts and takes the orange ring, in the same frame
+       as the answer card's entrance. Clearing the field takes the mark off and slides the rail back to its first card. */
     function mark(c) {
       if (!tr) return;
-      $$('.is-hv', tr).forEach(function (x) { x.classList.remove('is-hv'); });
-      if (!c) return;
+      var had = $$('.is-hv', tr);
+      had.forEach(function (x) { x.classList.remove('is-hv'); });
+      if (!c) { if (had.length && tr.scrollLeft > 0) tr.scrollTo({ left: 0, behavior: BEH }); return; }
       c.classList.add('is-hv');
       var pad = parseFloat(getComputedStyle(tr).scrollPaddingLeft) || 0;
       tr.scrollBy({ left: c.getBoundingClientRect().left - tr.getBoundingClientRect().left - pad, behavior: BEH });
     }
-    var cur = '';
-    /* A size found makes its two prices rise into place (once per new size, not on every keystroke) */
-    function pop(a) { if (RM || !a) return; a.classList.remove('hv-pop'); void a.offsetWidth; a.classList.add('hv-pop'); }
+    var cur = '', enterT = 0;
+    /* A size found: its card (or the box for another size) plays its entrance once per new size, not on every keystroke. The
+       class is its own (hv-enter), used for nothing else, and comes off when the entrance is over or the field is cleared. */
+    function unenter() { clearTimeout(enterT); $$('.hv-enter', el).forEach(function (x) { x.classList.remove('hv-enter'); }); }
+    function pop(a) { unenter(); if (RM || !a) return; void a.offsetWidth; a.classList.add('hv-enter'); enterT = setTimeout(unenter, 1100); }
     function reset() {
-      cur = ''; hit(''); mark(null);
+      cur = ''; hit(''); mark(null); unenter();
       orig.forEach(function (o) { o[0].setAttribute('data-hv-quote', o[1]); o[0].setAttribute('data-hv-pick', o[2]); o[0].innerHTML = o[3]; });
       $$('[data-hv-hnote]', el).forEach(function (n) { n.textContent = ''; n.hidden = true; });
       other.innerHTML = '';
@@ -459,7 +486,11 @@
     function lift() {
       var hdr = $('.hdr'), hh = hdr ? hdr.getBoundingClientRect().height : 0, box = root.querySelector('.hv-find__box').getBoundingClientRect();
       if (innerWidth > 900 && box.bottom + 340 < innerHeight) return;
-      var y = box.top + scrollY - hh - 16;
+/*@r10*/      /* a result panel beside the field (big screens): bring up whichever top is higher, so its size and prices stay in view */
+      var pnl = innerWidth > 900 && $('[data-hv-panel="' + root.getAttribute('data-hv-finder') + '"]'), pr = pnl && pnl.getBoundingClientRect();
+      var y = Math.min(box.top, pr && pr.height && pr.left >= box.right ? pr.top : box.top) + scrollY - hh - 16;
+/*@r10else*/      var y = box.top + scrollY - hh - 16;
+/*@r10end*/
       if (Math.abs(scrollY - y) > 8) {
         window.scrollTo({ top: y, behavior: BEH });
         var done = function () { window.removeEventListener('scrollend', done); clearTimeout(t); fit(); }, t = setTimeout(done, 700);
