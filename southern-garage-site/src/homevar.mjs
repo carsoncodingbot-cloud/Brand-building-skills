@@ -41,7 +41,7 @@ const rv = ' rv';
 // ---------- Styles: one file, cut into named blocks. Each page inlines only the blocks it uses. ----------
 // Guard (same idea as tools/css-guard.mjs): every class this file styles must start with "hv-" or be one of the
 // shared classes below, which it only ever touches inside an hv- block.
-const SHARED = new Set(['rcard', 'rwall__foot', 'rwall__more', 'rsum__line', 'cov', 'cov__grid', 'cov__side', 'cov__map', 'zip', 'map__panels', 'map__st', 'sel', 'btn', 'btn--ghost', 'btn--sm', 'btn--lg', 'n', 'x', 'o', 'sr', 'rv', 'in', 'eyebrow', 'lead', 'gchip', 'sgq', 'qcard', 'stars', 'g', 'hero', 'hero__copy', 'hero__tag', 'hero__media', 'hero__grid', 'spot', 'seal', 'obar', 'hdr__bar', 'hdr__cta', 'hdr__tel', 'js', 'on', 'is-on', 'is-act', 'is-open', 'is-shut', 'is-hit', 'checks', 'note', 'sec', 'wrap', 'sh', 'slab__grid', 'shot', 'slab__pair', 'map__city', 'fin__more', 'qhead', 'band__in', 'band__btns', 'split', 'faq', 'slab__checks', 'fin__term', 'fin__ck', 'fin__zero', 'fin__lead', 'fin__intro', 'fin__hr', 'hlock', 'slab', 'cards', 'card', 'card--ask', 'card__ph', 'stack', 'stack__it', 'stack__ic', 'stack__n', 'stk', 'is-hv', 'is-ex', 'sec--dark2', 'sec--paper', 'tile', 'tiles', 'ph', 'tile__bd', 'tile--txt', 'slab__main', 'posts', 'builds', 'chip--go', 'lbar', 'lbar__in', 'lbar__go', 'rwall', 'fin', 'fin__grid', 'fin__trust', 'fin__card', 'fin__alt', 'd3__head', 'd3__tag', 'spec', 'phone__studio', 'cp__cta', 'map__tags', 'map__panel', 'map__kick', 'band', 'more__btn', 'more__btn--less', 'more__btn--go', 'ftr', 'ftr__grid', 'ftr__states', 'ftr__legal', 'ftr__tel', 'phero__cta', 'd3__stage', 'qmeter', 'qtrack', 'qbody', 'qq']);
+const SHARED = new Set(['rcard', 'rwall__foot', 'rwall__more', 'rsum__line', 'cov', 'cov__grid', 'cov__side', 'cov__map', 'zip', 'map__panels', 'map__st', 'sel', 'btn', 'btn--ghost', 'btn--sm', 'btn--lg', 'n', 'x', 'o', 'sr', 'rv', 'in', 'eyebrow', 'lead', 'gchip', 'sgq', 'qcard', 'stars', 'g', 'hero', 'hero__copy', 'hero__tag', 'hero__media', 'hero__grid', 'spot', 'seal', 'obar', 'hdr__bar', 'hdr__cta', 'hdr__tel', 'js', 'on', 'is-on', 'is-act', 'is-open', 'is-shut', 'is-hit', 'checks', 'note', 'sec', 'wrap', 'sh', 'slab__grid', 'shot', 'slab__pair', 'map__city', 'fin__more', 'qhead', 'band__in', 'band__btns', 'split', 'faq', 'slab__checks', 'fin__term', 'fin__ck', 'fin__zero', 'fin__lead', 'fin__intro', 'fin__hr', 'hlock', 'slab', 'cards', 'card', 'card--ask', 'card__ph', 'stack', 'stack__it', 'stack__ic', 'stack__n', 'stk', 'is-hv', 'is-ex', 'sec--dark2', 'sec--paper', 'tile', 'tiles', 'ph', 'tile__bd', 'tile--txt', 'slab__main', 'posts', 'builds', 'chip--go', 'lbar', 'lbar__in', 'lbar__go', 'rwall', 'fin', 'fin__grid', 'fin__trust', 'fin__card', 'fin__alt', 'd3__head', 'd3__tag', 'spec', 'phone__studio', 'cp__cta', 'map__tags', 'map__panel', 'map__kick', 'band', 'more__btn', 'more__btn--less', 'more__btn--go', 'ftr', 'ftr__grid', 'ftr__states', 'ftr__legal', 'ftr__tel', 'phero__cta', 'd3__stage', 'qmeter', 'qtrack', 'qbody', 'qq', 'qsub', 'qstep-label']);
 const CSS_SRC = readFileSync(join(here, 'homevar.css'), 'utf8');
 {
   const bad = [];
@@ -895,7 +895,15 @@ ${productRail(p, { ask: ASK9 })}${ladderSection({ dark: false })}${slabPair(p.sl
   ];
   // Rounds 10 and 11: three home pages on the live hero (see "Round 10" above). Every section of the live home is on each, in
   // its live markup; the product rail stands where the live size grid is, and the price list follows it.
-  const HERO = p.homeHero();
+  // 15d — owner approved Dec 15 2026: three repeated lines hidden on phones, drafts only. Two of them need a hook in the draft's
+  // copy of the live hero (the live page's markup is not touched): the lead's first sentence and the repeated part of the quiz
+  // card's sub-line each get a span, hidden at <= 767px by the h15c block (HERO_15C). Same words everywhere; >= 768px nothing changes.
+  const HERO_15D = (h) => {
+    const one = (s, a, b, what) => { if (s.split(a).length !== 2) throw new Error('homevar 15d: ' + what + ' not found'); return s.replace(a, () => b); };
+    h = one(h, '<p class="lead">Garages, shops, barns and carports. Slab,', '<p class="lead"><span class="hv-l1">Garages, shops, barns and carports. </span>Slab,', 'hero lead');
+    const rest = ` · a builder sends your price in writing · locked ${SITE.priceLockMonths} months`;
+    return one(h, `<p class="qsub">About 30 seconds${rest}</p>`, `<p class="qsub">About 30 seconds<span class="hv-qs2">${rest}</span></p>`, 'quiz sub-line'); };
+  const HERO = HERO_15D(p.homeHero());
   // Round 15: two small markup changes in the live sections, on the drafts only: the map's 268 city dots leave the Tab order
   // (they are for the mouse; the state shapes and the "Local pages" links are the keyboard route), and the two text links that
   // ended in a typed "→" get the same drawn arrow as every other link.

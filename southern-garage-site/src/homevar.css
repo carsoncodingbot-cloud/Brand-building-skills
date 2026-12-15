@@ -1413,4 +1413,10 @@ a.hv-pf1__g:hover .hv-pf__go{text-decoration:none}
   .sgq .qtrack{margin-top:12px}
   .sgq .qbody{padding-top:12px}
   .sgq .qq{margin:4px 0 10px}
+  /* 15d — owner approved Dec 15 2026: three repeated lines hidden on phones, drafts only (spans added by homevar.mjs HERO_15D).
+     The lead's first sentence and the sub-line's repeat of the lead go; the sub-line keeps "About 30 seconds". */
+  .hero .lead .hv-l1,.sgq .qsub .hv-qs2{display:none}
+  /* "Step N of 5": the numbered row above already shows it, but that row is aria-hidden, so the line stays for screen readers
+     (quiz.js rewrites it on every step), only clipped out of sight. */
+  .sgq .qstep-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 }
