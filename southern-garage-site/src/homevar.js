@@ -82,18 +82,20 @@
     var s = b.getAttribute('data-quote-size');
     handoff({ building_type: 'Garage', size: s }, s.replace(/x/g, '×') + ' garage', b);
   }, true);
-  /* Round 11: the proof numerals count up once, the first time they scroll into view. Never at load (a numeral already on
-     screen keeps its value), never under reduced motion. The numeral's width is held while it counts, so nothing moves. */
-  if (!RM && 'IntersectionObserver' in window) $$('.hv-pf__n>span').forEach(function (n) {
-    var r = n.getBoundingClientRect(); if (!r.width || (r.top < innerHeight && r.bottom > 0)) return;
-    var t = n.textContent, nums = t.match(/\d+(?:\.\d+)?/g); if (!nums) return;
+  /* Round 12: only the count of states counts up (1 to 17), once, the first time it scrolls into view; the rating, the warranty
+     and the delivery time never show a passing value. Never at load (a numeral already on screen keeps its value), never under
+     reduced motion. The numeral's width is held while it counts, so nothing moves. */
+  if (!RM && 'IntersectionObserver' in window) $$('[data-hv-countup]').forEach(function (n) {
+    var t = n.textContent, nums = t.match(/\d+(?:\.\d+)?/g), first = true; if (!nums) return;
+    // The observer's first report says where the numeral is at load (no layout read here): on screen or not shown, it stays put
     var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; io.disconnect();
+      var e0 = es[0]; if (first) { first = false; if (e0.isIntersecting || !e0.boundingClientRect.width) { io.disconnect(); return; } }
+      if (!e0.isIntersecting) return; io.disconnect();
       n.style.minWidth = n.getBoundingClientRect().width + 'px'; n.setAttribute('aria-hidden', 'true');
-      var t0 = performance.now(), D = 900;
+      var t0 = performance.now(), D = 700;
       (function step(now) {
         var k = Math.min(1, Math.max(0, (now - t0) / D)), e = 1 - Math.pow(1 - k, 3), i = 0;
-        n.textContent = t.replace(/\d+(?:\.\d+)?/g, function (m) { var d = (m.split('.')[1] || '').length; return (parseFloat(nums[i++]) * e).toFixed(d); });
+        n.textContent = t.replace(/\d+/g, function () { return String(Math.max(1, Math.round(+nums[i++] * e))); });
         if (k < 1) requestAnimationFrame(step); else { n.textContent = t; n.style.minWidth = ''; n.removeAttribute('aria-hidden'); }
       })(t0);
     }, { threshold: 0.6 });
@@ -527,8 +529,30 @@
       bs.forEach(function (b) { b.disabled = +b.getAttribute('data-hv-rail') < 0 ? tr.scrollLeft <= 2 : tr.scrollLeft >= max; });
       if (bar && pos && !raf) raf = requestAnimationFrame(prog);
     }
-    bs.forEach(function (b) { b.addEventListener('click', function () { var c = tr.firstElementChild; var step = c ? c.getBoundingClientRect().width + gap() : tr.clientWidth * .8; tr.scrollBy({ left: step * +b.getAttribute('data-hv-rail'), behavior: BEH }); }); });
+/*@r10*/    /* Round 12: an arrow moves exactly one card: to the start of the next card that is not yet at the rail's left edge (or the
+       one before it). The rail's end padding is set so that, scrolled to the end, a whole card starts at that edge (no sliver of
+       the card before it), and the last card still ends where the others would. */
+    var padL = function () { return parseFloat(getComputedStyle(tr).scrollPaddingLeft) || 0; };
+    // Card widths are a share of the track, so they are measured with the track's own padding, then held while the end padding is set
+    var lastW = -1;
+    function edge() { if (tr.clientWidth === lastW) return; lastW = tr.clientWidth; tr.style.paddingRight = ''; tr.style.gridAutoColumns = ''; var cs = [].slice.call(tr.children), c = cs[0]; if (!c) return;
+      var pr = parseFloat(getComputedStyle(tr).paddingRight) || 0, view = tr.clientWidth - padL() - pr, cw = c.offsetWidth, step = cw + gap(), k = Math.max(1, Math.floor((view + gap() + 1) / step));
+      var fill = tr.clientWidth - padL() - (k * step - gap()); if (fill > pr + 1) { tr.style.gridAutoColumns = cw + 'px'; tr.style.paddingRight = Math.round(fill) + 'px'; } }
+    function move(dir) { var base = tr.getBoundingClientRect().left + padL(), cs = [].slice.call(tr.children), x = null, i, d;
+      if (dir < 0) { for (i = cs.length - 1; i >= 0; i--) { d = cs[i].getBoundingClientRect().left - base; if (d < -2) { x = d; break; } } }
+      else { for (i = 0; i < cs.length; i++) { d = cs[i].getBoundingClientRect().left - base; if (d > 2) { x = d; break; } } }
+      if (x !== null) tr.scrollBy({ left: x, behavior: BEH }); }
+    bs.forEach(function (b) { b.addEventListener('click', function () { move(+b.getAttribute('data-hv-rail')); }); });
+    // Measured only when the rail comes near the screen, so the page's first seconds have no layout reads from it
+    var started = false;
+    function start() { if (started) return; started = true;
+      edge(); tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', function () { edge(); upd(); }); upd();
+      if (window.ResizeObserver) { var ro = new ResizeObserver(function () { edge(); upd(); }); ro.observe(tr, { box: 'border-box' }); if (tr.firstElementChild) ro.observe(tr.firstElementChild, { box: 'border-box' }); } }
+    if ('IntersectionObserver' in window) { var rio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { rio.disconnect(); start(); } }, { rootMargin: '800px 0px' }); rio.observe(tr); } else start();
+    bs.forEach(function (b) { b.addEventListener('focus', start); });
+/*@r10else*/    bs.forEach(function (b) { b.addEventListener('click', function () { var c = tr.firstElementChild; var step = c ? c.getBoundingClientRect().width + gap() : tr.clientWidth * .8; tr.scrollBy({ left: step * +b.getAttribute('data-hv-rail'), behavior: BEH }); }); });
     tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+/*@r10end*/
   });
 
   /* ---------- The quiz's picture tiles: held back from the first paint (see fastPaint in homevar.mjs) ---------- */

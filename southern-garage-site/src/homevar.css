@@ -700,11 +700,15 @@ html:not(.js) .hv-find__try,html:not(.js) .hv-rail__nav{display:none}
 @media(min-width:901px){.hero>.hero__grid{pointer-events:none}.hero>.hero__grid>.hero__copy{pointer-events:auto}}
 
 /*@r10*/
-/* Keyboard focus never lands under the sticky header or the bottom bar (with its Christmas lights and the sleigh above it) */
-html{scroll-padding-top:calc(var(--hdr) + 24px);scroll-padding-bottom:150px}
-/* (html scroll-padding already keeps these clear of the header and the bar; a scroll-margin here would count twice) */
-.hv-pf{scroll-margin-top:calc(-1 * clamp(16px,2vw,32px))}
+/* Keyboard focus never lands under the sticky header or the bottom bar (with its Christmas lights and the sleigh above it).
+   Round 12: an anchor lands 20px under the header, the live page's own breathing space (live: --hdr + 20px), counted from the
+   header's real bottom edge: --hdr is the bar (68px up to 1100px, 76px above) and the header adds its 1px rule under it. */
+html{scroll-padding-top:calc(var(--hdr) + 21px);scroll-padding-bottom:150px}
 .hv-pr .hv-prail{scroll-margin-top:calc(var(--hdr) + 8px);scroll-margin-bottom:0}
+/* The rail is the box its cards' screen-reader words are placed against, so they scroll (and are clipped) with the rail and can
+   never widen the page, with or without the page's overflow rules */
+.hv-pr .hv-prail{position:relative}
+.hv-o--q:hover{transform:translateY(-1px)}
 /* The small print's link gets a 44px tap area from padding that does not change the line it sits on */
 .hv-pr__note a,.hv-pm__note a{display:inline;padding-block:15px;margin-block:-15px}
 /* Big screens: the product rail runs on to the edge of the screen, so the last card in view is cut by the screen, not the column */
@@ -719,7 +723,7 @@ html{scroll-padding-top:calc(var(--hdr) + 24px);scroll-padding-bottom:150px}
 .hv-prail>.card{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s cubic-bezier(.2,.8,.2,1)}
 /* A size found: its picture settles and its two prices rise into place, one after the other */
 @keyframes hv-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes hv-settle{from{transform:scale(1.06)}to{transform:none}}
+@keyframes hv-settle{from{opacity:.35}to{opacity:1}}
 .hv-pop .hv-res__ph img{animation:hv-settle .6s cubic-bezier(.2,.8,.2,1) both}
 .hv-pop .hv-res__sz,.hv-pop .hv-res__pr>div,.hv-pop .hv-res__act{animation:hv-rise .45s cubic-bezier(.2,.8,.2,1) both}
 .hv-pop .hv-res__pr>div:nth-child(1){animation-delay:.06s}.hv-pop .hv-res__pr>div:nth-child(2){animation-delay:.14s}.hv-pop .hv-res__act{animation-delay:.2s}
@@ -739,26 +743,28 @@ html{scroll-padding-top:calc(var(--hdr) + 24px);scroll-padding-bottom:150px}
 @media(max-width:640px){.hv-rail__nav{display:none}.hv-rail__lead{margin-top:-14px}}
 
 /* ---- The four proof boxes, right under the hero on every page ----
-   --hv-clear is the bottom bar with its lights and the sleigh above it (68 + 53px on a phone, 55 + 65px on a big screen): the
-   block keeps that much room under it, so when its last line sits just above the bar, the next section has not begun. */
-.hv-pf{--hv-clear:128px;position:relative;padding:clamp(24px,3vw,40px) 0 var(--hv-clear)}
-.hv-pf__l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.hv-pf__i{display:flex;flex-direction:column;min-width:0}
-.hv-pf__c{display:flex;flex:1 1 auto;flex-direction:column;justify-content:center;gap:5px;min-width:0;color:var(--t1)}
+   Round 12. Each box is one link (the whole box), named by its own words. The boxes wrap as their words need: two to a row on
+   phones, four across from 768px, one to a row below 300px, and one to a row whenever a figure no longer fits half the width
+   (large text: a box is never narrower than its figure, so a figure is never cut and two never meet). Lines between boxes are
+   drawn by each box on its own left and top edge and clipped at the block's edge, so they are right however the boxes wrap.
+   Under the block: 72px, more than the sleigh and lights above the bottom bar (53 to 65px), so when the last line of the block
+   sits just above the bar, the next section begins behind the bar itself, never in view; and the block's whole height fits
+   between the header and the bar with room to spare on a 320 x 568 phone. */
+.hv-pf{position:relative;padding:clamp(24px,3vw,40px) 0 clamp(40px,5vw,72px)}
+.hv-pf__l{--g:0px;display:flex;flex-wrap:wrap;column-gap:var(--g)}
+.hv-pf__i{display:flex;flex:1 1 calc((100% - var(--g)) / 2)}
+@media(min-width:768px){.hv-pf__i{flex-basis:calc((100% - 3 * var(--g)) / 4)}}
+@media(max-width:299px){.hv-pf__i{flex-basis:100%}}
+.hv-pf__c{display:flex;flex:1 1 auto;flex-direction:column;justify-content:center;gap:5px;min-width:0;color:var(--t1);text-decoration:none}
 .hv-pf__n{display:flex;align-items:center;gap:.3em;font-size:clamp(20px,calc(15px + 1.2vw),30px);font-weight:900;letter-spacing:-.02em;line-height:1.05}
 .hv-pf__n>span{white-space:nowrap}
 .hv-pf__n svg{flex:none;width:.82em;height:.82em}
-.hv-pf__t{color:var(--t3);font-size:clamp(12.5px,calc(11px + .3vw),14.5px);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-a.hv-pf__c:hover .hv-pf__t{color:var(--t1);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
-a.hv-pf__c:focus-visible,.hv-pf__a:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
-@media(max-width:767px){.hv-pf__l{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Below 300px (a 390px phone at 200% text size) one box a row, the figure and its words side by side */
-@media(max-width:299px){
-  .hv-pf__l{grid-template-columns:minmax(0,1fr)}
-  .hv-pf__c{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:2px 8px}
-  .hv-pf__n{font-size:18px}
-  .hv-pf__t{line-height:1.2}
-}
+.hv-pf__t{color:var(--t3);font-size:clamp(12.5px,calc(11px + .3vw),14.5px);font-weight:700;line-height:1.3;overflow-wrap:break-word}
+.hv-pf__go{color:var(--orange);font-weight:800;white-space:nowrap}
+.hv-pf__c:hover .hv-pf__t{color:var(--t1);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
+.hv-pf__c:hover .hv-pf__go{text-decoration:none}
+.hv-pf__c:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference){.hv-pf__go{display:inline-block;transition:transform .15s}.hv-pf__c:hover .hv-pf__go{transform:translateX(3px)}}
 
 /* ---- The price panel beside a search: an example before anything is typed, one state at a time ---- */
 .hv-res [data-st][hidden]{display:none!important}
@@ -780,13 +786,17 @@ a.hv-pf__c:focus-visible,.hv-pf__a:focus-visible{outline:3px solid var(--orange)
 .hv-res__pr dt{color:var(--t3);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .hv-res__pr dd{margin:4px 0 0}
 /* The price and its "+ tax" are one unit: they never part, and the figure scales with its box, so neither is ever cut */
-.hv-res__v{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;color:var(--t3);font-size:13px;font-weight:700}
+.hv-res__v{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;max-width:100%;white-space:nowrap;color:var(--t3);font-size:13px;font-weight:700}
 .hv-res__v b{color:var(--t1);font-size:clamp(18px,15cqi,32px);font-weight:900;letter-spacing:-.02em}
 .hv-res__hn{margin-top:12px;padding:10px 14px;border-left:4px solid var(--orange);background:#F6F4F1;color:var(--t1);font-size:14px;font-weight:700;line-height:1.45}
 .hv-res__hn[hidden]{display:none}
 .hv-res__act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:20px}
+/* Large text: the button's words wrap inside it (centred, the button grows), never cut */
+.hv-res__act .btn{max-width:100%;height:auto;padding-block:12px;white-space:normal;text-align:center;line-height:1.25}
 .hv-res__more,.hv-pr__all{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--t1);font-size:14px;font-weight:800;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
 .hv-res__more svg{width:15px;height:15px;color:var(--orange)}
+/* A narrow price box (large text, or a narrow card): the "+ tax" goes under its price, as one unit, instead of being cut */
+@container (max-width:170px){.hv-res__v{display:flex;flex-direction:column;align-items:flex-start;gap:0}}
 /* A narrow card: the two prices one under the other, each label and its price on one line (the price drops under its label,
    whole, when the line is too short) */
 @container (max-width:380px){
@@ -812,7 +822,8 @@ a.hv-pf__c:focus-visible,.hv-pf__a:focus-visible{outline:3px solid var(--orange)
 .hv-res__near{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 @container (max-width:460px){.hv-res__ly li{grid-template-columns:minmax(0,1fr)}.hv-res__ly .btn{grid-column:1;grid-row:auto;justify-self:start}}
 /* Tablets: the card is wide, so its picture sits beside the prices instead of over them */
-@media(min-width:641px) and (max-width:900px){.hv-res--card .hv-res__s,.hv-res--mini .hv-res__s{flex-direction:row;align-items:stretch}.hv-res--card .hv-res__ph,.hv-res--mini .hv-res__ph{flex:0 0 46%;aspect-ratio:auto;min-height:100%;border-bottom:0;border-right:2px solid var(--t1)}.hv-res--card .hv-res__ph img,.hv-res--mini .hv-res__ph img{position:absolute;inset:0;object-fit:cover}.hv-res--card .hv-res__bd,.hv-res--mini .hv-res__bd{flex:1 1 0;min-width:0;justify-content:center}}
+/* Tablets: the picture sits whole, at its own shape, in a frame beside the size; the prices and the buttons run under both */
+@media(min-width:641px) and (max-width:900px){.hv-res--card .hv-res__s{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"ph ." "ph k" "ph sz" "ph me" "ph ." "pr pr" "hn hn" "ac ac";grid-template-rows:1fr auto auto auto 1fr auto auto auto;column-gap:24px;padding:20px 22px 22px}.hv-res--card .hv-res__bd{display:contents}.hv-res--card .hv-res__ph{grid-area:ph;align-self:start;box-sizing:content-box;border:2px solid var(--t1);border-radius:12px;overflow:hidden}.hv-res--card .hv-res__k{grid-area:k}.hv-res--card .hv-res__sz{grid-area:sz}.hv-res--card .hv-res__meta{grid-area:me}.hv-res--card .hv-res__pr{grid-area:pr;margin-top:18px}.hv-res--card .hv-res__hn{grid-area:hn}.hv-res--card .hv-res__act{grid-area:ac}.hv-res--mini .hv-res__s{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"ph ." "ph k" "ph sz" "ph me" "ph ." "pr pr" "hn hn" "ac ac";grid-template-rows:1fr auto auto auto 1fr auto auto auto;column-gap:24px;padding:20px 22px 22px}.hv-res--mini .hv-res__bd{display:contents}.hv-res--mini .hv-res__ph{grid-area:ph;align-self:start;box-sizing:content-box;border:2px solid var(--t1);border-radius:12px;overflow:hidden}.hv-res--mini .hv-res__k{grid-area:k}.hv-res--mini .hv-res__sz{grid-area:sz}.hv-res--mini .hv-res__meta{grid-area:me}.hv-res--mini .hv-res__pr{grid-area:pr;margin-top:18px}.hv-res--mini .hv-res__hn{grid-area:hn}.hv-res--mini .hv-res__act{grid-area:ac}}
 @media(max-width:640px){.hv-res__bd{padding:18px 16px 20px}.hv-res__o{padding:18px 16px}.hv-res__pr>div{padding:10px 12px}.hv-res__pr dt{font-size:10.5px;letter-spacing:.06em}}
 /* The price section (pages 1 and 2) */
 .hv-pm__grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,5vw,72px);align-items:start}
@@ -822,26 +833,49 @@ a.hv-pf__c:focus-visible,.hv-pf__a:focus-visible{outline:3px solid var(--orange)
 .hv-pm .hv-find{margin-top:28px;max-width:560px}
 .hv-pm__note{margin-top:12px}
 @media(max-width:900px){.hv-pm__grid{grid-template-columns:minmax(0,1fr);gap:28px}}
-/* The price list, compact: one line a size on big screens */
+/* Round 12: the price section sits closer to the proof block above it (live rhythm: never more space between two blocks than the
+   live page puts between two sections) */
+.hv-pm,.hv-st{padding-top:clamp(64px,7vw,96px)}
+/* The price list (after the payments): the heading on the left and the table beside it on big screens, the table only as wide as
+   its four columns need (about 830px at 1440), prices right-aligned in tabular figures */
 .hv-sp .sh{margin-bottom:28px}
+@media(min-width:1001px){
+  .hv-sp__grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(40px,5vw,72px);align-items:start}
+  .hv-sp--12 .sh{display:block;margin:0}.hv-sp--12 .sh .lead{margin-top:18px}
+}
+@media(min-width:1600px){.hv-sp__grid{grid-template-columns:minmax(0,330px) minmax(0,860px);justify-content:space-between}}
+@media(min-width:861px){
+  .hv-sp--12 .hv-lad__h,.hv-sp--12 .hv-lad__r{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 48px;gap:28px}
+  .hv-sp--12 .hv-lad__p{justify-items:end;text-align:right}
+  .hv-sp--12 .hv-lad__h>span:nth-child(2),.hv-sp--12 .hv-lad__h>span:nth-child(3){text-align:right}
+}
+.hv-sp--12 .hv-lad__p b{font-variant-numeric:tabular-nums}
+.hv-sp--12{background:#fff}
+.hv-sp--12 .hv-lad__cta{justify-content:flex-start}
+.hv-sp--12 .note{max-width:72ch}
 @media(min-width:861px){.hv-lad__r{padding:11px 0}.hv-lad__sz{gap:2px}.hv-lad__sz b{font-size:22px}.hv-lad__sz>span{font-size:13px}.hv-lad__p b{font-size:20px}.hv-lad__go{width:44px;height:44px}.hv-lad__h{padding-block:12px 10px}}
 .hv-lad__cta{margin-top:18px}
 
+/* Large text (200% text size on a phone): the "try" chips wrap, and each price-list row becomes size + arrow, then the two prices, which drop one under the other when they no longer fit side by side */
+.hv-pm .hv-find__try,.hv-st .hv-find__try{flex-wrap:wrap}
+.hv-sp--12 .hv-lad__cta .btn{max-width:100%;height:auto;min-height:48px;padding-block:12px;white-space:normal;text-align:center;line-height:1.25}
+@media(max-width:860px){
+  .hv-sp--12 .hv-lad__r{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:6px}
+  .hv-sp--12 .hv-lad__sz{flex:1 1 calc(100% - 60px);min-width:0}
+  .hv-sp--12 .hv-lad__go{order:1;flex:none}
+  .hv-sp--12 .hv-lad__p{order:2;flex:1 1 calc(50% - 6px)}
+}
 /*@v1*/
 /* Page 1: the four boxes are one plate in the quiz card's own paper, ink edge, radius and shadow, set right under the hero on
    the hero's paper, so card and plate read as one object: the funnel and its proof. */
-.hv-pf--1{background:var(--ink2)}
+.hv-pf--1{border-top:1px solid var(--line);background:var(--ink2)}
 .hv-pf--1 .hv-pf__l{overflow:hidden;border:2px solid var(--t1);border-radius:24px;background:#fff;box-shadow:0 7px 0 var(--t1),0 34px 60px -30px rgba(20,16,12,.45)}
-.hv-pf--1 .hv-pf__i+.hv-pf__i{border-left:1px solid var(--line2)}
+.hv-pf--1 .hv-pf__i{box-shadow:-1px 0 0 var(--line2),0 -1px 0 var(--line2)}
 .hv-pf--1 .hv-pf__c{min-height:96px;padding:18px clamp(16px,2vw,28px)}
-a.hv-pf__c:hover{background:#FFF1EA}
-@media(max-width:767px){
-  .hv-pf--1 .hv-pf__i:nth-child(3){border-left:0}
-  .hv-pf--1 .hv-pf__i:nth-child(n+3){border-top:1px solid var(--line2)}
-  .hv-pf--1 .hv-pf__c{min-height:84px;padding:14px 16px}
-}
+.hv-pf--1 .hv-pf__c:hover{background:#FFF1EA}
+@media(max-width:767px){.hv-pf--1 .hv-pf__c{min-height:84px;padding:14px 16px}}
 @media(max-width:639px){.hv-pf--1 .hv-pf__l{border-radius:20px;box-shadow:0 5px 0 var(--t1),0 26px 44px -26px rgba(20,16,12,.45)}}
-@media(max-width:299px){.hv-pf--1 .hv-pf__i+.hv-pf__i{border-left:0;border-top:1px solid var(--line2)}.hv-pf--1 .hv-pf__c{min-height:44px;padding:5px 12px}}
+@media(max-width:299px){.hv-pf--1 .hv-pf__c{min-height:44px;padding:8px 12px}}
 /* The price section: dark, full width, the example card large on the right */
 .hv-pm--1{background:var(--t1);color:#E4DDD5;border-block:0}
 .hv-pm--1 h2{color:#fff}
@@ -856,30 +890,27 @@ a.hv-pf__c:hover{background:#FFF1EA}
 .hv-pm--1 .hv-pm__note a{color:#fff}
 .hv-pm__inc{margin-top:36px;max-width:560px}
 .hv-pm__inc .hv-inc{margin-top:0;border-color:#fff}
-@media(min-width:901px){.hv-res--card .hv-res__ph{aspect-ratio:1280/760}}
 @media(max-width:900px){.hv-pm__inc{display:none}}
 
 /*@v2*/
-/* Page 2: the four facts as one dark band of big numerals; under each, one line the live site already says about it */
-.hv-pf--2{padding-top:clamp(40px,5vw,64px);background:var(--t1);color:#fff}
-.hv-pf--2 .hv-pf__i{gap:12px;padding:0 clamp(14px,2.2vw,32px)}
-.hv-pf--2 .hv-pf__i:first-child{padding-left:0}
-.hv-pf--2 .hv-pf__i+.hv-pf__i{border-left:1px solid rgba(255,255,255,.22)}
-.hv-pf--2 .hv-pf__c{justify-content:flex-start;flex:none;color:#fff}
-.hv-pf--2 .hv-pf__n{font-size:clamp(28px,calc(4px + 3.4vw),54px);letter-spacing:-.04em}
+/* Page 2: the four facts as one dark band of big numerals; under each (600px and up), one line the live site already says about
+   it. Phones get the compact band, numerals and labels only, so the whole band fits between the header and the bottom bar. */
+.hv-pf--2{padding-top:clamp(28px,4vw,56px);background:var(--t1);color:#fff}
+.hv-pf--2 .hv-pf__l{--p:clamp(14px,2.2vw,32px);row-gap:22px;margin-inline:calc(-1 * var(--p));overflow:hidden}
+.hv-pf--2 .hv-pf__i{padding:0 var(--p);box-shadow:-1px 0 0 rgba(255,255,255,.22)}
+.hv-pf--2 .hv-pf__c{justify-content:flex-start;gap:8px;color:#fff}
+.hv-pf--2 .hv-pf__n{font-size:clamp(26px,calc(4px + 3.4vw),54px);letter-spacing:-.04em}
 .hv-pf--2 .hv-pf__n svg{width:.62em;height:.62em;padding:.12em;box-sizing:content-box;border-radius:50%;background:#fff}
-.hv-pf--2 .hv-pf__t{color:#E4DDD5;font-size:clamp(13.5px,calc(12px + .3vw),16px)}
-.hv-pf--2 .hv-pf__s{display:block;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);color:#BDB2A6;font-size:13.5px;font-weight:600;line-height:1.45}
-.hv-pf--2 .hv-pf__a{min-height:44px;color:#fff;font-weight:800;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
-.hv-pf--2 .hv-pf__a:hover{text-decoration-color:#fff}
-@media(max-width:767px){
-  .hv-pf--2 .hv-pf__l{row-gap:26px}
-  .hv-pf--2 .hv-pf__i{padding:0 0 0 16px}
-  .hv-pf--2 .hv-pf__i:nth-child(odd){padding-left:0;padding-right:14px}
-  .hv-pf--2 .hv-pf__i:nth-child(3){border-left:0}
-  .hv-pf--2 .hv-pf__s{padding-top:8px;font-size:12.5px}
-}
-@media(max-width:299px){.hv-pf--2 .hv-pf__i,.hv-pf--2 .hv-pf__i:nth-child(odd),.hv-pf--2 .hv-pf__i+.hv-pf__i{padding:0;border-left:0}}
+.hv-pf--2 .hv-pf__t{color:#E4DDD5;font-size:clamp(13px,calc(12px + .3vw),16px)}
+.hv-pf--2 .hv-pf__go{color:var(--orange)}
+.hv-pf--2 .hv-pf__c:hover .hv-pf__t{color:#fff}
+.hv-pf--2 .hv-pf__s{display:block;margin-top:4px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);color:#BDB2A6;font-size:13.5px;font-weight:600;line-height:1.45;overflow-wrap:break-word}
+.hv-pf--2 .hv-pf__i:first-child .hv-pf__s{color:#fff;font-weight:800;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
+.hv-pf--2 .hv-pf__c:hover .hv-pf__s{color:#fff}
+.hv-pf--2 .hv-pf__c:focus-visible{outline-offset:4px}
+@media(max-width:599px){.hv-pf--2 .hv-pf__s{display:none}.hv-pf--2 .hv-pf__c{gap:5px}}
+/* From 600px the Google box's source line carries its own arrow */
+@media(min-width:600px){.hv-pf--2 .hv-pf__i:first-child .hv-pf__t .hv-pf__go{display:none}}
 /* The price section: split, with the example on the right as a price tag */
 .hv-pm--2{background:#fff}
 .hv-pm__how{display:grid;gap:0;margin-top:30px;max-width:520px}
@@ -891,7 +922,7 @@ a.hv-pf__c:hover{background:#FFF1EA}
 .hv-res--tag .hv-res__bd{display:contents}
 .hv-res--tag .hv-res__k{grid-area:k}.hv-res--tag .hv-res__sz{grid-area:sz;font-size:clamp(34px,8cqi,54px)}.hv-res--tag .hv-res__meta{grid-area:me;align-self:start}
 .hv-res--tag .hv-res__pr{grid-area:pr}.hv-res--tag .hv-res__hn{grid-area:hn}.hv-res--tag .hv-res__act{grid-area:ac}
-.hv-res--tag .hv-res__ph{grid-area:ph;align-self:start;border:2px solid var(--t1);border-radius:12px;overflow:hidden}
+.hv-res--tag .hv-res__ph{grid-area:ph;align-self:start;box-sizing:content-box;border:2px solid var(--t1);border-radius:12px;overflow:hidden}
 .hv-res--tag .hv-res__pr{grid-template-columns:minmax(0,1fr);gap:0;margin-top:26px;border-top:2px solid var(--t1)}
 .hv-res--tag .hv-res__pr>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:14px 0;border:0;border-bottom:1px dashed var(--line2);border-radius:0;background:none}
 .hv-res--tag .hv-res__pr dt{flex:none;font-size:13px}
@@ -904,33 +935,42 @@ a.hv-pf__c:hover{background:#FFF1EA}
 }
 @container (max-width:400px){.hv-res--tag .hv-res__pr>div::after{display:none}.hv-res--tag .hv-res__pr dd{flex:1 1 100%;margin:0}.hv-res--tag .hv-res__pr dt{font-size:11.5px}}
 @media(max-width:560px){.hv-pm__how{display:none}}
+/* Round 12, big screens: the picture is large, across the top of the tag, whole at its own shape */
+@media(min-width:1101px){
+  .hv-res--tag .hv-res__s{grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "k" "sz" "me" "pr" "hn" "ac";grid-template-rows:none}
+  .hv-res--tag .hv-res__ph{margin-bottom:18px;aspect-ratio:1280/850}
+  .hv-res--tag .hv-res__pr{margin-top:20px}
+  .hv-res--tag .hv-res__pr>div{padding:11px 0}
+  .hv-pm--2 .hv-pm__grid{align-items:center}
+}
 
 /*@v3*/
-/* Page 3: one story. The four facts are stops on one ink line, which drops from the first stop into the price section below;
-   there the search and its answer sit beside the product rail, and a size typed brings its card into view in the rail. */
+/* The brand orange is too light for text on the paper tone (2.85:1), so the heading's second line is ink here; orange stays on the eyebrow dot and the buttons */
+.hv-st h2 .o{color:var(--t1)}
+/* Page 3: one story. The four facts are four cards on white; then one section (paper, like the live sizes section) where the
+   search and its answer sit side by side and the product rail runs the full width under them. A size typed shows its card
+   beside the search and brings the same card into view in the rail. */
 .hv-pf--3{background:#fff}
-.hv-pf--3 .hv-pf__l{position:relative;gap:clamp(10px,1.6vw,20px)}
-.hv-pf--3 .hv-pf__l::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--t1)}
-.hv-pf--3 .hv-pf__i{position:relative}
+.hv-pf--3 .hv-pf__l{--g:clamp(10px,1.6vw,20px);row-gap:var(--g)}
 .hv-pf--3 .hv-pf__c{min-height:92px;padding:16px clamp(14px,1.6vw,22px);border:2px solid var(--t1);border-radius:14px;background:#fff;box-shadow:0 4px 0 var(--t1)}
-.hv-pf--3 a.hv-pf__c:hover{background:#FFF1EA}
-.hv-pf--3::after{content:"";position:absolute;left:calc(max(var(--gut),(100vw - var(--wrap)) / 2) + 28px);bottom:0;width:2px;height:calc(var(--hv-clear) + 4px);background:var(--t1)}
-.hv-pf--3 .hv-pf__l::after{content:"";position:absolute;left:21px;bottom:-16px;width:12px;height:12px;border:2px solid var(--t1);border-radius:50%;background:var(--orange)}
-@media(max-width:767px){.hv-pf--3 .hv-pf__l::before{display:none}.hv-pf--3 .hv-pf__c{min-height:84px;padding:12px 14px}}
-@media(max-width:299px){.hv-pf--3 .hv-pf__l{gap:4px}.hv-pf--3 .hv-pf__c{min-height:44px;padding:3px 12px;box-shadow:0 3px 0 var(--t1)}}
-.hv-st{background:#fff;border-top:0}
-.hv-st__grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(36px,4vw,60px);align-items:start}
-.hv-st .hv-find__try .hv-chip:nth-of-type(n+4){display:none}
-.hv-st__tool>.hv-res{margin-top:24px;box-shadow:0 5px 0 var(--t1)}
+.hv-pf--3 .hv-pf__c:hover{background:#FFF1EA}
+.hv-pf--3 .hv-pf__c:focus-visible{outline-offset:3px}
+@media(max-width:767px){.hv-pf--3 .hv-pf__c{min-height:84px;padding:12px 14px}}
+@media(max-width:299px){.hv-pf--3 .hv-pf__l{--g:6px}.hv-pf--3 .hv-pf__c{min-height:44px;padding:6px 12px;box-shadow:0 3px 0 var(--t1)}}
+.hv-st h2{font-size:clamp(34px,4.4vw,58px);line-height:1.02;letter-spacing:-.03em}
+.hv-st .lead{margin-top:18px;max-width:46ch}
+.hv-st .hv-find{margin-top:28px;max-width:560px}
+.hv-st__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hv-st__top>.hv-res{box-shadow:0 5px 0 var(--t1)}
 .hv-res--mini .hv-res__bd{padding:18px 20px 20px}
 .hv-res--mini .hv-res__sz{font-size:clamp(30px,10cqi,44px)}
 .hv-res--mini .hv-res__pr{margin-top:16px}
 .hv-res--mini .hv-res__act{margin-top:16px}
-.hv-st__rail{min-width:0}
+.hv-st__rail{min-width:0;margin-top:clamp(48px,5vw,72px)}
 .hv-st__rh{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;margin-bottom:16px}
 .hv-st__rk{color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.hv-st .hv-prail{grid-auto-columns:max(322px,calc((100% - 20px) / 2.12))}
-@media(min-width:1101px){.hv-res--mini .hv-res__ph{aspect-ratio:1280/720}}
-@media(min-width:901px) and (max-width:1100px){.hv-st .hv-find__go{display:grid;place-items:center;width:48px;padding:0}.hv-st .hv-find__gt{display:none}.hv-st .hv-find__go svg{width:20px;height:20px;margin:0}.hv-st__grid{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px}.hv-st .hv-prail{grid-auto-columns:max(322px,calc((100% - 20px) / 1.6))}}
-@media(max-width:900px){.hv-st__grid{grid-template-columns:minmax(0,1fr);gap:36px}.hv-st .hv-prail{grid-auto-columns:max(322px,calc((100% - 40px) / 2.2))}}
-@media(max-width:640px){.hv-st .hv-rail__nav{display:none}.hv-st__rh{min-height:0}.hv-st .hv-prail{grid-auto-columns:max(322px,calc((100vw - var(--gut) - 10px) / 1.15))}}
+/* Big screens: the example card is wide; its picture sits whole, at its own shape, in a frame beside the size, with the two prices under both */
+@media(min-width:901px){.hv-st__top{grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr)}}
+@media(min-width:1101px){.hv-res--mini .hv-res__s{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"ph ." "ph k" "ph sz" "ph me" "ph ." "pr pr" "hn hn" "ac ac";grid-template-rows:1fr auto auto auto 1fr auto auto auto;column-gap:24px;padding:20px 22px 22px}.hv-res--mini .hv-res__bd{display:contents}.hv-res--mini .hv-res__ph{grid-area:ph;align-self:start;box-sizing:content-box;border:2px solid var(--t1);border-radius:12px;overflow:hidden}.hv-res--mini .hv-res__k{grid-area:k}.hv-res--mini .hv-res__sz{grid-area:sz}.hv-res--mini .hv-res__meta{grid-area:me}.hv-res--mini .hv-res__pr{grid-area:pr;margin-top:18px}.hv-res--mini .hv-res__hn{grid-area:hn}.hv-res--mini .hv-res__act{grid-area:ac}}
+@media(max-width:900px){.hv-st__top{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:640px){.hv-st .hv-rail__nav{display:none}.hv-st__rh{min-height:0}}
