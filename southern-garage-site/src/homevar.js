@@ -328,6 +328,8 @@
   }
 
 /*@r10*/
+  /* Round 15: a price may break after its comma, and only there, when the text is enlarged (200%) */
+  function wb(b, v) { b.textContent = ''; String(v).split(',').forEach(function (part, i) { if (i) { b.appendChild(document.createTextNode(',')); b.appendChild(document.createElement('wbr')); } b.appendChild(document.createTextNode(part)); }); }
   /* ---------- Round 10: the price panel beside a search field ----------
      A size typed in the field shows its two prices at once, in the panel (or, on page 3, in the strip over the product rail,
      which also scrolls to that size's card). Words still open the usual results list. Enter on a size hands it to the quiz
@@ -371,7 +373,7 @@
       var ks = $$('.hv-res__k>span', a); ks[ks.length - 1].textContent = r[3];
       $('.hv-res__sz', a).textContent = name;
       var me = $$('.hv-res__meta>span', a); me[0].textContent = r[4] + ' sq ft'; me[1].textContent = r[5];
-      var bs = $$('.hv-res__pr b', a); bs[0].textContent = r[6]; bs[1].textContent = r[7];
+      var bs = $$('.hv-res__pr b', a); wb(bs[0], r[6]); wb(bs[1], r[7]);
       var hn = $('[data-hv-hnote]', a); hn.textContent = ''; hn.hidden = true;
       var q = $('[data-hv-quote]', a); q.setAttribute('data-hv-quote', o); q.setAttribute('data-hv-pick', name + ' garage'); orig.push([q, o, name + ' garage', q.innerHTML]);
       var mo = $('.hv-res__more', a); mo.href = '/steel-buildings/' + r[2] + '/'; $('.sr', mo).textContent = 'of the ' + wl[0] + ' by ' + wl[1];
@@ -431,7 +433,7 @@
     /* Round 14c. A found size shows picture first; the page brings the top of its picture just under the header. If the card
        (picture, size, both prices, button) is taller than the room between the header and the bottom bar, it is tightened one
        step at a time, and the picture gives last: t1 tighter spacing, t2 the prices side by side and the facts on one line,
-       t3 a shorter button, t4 only then a smaller picture, never under 260px wide and never left out. Decided as the card is
+       t3 a shorter button; round 15b: the picture never gives (it always spans the card). Decided as the card is
        shown, so it never changes size afterwards. */
     /* Round 14b: two prices side by side only while each fits its box; with large text (200%) they go one under the other */
     function over(a) { return $$('.hv-res__pr b', a).some(function (b) { var d = b.closest('.hv-res__pr > div'), r = b.getBoundingClientRect(), q = d && d.getBoundingClientRect(); return q && r.width && (r.right > q.right + 0.5 || r.left < q.left - 0.5); }); }
@@ -444,10 +446,8 @@
       var z = zone(), room = z.bot - z.top - 24;
       stk(a); if (span(a) <= room) return;
       for (var i = 0; i < STEPS.length; i++) { el.classList.add(STEPS[i]); if (i === 1) { el.classList.remove('hv-res--stack'); stk(a); } if (span(a) <= room) return; }
-      var img = $('.hv-res__ph img', a), ir = img && img.getBoundingClientRect(), br = $('.hv-res__bd', a), wide = ir && br && br.getBoundingClientRect().left >= ir.right - 1;
-      if (!ir || !ir.width || wide) return;
-      var w = Math.max(260, Math.floor((ir.height - (span(a) - room)) * 1280 / 850));
-      if (w < ir.width - 1) { el.style.setProperty('--hv-phw', w + 'px'); el.classList.add('hv-res--t4'); }
+      /* Round 15b: the picture never shrinks (it spans the card at its own shape); a card still too tall shows its picture,
+         size and prices, and its button sits just under the bar, one short scroll away */
     }
     function stkNow() { if (!el.classList.contains('is-ex')) return; el.classList.remove('hv-res--stack'); stk($('[data-st]:not([hidden])', el)); }
     whenCss(stkNow); var stT = 0; window.addEventListener('resize', function () { clearTimeout(stT); stT = setTimeout(stkNow, 150); });
@@ -465,7 +465,10 @@
       fitT = setTimeout(function () {
         var a = $('[data-st]:not([hidden])', el); if (!a || el.classList.contains('is-ex')) return;
         var vv = window.visualViewport; if (vv && vv.height < innerHeight * 0.75) { fitWait = field; return; }
-        var z = zone(), room = z.bot - z.top - 28, r = a.getBoundingClientRect(), top = r.top, bottom = r.bottom;
+        var z = zone(), room = z.bot - z.top - 28, r = a.getBoundingClientRect(), lift = 0;
+        /* measured where the card rests, not where its hover lift has it under a resting pointer */
+        try { lift = new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0; } catch (e) {}
+        var top = r.top - lift, bottom = r.bottom - lift;
         if (a !== other) { var dy0 = top - z.top - 12; if (Math.abs(dy0) > 2) { still(); window.scrollBy({ top: dy0, behavior: BEH }); } return; }
         if (r.height > room) { var key = $('.hv-res__ly li', a) || $('.hv-res__act', a) || $('.btn', a), y = 0, n = key; while (n && n !== a) { y += n.offsetTop; n = n.offsetParent; } if (key) bottom = n === a ? r.top + a.clientTop + y + key.offsetHeight : key.getBoundingClientRect().bottom; if (bottom - top > room) top = bottom - room; }
         if (field) { var f = field.getBoundingClientRect(); if (f.height && bottom - Math.min(f.top, top) <= room) top = Math.min(f.top, top); }
@@ -489,7 +492,7 @@
       var rc = s && tr ? $$('[data-quote-size]', tr).map(function (b) { return b.getAttribute('data-quote-size') === s[0] + 'x' + s[1] + 'x' + s[2] ? b.closest('.card') : null; }).filter(Boolean)[0] : null;
       if (s) {
         var h = p.h && real ? p.h : s[2], o = { building_type: 'Garage', size: w + 'x' + l + 'x' + h }, name = w + '×' + l + '×' + h + ' garage';
-        var note = h !== s[2] ? 'These prices are for ' + s[2] + '′ walls. Your quote will be for the ' + h + '′ walls you typed.' : (p.h && !real ? 'We don’t list ' + p.h + '′ walls, so these prices are for ' + s[2] + '′ walls.' : '');
+        var note = h !== s[2] ? 'Prices shown are for ' + s[2] + '′ walls. Your quote will be for ' + h + '′.' : (p.h && !real ? 'We don’t list ' + p.h + '′ walls, so these prices are for ' + s[2] + '′ walls.' : '');
         var was = cur; reset(); el.classList.remove('is-ex'); cur = 's' + w + 'x' + l;
         var art = mk(w + 'x' + l);
         $$('[data-hv-quote]', art).forEach(function (b) { b.setAttribute('data-hv-quote', JSON.stringify(o)); b.setAttribute('data-hv-pick', name); });
@@ -561,7 +564,7 @@
       pop.style.top = (bx.offsetTop + bx.offsetHeight + 12) + 'px';
       var top = bx.getBoundingClientRect().bottom + 12;
 /*@r10*/      /* Round 14: the list ends 12px above the bottom bar (the bar stays as it is) */
-      var zb = zone().bot; pop.style.setProperty('--hv-maxh', Math.max(150, Math.min(vh * 0.7, 640, zb - top - 12)) + 'px');
+      var zb = zone().bot; pop.style.setProperty('--hv-maxh', Math.max(120, Math.min(vh * 0.7, 640, zb - top - 12)) + 'px');
 /*@r10else*/      pop.style.setProperty('--hv-maxh', Math.max(220, Math.min(vh * 0.7, 640, vh - top - 16)) + 'px');
 /*@r10end*/
     }
@@ -744,8 +747,28 @@
         else if (e[0] === 'i') el.dispatchEvent(new Event('input', { bubbles: true }));
       });
       rails.forEach(function (b, i) { setTimeout(function () { b.click(); }, 60 + i * 450); });
+      /* Round 15: the pressed look a tapped chip or the search button got while this script was on its way goes now */
+      $$('[data-hv-wait]').forEach(function (x) { x.removeAttribute('data-hv-wait'); });
     });
   }
+/*@r10end*/
+/*@r10*/
+  /* Round 15: the reviews in columns: every card shown takes the tallest shown card's height, so the rows line up.
+     Measured when the reviews come near the screen, again after "Show more" and when the width changes. */
+  $$('.rwall').forEach(function (rw) {
+    var mq = window.matchMedia ? matchMedia('(min-width:641px)') : null, t = 0;
+    function eq() {
+      if (!mq || !mq.matches) { rw.style.setProperty('--hv-rch', '0px'); return; }
+      rw.style.setProperty('--hv-rch', '0px');
+      var h = 0; $$('.rcard', rw).forEach(function (c) { if (c.offsetParent) h = Math.max(h, c.offsetHeight); });
+      if (h) rw.style.setProperty('--hv-rch', h + 'px');
+    }
+    function later() { clearTimeout(t); t = setTimeout(eq, 120); }
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); eq(); } }, { rootMargin: '900px 0px' }); io.observe(rw); } else eq();
+    window.addEventListener('resize', later, { passive: true });
+    var more = rw.parentNode.querySelector('[data-rwall-more]'); if (more) more.addEventListener('click', function () { setTimeout(eq, 0); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  });
 /*@r10end*/
 /*@r10*//*@r10else*/  /* ---------- Coverage map ----------
      The map's shapes and city dots come from /assets/hv-map.json (the page's loader puts the shapes in before this runs);

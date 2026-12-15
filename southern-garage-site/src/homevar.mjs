@@ -41,7 +41,7 @@ const rv = ' rv';
 // ---------- Styles: one file, cut into named blocks. Each page inlines only the blocks it uses. ----------
 // Guard (same idea as tools/css-guard.mjs): every class this file styles must start with "hv-" or be one of the
 // shared classes below, which it only ever touches inside an hv- block.
-const SHARED = new Set(['rcard', 'rwall__foot', 'rwall__more', 'rsum__line', 'cov', 'cov__grid', 'cov__side', 'cov__map', 'zip', 'map__panels', 'map__st', 'sel', 'btn', 'btn--ghost', 'btn--sm', 'btn--lg', 'n', 'x', 'o', 'sr', 'rv', 'in', 'eyebrow', 'lead', 'gchip', 'sgq', 'qcard', 'stars', 'g', 'hero', 'hero__copy', 'hero__tag', 'hero__media', 'hero__grid', 'spot', 'seal', 'obar', 'hdr__bar', 'hdr__cta', 'hdr__tel', 'js', 'on', 'is-on', 'is-act', 'is-open', 'is-shut', 'is-hit', 'checks', 'note', 'sec', 'wrap', 'sh', 'slab__grid', 'shot', 'slab__pair', 'map__city', 'fin__more', 'qhead', 'band__in', 'band__btns', 'split', 'faq', 'slab__checks', 'fin__term', 'fin__ck', 'fin__zero', 'fin__lead', 'fin__intro', 'fin__hr', 'hlock', 'slab', 'cards', 'card', 'card--ask', 'card__ph', 'stack', 'stack__it', 'stack__ic', 'stack__n', 'stk', 'is-hv', 'is-ex']);
+const SHARED = new Set(['rcard', 'rwall__foot', 'rwall__more', 'rsum__line', 'cov', 'cov__grid', 'cov__side', 'cov__map', 'zip', 'map__panels', 'map__st', 'sel', 'btn', 'btn--ghost', 'btn--sm', 'btn--lg', 'n', 'x', 'o', 'sr', 'rv', 'in', 'eyebrow', 'lead', 'gchip', 'sgq', 'qcard', 'stars', 'g', 'hero', 'hero__copy', 'hero__tag', 'hero__media', 'hero__grid', 'spot', 'seal', 'obar', 'hdr__bar', 'hdr__cta', 'hdr__tel', 'js', 'on', 'is-on', 'is-act', 'is-open', 'is-shut', 'is-hit', 'checks', 'note', 'sec', 'wrap', 'sh', 'slab__grid', 'shot', 'slab__pair', 'map__city', 'fin__more', 'qhead', 'band__in', 'band__btns', 'split', 'faq', 'slab__checks', 'fin__term', 'fin__ck', 'fin__zero', 'fin__lead', 'fin__intro', 'fin__hr', 'hlock', 'slab', 'cards', 'card', 'card--ask', 'card__ph', 'stack', 'stack__it', 'stack__ic', 'stack__n', 'stk', 'is-hv', 'is-ex', 'sec--dark2', 'sec--paper', 'tile', 'tiles', 'ph', 'tile__bd', 'tile--txt', 'slab__main', 'posts', 'builds', 'chip--go', 'lbar', 'lbar__in', 'lbar__go', 'rwall', 'fin', 'fin__grid', 'fin__trust', 'fin__card', 'fin__alt', 'd3__head', 'd3__tag', 'spec', 'phone__studio', 'cp__cta', 'map__tags', 'map__panel', 'map__kick', 'band', 'more__btn', 'more__btn--less', 'more__btn--go', 'ftr', 'ftr__grid', 'ftr__states', 'ftr__legal', 'ftr__tel', 'phero__cta', 'd3__stage', 'qmeter', 'qtrack', 'qbody', 'qq']);
 const CSS_SRC = readFileSync(join(here, 'homevar.css'), 'utf8');
 {
   const bad = [];
@@ -562,6 +562,8 @@ const splitRules = (css) => { const out = []; let i = 0;
   return out; };
 // Selector lists are split on their top-level commas only (a comma inside :is() or :has() belongs to that selector).
 const topSplit = (t) => { const o = []; let d = 0, cur = ''; for (const ch of t) { if (ch === '(') d++; else if (ch === ')') d--; if (ch === ',' && !d) { o.push(cur); cur = ''; } else cur += ch; } o.push(cur); return o; };
+// Round 15c: the phone hero tightening (homevar.css block h15c), inlined whole in the drafts' head, never in a stylesheet.
+const HERO_15C = minifyCSS(BLOCKS.h15c || '');
 const critRules = (css, used) => splitRules(css).map(([pre, body]) => {
   if (/^@(media|container|supports)/.test(pre)) { const inner = critRules(body, used); return inner ? `${pre}{${inner}}` : ''; }
   if (pre.startsWith('@')) return /^@keyframes/.test(pre) ? '' : `${pre}{${body}}`;
@@ -572,9 +574,9 @@ const critRules = (css, used) => splitRules(css).map(([pre, body]) => {
    already tapping the quiz. Each keeps a placeholder height close to its real one at that width (measured), and the real
    height is remembered once drawn, so nothing jumps and links to #sizes land where they should. */
 const CV = {
-  'home-1': '#proof{contain-intrinsic-block-size:auto 190px}#price{contain-intrinsic-block-size:auto 1300px}#sizes{contain-intrinsic-block-size:auto 1450px}@media(min-width:641px){#proof{contain-intrinsic-block-size:auto 144px}#price{contain-intrinsic-block-size:auto 1410px}#sizes{contain-intrinsic-block-size:auto 1260px}}@media(min-width:768px){#proof{contain-intrinsic-block-size:auto 134px}}@media(min-width:1024px){#proof{contain-intrinsic-block-size:auto 115px}#price{contain-intrinsic-block-size:auto 860px}#sizes{contain-intrinsic-block-size:auto 1300px}}',
-  'home-2': '#proof{contain-intrinsic-block-size:auto 184px}#price{contain-intrinsic-block-size:auto 580px}#sizes{contain-intrinsic-block-size:auto 1340px}@media(min-width:641px){#proof{contain-intrinsic-block-size:auto 139px}#price{contain-intrinsic-block-size:auto 1440px}#sizes{contain-intrinsic-block-size:auto 1250px}}@media(min-width:768px){#proof{contain-intrinsic-block-size:auto 172px}}@media(min-width:1024px){#price{contain-intrinsic-block-size:auto 770px}#sizes{contain-intrinsic-block-size:auto 1290px}}',
-  'home-3': '.hv-st__rail,.hv-st .hv-res{overflow-clip-margin:2000px}#proof{contain-intrinsic-block-size:auto 170px}#sizes{contain-intrinsic-block-size:auto 1830px}.hv-st__rail{contain-intrinsic-block-size:auto 1260px}.hv-st .hv-res{contain-intrinsic-block-size:auto 260px}@media(min-width:641px){#proof{contain-intrinsic-block-size:auto 124px}#sizes{contain-intrinsic-block-size:auto 1990px}.hv-st__rail{contain-intrinsic-block-size:auto 1120px}.hv-st .hv-res{contain-intrinsic-block-size:auto 430px}}@media(min-width:768px){#proof{contain-intrinsic-block-size:auto 158px}}@media(min-width:901px){#sizes{contain-intrinsic-block-size:auto 1810px}.hv-st .hv-res{contain-intrinsic-block-size:auto 400px}}' };
+  'home-1': '#proof{contain-intrinsic-block-size:auto 204px}#price{contain-intrinsic-block-size:auto 1418px}#sizes{contain-intrinsic-block-size:auto 1487px}@media(max-width:374px){#proof{contain-intrinsic-block-size:auto 283px}#price{contain-intrinsic-block-size:auto 1618px}#sizes{contain-intrinsic-block-size:auto 1553px}}@media(min-width:641px){#proof{contain-intrinsic-block-size:auto 150px}#price{contain-intrinsic-block-size:auto 1544px}#sizes{contain-intrinsic-block-size:auto 1348px}}@media(min-width:1024px){#proof{contain-intrinsic-block-size:auto 128px}#price{contain-intrinsic-block-size:auto 1068px}#sizes{contain-intrinsic-block-size:auto 1385px}}@media(min-width:1280px){#proof{contain-intrinsic-block-size:auto 133px}#price{contain-intrinsic-block-size:auto 1027px}#sizes{contain-intrinsic-block-size:auto 1451px}}',
+  'home-2': '#proof{contain-intrinsic-block-size:auto 246px}#price{contain-intrinsic-block-size:auto 998px}#sizes{contain-intrinsic-block-size:auto 1346px}@media(max-width:374px){#proof{contain-intrinsic-block-size:auto 325px}#price{contain-intrinsic-block-size:auto 1030px}#sizes{contain-intrinsic-block-size:auto 1382px}}@media(min-width:641px){#proof{contain-intrinsic-block-size:auto 231px}#price{contain-intrinsic-block-size:auto 1526px}#sizes{contain-intrinsic-block-size:auto 1369px}}@media(min-width:1024px){#proof{contain-intrinsic-block-size:auto 240px}#price{contain-intrinsic-block-size:auto 847px}#sizes{contain-intrinsic-block-size:auto 1397px}}@media(min-width:1280px){#proof{contain-intrinsic-block-size:auto 261px}#price{contain-intrinsic-block-size:auto 912px}#sizes{contain-intrinsic-block-size:auto 1440px}}',
+  'home-3': '.hv-st__rail,.hv-st .hv-res{overflow-clip-margin:2000px}#proof{contain-intrinsic-block-size:auto 232px}#sizes{contain-intrinsic-block-size:auto 1577px}.hv-st__rail{contain-intrinsic-block-size:auto 1191px}.hv-st .hv-res{contain-intrinsic-block-size:auto 1px}@media(max-width:374px){#proof{contain-intrinsic-block-size:auto 311px}#sizes{contain-intrinsic-block-size:auto 1665px}.hv-st__rail{contain-intrinsic-block-size:auto 1227px}.hv-st .hv-res{contain-intrinsic-block-size:auto 1px}}@media(min-width:641px){#proof{contain-intrinsic-block-size:auto 178px}#sizes{contain-intrinsic-block-size:auto 2483px}.hv-st__rail{contain-intrinsic-block-size:auto 1109px}.hv-st .hv-res{contain-intrinsic-block-size:auto 856px}}@media(min-width:1024px){#proof{contain-intrinsic-block-size:auto 161px}#sizes{contain-intrinsic-block-size:auto 1992px}.hv-st__rail{contain-intrinsic-block-size:auto 1109px}.hv-st .hv-res{contain-intrinsic-block-size:auto 668px}}@media(min-width:1280px){#proof{contain-intrinsic-block-size:auto 177px}#sizes{contain-intrinsic-block-size:auto 2052px}.hv-st__rail{contain-intrinsic-block-size:auto 1128px}.hv-st .hv-res{contain-intrinsic-block-size:auto 425px}}' };
 const CV_SEL = { 'home-1': '#proof,#price,#sizes', 'home-2': '#proof,#price,#sizes', 'home-3': '#proof,#sizes,.hv-st__rail,.hv-st .hv-res' };
 /* Round 14b, page 2 only: its rail and price list stand right under the price block, close enough to the screen that the
    browser lays them out again on every pause of the download (about 150 ms of the quiz's first seconds at 4x CPU, measured).
@@ -597,7 +599,7 @@ function cv(){d.documentElement.classList.add('hv-cv')}
 function go(e){if(!(e&&(e.type=='scroll'||e.type=='touchmove')))cv();if(on)return;on=1;if(io)io.disconnect();T.forEach(function(t){w.removeEventListener(t,go,O)});d.readyState=='loading'?d.addEventListener('DOMContentLoaded',inj):inj()}
 function soon(){var f=function(){w.requestIdleCallback?requestIdleCallback(go,{timeout:600}):setTimeout(go,200)};d.readyState=='loading'?d.addEventListener('DOMContentLoaded',f):f()}
 function ix(){if(!w.hvIdx){w.hvIdx=fetch('@IX').then(function(r){if(!r.ok)throw 0;return r.json()});w.hvIdx.catch(function(){})}}
-function q(e,k,el){if(P.ready)return;if(e.cancelable)e.preventDefault();Q.push([k,el]);if(k!='r')ix();go()}
+function q(e,k,el){if(P.ready)return;if(e.cancelable)e.preventDefault();Q.push([k,el]);if(k!='r'){ix();el.setAttribute('data-hv-wait','')}go()}
 T.forEach(function(t){w.addEventListener(t,go,O)});
 d.addEventListener('focusin',function(e){var t=e.target;if(t.closest&&t.closest('#proof,#price,#sizes,[data-hv-finder]'))go()});
 d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-hv-fill],[data-hv-rail],[data-hv-clear]');if(t&&!t.closest('[data-hv-pop]'))q(e,t.hasAttribute('data-hv-rail')?'r':'c',t)},true);
@@ -612,8 +614,8 @@ const draftAssets = (slug, own) => (html) => {
   if (html.split(SITE_LINK).length !== 2 || html.split(LIVE_TAIL).length !== 2 || html.split('</head>').length !== 2) throw new Error('draftAssets: page shell changed');
   const used = new Set(['js', ...[...own.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/))]);
   const crit = critRules(HV_CSS[slug], used);
-  if (!CV[slug] || crit.length < 2000) throw new Error('draftAssets: no critical rules for ' + slug);
-  return html.replace('</head>', () => `<style data-hv-crit>${CV_SEL[slug]}{content-visibility:auto}${CV[slug]}${CV_HOLD[slug] || ''}${crit}</style>\n<noscript><link rel="stylesheet" href="${hvUrl}"></noscript>\n</head>`)
+  if (HERO_15C.length < 200 || !CV[slug] || crit.length < 2000) throw new Error('draftAssets: no critical rules for ' + slug);
+  return html.replace('</head>', () => `<style data-hv-crit>${CV_SEL[slug]}{content-visibility:auto}${CV[slug]}${CV_HOLD[slug] || ''}${crit}${HERO_15C}</style>\n<noscript><link rel="stylesheet" href="${hvUrl}"></noscript>\n</head>`)
     .replace(LIVE_TAIL, () => `${LIVE_TAIL}\n<script>${PRE.replace('@CSS', hvUrl).replace('@JS', `/assets/hv10.js?v=${ASSETS.j10}`).replaceAll('@IX', `/assets/hv-search.json?v=${ASSETS.iv}`)}</script>`); };
 
 // The coverage map: its 268 city dots are drawn by hv.js from /assets/hv-map.json when the map comes near the screen (they are
@@ -738,7 +740,7 @@ const EXAMPLE = '30x40';
 need(BY_AREA.some((s) => `${s.w}x${s.l}` === EXAMPLE), 'example size');
 const resItem = (s, sizes) => { const pr = priceOf(s.slug), ph = PHOTOS[s.photo], o = { building_type: 'Garage', size: `${s.w}x${s.l}x${s.h}` }, ex = `${s.w}x${s.l}` === EXAMPLE;
   need(existsSync(join(here, '..', 'public', `covers/${s.photo}-480.webp`)) && existsSync(join(here, '..', 'public', `covers/${s.photo}-1280.webp`)), s.photo);
-  const tax = (v) => `<dd><span class="hv-res__v"><b class="n">${v}</b> <span class="hv-res__tx">+ tax</span></span></dd>`;
+  const tax = (v) => `<dd><span class="hv-res__v"><b class="n">${String(v).replace(/,/g, ',<wbr>')}</b> <span class="hv-res__tx">+ tax</span></span></dd>`;
   return `<article class="hv-res__s" data-st="${s.w}x${s.l}"${ex ? '' : ' hidden'}><div class="hv-res__ph"><img src="${ph.small}" srcset="/covers/${s.photo}-480.webp 480w, ${ph.small} 640w, ${ph.mid} 960w, /covers/${s.photo}-1280.webp 1280w" sizes="${sizes}" width="1280" height="850" alt="${esc(ph.alt)}" loading="lazy" decoding="async"></div>
 <div class="hv-res__bd"><p class="hv-res__k"><span class="hv-res__ex">Example</span><span class="hv-res__you">Your size</span><span>${esc(s.label)}</span></p><h3 class="hv-res__sz n">${XS(s.w, s.l, s.h)}</h3><p class="hv-res__meta"><span class="n">${num(s.w * s.l)} sq ft</span><span>${s.doors}</span></p>
 <dl class="hv-res__pr"><div><dt>Building only</dt>${tax(pr.only)}</div><div><dt>Building + slab</dt>${tax(pr.slab)}</div></dl>
@@ -807,7 +809,7 @@ const story3 = (p) => { const n = BY_AREA.length;
 <p class="lead">Type a size, or pick one of our ${n} buildings below. Each shows its price on its own and with our slab.</p>
 ${finder({ id: 'hv3', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40' })}</div>
 ${resPanel({ id: 'hv3', cls: 'hv-res--mini', sizes: '(max-width:640px) calc(100vw - 24px), (max-width:1300px) 50vw, 640px' })}</div>
-<div class="hv-st__rail">${railBlock(p, { kicker: `<div class="hv-st__rh"><p class="hv-st__rk">Our ${n} standard buildings, smallest to largest</p>${railArrows}</div>` })}</div></div></section>`; };
+<div class="hv-st__rail">${railBlock(p, { kicker: `<div class="hv-st__rh"><p class="hv-st__rk">Our ${n} buildings, smallest first</p>${railArrows}</div>` })}</div></div></section>`; };
 
 // ================= Pages =================
 // Each draft's own styles: the blocks of homevar.css it uses, as one file (/assets/hv-<page>.css), written by build.mjs.
@@ -817,7 +819,7 @@ const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay'
   'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
   // Round 10: no "base" (it restyles the hero's Google chip and the closing band); r10base carries what these blocks need.
   // Round 11: none of the blocks that restyle a live section (map, slab), and no numbers or layouts block (those sections are gone).
-  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2'], 'home-3': ['find', 'pr', 'lad', 'r10', 'v3'] };
+  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p'], 'home-3': ['find', 'pr', 'lad', 'r10', 'v3', 'r15', 'r15p'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).
@@ -894,7 +896,13 @@ ${productRail(p, { ask: ASK9 })}${ladderSection({ dark: false })}${slabPair(p.sl
   // Rounds 10 and 11: three home pages on the live hero (see "Round 10" above). Every section of the live home is on each, in
   // its live markup; the product rail stands where the live size grid is, and the price list follows it.
   const HERO = p.homeHero();
-  const L = { rail: rail13(p), reviews: p.reviewsSection(), fin: p.financeCalc(), d3: p.threeD(), lbar: p.localBar(), map: p.coverageMap(), stk: p.stackSection(), slab: p.slabSection(), what: p.whatWeBuild(), builds: p.buildsSection(), posts: p.postsTeaser(), faq: p.faqSection(), band: p.ctaBand() };
+  // Round 15: two small markup changes in the live sections, on the drafts only: the map's 268 city dots leave the Tab order
+  // (they are for the mouse; the state shapes and the "Local pages" links are the keyboard route), and the two text links that
+  // ended in a typed "→" get the same drawn arrow as every other link.
+  const once = (html, a, b, what) => { if (html.split(a).length !== 2) throw new Error('homevar: ' + what + ' not found'); return html.replace(a, () => b); };
+  const tl = (html, words, what) => once(html, `class="o" style="font-weight:800">${words} →</a>`, `class="o hv-tl" style="font-weight:800">${words}${ARROW}</a>`, what);
+  const dotsOut = (html) => { let n = 0; const out = html.replace(/<a href="([^"]+)" class="map__city" /g, (m) => { n++; return m.replace('class="map__city" ', 'class="map__city" tabindex="-1" aria-hidden="true" '); }); if (n < 50) throw new Error('homevar: map dots not found'); return out; };
+  const L = { rail: rail13(p), reviews: tl(p.reviewsSection(), 'Read all our reviews on Google', 'reviews link'), fin: p.financeCalc(), d3: p.threeD(), lbar: p.localBar(), map: dotsOut(p.coverageMap()), stk: p.stackSection(), slab: p.slabSection(), what: p.whatWeBuild(), builds: tl(p.buildsSection(), 'See every build on Facebook', 'builds link'), posts: p.postsTeaser(), faq: p.faqSection(), band: p.ctaBand() };
   // Round 13: three different arguments after the hero and its proof. Each live section keeps its live markup.
   //   1 · price, then people: the dark price section (an example and what each price covers), the real reviews at once, then
   //       the rail with its price list, then the payments.

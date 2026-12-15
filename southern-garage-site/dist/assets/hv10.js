@@ -278,6 +278,7 @@ return { msg: '', html: html, foot: priced ? foot(d) : '' };
 function none(d, q) {
 return { msg: '<p>Nothing matched <b>“' + esc(q) + '”</b>.</p><p>Try a size like 30x40, a town name, or a word like slab, warranty or carport. Or call <a class="o" href="' + esc(d.telHref) + '">' + esc(d.tel) + '</a> and ask a person.</p>', html: sugGroup(d, 'Try one of these'), foot: '', none: true };
 }
+function wb(b, v) { b.textContent = ''; String(v).split(',').forEach(function (part, i) { if (i) { b.appendChild(document.createTextNode(',')); b.appendChild(document.createElement('wbr')); } b.appendChild(document.createTextNode(part)); }); }
 var TYPEQ = { carport: 'Carport', carports: 'Carport', barn: 'Barn', barns: 'Barn', garage: 'Garage', garages: 'Garage', shop: 'Workshop / Shop', shops: 'Workshop / Shop', workshop: 'Workshop / Shop', workshops: 'Workshop / Shop' };
 function typeGo(v, from) { var t = TYPEQ[norm(v)]; if (!t) return false; handoff({ building_type: t, size: '', layout: '' }, null, from); return true; }
 var plain = function (s) { return String(s).replace(/x/g, ' by '); };
@@ -307,7 +308,7 @@ var img = $('img', a); img.alt = r[11]; img.srcset = '/covers/' + r[8] + '-480.w
 var ks = $$('.hv-res__k>span', a); ks[ks.length - 1].textContent = r[3];
 $('.hv-res__sz', a).textContent = name;
 var me = $$('.hv-res__meta>span', a); me[0].textContent = r[4] + ' sq ft'; me[1].textContent = r[5];
-var bs = $$('.hv-res__pr b', a); bs[0].textContent = r[6]; bs[1].textContent = r[7];
+var bs = $$('.hv-res__pr b', a); wb(bs[0], r[6]); wb(bs[1], r[7]);
 var hn = $('[data-hv-hnote]', a); hn.textContent = ''; hn.hidden = true;
 var q = $('[data-hv-quote]', a); q.setAttribute('data-hv-quote', o); q.setAttribute('data-hv-pick', name + ' garage'); orig.push([q, o, name + ' garage', q.innerHTML]);
 var mo = $('.hv-res__more', a); mo.href = '/steel-buildings/' + r[2] + '/'; $('.sr', mo).textContent = 'of the ' + wl[0] + ' by ' + wl[1];
@@ -361,10 +362,6 @@ unfit(); if (!a || a === other) return;
 var z = zone(), room = z.bot - z.top - 24;
 stk(a); if (span(a) <= room) return;
 for (var i = 0; i < STEPS.length; i++) { el.classList.add(STEPS[i]); if (i === 1) { el.classList.remove('hv-res--stack'); stk(a); } if (span(a) <= room) return; }
-var img = $('.hv-res__ph img', a), ir = img && img.getBoundingClientRect(), br = $('.hv-res__bd', a), wide = ir && br && br.getBoundingClientRect().left >= ir.right - 1;
-if (!ir || !ir.width || wide) return;
-var w = Math.max(260, Math.floor((ir.height - (span(a) - room)) * 1280 / 850));
-if (w < ir.width - 1) { el.style.setProperty('--hv-phw', w + 'px'); el.classList.add('hv-res--t4'); }
 }
 function stkNow() { if (!el.classList.contains('is-ex')) return; el.classList.remove('hv-res--stack'); stk($('[data-st]:not([hidden])', el)); }
 whenCss(stkNow); var stT = 0; window.addEventListener('resize', function () { clearTimeout(stT); stT = setTimeout(stkNow, 150); });
@@ -376,7 +373,9 @@ clearTimeout(fitT); fitWait = null;
 fitT = setTimeout(function () {
 var a = $('[data-st]:not([hidden])', el); if (!a || el.classList.contains('is-ex')) return;
 var vv = window.visualViewport; if (vv && vv.height < innerHeight * 0.75) { fitWait = field; return; }
-var z = zone(), room = z.bot - z.top - 28, r = a.getBoundingClientRect(), top = r.top, bottom = r.bottom;
+var z = zone(), room = z.bot - z.top - 28, r = a.getBoundingClientRect(), lift = 0;
+try { lift = new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0; } catch (e) {}
+var top = r.top - lift, bottom = r.bottom - lift;
 if (a !== other) { var dy0 = top - z.top - 12; if (Math.abs(dy0) > 2) { still(); window.scrollBy({ top: dy0, behavior: BEH }); } return; }
 if (r.height > room) { var key = $('.hv-res__ly li', a) || $('.hv-res__act', a) || $('.btn', a), y = 0, n = key; while (n && n !== a) { y += n.offsetTop; n = n.offsetParent; } if (key) bottom = n === a ? r.top + a.clientTop + y + key.offsetHeight : key.getBoundingClientRect().bottom; if (bottom - top > room) top = bottom - room; }
 if (field) { var f = field.getBoundingClientRect(); if (f.height && bottom - Math.min(f.top, top) <= room) top = Math.min(f.top, top); }
@@ -400,7 +399,7 @@ var s = d.s.filter(function (x) { return x[0] === w && x[1] === l; })[0];
 var rc = s && tr ? $$('[data-quote-size]', tr).map(function (b) { return b.getAttribute('data-quote-size') === s[0] + 'x' + s[1] + 'x' + s[2] ? b.closest('.card') : null; }).filter(Boolean)[0] : null;
 if (s) {
 var h = p.h && real ? p.h : s[2], o = { building_type: 'Garage', size: w + 'x' + l + 'x' + h }, name = w + '×' + l + '×' + h + ' garage';
-var note = h !== s[2] ? 'These prices are for ' + s[2] + '′ walls. Your quote will be for the ' + h + '′ walls you typed.' : (p.h && !real ? 'We don’t list ' + p.h + '′ walls, so these prices are for ' + s[2] + '′ walls.' : '');
+var note = h !== s[2] ? 'Prices shown are for ' + s[2] + '′ walls. Your quote will be for ' + h + '′.' : (p.h && !real ? 'We don’t list ' + p.h + '′ walls, so these prices are for ' + s[2] + '′ walls.' : '');
 var was = cur; reset(); el.classList.remove('is-ex'); cur = 's' + w + 'x' + l;
 var art = mk(w + 'x' + l);
 $$('[data-hv-quote]', art).forEach(function (b) { b.setAttribute('data-hv-quote', JSON.stringify(o)); b.setAttribute('data-hv-pick', name); });
@@ -465,7 +464,7 @@ var vh = window.visualViewport ? visualViewport.height : innerHeight;
 var bx = root.querySelector('.hv-find__box');
 pop.style.top = (bx.offsetTop + bx.offsetHeight + 12) + 'px';
 var top = bx.getBoundingClientRect().bottom + 12;
-var zb = zone().bot; pop.style.setProperty('--hv-maxh', Math.max(150, Math.min(vh * 0.7, 640, zb - top - 12)) + 'px');
+var zb = zone().bot; pop.style.setProperty('--hv-maxh', Math.max(120, Math.min(vh * 0.7, 640, zb - top - 12)) + 'px');
 }
 function say(t) { clearTimeout(liveT); liveT = setTimeout(function () { live.textContent = t; }, 450); }
 function paint(r) {
@@ -607,6 +606,21 @@ else if (e[0] === 's') el.dispatchEvent(new Event('submit', { cancelable: true, 
 else if (e[0] === 'i') el.dispatchEvent(new Event('input', { bubbles: true }));
 });
 rails.forEach(function (b, i) { setTimeout(function () { b.click(); }, 60 + i * 450); });
+$$('[data-hv-wait]').forEach(function (x) { x.removeAttribute('data-hv-wait'); });
 });
 }
+$$('.rwall').forEach(function (rw) {
+var mq = window.matchMedia ? matchMedia('(min-width:641px)') : null, t = 0;
+function eq() {
+if (!mq || !mq.matches) { rw.style.setProperty('--hv-rch', '0px'); return; }
+rw.style.setProperty('--hv-rch', '0px');
+var h = 0; $$('.rcard', rw).forEach(function (c) { if (c.offsetParent) h = Math.max(h, c.offsetHeight); });
+if (h) rw.style.setProperty('--hv-rch', h + 'px');
+}
+function later() { clearTimeout(t); t = setTimeout(eq, 120); }
+if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); eq(); } }, { rootMargin: '900px 0px' }); io.observe(rw); } else eq();
+window.addEventListener('resize', later, { passive: true });
+var more = rw.parentNode.querySelector('[data-rwall-more]'); if (more) more.addEventListener('click', function () { setTimeout(eq, 0); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+});
 })();
