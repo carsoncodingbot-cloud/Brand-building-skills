@@ -12,23 +12,26 @@ var sz = function (w, l, h) { return w + X + l + (h ? X + h : ''); };
 var BTN = 'Get my exact price';
 var WORD = { 'Garage': 'garage', 'Workshop / Shop': 'shop', 'Carport': 'carport', 'Barn': 'barn', 'Commercial Garage': 'commercial building' };
 var pk = null, back = null;
-var USER = ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'mousedown'], guards = [], lifting = 0;
+var USER = ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'mousedown'], guards = [];
+var rest = 0;
+function resting() { return rest && performance.now() - rest < 2500; }
 var lastIn = -1e9, KEYS = /^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End)$/;
 ['wheel', 'touchmove'].forEach(function (k) { window.addEventListener(k, function () { lastIn = performance.now(); }, { capture: true, passive: true }); });
 window.addEventListener('keydown', function (e) { if (KEYS.test(e.key)) lastIn = performance.now(); }, true);
 function stopAll() { guards.slice().forEach(function (g) { g(); }); }
 function guard(onStop) {
 var off = false;
-function g(ev) { if (off) return; off = true; USER.forEach(function (e) { window.removeEventListener(e, g, true); }); var i = guards.indexOf(g); if (i > -1) guards.splice(i, 1); if (onStop) onStop(ev); }
+function g(ev) { if (off) return;
+if (ev && ev.type === 'keydown' && ev.target && ev.target.matches && ev.target.matches('input,textarea,select,[contenteditable]') && !/^(PageUp|PageDown)$/.test(ev.key)) return;
+off = true; USER.forEach(function (e) { window.removeEventListener(e, g, true); }); var i = guards.indexOf(g); if (i > -1) guards.splice(i, 1); if (onStop) onStop(ev); }
 USER.forEach(function (e) { window.addEventListener(e, g, { capture: true, passive: false }); });
 guards.push(g); return g;
 }
-function scrollOnce(need) {
+function scrollOnce(need, end) {
 stopAll();
-var raf = 0, t = 0, last = 0, g = guard(function () { cancelAnimationFrame(raf); clearTimeout(t); });
+var raf = 0, t = 0, last = 0, g = guard(function () { cancelAnimationFrame(raf); clearTimeout(t); if (end) end(); });
 function to(y) { window.scrollTo({ top: y, left: window.scrollX, behavior: 'instant' }); last = window.scrollY; }
 if (performance.now() - lastIn < 600) { g(); return; }
-if (lifting && performance.now() - lifting < 800) { t = setTimeout(function () { if (guards.indexOf(g) > -1) scrollOnce(need); }, 100); return; }
 function check() { if (guards.indexOf(g) < 0) return; if (Math.abs(window.scrollY - last) > 2) { g(); return; } var d = need(); if (Math.abs(d) > 1) to(window.scrollY + d); g(); }
 var d = need(); if (Math.abs(d) <= 1) { g(); return; }
 var y0 = last = window.scrollY, aim = Math.max(0, Math.min(y0 + d, document.documentElement.scrollHeight - innerHeight));
@@ -416,8 +419,10 @@ var dl = $('.hv-res__pr', a); dl.hidden = !c.prices.length; dl.classList.toggle(
 c.prices.forEach(function (q) { var dv = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = q[0];
 dd.innerHTML = '<span class="hv-res__v"><b class="n"></b> <span class="hv-res__tx">+ tax</span></span>'; wb($('b', dd), q[1]); dv.appendChild(dt); dv.appendChild(dd); dl.appendChild(dv); });
 var sl = $('.hv-res__sl', a); sl.textContent = c.unpriced ? 'Priced on your written quote.' : c.slab ? IDXT.slab : ''; sl.hidden = !(c.unpriced || c.slab);
-var q = $('.hv-res__act > [data-hv-quote]', a); q.setAttribute('data-hv-quote', JSON.stringify(c.quote.o)); q.setAttribute('data-hv-pick', c.quote.name); q.innerHTML = esc(c.quote.txt) + ' ' + ARROW;
-var al = $('.hv-res__alt', a); al.hidden = !c.alt; if (c.alt) { al.setAttribute('data-hv-quote', JSON.stringify(c.alt.o)); al.setAttribute('data-hv-pick', c.alt.name); al.innerHTML = esc(c.alt.txt) + ' ' + ARROW; } else al.removeAttribute('data-hv-quote');
+var q1 = c.alt ? { o: c.alt.o, name: c.alt.name, html: 'Price my <span class="hv-nw">' + esc(c.alt.name.replace(/ garage$/, '')) + '</span>' } : { o: c.quote.o, name: c.quote.name, html: esc(c.quote.txt) },
+q2 = c.alt ? { o: c.quote.o, name: c.quote.name, html: esc(c.quote.txt) } : null;
+var q = $('.hv-res__act > [data-hv-quote]', a); q.setAttribute('data-hv-quote', JSON.stringify(q1.o)); q.setAttribute('data-hv-pick', q1.name); q.innerHTML = q1.html + ' ' + ARROW;
+var al = $('.hv-res__alt', a); al.hidden = !q2; if (q2) { al.setAttribute('data-hv-quote', JSON.stringify(q2.o)); al.setAttribute('data-hv-pick', q2.name); al.innerHTML = q2.html + ' ' + ARROW; } else al.removeAttribute('data-hv-quote');
 var mo = $('.hv-res__more:not(.hv-res__also)', a); mo.href = c.more.href; mo.innerHTML = esc(c.more.txt) + (c.more.sr ? ' <span class="sr">' + esc(c.more.sr) + '</span>' : '') + ARROW;
 var ao = $('.hv-res__also', a); ao.hidden = !c.also; if (c.also) { ao.href = c.also.href; ao.innerHTML = esc(c.also.txt) + ARROW; }
 return a;
@@ -482,6 +487,7 @@ g();
 var a = $('[data-st]:not([hidden])', el); if (!a || el.classList.contains('is-ex') || !a.getBoundingClientRect().height) return;
 for (var x = el; x; x = x.parentElement) if (x.classList.contains('rv') && x.style.transition !== 'none') { x.style.transition = 'none'; x.classList.add('in'); }
 var vv = window.visualViewport; if (vv && vv.height < innerHeight * 0.75) { fitWait = field; guard(function () { fitWait = null; }); return; }
+rest = performance.now();
 var need = function () { var lift = 0; try { lift = new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0; } catch (e) {}
 var ph = $('.hv-res__ph', a) || a, z = room(); return ph.getBoundingClientRect().top - lift - (z.top - 2); };
 if (Math.abs(need()) > 1) still();
@@ -551,7 +557,7 @@ tr.scrollTo({ left: x, behavior: instant || RM ? 'auto' : 'smooth' });
 }
 tr.addEventListener('scrollend', function () { aimX = null; });
 document.addEventListener('contentvisibilityautostatechange', function (e) { if (pend && !e.skipped && e.target.contains(tr)) requestAnimationFrame(function () { if (pend) { var p = pend; pend = null; glide(p.c, true); } }); }, true);
-function posTab() { if (sel && tab.parentNode) tab.style.left = (sel.offsetLeft + (sel.offsetWidth < 240 ? 8 : 18)) + 'px'; }
+function posTab() { if (sel && tab.parentNode) tab.style.left = (sel.offsetLeft + (sel.offsetWidth < 240 ? 8 : 18)) + 'px'; evenTmp(); }
 window.addEventListener('resize', posTab); if (window.ResizeObserver) new ResizeObserver(posTab).observe(tr);
 var strip = $('[data-hv-strip="' + id + '"]'), onChip = null;
 function chipFor(c) { var lk = c && $('.card__ph', c); return strip && lk && $('[data-hv-href="' + lk.getAttribute('href') + '"]', strip) || null; }
@@ -566,32 +572,41 @@ a.classList.add('hv-tmp', 'in'); a.removeAttribute('aria-current'); a.classList.
 var lk = $('.card__ph', a); lk.href = c.more.href; lk.setAttribute('aria-label', c.name + ' ' + c.label + ': ' + c.more.txt.toLowerCase());
 var img = $('img', a); img.removeAttribute('srcset'); img.loading = 'eager'; img.width = ph.w; img.height = ph.h; img.alt = ph.alt || ''; img.srcset = ph.set; img.src = ph.src;
 a.classList.toggle('hv-tmp--w', !!ph.wide);
+var kk = $('.hv-tmp__kk', a); if (kk) kk.parentNode.removeChild(kk);
+if (ph.wide) { kk = document.createElement('p'); kk.className = 'hv-tmp__kk'; kk.innerHTML = '<span>One of our layouts</span>'; var lk0 = $('.card__ph', a); lk0.parentNode.insertBefore(kk, lk0.nextSibling); }
+var fg = $('.ph', a); if (fg) fg.style.setProperty('--ar', ph.w + '/' + ph.h);
 var tg = $('.card__tag', a); if (tg) tg.textContent = c.grp || c.label;
 var bd = $('.card__bd', a), cap = document.createElement('p'); cap.className = 'hv-tmp__cap';
-if (c.cap && c.stand) { cap.textContent = 'Picture shows our ' + Math.min(c.stand[0], c.stand[1]) + '×' + Math.max(c.stand[0], c.stand[1]) + (c.stand.h ? '×' + c.stand.h : '') + ', the closest size we have pictured.'; bd.insertBefore(cap, bd.firstChild); }
+if (c.cap && c.stand) { cap.textContent = 'Picture shows our ' + Math.min(c.stand[0], c.stand[1]) + '×' + Math.max(c.stand[0], c.stand[1]) + (c.stand.h ? '×' + c.stand.h : '') + ', the closest size we have pictured.'; var tx0 = $('.cprice__tax', bd); if (tx0) tx0.parentNode.insertBefore(cap, tx0.nextSibling); else bd.insertBefore(cap, bd.firstChild); }
 $('.card__lock', a).innerHTML = xs(c.name) + '<span class="sr"> ' + esc(c.label) + '</span>';
-var dl = $('.cprice', a); dl.innerHTML = ''; dl.hidden = !c.prices.length; dl.classList.toggle('hv-tmp__one', c.prices.length === 1);
+var dl = $('.cprice', a); dl.innerHTML = ''; dl.hidden = !c.prices.length; dl.classList.remove('hv-tmp__one');
 c.prices.forEach(function (q) { var dv = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = q[0]; dd.className = 'n'; dd.textContent = q[1]; dv.appendChild(dt); dv.appendChild(dd); dl.appendChild(dv); });
+if (c.prices.length === 1) { var d2 = document.createElement('div'); d2.className = 'hv-tmp__q'; d2.innerHTML = '<dt>' + (c.kind === 'c' ? 'Carport' : 'Building') + ' + slab</dt><dd class="hv-tmp__qv"><span>On your quote</span></dd>'; dl.appendChild(d2); }
 var tx = $('.cprice__tax', a); if (tx && c.unpriced) tx.textContent = 'Priced on your written quote.';
 var rk = $('.card__rank', a); if (rk) rk.remove();
 var ar = $('.card__area', a); if (ar) ar.textContent = Number(c.w * c.l).toLocaleString('en-US') + ' sq ft';
 var ul = $('.bcard__in', a); ul.innerHTML = '';
-(c.kind === 'c' ? [c.door] : [c.h + '′ walls', c.door]).forEach(function (t) { var li = document.createElement('li'), sp = document.createElement('span'); sp.innerHTML = esc(t).replace(/walk-in/g, '<span class="hv-nw">walk-in</span>'); li.appendChild(sp); ul.appendChild(li); });
-var sp = $('.card__btn', a); sp.href = c.more.href; sp.innerHTML = esc(c.more.txt) + ' ' + ARROW;
+var facts = (c.kind === 'c' ? [] : [c.h + '′ walls']).concat(String(c.door || '').split(/,\s+/).filter(Boolean));
+facts.forEach(function (t) { var li = document.createElement('li'), sp = document.createElement('span'); sp.innerHTML = esc(t).replace(/\s*×\s*/g, X).replace(/walk-in/g, '<span class="hv-nw">walk-in</span>'); if (/^\d+′ walls$/.test(t)) sp.className = 'n'; li.appendChild(sp); ul.appendChild(li); });
+var sp = $('.card__btn', a); sp.href = c.more.href; var shortT = c.more.txt.replace(/^See t/, 'T');
+sp.innerHTML = '<span class="hv-bt__l">' + esc(c.more.txt) + '</span><span class="hv-bt__s" aria-hidden="true">' + esc(shortT) + '</span> ' + ARROW; sp.setAttribute('aria-label', c.more.txt + ', ' + c.name);
 var q = $('.card__more', a); q.removeAttribute('data-quote-size'); q.setAttribute('data-hv-quote', JSON.stringify(c.quote.o)); q.setAttribute('data-hv-pick', c.quote.name); q.setAttribute('aria-label', c.quote.txt);
 var qm = /^(Price this)( .+)$/.exec(c.quote.txt); q.innerHTML = (qm ? esc(qm[1]) + '<span class="hv-cw">' + esc(qm[2]) + '</span>' : esc(c.quote.txt)) + ' ' + ARROW;
 return a;
 }
-function place(a) { if (a.parentNode === tr) return; var ar = area(a), nx = cards().filter(function (x) { return x !== a && area(x) > ar; })[0]; tr.insertBefore(a, nx || null); }
+function place(a) { if (a.parentNode === tr) return; var ar = area(a), nx = cards().filter(function (x) { return x !== a && area(x) > ar; })[0]; tr.insertBefore(a, nx || null); evenTmp(); }
+function evenTmp() { if (!tmp || !tmp.parentNode) return; var dl = $('.cprice.hv-tmp__one', tmp), rw = $('.card__row', tmp); if (!dl || !rw) return; rw.style.marginTop = '';
+var nb = cards().filter(function (x) { return !x.hasAttribute('data-hv-tmp'); })[0], q = nb && $('.cprice', nb), d = q ? q.offsetHeight - dl.offsetHeight : 0;
+if (d > 1) rw.style.marginTop = (parseFloat(getComputedStyle(rw).marginTop) + d) + 'px'; }
 function say(c, card) {
 var name = '<b class="n">' + xs(c.name) + '</b>', h = '', o, pick, lab;
 if (c.near) { var tw = c.alt.name.replace(/ garage$/, '');
 h = 'We build <b class="n">' + xs(tw) + '</b> to order. Closest standard size: ' + name + '.';
 o = c.alt.o; pick = c.alt.name; lab = 'Price my <span class="hv-nw">' + xs(tw) + '</span>';
 } else {
-var ps = $$('.cprice > div', card).filter(function () { return !$('.cprice', card).hidden; }).map(function (d) { var lb = $('dt', d).textContent, v = $('dd', d).textContent;
+var ps = $$('.cprice > div:not(.hv-tmp__q)', card).filter(function () { return !$('.cprice', card).hidden; }), n = ps.length; ps = ps.map(function (d, i) { var lb = $('dt', d).textContent, v = $('dd', d).textContent;
 lb = /^Building \+ slab$/i.test(lb) ? 'with our slab' : lb.charAt(0).toLowerCase() + lb.slice(1);
-return /, from$/.test(lb) ? 'from <b class="n">' + esc(v) + '</b> ' + esc(lb.replace(/, from$/, '')) : '<b class="n">' + esc(v) + '</b> ' + esc(lb); });
+return /, from$/.test(lb) ? 'from <b class="n">' + esc(v) + '</b> ' + esc(lb.replace(/, from$/, '')) : '<b class="n">' + esc(v) + '</b>' + (i === 0 && n > 1 ? '<span class="hv-ab__pl1"> ' + esc(lb) + '</span>' : ' ' + esc(lb)); });
 o = c.quote.o; pick = c.quote.name;
 var qs = String(o.size || '').replace(/x/g, '×'), mine = c.you && qs && qs !== c.name;
 h = name + (ps.length ? ' · ' + ps.join(' · ') + ' · plus tax' : ' · Priced on your written quote.');
@@ -626,7 +641,7 @@ else { isTmp = true; card = tmp && tmp.getAttribute('data-hv-tmp') === c.key ? t
 if (!card) return null;
 whenPic($('img', card), n, function () {
 if (isTmp) { if (tmp !== card) dropTmp(); tmp = card; place(card); } else dropTmp();
-mark(card, c.near ? 'Closest standard size' : c.pill, c.near ? 'Closest size' : String(c.pill).replace(/ priced$/, '')); selChip(c.std ? card : null);
+mark(card, c.near ? 'Closest standard size' : c.pill, c.near ? 'Closest size' : String(c.pill).replace(/^(\d+)-ft walls priced$/, 'Priced at $1 ft')); selChip(c.std ? card : null);
 say(c, card);
 var s = c.std; hit(s ? s[0] + 'x' + s[1] : '');
 glide(card, quiet);
@@ -638,6 +653,8 @@ return c;
 api.cancel = function () { picN++; busy(false); };
 api.reset = function () { api.cancel(); stopFit(); unmark(); selChip(null); dropTmp(); hit(''); line.innerHTML = ''; slot.classList.remove('is-on');
 if (gob) { gob.hidden = true; gob.removeAttribute('data-hv-quote'); gob.removeAttribute('aria-label'); } glide(null); };
+api.noteFit = function () { stopFit(); stopAll(); rest = performance.now(); scrollOnce(function () { var z = room(), b = slot.getBoundingClientRect(), hb = z.top - 12;
+if (b.top >= hb && b.bottom <= z.bot + 1) return 0; return b.top < hb ? b.top - hb - 10 : Math.min(b.bottom - z.bot, b.top - hb - 10); }); };
 var fitT = 0, fitG = null, fitWait = false;
 function stopFit() { clearTimeout(fitT); if (fitG) { fitG(); fitG = null; } }
 function need() {
@@ -645,17 +662,19 @@ if (!sel) return 0;
 var z = room(), hb = z.top - 12, bot = z.bot, aim = hb + 10, b = slot.getBoundingClientRect(), r = sel.getBoundingClientRect();
 var top = tab.parentNode ? Math.min(r.top, tab.getBoundingClientRect().top) : r.top;
 var pr = $('.cprice', sel), pe = pr && !pr.hidden ? ($('.cprice > div', sel) || pr) : $('.card__lock', sel);
-var low = r.bottom - b.top <= bot - aim ? r.bottom : pe.getBoundingClientRect().bottom;
+var low = pe.getBoundingClientRect().bottom;
 if (b.top >= hb && top >= hb && low <= bot + 1) return 0;
+var fb = root && $('.hv-find__box', root), ft = fb ? fb.getBoundingClientRect().top : b.top;
+if (ft < b.top && low - ft <= bot - aim) return ft - aim;
 return b.top - aim;
 }
 api.fit = function (box, fast) {
-stopFit();
+stopFit(); stopAll(); rest = performance.now();
 fitG = guard(function () { clearTimeout(fitT); fitG = null; });
 fitT = setTimeout(function () {
 if (fitG) { fitG(); fitG = null; }
 var vv = window.visualViewport; if (vv && vv.height < innerHeight * 0.75) { fitWait = true; return; }
-fitWait = false; scrollOnce(need);
+fitWait = false; rest = performance.now(); scrollOnce(need);
 }, fast ? 40 : 700);
 };
 if (window.visualViewport) visualViewport.addEventListener('resize', function () { if (fitWait && sel && visualViewport.height >= innerHeight * 0.75) { fitWait = false; api.fit(null, true); } });
@@ -687,7 +706,7 @@ pop.hidden = !v;
 if (pan) pan.under(v ? pop : null);
 if (!v) setAct(-1);
 barState();
-if (v && !was) lift();
+if (v && !was && !(pan && pan.row)) lift();
 }
 function setAct(i) {
 if (opts[act]) { opts[act].classList.remove('is-act'); opts[act].setAttribute('aria-selected', 'false'); }
@@ -726,7 +745,7 @@ return true;
 }
 function noMatch(v) { var t = String(v).trim(); if (t.length > 24) t = t.slice(0, 23) + '…'; return 'Nothing matched <b>“' + esc(t) + '”</b>. Try a size like <b>30x40</b>' + (pan && pan.row ? '.' : ', a town name, or a word like slab, warranty or carport.'); }
 var EMPTYQ = 'Type the width and length in feet, like <b>30x40</b>.';
-function empty() { if (!pan) return; pan.reset(); urlSize(''); tell(pan.row ? EMPTYQ : '', true); }
+function empty() { if (!pan) return; pan.reset(); urlSize(''); tell(pan.row ? EMPTYQ : '', true); if (pan.noteFit) pan.noteFit(); }
 function run(go) {
 var v = inp.value, me = ++seq;
 clr.hidden = !v;
@@ -738,16 +757,16 @@ load().then(function (d) { if (me !== seq || inp.value !== v) return; var h0 = h
 if (pan) pan.quiet = quiet;
 var pr = pan && pan.run(d, v, force && force.v === v ? force.y : null, function (c) { if (me !== seq) return; if (!quiet) { if (!pan.row) say(c.say, fast ? 60 : 450); pan.fit(root.querySelector('.hv-find__box'), fast); }
 else if (h0 === 'restore' && urlLoad && pan.row) { urlLoad = false; if (window.scrollY < 40) pan.fit(root.querySelector('.hv-find__box'), false); } });
-if (pr && !pr.bad) { clearTimeout(busyT); tell(''); setOpen(false); return; }
+if (pr && !pr.bad) { if (!quiet) rest = performance.now(); clearTimeout(busyT); tell(''); setOpen(false); return; }
 if (!pan) { paint(search(d, v)); setOpen(true); if (go === true) first(); return; }
 urlSize('');
 var BADQ = '<b>“' + esc(v.trim().slice(0, 24)) + '”</b> is not a building size we list. ' + (pan.row ? 'Try a size like' : 'Type the width and length in feet, like') + ' <b>30x40</b>.', NOQ = noMatch(v);
 if (h0 === 'restore') { pan.reset(); setOpen(false); tell(parseSize(v.trim()) ? BADQ : NOQ, true); return; }
 var r = sizeHint(d, v);
 var p0 = parseSize(v.trim());
-if (!r && ((pr && pr.bad) || (p0 && p0.w !== undefined))) { clearTimeout(busyT); pan.reset(); setOpen(false); say(''); tell(BADQ, go === true); return; }
+if (!r && ((pr && pr.bad) || (p0 && p0.w !== undefined))) { clearTimeout(busyT); pan.reset(); setOpen(false); say(''); tell(BADQ, go === true); if (go === true && pan.noteFit) pan.noteFit(); return; }
 if (r) pan.cancel(); else { r = search(d, v); pan.reset(); }
-if (r.none) { clearTimeout(busyT); setOpen(false); say(''); tell(NOQ, go === true); return; }
+if (r.none) { clearTimeout(busyT); setOpen(false); say(''); tell(NOQ, go === true); if (go === true && pan.noteFit) pan.noteFit(); return; }
 tell(''); paint(r); setOpen(true); if (go === true) first(); })
 .catch(function () {
 clearTimeout(busyT); if (me !== seq || inp.value !== v) return;
@@ -760,15 +779,11 @@ function lift() {
 var hdr = $('.hdr'), hh = hdr ? hdr.getBoundingClientRect().height : 0, box = root.querySelector('.hv-find__box').getBoundingClientRect();
 if (innerWidth > 900 && box.bottom + 340 < innerHeight) return;
 var pnl = innerWidth > 900 && $('[data-hv-panel="' + root.getAttribute('data-hv-finder') + '"]'), pr = pnl && pnl.getBoundingClientRect();
-var y = Math.min(box.top, pr && pr.height && pr.left >= box.right ? pr.top : box.top) + scrollY - hh - 16;
-if (Math.abs(scrollY - y) > 8) {
-window.scrollTo({ top: y, behavior: BEH }); lifting = performance.now();
-var done = function () { window.removeEventListener('scrollend', done); clearTimeout(t); lifting = 0; fit(); }, t = setTimeout(done, 700);
-window.addEventListener('scrollend', done);
+var y = Math.min(box.top, pr && pr.height && pr.left >= box.right ? pr.top : box.top) + scrollY - hh - 10;
+if (Math.abs(scrollY - y) > 8 && !resting() && !guards.length) scrollOnce(function () { return y - window.scrollY; }, function () { if (open) fit(); });
 }
-}
-inp.addEventListener('focus', function () { load().catch(function () {}); lift(); if (!open && inp.value) { how = 'focus'; run(); } else if (!open && !hero) run(); });
-inp.addEventListener('click', function () { if (!open && (inp.value || !hero)) run(); else lift(); });
+inp.addEventListener('focus', function () { load().catch(function () {}); if (!(pan && pan.row)) lift(); if (!open && inp.value) { how = 'focus'; run(); } else if (!open && !hero) run(); });
+inp.addEventListener('click', function () { if (!open && (inp.value || !hero)) run(); else if (!(pan && pan.row)) lift(); });
 inp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 60); });
 inp.addEventListener('keydown', function (e) {
 var k = e.key;
@@ -784,7 +799,7 @@ else if (k === 'Home' || k === 'End') setAct(-1);
 });
 inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !inp.value && pan) pan.reset(); });
 clr.addEventListener('click', function () { inp.value = ''; inp.focus(); run(); });
-root.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); if (inp.value) run(true); else { empty(); inp.focus({ preventScroll: true }); lift(); } });
+root.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); if (inp.value) run(true); else { empty(); inp.focus({ preventScroll: true }); if (!(pan && pan.row)) lift(); } });
 pop.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
 pop.addEventListener('mousemove', function (e) { var o = e.target.closest('[role=option]'); if (o && opts.indexOf(o) !== act) setAct(opts.indexOf(o)); });
 pop.addEventListener('click', function (e) {

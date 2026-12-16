@@ -110,12 +110,12 @@ const FIN = need((readFileSync(join(here, 'pages.mjs'), 'utf8') + readFileSync(j
 // Round 14b: on the round-10 pages the four chips come in two pairs, so a row that must wrap breaks 2 + 2, never 3 + 1.
 // A real form: without JavaScript, the button opens the sizes and prices page (the query rides along and is ignored there).
 const SUGGEST = ['30x40', '40 by 60', '30x50x14', 'Carports', 'Warranty', 'Huntsville'];
-const finder = ({ id, variant, label = 'Search sizes, prices, towns and guides', placeholder = 'Type a size, like 30x40', short = 'Like 30x40', go = '', chips = false }) =>
+const finder = ({ id, variant, label = 'Search sizes, prices, towns and guides', placeholder = 'Type a size, like 30x40', short = 'Like 30x40', go = '', chips = false, hint = 'Results show as you type. Use the up and down arrow keys to move through them and Enter to open one.' }) =>
   `<form class="hv-find hv-find--${variant}" data-hv-finder="${id}" action="/sizes-and-prices/" method="get" role="search">
 <label class="hv-find__lab${variant === 'hero' ? ' sr' : ''}" for="${id}-q">${label}</label>
 <div class="hv-find__box">${IC.search}<input id="${id}-q" name="q" class="hv-find__in" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-lb" aria-describedby="${id}-hint" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="${placeholder}"${short && short !== placeholder ? ` data-hv-short="${esc(short)}"` : ''}><button type="button" class="hv-find__clr" data-hv-clear aria-label="Clear the search" hidden>${IC.close}</button>${go ? `<button type="submit" class="btn hv-find__go" data-hv-go aria-label="${esc(go)}"><span class="hv-find__gt">${go}</span> ${ARROW}</button>` : ''}</div>
 <p class="hv-find__note" data-hv-note hidden></p>
-<p class="sr" id="${id}-hint">Results show as you type. Use the up and down arrow keys to move through them and Enter to open one.</p>
+<p class="sr" id="${id}-hint">${hint}</p>
 <div class="hv-pop" data-hv-pop hidden><div class="hv-pop__msg" data-hv-msg></div><div class="hv-pop__lb" role="listbox" id="${id}-lb" aria-label="Search results"></div><p class="hv-pop__foot" data-hv-foot hidden></p></div>
 <p class="sr" aria-live="polite" data-hv-live></p>
 ${chips ? `<p class="hv-find__try"><span>Try</span>${chips === 'pairs' ? [0, 2].map((i) => `<span class="hv-find__pair">${SUGGEST.slice(i, i + 2).map(chip).join('')}</span>`).join('') : SUGGEST.slice(0, 4).map(chip).join('')}</p>` : ''}</form>`;
@@ -753,13 +753,16 @@ const factBox = (p, f, { src = false } = {}) => {
 const proof1 = (p, k = 1) => { const f = FACTS(), g = f[0], stars = `<span class="hv-pf1__st" aria-hidden="true">${p.STAR.repeat(5)}</span>`;
   return `<div class="hv-pf hv-pf--${k}" id="proof" role="group" aria-label="At a glance"><div class="hv-pf1 hv-pf__a">
 <a class="hv-pf1__g" href="${esc(g.href)}" rel="noopener" target="_blank"><span class="hv-pf1__gr">${gMark(p)}<b class="n">${g.num}</b>${stars}</span><span class="hv-pf1__gt">${g.label.replace(/ (\S+)$/, ' <span class="hv-nw">$1<span class="hv-pf__go" aria-hidden="true">&nbsp;→</span></span>')}</span><span class="sr"> (opens Google)</span></a>
-<ul class="hv-pf__l">${f.slice(1).map((x) => `<li class="hv-pf__i hv-pf__a"><p class="hv-pf__c hv-pf__c--txt"><b class="hv-pf__n n"><span>${x.num}${x.unit ? ` ${x.unit}` : ''}</span></b>${x.label ? ` <span class="hv-pf__t">${x.label}</span>` : ''}</p></li>`).join('')}</ul>${k === 3 ? voice(p) : ''}</div></div>`; };
+<ul class="hv-pf__l">${f.slice(1).map((x) => `<li class="hv-pf__i hv-pf__a"><p class="hv-pf__c hv-pf__c--txt"><b class="hv-pf__n n"><span>${x.num}${x.unit ? ` ${x.unit}` : ''}</span></b>${x.label ? ` <span class="hv-pf__t">${x.label}</span>` : ''}</p></li>`).join('')}</ul>${voice(p)}</div></div>`; };
 // Round 18, page 3: one real voice under the facts. The shortest five-star review on the live wall (REVIEWS, the list the live
 // home page's review wall prints), whole and word for word, its name as the wall prints it, five stars in the brand orange, and
 // a jump to the review section. The build stops if no whole review is short enough (about three lines on a 390px phone).
 const VOICE = (() => { const r = [...REVIEWS].filter((x) => x.rating === 5 && /[.!]$/.test(x.text)).sort((a, b) => a.text.length - b.text.length)[0];
   return need(r && r.text.length <= 150 && r, 'a five-star review of 150 characters or fewer'); })();
-const voice = (p) => `<figure class="hv-vo"><blockquote class="hv-vo__q">${esc(VOICE.text)}</blockquote><figcaption class="hv-vo__by"><span class="hv-vo__st" role="img" aria-label="5 out of 5 stars">${p.STAR.repeat(5)}</span><b>${esc(VOICE.name)}</b><span class="hv-vo__src">on Google</span><a class="hv-vo__go" href="#reviews">Read the reviews<span aria-hidden="true">&nbsp;→</span></a></figcaption></figure>`;
+// Round 20 D3/D4: the review is on all three drafts (where the card has room). Its words are split, unchanged, after its second
+// sentence, so a short card can show the first two sentences whole (never a cut mid-sentence, never an ellipsis).
+const voiceQ = () => { const m = VOICE.text.match(/^((?:[^.!?]+[.!?]\s+){2})([\s\S]+)$/); return m ? `<span class="hv-vo__a">${esc(m[1].trim())}</span><span class="hv-vo__b"> ${esc(m[2].trim())}</span>` : esc(VOICE.text); };
+const voice = (p) => `<figure class="hv-vo"><blockquote class="hv-vo__q">${voiceQ()}</blockquote><figcaption class="hv-vo__by"><span class="hv-vo__st" role="img" aria-label="5 out of 5 stars">${p.STAR.repeat(5)}</span><b>${esc(VOICE.name)}</b><span class="hv-vo__src">on Google</span><a class="hv-vo__go" href="#reviews">Read the reviews<span aria-hidden="true">&nbsp;→</span></a></figcaption></figure>`;
 // Round 14d: one proof block on all three pages (the owner's pick); the pages differ in its surface (homevar.css).
 const proof = (p, k) => proof1(p, k);
 
@@ -791,12 +794,17 @@ const COV = () => { const only = INC_ROWS.filter((r) => r[1]).map((r) => r[0]), 
   need(only.length === 4 && slab.length === 1, 'covers rows');
   return `<div class="hv-cov" role="group" aria-label="What each price covers"><p class="hv-cov__h">What each price covers</p><div class="hv-cov__c"><p class="hv-cov__t">Building only</p><ul>${only.map((t) => `<li>${TICK}${t}</li>`).join('')}</ul></div><div class="hv-cov__c hv-cov__c--s"><p class="hv-cov__t">Building + slab</p><ul><li>${TICK}All of that, plus</li>${slab.map((t) => `<li>${TICK}${t}</li>`).join('')}</ul></div></div>`; };
 const pmNote = () => `<p class="note hv-pm__note">Typical prices, plus tax. The images are illustrations of each size. <a class="o" href="#prices-note">What each price&nbsp;covers</a></p>`;
+// Round 20 B4: the screen-reader hint says what each draft does: a full size shows its price (Drafts 1 and 2: in the result
+// card; Draft 3: in the bar above the buildings); a list opens only for the start of a size or for words.
+const HINT_LIST = 'While you type, a list of matching sizes or pages can open: use the up and down arrow keys to move through it and Enter to open one.';
+const HINT12 = `Type a width and length in feet, like 30x40, and its price shows in the result card. ${HINT_LIST}`;
+const HINT3 = `Type a width and length in feet, like 30x40, and its price shows in the bar above the buildings. ${HINT_LIST}`;
 const PM_HEAD = '<div class="eyebrow">Your price</div><h2>See your price. <span class="o">Slab and all.</span></h2>';
 // 1 · Dark, full width. The search and what each price covers on the left; the example, large, on the right (under it on phones).
 // Round 16, 1 · "statement": dark; the words, the search and what each price covers on the left, the answer card on the right.
 // Phones: heading, search, the card and one line under it (its link opens what each price covers in the price list).
 const price1 = () => `<section class="sec hv-pm hv-pm--1" id="price"><div class="wrap hv-pm__grid"><div class="hv-pm__copy">${PM_HEAD}<p class="lead">${PM_LEAD}</p>
-${finder({ id: 'hv1', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40' })}<div class="hv-pm__inc">${INCLUDES}</div></div>
+${finder({ id: 'hv1', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40', hint: HINT12 })}<div class="hv-pm__inc">${INCLUDES}</div></div>
 <div class="hv-pm__out rv">${resPanel({ id: 'hv1', cls: 'hv-res--card', sizes: '(max-width:640px) calc(100vw - 24px), (max-width:900px) 640px, (max-width:1279px) 520px, 620px' })}${pmNote()}</div></div></section>`;
 // 2 · Split, on white. The search, its chips and three steps on one side; the example as a price tag on the other.
 // Round 16, 2 · "centre stage": on the hero's own paper, one centred column: the heading, one line, the search, then the answer
@@ -809,7 +817,7 @@ const cov2 = () => { const head = '<div class="hv-cov" role="group" aria-label="
   return `<div class="hv-cov hv-cov--2" role="group" aria-label="What each price covers"><p class="hv-cov__h">What each price covers</p>${cols}</div>
 <details class="hv-cov--fold"><summary class="hv-cov__sum">What each price covers${CHEV}</summary><div class="hv-cov hv-cov--2b">${cols}</div></details>`; };
 const price2 = () => `<section class="sec hv-pm hv-pm--2" id="price"><div class="wrap hv-pm__col"><div class="hv-pm__copy">${PM_HEAD}<p class="lead">${PM2_LEAD}</p>
-${finder({ id: 'hv2', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40' })}</div>
+${finder({ id: 'hv2', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40', hint: HINT12 })}</div>
 <div class="hv-pm__out rv">${resPanel({ id: 'hv2', cls: 'hv-res--tag', sizes: '(max-width:720px) calc(100vw - 24px), 640px' })}${cov2()}</div></div></section>`;
 // 3 · One section: the search and its answer on the left, the live product rail on the right (under it below 1100px). Typing
 // a size shows its card on the left and brings the same card into view in the rail, marked.
@@ -865,16 +873,22 @@ const sizeStrip = (id) => `<div class="hv-st__strip" data-hv-strip="${id}" role=
   `<button type="button" class="hv-chip hv-sz n" data-hv-fill="${s.w}x${s.l}x${s.h}" data-hv-for="${id}" data-hv-href="/steel-buildings/${s.slug}/" aria-label="${s.w}×${s.l}×${s.h} ${esc(s.label)}">${s.w}×${s.l}</button>`).join('')}</div>`;
 // Round 19 A1: one answer bar directly above the cards: the answer (at rest, the live lead's first sentence and how to see
 // more), the price button for exactly the size searched (none at rest), and the position control. Same height in every state.
-const ansBar = (id, lv) => { const first = need((lv.lead.match(/^[^.]+\./) || [])[0], 'live sizes lead, first sentence');
-  return `<div class="hv-ab" data-hv-ans="${id}"><div class="hv-ab__txt"><p class="hv-ab__rest">${first} <span class="hv-ab__sw">Swipe for more.</span><span class="hv-ab__sc">Use the arrows for more.</span></p><p class="hv-st__say" data-hv-say aria-live="polite"></p></div><button type="button" class="btn hv-ab__go" data-hv-abgo hidden>Price this building ${ARROW}</button>${railArrows}</div>`; };
+// Round 20 B1: the live heading and its lead are back above the bar, so at rest the bar only says what to do (phones: in the
+// button's place, beside the arrows).
+const ansBar = (id) => {
+  return `<div class="hv-ab" data-hv-ans="${id}"><div class="hv-ab__txt"><p class="hv-ab__rest"><span class="hv-ab__sw">Swipe for more.</span><span class="hv-ab__sc">Use the arrows for more.</span></p><p class="hv-st__say" data-hv-say aria-live="polite"></p></div><button type="button" class="btn hv-ab__go" data-hv-abgo hidden>Price this building ${ARROW}</button>${railArrows}</div>`; };
 // Round 19 A4: heading and lead on the left, the search, its hint and the nine sizes on the right (one column on phones); then
 // the answer bar and the row; under the row the live sizes heading and lead (word for word) open "What each price covers".
 const story3 = (p) => { const n = BY_AREA.length, lv = liveSizesHead(p);
   return `<section class="sec hv-st hv-pr" id="sizes" data-hv-r10><div class="wrap"><div class="hv-st__top"><div class="hv-st__tool"><div class="hv-st__hd">${PM_HEAD}<p class="lead">Type a size, or pick one of our ${n} buildings below. Each shows its price on its own and with our slab.</p></div>
-<div class="hv-st__ask">${finder({ id: 'hv3', variant: 'hero', go: 'See my price', placeholder: 'Like 30x40' })}
+<div class="hv-st__ask">${finder({ id: 'hv3', variant: 'hero', go: 'See my price', placeholder: 'Like 30x40', hint: HINT3 })}
 <p class="hv-st__hint">Or type any size, like <span class="n hv-nw">28x36</span> or <span class="n hv-nw">30x50x14</span>. Need a carport? <a class="o" href="/steel-carports/">See our carports</a></p>
 ${sizeStrip('hv3')}</div></div></div>
-<div class="hv-st__rail">${ansBar('hv3', lv)}${railBlock(p, { row: 'hv3', sub: `<div class="hv-st__sub"><h3 class="hv-st__rk">${lv.h}</h3><p class="hv-st__rl">${lv.lead}</p></div>` })}</div></div></section>`; };
+<div class="hv-st__rail">${subHead(lv)}${ansBar('hv3')}${railBlock(p, { row: 'hv3' })}</div></div></section>`; };
+// Round 20 B1: the live sizes head, complete and word for word (the eyebrow "Our buildings", the heading, its sentence), as a
+// compact sub-head right above the answer bar. The heading's line break is the live one; where the heading runs on one line
+// (wide screens) the break is not drawn and the space after it reads instead.
+const subHead = (lv) => `<div class="hv-st__sub hv-st__sub--top"><div class="hv-st__skh"><div class="eyebrow">Our buildings</div><h3 class="hv-st__rk">${lv.h.replace(/<br>/g, '<br class="hv-br"> ')}</h3></div><p class="hv-st__rl">${lv.lead}</p></div>`;
 
 // ================= Pages =================
 // Each draft's own styles: the blocks of homevar.css it uses, as one file (/assets/hv-<page>.css), written by build.mjs.
@@ -884,7 +898,7 @@ const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay'
   'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
   // Round 10: no "base" (it restyles the hero's Google chip and the closing band); r10base carries what these blocks need.
   // Round 11: none of the blocks that restyle a live section (map, slab), and no numbers or layouts block (those sections are gone).
-  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c'] };
+  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19', 'r20'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b', 'r20'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c', 'r20', 'r20c'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).

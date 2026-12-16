@@ -1808,3 +1808,134 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
      (quiz.js rewrites it on every step), only clipped out of sight. */
   .sgq .qstep-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 }
+/*@r20*/
+/* Round 20 A1: the search field and its buttons count as in view when they rest 8-12px under the header (the page's
+   scroll-padding-top is the header plus 20px), so focusing or pressing them never makes the browser scroll on its own */
+[data-hv-finder] :is(input,button){scroll-margin-top:-14px}
+/* F1: at 320px the third card shows 22px, like the wider phones (two whole cards stay) */
+@media(max-width:359px){.hv-pr .hv-prail.hv-prail{grid-auto-columns:calc((100vw - var(--gut) - 20px - 22px) / 2)}}
+/* D3: the review row's own look on Drafts 1 and 2 as well (Draft 3's round 18 rules) */
+:is(.hv-pf--1,.hv-pf--2) .hv-vo{margin:0;padding:14px 18px 15px;border-top:1px solid var(--line2);background:#fff}
+:is(.hv-pf--1,.hv-pf--2) .hv-vo__q{margin:0;color:var(--t1);font-size:15px;font-weight:700;line-height:1.45;text-wrap:pretty}
+:is(.hv-pf--1,.hv-pf--2) .hv-vo__q::before{content:"“"}.hv-vo__q::after{content:"”"}
+:is(.hv-pf--1,.hv-pf--2) .hv-vo__by{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:8px;color:var(--t2);font-size:13.5px;font-weight:700;line-height:1.3}
+:is(.hv-pf--1,.hv-pf--2) .hv-vo__st{display:inline-flex;gap:2px;color:var(--orange)}
+:is(.hv-pf--1,.hv-pf--2) .hv-vo__st svg{width:14px;height:14px;fill:currentColor}
+:is(.hv-pf--1,.hv-pf--2) .hv-vo__by b{color:var(--t1);font-weight:900}
+:is(.hv-pf--1,.hv-pf--2) .hv-vo__go{margin-left:auto;color:var(--t1);font-weight:800;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
+:is(.hv-pf--1,.hv-pf--2) .hv-vo__go:focus-visible{outline:3px solid var(--t1);outline-offset:2px}
+/* D (all three drafts): the proof card from 1024px. It always lives in the right column under the hero's picture, never under
+   the quiz, and its form follows the room between the picture's foot (the viewport's height) and the quiz card's foot (the
+   width: --hv-q is the quiz card's foot at its first step, page y, measured on the base). CSS only: nothing is measured at run
+   time, so the quiz changing height between steps moves nothing. */
+.hv-vo__b{display:inline}
+@media(max-width:1023px){.hv-pf--1 .hv-vo,.hv-pf--2 .hv-vo{display:none}}
+@media(min-width:1024px){
+  .hero{--hv-q:1063px;--pf-g:28px}
+  .hero:has(.hv-pf){--hv-pfh:calc(var(--hv-q) - 100vh - var(--pf-g));--hv-pfh2:calc(var(--hv-q) - 100vh - var(--pf-g))}
+  .hv-pf.hv-pf{position:absolute;z-index:1;top:calc(max(560px,min(100%,100vh - var(--hdr))) + var(--pf-g));left:calc(max(var(--gut),(100vw - var(--wrap))/2) + 524px);right:max(var(--gut),(100vw - var(--wrap))/2);width:auto;max-width:none;margin:0}
+  .hv-pf .hv-pf1.hv-pf1{display:flex;flex-direction:column;min-height:var(--hv-pfh)}
+  .hv-pf .hv-pf__l{flex:none}
+  .hv-pf .hv-vo{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding:10px 20px 11px}
+  .hv-pf .hv-vo__q{font-size:14.5px;line-height:1.42}
+  .hv-pf .hv-vo__by{margin-top:6px}
+  .hv-pf .hv-pf1__g{padding-block:12px}
+  .hv-pf .hv-pf__c.hv-pf__c{padding:11px 16px 12px}
+  .hero:has(.hv-pf)>.hero__grid{min-height:calc(var(--hv-q) - var(--hdr) + 40px)}
+  .hero__copy:has(>.hv-pf){padding-bottom:52px}
+}
+@media(min-width:1100px){.hero{--hv-q:1073px}}
+@media(min-width:1280px){.hero{--hv-q:1109px}}
+@media(min-width:1366px){.hero{--hv-q:1122px}}
+/* "345+ Google reviews" right after the 4.8 (the stars follow it), so the figure and its words read as one */
+@media(min-width:1024px){.hv-pf .hv-pf1__g.hv-pf1__g{justify-content:flex-start;column-gap:12px}.hv-pf .hv-pf1__gr{display:contents}.hv-pf .hv-pf1__gr>svg{order:0}.hv-pf .hv-pf1__gr>b{order:1}.hv-pf .hv-pf1__gt{order:2}.hv-pf .hv-pf1__st{order:3}}
+/* compact (about 821-960px tall): the Google cell beside the review's first two sentences, the three facts under them */
+@media(min-width:1024px) and (min-height:821px) and (max-height:960px){
+  .hv-pf .hv-pf1.hv-pf1{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"g v" "l l"}
+  .hv-pf .hv-pf1__g.hv-pf1__g{grid-area:g;display:grid;grid-template-columns:auto auto;grid-template-areas:"m n" "s s" "t t";align-content:center;justify-content:start;gap:6px 10px;padding:12px 18px}
+  .hv-pf .hv-pf1__gr>svg{grid-area:m}.hv-pf .hv-pf1__gr>b{grid-area:n;align-self:center}.hv-pf .hv-pf1__st{grid-area:s}.hv-pf .hv-pf1__gt{grid-area:t}
+  .hv-pf .hv-vo{grid-area:v;border-top:0;border-left:1px solid var(--line2);padding:10px 18px}
+  .hv-pf .hv-vo__b{display:none}
+  .hv-pf .hv-pf__l{grid-area:l}
+  .hv-pf .hv-pf__c.hv-pf__c{padding:10px 16px 11px}
+}
+/* slim (taller than about 960px): one row of about 96px right under the picture, no review; the picture's box gives up the
+   card's room so the hero grows by no more than 68px over live */
+@media(min-width:1024px) and (min-height:961px){
+  .hero{--pf-g:16px}
+  .hero:has(.hv-pf) .hero__media{height:min(calc(100% - var(--pf-g) - 96px - 44px),calc(100vh - var(--hdr)))}
+  .hv-pf.hv-pf{top:calc(max(560px,min(100% - var(--pf-g) - 96px - 44px,100vh - var(--hdr))) + var(--pf-g));right:auto;width:min(calc(100vw - max(var(--gut),(100vw - var(--wrap))/2) - 524px - var(--gut)),1040px)}
+  .hv-pf .hv-pf1.hv-pf1{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:96px}
+  .hv-pf .hv-pf1__g.hv-pf1__g{display:grid;grid-template-columns:auto auto auto;grid-template-areas:"m n s" "t t t";grid-template-rows:auto auto;align-content:center;align-items:center;justify-content:start;gap:4px 10px;padding:10px 20px}
+  .hv-pf .hv-pf1__gr>svg{grid-area:m;width:48px;height:48px}.hv-pf .hv-pf1__gr>b{grid-area:n}.hv-pf .hv-pf1__st{grid-area:s}.hv-pf .hv-pf1__gt{grid-area:t;font-size:15px}
+  .hv-pf .hv-pf__l{border-top:0;border-left:1px solid var(--line2)}
+  .hv-pf .hv-pf__n.hv-pf__n{font-size:20px}.hv-pf .hv-pf__t.hv-pf__t{font-size:13px}.hv-pf .hv-pf__c.hv-pf__c{padding:10px 12px}
+  .hv-pf .hv-pf__c.hv-pf__c{justify-content:center;padding:10px 16px}
+  .hv-pf .hv-vo{display:none}
+  .hero:has(.hv-pf)>.hero__grid{min-height:min(calc(100vh - var(--hdr) + var(--pf-g) + 96px + 44px),1180px)}
+}
+/* D4 (Draft 3, phones): the review's first two sentences, whole and word for word; the name and "on Google" on the line of
+   "Read the reviews" (the five stars are the card's own, right above) */
+@media(max-width:599px){
+  .hv-pf--3 .hv-vo__b{display:none}
+  .hv-pf--3 .hv-vo{padding:6px 14px 4px}
+  .hv-pf--3 .hv-pf1__g.hv-pf1__g{padding-block:3px}
+  .hv-pf--3 .hv-pf1__g .hv-pf1__gr>svg{width:38px;height:38px}
+  .hv-pf--3 .hv-vo__q.hv-vo__q{font-size:13.5px;line-height:1.32}
+  .hv-pf--3 .hv-vo__by.hv-vo__by{flex-wrap:nowrap;gap:6px;margin-top:1px;font-size:12.5px;white-space:nowrap}
+  .hv-pf--3 .hv-vo__st{display:none}
+  .hv-pf--3 .hv-vo__go{min-height:24px}
+}
+/* D5 (all drafts, under 360px): every fact one pattern: its figure on one line, its words on the next */
+@media(max-width:359px){.hv-pf .hv-pf__c.hv-pf__c{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:1px}.hv-pf .hv-pf__n.hv-pf__n{width:auto}.hv-pf .hv-pf__t.hv-pf__t{flex:none}
+  .hv-pf--3 .hv-vo__by.hv-vo__by{gap:4px;font-size:11.5px}
+  .hv-pf .hv-pf1__g.hv-pf1__g{column-gap:10px;padding-inline:14px}.hv-pf .hv-pf1__gt.hv-pf1__gt{font-size:12px;white-space:nowrap}}
+/* D2: the hero's last content to the next section's eyebrow: 96-140px (the draft sections' own top padding) */
+@media(min-width:1024px){.hero+.sec,.hero+section{padding-top:72px}}
+/*@r20c*/
+/* ==== Round 20 · page 3 ==== */
+/* B1: the live sizes head (eyebrow, heading, sentence) as a compact sub-head right above the answer bar. Wide screens: the
+   eyebrow and the heading on one line, the sentence under them; phones: a small heading. A sub-head of "See your price". */
+.hv-st__sub--top{margin:0 0 14px}
+.hv-st__sub--top .hv-st__skh{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:2px}
+.hv-st__sub--top .eyebrow{margin:0}
+.hv-st__sub--top .hv-st__rk.hv-st__rk{margin:0;font-size:clamp(19px,1.9vw,24px);line-height:1.2;text-wrap:balance}
+.hv-st__sub--top .hv-br{display:none}
+.hv-st__sub--top .hv-st__rl.hv-st__rl{margin-top:6px;max-width:none;font-size:15px;line-height:1.45}
+@media(max-width:767px){.hv-st__sub--top{margin-bottom:12px}.hv-st__sub--top .eyebrow{font-size:11px;letter-spacing:.12em}.hv-st__sub--top .hv-st__rk.hv-st__rk{width:100%;font-size:19px}.hv-st__sub--top .hv-st__rl.hv-st__rl{margin-top:4px;font-size:14px;line-height:1.42}}
+/* B2 (phones, under 768px): the bar in three rows, the same height in every state: the answer (two lines at most, full width);
+   the price button filling the room left of the two arrows (at rest the quiet prompt sits in its place, centred beside the
+   arrows); the position track with "n of 9" at its right end. */
+@media(max-width:767px){
+  .hv-ab.hv-ab{--lh:1.36;position:relative;grid-template-columns:minmax(0,1fr) 44px 44px;grid-template-rows:calc(2 * 1.36 * 13.5px) 44px 16px;grid-template-areas:"t t t" "g p x" "r r r";column-gap:8px;row-gap:8px;margin-inline:-6px;padding:10px 12px 8px}
+  .hv-ab .hv-ab__txt{display:contents;font-size:13.5px}
+  .hv-ab .hv-ab__txt::before{content:none}
+  .hv-ab .hv-ab__txt>p,.hv-ab .hv-ab__txt>.hv-find__note{display:block;grid-area:t;align-self:center;font-size:13.5px;line-height:1.36;overflow:hidden;max-height:calc(2 * 1.36 * 13.5px)}
+  .hv-ab .hv-ab__txt>.hv-ab__rest{grid-area:g;font-size:13.5px}
+  .hv-ab .hv-ab__txt>.hv-st__say:empty,.hv-ab .hv-ab__txt>.hv-find__note[hidden],.hv-ab.is-on .hv-ab__txt>.hv-ab__rest{display:none}
+  .hv-ab:has(.hv-find__note:not([hidden])) .hv-ab__txt>.hv-ab__rest.hv-ab__rest{display:block}
+  .hv-ab:not(.is-on):not(:has(.hv-find__note:not([hidden]))) .hv-ab__rest{grid-row:1/3}
+  .hv-ab:not(.is-on):not(:has(.hv-find__note:not([hidden]))) .hv-rail__b{grid-row:1/3;align-self:center}
+  .hv-ab .hv-ab__go{grid-area:g;width:100%;min-width:0;justify-content:center}
+  .hv-ab .hv-rail__nav.hv-rail__nav{display:contents}
+  .hv-ab .hv-rail__ctr.hv-rail__ctr{grid-area:r;display:flex;flex-direction:row-reverse;align-items:center;gap:10px;min-width:0}
+  .hv-ab .hv-rail__ctr .hv-pr__bar.hv-pr__bar{position:relative;left:auto;right:auto;bottom:auto;flex:1 1 auto;width:auto;height:3px}
+  .hv-ab .hv-rail__pos.hv-rail__pos{position:static;flex:none;min-width:0;color:var(--t1);font-size:12px;font-weight:800;line-height:16px;text-align:right}
+  .hv-ab .hv-rail__b[data-hv-rail="-1"]{grid-area:p}
+  .hv-ab .hv-rail__b[data-hv-rail="1"]{grid-area:x}
+}
+/* under 360px: the answer in its tighter form (the first price without its label; the card below labels both) */
+.hv-ab__pl1{display:inline}
+@media(max-width:359px){.hv-ab .hv-ab__pl1{display:none}}
+/* B3: the phone tab's short form ("Priced at 12 ft") */
+/* C1: a made card's wide picture: its own shape at the top of the box, the room left under it white card space */
+.hv-tmp.hv-tmp--w .ph{background:#fff}
+.hv-tmp__kk{flex:none;display:flex;align-items:flex-end;margin:0;aspect-ratio:1000/101.56;padding:0 22px;color:var(--mute);font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+@media(max-width:767px){.hv-tmp__kk>span{display:none}}
+/* a one-price layout's second cell: where its slab price is (the index's own words), in the cell's label style */
+.hv-tmp .cprice dd.hv-tmp__qv{letter-spacing:0}
+.hv-tmp__qv>span{font-size:max(11.5px,.6em);font-weight:800;letter-spacing:0;color:var(--t2);vertical-align:middle;white-space:nowrap}
+/* C5: the button's short label only on the narrow phone card */
+.hv-bt__s{display:none}
+@media(max-width:767px){.hv-prail>.card .hv-bt__l{display:none}.hv-prail>.card .hv-bt__s{display:inline}}
+.hv-tmp .card__btn{padding-inline:12px}
