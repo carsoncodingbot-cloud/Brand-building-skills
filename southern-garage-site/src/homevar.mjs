@@ -585,10 +585,10 @@ const splitRules = (css) => { const out = []; let i = 0;
 const topSplit = (t) => { const o = []; let d = 0, cur = ''; for (const ch of t) { if (ch === '(') d++; else if (ch === ')') d--; if (ch === ',' && !d) { o.push(cur); cur = ''; } else cur += ch; } o.push(cur); return o; };
 // Round 15c: the phone hero tightening (homevar.css block h15c), inlined whole in the drafts' head, never in a stylesheet.
 const HERO_15C = minifyCSS(BLOCKS.h15c || '');
-const critRules = (css, used) => splitRules(css).map(([pre, body]) => {
-  if (/^@(media|container|supports)/.test(pre)) { const inner = critRules(body, used); return inner ? `${pre}{${inner}}` : ''; }
+const critRules = (css, used, loose) => splitRules(css).map(([pre, body]) => {
+  if (/^@(media|container|supports)/.test(pre)) { const inner = critRules(body, used, loose); return inner ? `${pre}{${inner}}` : ''; }
   if (pre.startsWith('@')) return /^@keyframes/.test(pre) ? '' : `${pre}{${body}}`;
-  const keep = topSplit(pre).filter((sel) => [...sel.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].every((m) => used.has(m[1])));
+  const keep = topSplit(pre).filter((sel) => [...(loose ? sel.replace(/:is\([^()]*\)/g, '') : sel).matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].every((m) => used.has(m[1])));
   return keep.length ? `${keep.join(',')}{${body}}` : ''; }).join('');
 /* Round 14. The drafts' own sections below the first screen are laid out and painted only as they come near the screen
    (content-visibility), so the browser does not lay them out again on every pause of the page download while the visitor is
@@ -640,7 +640,11 @@ const draftAssets = (slug, own) => (html) => {
   const hvUrl = `/assets/hv-${slug}.css?v=${hash(HV_CSS[slug])}`;
   if (html.split(SITE_LINK).length !== 2 || html.split(LIVE_TAIL).length !== 2 || html.split('</head>').length !== 2) throw new Error('draftAssets: page shell changed');
   const used = new Set(['js', ...[...own.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/))]);
-  const crit = critRules(HV_CSS[slug], used);
+  // Round 23b P1 (Drafts 1 and 2; Draft 1's stylesheet waits for the price section): the first-paint rules also hold every rule
+  // for the hero's own markup (the live hero, with the proof card in it), so nothing above the price section moves when the sheet arrives
+  if (slug !== 'home-3') { const i = html.indexOf('<section class="hero">'), j = html.indexOf('</section>', i); if (i < 0 || j < 0) throw new Error('draftAssets: hero not found');
+    for (const m of html.slice(i, j).matchAll(/class="([^"]+)"/g)) m[1].split(/\s+/).forEach((c) => used.add(c)); }
+  const crit = critRules(HV_CSS[slug], used, slug !== 'home-3');
   if (HERO_15C.length < 200 || !CV[slug] || crit.length < 2000) throw new Error('draftAssets: no critical rules for ' + slug);
   // Round 21 E2: one chip format on these pages ("40 by 60" reads 40x60, like its neighbours; it searches the same size).
   html = html.replace(/<button type="button" class="hv-chip" data-hv-fill="(\d+) by (\d+)">\1 by \2<\/button>/g, '<button type="button" class="hv-chip" data-hv-fill="$1x$2">$1x$2</button>');
@@ -797,7 +801,7 @@ const resItem = (s, sizes) => { const pr = priceOf(s.slug), ph = PHOTOS[s.photo]
 const resRows = () => BY_AREA.filter((s) => `${s.w}x${s.l}` !== EXAMPLE).map((s) => { const pr = priceOf(s.slug), ph = PHOTOS[s.photo];
   need(existsSync(join(here, '..', 'public', `covers/${s.photo}-480.webp`)) && existsSync(join(here, '..', 'public', `covers/${s.photo}-1280.webp`)), s.photo);
   return [`${s.w}x${s.l}`, s.h, s.slug, s.label, num(s.w * s.l), s.doors, pr.only, pr.slab, s.photo, ph.small, ph.mid, ph.alt]; });
-const resPanel = ({ id, cls, sizes }) => `<div class="hv-res is-ex ${cls}" data-hv-panel="${id}" data-hv-default="${EXAMPLE}" data-hv-sizes="${qAttr(resRows())}" aria-live="off">
+const resPanel = ({ id, cls, sizes }) => `<div class="hv-res is-ex ${cls}" data-hv-panel="${id}" data-hv-default="${EXAMPLE}" data-hv-sizes="${qAttr(resRows())}">
 ${BY_AREA.filter((s) => `${s.w}x${s.l}` === EXAMPLE).map((s) => resItem(s, sizes)).join('')}<div class="hv-res__o" data-st="other" hidden></div></div>`;
 const PM_LEAD = 'Type a width and length, like 30x40. You see two typical prices at once: the building on its own, and the building with the slab our crew pours.';
 // Round 14, page 1 on phones and tablets (the table is for big screens): the same rows as the table, as two short ticked lists.
@@ -916,7 +920,7 @@ const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay'
   'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
   // Round 10: no "base" (it restyles the hero's Google chip and the closing band); r10base carries what these blocks need.
   // Round 11: none of the blocks that restyle a live section (map, slab), and no numbers or layouts block (those sections are gone).
-  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19', 'r20', 'r21', 'r21e', 'r21e1'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b', 'r20', 'r21', 'r21e', 'r21e2'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c', 'r20', 'r20c', 'r21', 'r21c'] };
+  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19', 'r20', 'r21', 'r21e', 'r21e1', 'r23b', 'r23b1'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b', 'r20', 'r21', 'r21e', 'r21e2', 'r23b', 'r23b2'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c', 'r20', 'r20c', 'r21', 'r21c'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).

@@ -2181,3 +2181,110 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
   .hv-pm--2 .hv-res .hv-res__s .hv-res__pr .hv-res__v b{font-size:clamp(28px,2.5vw,36px)}
   .hv-pm--2 .hv-cov--2{margin-top:clamp(28px,3.4vw,44px)}
 }
+/* round 23b */
+/*@r23b*/
+/* ==== Round 23b · Drafts 1 and 2 ==== */
+/* H1 (1024px up): Draft 3's hero (round 22 F5, copied): the quiz card's foot from 1440px; the compact proof card's top 20px
+   under the picture, so its foot meets the quiz card's; on tall screens the slim proof row ends at the quiz card's foot, the
+   picture's box giving up the row's room (this sheet is Drafts 1 and 2's own, so hero classes alone scope it) */
+@media(min-width:1440px){.hero.hero{--hv-q:1124px}}
+@media(min-width:1024px) and (min-height:821px) and (max-height:960px){.hero.hero{--pf-g:20px}}
+@media(min-width:1024px) and (min-height:961px){
+  .hero.hero .hero__media.hero__media{height:calc(var(--hv-q) - var(--hdr) - var(--pf-g) - 96px)}
+  .hero.hero .hv-pf.hv-pf{top:calc(var(--hv-q) - var(--hdr) - 96px)}
+  .hero.hero>.hero__grid.hero__grid{min-height:calc(var(--hv-q) - var(--hdr) + 40px)}
+}
+/* R1 (phones): the prices are the loudest words of the answer card: each price figure at least as large as the size name, and
+   as heavy */
+@media(max-width:767px){
+  .hv-pm .hv-res .hv-res__s .hv-res__sz.hv-res__sz{font-size:clamp(20px,6.4vw,26px)}
+  .hv-pm .hv-res .hv-res__s .hv-res__pr .hv-res__v b.n{font-size:clamp(21px,7vw,28px)}
+}
+@media(max-width:359px){
+  .hv-pm .hv-res .hv-res__s .hv-res__sz.hv-res__sz{font-size:20px}
+  .hv-pm .hv-res .hv-res__s .hv-res__pr .hv-res__v b.n{font-size:20px}
+}
+/* R2 (short phones, 600px tall or less): the picture spans the card's inner width, whole; the height is won from the words: the
+   pill on the size name's line, the two prices side by side as two columns (label over amount), tighter gaps */
+@media(max-width:767px) and (max-height:600px){
+  .hv-pm .hv-res .hv-res__s .hv-res__ph.hv-res__ph{display:block}
+  .hv-pm .hv-res .hv-res__s .hv-res__ph.hv-res__ph img{width:100%;max-width:none;height:auto;max-height:none}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd.hv-res__bd{flex-flow:row wrap;align-items:center;column-gap:10px;padding-top:10px}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd.hv-res__bd>*{flex:1 1 100%}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__you,.hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__ex{flex:none;align-self:center}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__sz.hv-res__sz{flex:0 0 auto;margin-top:0;white-space:nowrap}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__lb{flex-basis:100%}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__pr.hv-res__pr{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:8px}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__pr--1.hv-res__pr--1{grid-template-columns:minmax(0,1fr)!important}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__pr.hv-res__pr>div{display:block!important;padding:6px 8px 7px}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__pr.hv-res__pr>div+div{border-top:0;border-left:2px solid var(--t1)}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__pr dt{display:block;font-size:9.5px;letter-spacing:.04em}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__pr dd{margin-top:3px}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__pr .hv-res__v{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:4px}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__pr .hv-res__v b.n{white-space:nowrap}
+  .hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__act{margin-top:10px}
+}
+@media(max-width:359px) and (max-height:600px){.hv-pm .hv-res .hv-res__s .hv-res__bd .hv-res__you.hv-res__you{font-size:9.5px;letter-spacing:.04em}}
+/*@r23b1*/
+/* ==== Round 23b · Draft 1 ==== */
+/* R1 (short laptop screens, 820px tall or less): the size name a step under the price figures (30px), so the prices are the
+   loudest words; the card is no taller than before */
+@media(min-width:901px) and (max-height:820px){.hv-pm--1 .hv-res .hv-res__s .hv-res__sz.hv-res__sz{font-size:28px}}
+/* D1a (901px up): the panel's two columns end level, with no dead block in the words column: the small print under the card
+   ("Typical prices, plus tax …") moves to the foot of the words column, under the covers lists, and the card alone fills the
+   right column; the unlisted-size notice sits above the card's buttons, so it is on screen with the answer (screens 821px
+   tall and up) */
+@media(min-width:901px){
+  .hv-pm--1 .hv-pm__grid.hv-pm__panel{grid-template-rows:1fr auto}
+  .hv-pm--1 .hv-pm__out.hv-pm__out{display:contents}
+  .hv-pm--1 .hv-pm__copy{grid-column:1;grid-row:1}
+  .hv-pm--1 .hv-pm__out>.hv-res{grid-column:2;grid-row:1/3;align-self:start}
+  .hv-pm--1 .hv-pm__out>.hv-pm__note{grid-column:1;grid-row:2;align-self:end;margin:0}
+}
+/* (821px tall and up; on shorter laptop screens the card's button needs all the height, so the notice stays under it) */
+@media(min-width:901px) and (min-height:821px){
+  .hv-pm--1 .hv-res .hv-res__s .hv-res__bd>.hv-res__hn{order:1;margin:16px 0 0}
+  .hv-pm--1 .hv-res .hv-res__s .hv-res__bd>.hv-res__act{order:2}
+}
+/*@r23b2*/
+/* ==== Round 23b · Draft 2 ==== */
+/* H1: the hero ends where Draft 3's does (40px under the quiz card), never taller than live's */
+@media(min-width:1024px) and (max-height:960px){.hero.hero:has(.hv-pf--2)>.hero__grid{min-height:calc(var(--hv-q) - var(--hdr) + 40px)}}
+/* R3 (under 360px): the white panel keeps 12px of room inside its edge (the answer no longer reaches out over it) */
+@media(max-width:359px){
+  .hv-pm--2 .hv-pm__panel.hv-pm__panel{padding-inline:12px}
+  .hv-pm--2 .hv-pm__out .hv-res.hv-res{margin-inline:0}
+}
+/* R1 (1024px up): the prices are the loudest words: the size name a step under the price figures */
+@media(min-width:1024px){
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__sz.hv-res__sz{font-size:clamp(28px,2.4vw,34px)}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__pr .hv-res__v b.n{font-size:clamp(30px,2.6vw,38px)}
+}
+/* D2a (phones): the heading, the lead and the chips start at the panel's inner edge, as the field and the answer do and as
+   the rest of the site reads; the lead at normal leading (three lines at 390px) */
+@media(max-width:767px){
+  .hv-pm--2 .hv-pm__copy.hv-pm__copy{padding-inline:0;text-align:left;justify-items:start}
+  .hv-pm--2 .hv-pm__copy>.eyebrow{justify-self:start;justify-content:flex-start;margin-inline:0}
+  .hv-pm--2 .hv-pm__copy>h2{justify-self:stretch;text-align:left}
+  .hv-pm--2 .hv-pm__copy>.lead{justify-self:stretch;margin-inline:0;font-size:16px;line-height:1.5;text-align:left}
+  .hv-pm--2 .hv-pm__copy .hv-find{justify-self:stretch}
+  .hv-pm--2 .hv-pm__copy .hv-find__try{justify-content:flex-start}
+  .hv-pm--2 .hv-res .hv-res__s>.hv-res__cap.hv-res__cap{padding-inline:0}
+}
+/* D2b (1024px up): the picture and the words end level after a search: the unlisted-size notice runs under both columns
+   (it is about the size typed, not the closest building), so the words column (pill, size, prices, buttons) stays about the
+   picture's height; the words' parts are placed on the answer's own grid */
+@media(min-width:1024px){
+  .hv-pm--2 .hv-res .hv-res__s.hv-res__s{grid-template-rows:repeat(6,auto) 1fr auto auto}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__bd.hv-res__bd{display:contents}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__ph.hv-res__ph{grid-column:1;grid-row:1/8}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__cap.hv-res__cap{grid-column:1;grid-row:8}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__bd>*{grid-column:2;min-width:0}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__bd>.hv-res__k{grid-row:1}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__bd>.hv-res__sz{grid-row:2}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__bd>.hv-res__meta{grid-row:3}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__bd>.hv-res__pr{grid-row:4}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__bd>.hv-res__sl{grid-row:5}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__bd>.hv-res__act{grid-row:6}
+  .hv-pm--2 .hv-res .hv-res__s .hv-res__bd>.hv-res__hn{grid-column:1/-1;grid-row:9;margin:28px 0 0}
+}

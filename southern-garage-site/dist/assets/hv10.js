@@ -131,7 +131,7 @@ var r = b.getBoundingClientRect(), bar = $('.obar'), bt = bar ? bar.getBoundingC
 if (r.top > Math.min(innerHeight, bt) - 160) window.scrollBy({ top: r.top - Math.min(innerHeight, bt) + 260, behavior: BEH });
 });
 });
-(function () { var sp = $('.hero [data-spots]'); if (!sp || !$('.hv-pf--3') || !window.ResizeObserver) return; var w0 = -1, h0 = -1, vw = innerWidth, vh = innerHeight;
+(function () { var sp = $('.hero [data-spots]'); if (!sp || !$('.hv-pf') || !window.ResizeObserver) return; var w0 = -1, h0 = -1, vw = innerWidth, vh = innerHeight;
 new ResizeObserver(function () { var w = sp.clientWidth, h = sp.clientHeight, real = vw !== innerWidth || vh !== innerHeight; vw = innerWidth; vh = innerHeight;
 if (w === w0 && h === h0) return; w0 = w; h0 = h; if (!real) window.dispatchEvent(new Event('resize')); }).observe(sp); })();
 var SCR = document.currentScript || $('script[data-hv-index]');
@@ -426,7 +426,7 @@ var dl = $('.hv-res__pr', a); dl.hidden = !c.prices.length; dl.classList.toggle(
 c.prices.forEach(function (q) { var dv = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = q[0];
 dd.innerHTML = '<span class="hv-res__v"><b class="n"></b> <span class="hv-res__tx">+ tax</span></span>'; wb($('b', dd), q[1]); dv.appendChild(dt); dv.appendChild(dd); dl.appendChild(dv); });
 var sl = $('.hv-res__sl', a); sl.textContent = c.unpriced ? 'Priced on your written quote.' : c.slab ? IDXT.slab : ''; sl.hidden = !(c.unpriced || c.slab);
-var q1 = c.alt ? { o: c.alt.o, name: c.alt.name, html: 'Price my <span class="hv-nw">' + esc(c.alt.name.replace(/ garage$/, '')) + '</span>' } : { o: c.quote.o, name: c.quote.name, html: esc(c.quote.txt) },
+var q1 = c.alt ? { o: c.alt.o, name: c.alt.name, html: '<span>Price my <span class="hv-nw">' + esc(c.alt.name.replace(/ garage$/, '')) + '</span></span>' } : { o: c.quote.o, name: c.quote.name, html: esc(c.quote.txt) },
 q2 = c.alt ? { o: c.quote.o, name: c.quote.name, html: esc(c.quote.txt) } : null;
 var q = $('.hv-res__act > [data-hv-quote]', a); q.setAttribute('data-hv-quote', JSON.stringify(q1.o)); q.setAttribute('data-hv-pick', q1.name); q.innerHTML = q1.html + ' ' + ARROW;
 var al = $('.hv-res__alt', a); al.hidden = !q2; if (q2) { al.setAttribute('data-hv-quote', JSON.stringify(q2.o)); al.setAttribute('data-hv-pick', q2.name); al.innerHTML = q2.html + ' ' + ARROW; } else al.removeAttribute('data-hv-quote');
