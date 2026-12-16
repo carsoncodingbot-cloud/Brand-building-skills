@@ -689,6 +689,12 @@ main>.sec{padding-block:clamp(48px,5vw,72px)}
 .hv-pk button{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;padding:0 14px;border:2px solid var(--t1);border-radius:12px;background:#fff;color:var(--t1);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
 .hv-pk button:hover{background:#F6F4F1}
 .hv-pk button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+/* Round 17: the line is always one line (a long layout name ends in "…"; the live region reads it whole), so the quiz card
+   lands where the live product card's button puts it. Phones: the line is the height of its button. */
+.hv-pk{flex-wrap:nowrap}
+.hv-pk b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hv-pk>span,.hv-pk button{flex:none}
+@media(max-width:767px){.hv-pk{min-height:44px;margin-bottom:8px;padding:0 0 0 12px;gap:8px;font-size:14px}.hv-pk>span{font-size:11px}.hv-pk button{min-height:44px;margin:-2px -2px -2px auto;padding:0 12px}}
 /* Round 14: no rule here reaches the page, the header, the menu, the bottom bar, the popup, the quiz or a live section (the
    page's overflow, the bar and the scroll padding are as live). The search list ends above the bar instead (hv10.js). */
 html:not(.js) .hv-find__try,html:not(.js) .hv-rail__nav{display:none}
@@ -974,12 +980,12 @@ html:not(.js) .hv-find__try,html:not(.js) .hv-rail__nav{display:none}
 .hv-st__rk{color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-wrap:balance}
 /* Round 14c, big screens: the heading and the search side by side, and the answer under them across the whole width, one wide
    object: the picture whole at its own shape on the left (53%), the size, the two prices and the button on the right */
-@media(min-width:1100px){
+@media(min-width:1024px){
   .hv-st__top{grid-template-columns:minmax(0,1fr);gap:clamp(32px,3.4vw,48px)}
   .hv-st__tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"e l" "h f";column-gap:clamp(32px,5vw,72px);align-items:end}
   .hv-st__tool>.eyebrow{grid-area:e;align-self:start}.hv-st__tool>h2{grid-area:h}.hv-st__tool>.lead{grid-area:l;margin-top:0}.hv-st__tool>.hv-find{grid-area:f;margin-top:0}
 }
-@media(min-width:1100px){
+@media(min-width:1024px){
   .hv-res--mini .hv-res__s{display:grid;grid-template-columns:minmax(0,53fr) minmax(0,47fr);align-items:stretch}
   .hv-res--mini .hv-res__ph{display:flex;align-items:center;aspect-ratio:auto;border-bottom:0;border-right:2px solid var(--t1)}
   .hv-res--mini .hv-res__bd{justify-content:center;padding:clamp(20px,2.6vw,32px) clamp(20px,2.8vw,36px)}
@@ -1052,16 +1058,16 @@ html:not(.js) .hv-find__try,html:not(.js) .hv-rail__nav{display:none}
 .hv-res.hv-res--stack .hv-res__s .hv-res__v{flex-wrap:wrap}.hv-res.hv-res--stack .hv-res__s .hv-res__pr>div{flex-wrap:wrap}
 /* page 1: white card on the dark section; its ink border meets the dark ground, so the visible edge is its hard orange shadow */
 .hv-pm--1 .hv-res{border-color:var(--t1);box-shadow:0 7px 0 var(--orange)}
-/* page 3 between 641 and 1099px: the search and the answer side by side, picture on top; picture to the left from 1100px,
+/* page 3 between 641 and 1023px: the search and the answer side by side, picture on top; picture to the left from 1024px,
    the picture cell at the picture's own shape, the words beside it top-aligned with their own divider */
-@media(min-width:1100px){
+@media(min-width:1024px){
   .hv-res--mini .hv-res__s{align-items:start}
   .hv-res--mini .hv-res__ph{display:block;align-self:start;border-right:0}
   .hv-res--mini .hv-res__bd{align-self:stretch;justify-content:center;border-left:2px solid var(--t1);margin-left:-2px}
   .hv-res--mini .hv-res__s .hv-res__sz{font-size:38px}
   .hv-res--mini .hv-res__s .hv-res__pr .hv-res__v b{font-size:44px}
 }
-@media(max-width:1099px){.hv-res--mini .hv-res__ph{border-bottom:2px solid var(--t1)}}
+@media(max-width:1023px){.hv-res--mini .hv-res__ph{border-bottom:2px solid var(--t1)}}
 /* R4 page 3 on phones: before anything is typed there is no example card (round 16: without JavaScript it shows, since the search cannot); the rail's product cards right below carry the
    pictures and both prices */
 @media(max-width:640px){html.js .hv-st__top>.hv-res.is-ex{display:none}}
@@ -1241,20 +1247,22 @@ a.hv-pf1__g:hover .hv-pf__go{text-decoration:none}
 @media(min-width:1024px){.hv-pf1__gr>svg{width:52px;height:52px}.hv-pf1__gr>b{font-size:44px}.hv-pf__n{font-size:26px}}
 /* The hero's 1px foot line goes: the proof card is the hero's last thing, and the paper runs on (pages 2 and 3) */
 .hero:has(.hv-pf){border-bottom-color:transparent}
-/* Desktop: the proof card sits in the empty paper under the hero's picture (all three pages), from 24px right of the quiz card
-   to the container's right edge, its top 28px under the picture, its foot no lower than the quiz card's foot + 8px. It only goes
-   there where it fits: one row from 1200px wide, the stacked card (Google across the top, three facts below) from 992px to 1199px
-   (420px+ wide). The height limits are measured: above them the picture runs so far down that the card would end more than 8px
-   under the quiz's foot, so taller viewports keep it under the quiz at the quiz's width. */
-@media(min-width:1200px) and (max-width:1279px) and (max-height:912px),(min-width:1280px) and (max-width:1365px) and (max-height:924px),(min-width:1366px) and (max-height:936px),(min-width:992px) and (max-width:1099px) and (max-height:824px),(min-width:1100px) and (max-width:1199px) and (max-height:860px){
+/* Round 17 · the proof card's place and the hero's foot (all three pages).
+   Two-column hero from 992px (where the room under the picture is 420px+ wide): the card sits in the empty paper under the
+   hero's picture, 28px under it, from 24px right of the quiz card to the container's right edge, at any viewport height; the
+   hero is as tall as its taller column needs (the picture's height plus the card), so nothing is cut and nothing falls back.
+   Narrower: under the quiz card, in its column. The hero ends 48px (phones) or 72px (768px up) under its lowest element's
+   shadow, whichever that is (the padding below holds the shadow and the hero's 1px foot line). --hv-pfh is the card's height under the picture (measured; the card is at least that tall). */
+.hero:has(.hv-pf)>.hero__grid{padding-bottom:0}
+.hero__copy:has(>.hv-pf){padding-bottom:52px}
+.hv-pf.hv-pf{margin-bottom:0}
+@media(min-width:640px){.hero__copy:has(>.hv-pf){padding-bottom:54px}}
+@media(min-width:768px){.hero__copy:has(>.hv-pf){padding-bottom:78px}}
+@media(min-width:992px){
+  .hero{--hv-pfh:172px}
   .hv-pf{position:absolute;z-index:1;top:calc(max(560px,min(100%,100vh - var(--hdr))) + 28px);left:calc(max(var(--gut),(100vw - var(--wrap))/2) + 524px);right:max(var(--gut),(100vw - var(--wrap))/2);width:auto;max-width:none;margin:0}
-}
-@media(min-width:1200px) and (max-width:1279px) and (max-height:912px),(min-width:1280px) and (max-width:1365px) and (max-height:924px),(min-width:1366px) and (max-height:936px){
-  .hv-pf1{grid-template-columns:minmax(0,.9fr) minmax(0,2.1fr)}
-  .hv-pf1__g{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
-  .hv-pf1__gr{flex-wrap:wrap;row-gap:6px}
-  .hv-pf__l{border-top:0;border-left:1px solid var(--line2)}
-  .hv-pf__c{justify-content:center}
+  .hv-pf1{min-height:var(--hv-pfh);grid-template-rows:auto 1fr}
+  .hero:has(.hv-pf)>.hero__grid{min-height:calc(max(560px,100vh - var(--hdr)) + 28px + var(--hv-pfh) + 7px + 71px)}
 }
 
 /* ---- The answer card: the lines round 16 adds ---- */
@@ -1339,12 +1347,6 @@ main>.sec,main>.lbar{border-block:0}
 .lbar+.sec{padding-top:clamp(36px,4.4vw,56px)}
 /*@r16a*/
 /* ==== Page 1 · "statement" ==== */
-/* the dark price section starts 96px (phones) / 120px (desktop) under the proof card's shadow */
-.hv-pf--1{margin-bottom:67px}
-@media(min-width:641px) and (max-width:900px){.hv-pf--1{margin-bottom:calc(127px - 34px)}}
-@media(min-width:901px){.hv-pf--1{margin-bottom:calc(127px - clamp(40px,5vw,64px))}}
-/* with the proof card under the picture, the quiz card is the hero's foot: the dark section starts 120px+ under it (and the card) */
-@media(min-width:1200px) and (max-width:1279px) and (max-height:912px),(min-width:1280px) and (max-width:1365px) and (max-height:924px),(min-width:1366px) and (max-height:936px),(min-width:992px) and (max-width:1099px) and (max-height:824px),(min-width:1100px) and (max-width:1199px) and (max-height:860px){.hero__copy:has(>.hv-pf--1){padding-bottom:calc(135px - clamp(40px,5vw,64px))}}
 @media(max-width:640px){
   .hv-pm--1{padding-block:64px}
   .hv-pm--1 .hv-pm__grid{row-gap:24px}
@@ -1396,10 +1398,10 @@ main>.sec,main>.lbar{border-block:0}
 .hv-st .hv-st__hd .eyebrow{margin-bottom:18px}
 .hv-st .hv-st__ask .lead{margin-top:20px}
 .hv-st .hv-st__ask .hv-find{margin-top:22px}
-/* 1100px up: the heading on the left, the lead and the search on the right, then one wide card across the content width:
+/* 1024px up (round 17; 1100 before): the heading on the left, the lead and the search on the right, then one wide card across the content width:
    the picture on the left filling its column edge to edge (58%, whole, at its own shape), the size, prices and button on the
-   right, centred against it. Below 1100px the card is stacked, its picture across the top. */
-@media(min-width:1100px){
+   right, centred against it. Below 1024px the card is stacked, its picture across the top. */
+@media(min-width:1024px){
   .hv-st__top{grid-template-columns:minmax(0,1fr);gap:clamp(36px,3.4vw,48px);align-items:start}
   .hv-st__tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:none;column-gap:clamp(32px,5vw,72px);align-items:end}
   .hv-st .hv-st__ask .lead{margin-top:0}
@@ -1420,8 +1422,8 @@ main>.sec,main>.lbar{border-block:0}
   .hv-res--mini .hv-res__act{grid-row:8;column-gap:18px;row-gap:10px;margin-bottom:var(--by)}
   .hv-res--mini .hv-res__s--w{--by:12px}
 }
-/* 1100-1279px: the button a little narrower, so it and its link share one line beside the picture */
-@media(min-width:1100px) and (max-width:1279px){
+/* 1024-1279px: the button a little narrower, so it and its link share one line beside the picture */
+@media(min-width:1024px) and (max-width:1279px){
   .hv-res--mini .hv-res__s{--by:14px}
   .hv-res--mini .hv-res__act .btn{padding-inline:18px}
   .hv-res--mini .hv-res__s .hv-res__sz{font-size:clamp(32px,2.7vw,38px)}
@@ -1437,10 +1439,75 @@ main>.sec,main>.lbar{border-block:0}
 @media(max-width:640px){.hv-st__rl{font-size:15px}}
 /* the answer card: at most 644px (its picture file is sharp at 2x), and on short screens narrow enough that its button
    clears the bottom bar */
-@media(min-width:641px) and (max-width:1099px){.hv-st__top>.hv-res{justify-self:center;width:100%;max-width:min(644px,max(440px,calc((100vh - 444px) * 1.5)))}}
+@media(min-width:641px) and (max-width:1023px){.hv-st__top>.hv-res{justify-self:center;width:100%;max-width:min(644px,max(440px,calc((100vh - 444px) * 1.5)))}}
 /* surfaces */
 .hv-st,#payment,.stk,#areas,.lbar,#builds,#faq{background:var(--ink2)}
 #reviews,#buildings,#concrete,#design-3d,#builds+.sec{background:#fff}
+/*@r17*/
+/* ==== Round 17 (pages home-1/2/3) ==== */
+/* The answer card: the head note (what was typed, when the card shows something else) sits under the button row, so the
+   size, both prices and the button come first; the pill above the size says on its own what the prices are for */
+.hv-res__bd>.hv-res__hn{order:9;margin:14px 0 0}
+/* On the tightest cards (t2) the slab line ("The concrete slab is a separate line…") also goes under the buttons, so the picture
+   keeps a share of the screen on small phones */
+.hv-res.hv-res--t2 .hv-res__bd>.hv-res__sl{order:8;margin-top:12px}
+/* While an answer's picture is on its way the card already showing stays; the search button shows it is working */
+.hv-find.hv-busy .hv-find__go{cursor:progress}
+.hv-find.hv-busy .hv-find__go svg{animation:hv-blink .8s linear infinite}
+@keyframes hv-blink{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}
+.hv-res.hv-busy{cursor:progress}
+/* The new picture comes in already painted (it is decoded before the swap): a slight settle, never a fade from blank */
+.hv-res__s.hv-enter .hv-res__ph img{animation-name:hv-snap}
+@keyframes hv-snap{from{transform:scale(.98)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.hv-find.hv-busy .hv-find__go svg{animation:none;opacity:.5}}
+/* The proof card's labels break the same way at every width: the Google line on one line; each fact exactly two lines, the
+   figure with its unit first ("6 to 10 weeks"), the words under it ("typical delivery"); the three cells the same height.
+   Three cells side by side where they fit (the card 560px+ wide, and under the picture); on narrower phones one under another. */
+.hv-pf1{container-type:inline-size}
+.hv-pf1__gt,.hv-pf__n,.hv-pf__t{white-space:nowrap}
+.hv-pf__c,.hv-pf__c.hv-pf__c{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:4px}
+.hv-pf__n,.hv-pf__n.hv-pf__n{width:auto;font-size:clamp(17px,3.6cqi,24px)}
+.hv-pf__t,.hv-pf__t.hv-pf__t{flex:none;font-size:clamp(13px,2.4cqi,15px);text-wrap:nowrap}
+.hv-pf__l{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:599px){
+  .hv-pf__l.hv-pf__l{grid-template-columns:minmax(0,1fr)}
+  .hv-pf__i+.hv-pf__i{border-left:0;border-top:1px solid var(--line2)}
+  .hv-pf__c.hv-pf__c{padding:11px 18px 12px}
+  .hv-pf__n.hv-pf__n{font-size:20px}.hv-pf__t.hv-pf__t{font-size:14px}
+}
+@media(min-width:992px){.hv-pf1__g{flex-wrap:nowrap;gap:6px 12px}.hv-pf1__st,.hv-pf1__st svg,.hv-pf1__gr>svg{flex:none}.hv-pf1__gr>svg{width:clamp(36px,7.6cqi,52px);height:clamp(36px,7.6cqi,52px)}.hv-pf1__gr>b{font-size:clamp(30px,6.4cqi,44px)}.hv-pf1__st svg{width:clamp(14px,2.8cqi,19px);height:clamp(14px,2.8cqi,19px)}.hv-pf1__gt{font-size:clamp(14px,2.4cqi,16px)}.hv-pf__c.hv-pf__c{justify-content:center}.hv-pf1 .hv-pf__i{display:flex;flex-direction:column;justify-content:center}}
+/*@r17a*/
+/* ==== Round 17 · page 1 ==== */
+/* the answer card on the dark section: a clean white card, no orange lip under it */
+.hv-pm--1 .hv-res{box-shadow:none}
+/*@r17b*/
+/* ==== Round 17 · page 2 ==== */
+/* surfaces: hero on paper, the price section white, the rail on paper, then alternating (never three of one in a row) */
+#price{background:#fff}
+#sizes,#payment,.stk,#areas,.lbar,#builds,#faq{background:var(--ink2)}
+#reviews,#buildings,#concrete,#design-3d,#builds+.sec{background:#fff}
+/* "What each price covers" on phones: one icon (the chevron), not the site's "+" as well */
+.hv-cov__sum::after{content:none}
+/*@r17c*/
+/* ==== Round 17 · page 3 ==== */
+/* 1024px up: the heading and the lead start on one line (eyebrow and lead tops aligned), the search 22px under the lead; the
+   card's words start at the top beside the picture; the slab line at the foot is the card's own white with a hairline */
+@media(min-width:1024px){
+  .hv-st__tool{align-items:start}
+  .hv-st .hv-st__ask .hv-find{margin-top:22px}
+  .hv-res--mini .hv-res__s{grid-template-rows:auto auto repeat(6,auto) 1fr auto auto}
+  .hv-res--mini .hv-res__bd>.hv-res__sl{background:#fff;border-top:1px solid var(--line2)}
+}
+/* phones and tablets: the rail is a sub-part of the price section, not a second section: no second eyebrow, its heading one
+   step under the section heading, set apart by a hairline and 40px */
+@media(max-width:1023px){
+  .hv-st .hv-st__rail{margin-top:40px;padding-top:40px;border-top:1px solid var(--line2)}
+  .hv-st__rt>.eyebrow{display:none}
+  .hv-st .hv-st__rk{font-size:22px}
+}
+/* surfaces: hero on paper, the price section white, then alternating */
+.hv-st,#payment,.stk,#areas,.lbar,#builds,#faq{background:#fff}
+#reviews,#buildings,#concrete,#design-3d,#builds+.sec{background:var(--ink2)}
 /*@h15c*/
 /* 15c phone hero tightening — owner approved Dec 15 2026, drafts only.
    Phones (<= 767px) only. Same words, same picture (whole, full width, same place), hotspots, size card, seal and quiz steps.

@@ -736,13 +736,14 @@ const factBox = (p, f, { src = false } = {}) => {
 //   3 · a full-width band in the pale tint between two ink rules, figures in ink, labels in tracked capitals, thin orange
 //       dividers, running straight into the white price section.
 // Each box (each card on page 1) rises into place as one unit, figure and words together (hv10.js), never one without the other.
+// Round 17: each fact is its figure with its unit ("6 to 10 weeks"), then its words ("typical delivery"): same words, same order.
 // Round 16: one raised white card on all three pages, inside the hero, under the quiz card (page 2 on wide screens: under the
 // hero's picture). Only the Google cell is a link (the warranty has no page of its own to point to, so the three facts are
 // plain words, none with an arrow).
 const proof1 = (p, k = 1) => { const f = FACTS(), g = f[0], stars = `<span class="hv-pf1__st" aria-hidden="true">${p.STAR.repeat(5)}</span>`;
   return `<div class="hv-pf hv-pf--${k}" id="proof" role="group" aria-label="At a glance"><div class="hv-pf1 hv-pf__a">
 <a class="hv-pf1__g" href="${esc(g.href)}" rel="noopener" target="_blank"><span class="hv-pf1__gr">${gMark(p)}<b class="n">${g.num}</b>${stars}</span><span class="hv-pf1__gt">${g.label.replace(/ (\S+)$/, ' <span class="hv-nw">$1<span class="hv-pf__go" aria-hidden="true">&nbsp;→</span></span>')}</span><span class="sr"> (opens Google)</span></a>
-<ul class="hv-pf__l">${f.slice(1).map((x) => factBox(p, { ...x, href: '' })).join('')}</ul></div></div>`; };
+<ul class="hv-pf__l">${f.slice(1).map((x) => `<li class="hv-pf__i hv-pf__a"><p class="hv-pf__c hv-pf__c--txt"><b class="hv-pf__n n"><span>${x.num}${x.unit ? ` ${x.unit}` : ''}</span></b> <span class="hv-pf__t">${x.label}</span></p></li>`).join('')}</ul></div></div>`; };
 // Round 14d: one proof block on all three pages (the owner's pick); the pages differ in its surface (homevar.css).
 const proof = (p, k) => proof1(p, k);
 
@@ -773,7 +774,7 @@ const PM_LEAD = 'Type a width and length, like 30x40. You see two typical prices
 const COV = () => { const only = INC_ROWS.filter((r) => r[1]).map((r) => r[0]), slab = INC_ROWS.filter((r) => !r[1] && r[2]).map((r) => r[0]);
   need(only.length === 4 && slab.length === 1, 'covers rows');
   return `<div class="hv-cov" role="group" aria-label="What each price covers"><p class="hv-cov__h">What each price covers</p><div class="hv-cov__c"><p class="hv-cov__t">Building only</p><ul>${only.map((t) => `<li>${TICK}${t}</li>`).join('')}</ul></div><div class="hv-cov__c hv-cov__c--s"><p class="hv-cov__t">Building + slab</p><ul><li>${TICK}All of that, plus</li>${slab.map((t) => `<li>${TICK}${t}</li>`).join('')}</ul></div></div>`; };
-const pmNote = () => `<p class="note hv-pm__note">Typical prices, plus tax. Pictures are illustrations of each size. <a class="o" href="#prices-note">What each price&nbsp;covers</a></p>`;
+const pmNote = () => `<p class="note hv-pm__note">Typical prices, plus tax. The images are illustrations of each size. <a class="o" href="#prices-note">What each price&nbsp;covers</a></p>`;
 const PM_HEAD = '<div class="eyebrow">Your price</div><h2>See your price. <span class="o">Slab and all.</span></h2>';
 // 1 · Dark, full width. The search and what each price covers on the left; the example, large, on the right (under it on phones).
 // Round 16, 1 · "statement": dark; the words, the search and what each price covers on the left, the answer card on the right.
@@ -793,7 +794,7 @@ const cov2 = () => { const head = '<div class="hv-cov" role="group" aria-label="
 <details class="hv-cov--fold"><summary class="hv-cov__sum">What each price covers${CHEV}</summary><div class="hv-cov hv-cov--2b">${cols}</div></details>`; };
 const price2 = () => `<section class="sec hv-pm hv-pm--2" id="price"><div class="wrap hv-pm__col"><div class="hv-pm__copy">${PM_HEAD}<p class="lead">${PM2_LEAD}</p>
 ${finder({ id: 'hv2', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40' })}</div>
-<div class="hv-pm__out rv">${resPanel({ id: 'hv2', cls: 'hv-res--tag', sizes: '(max-width:720px) calc(100vw - 24px), 680px' })}${cov2()}</div></div></section>`;
+<div class="hv-pm__out rv">${resPanel({ id: 'hv2', cls: 'hv-res--tag', sizes: '(max-width:720px) calc(100vw - 24px), 640px' })}${cov2()}</div></div></section>`;
 // 3 · One section: the search and its answer on the left, the live product rail on the right (under it below 1100px). Typing
 // a size shows its card on the left and brings the same card into view in the rail, marked.
 const railArrows = `<div class="hv-rail__nav" data-hv-railnav><button type="button" class="hv-rail__b" data-hv-rail="-1" aria-label="Previous buildings"><svg ${S}><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hv-rail__b" data-hv-rail="1" aria-label="Next buildings"><svg ${S}><path d="M9 5l7 7-7 7"/></svg></button></div>`;
@@ -811,14 +812,21 @@ const CHEV = `<svg ${S} stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg>`;
 const priceTable = () => `<div class="hv-lad hv-lad--c is-open" data-hv-lad><div class="hv-lad__h" aria-hidden="true"><span>Size</span><span>Building only</span><span>Building + slab</span><span></span></div>
 <ol>${BY_WL.map((s) => { const p = priceOf(s.slug);
   return `<li class="hv-lad__r" data-hv-size="${s.w}x${s.l}"><a class="hv-lad__sz" href="/steel-buildings/${s.slug}/"><b class="n">${XS(s.w, s.l, s.h)}</b><span><span>${esc(s.label)}</span> · <span class="n hv-nw">${num(s.w * s.l)} sq ft</span></span></a><span class="hv-lad__p hv-lad__p1"><small>Building only</small><span><b class="n">${p.only}</b><i>+ tax</i></span></span><span class="hv-lad__p hv-lad__p2"><small>Building + slab</small><span><b class="n">${p.slab}</b><i>+ tax</i></span></span><a class="hv-lad__go" href="#sg-quote" data-hv-quote="${qAttr({ building_type: 'Garage', size: `${s.w}x${s.l}x${s.h}` })}" data-hv-pick="${XS(s.w, s.l, s.h)} garage" aria-label="${BTN}: ${s.w} by ${s.l}"><span class="hv-lad__gt">${BTN}</span> ${ARROW}</a></li>`; }).join('')}</ol></div>`;
-const priceFold = () => `<details class="hv-pl" id="prices" data-hv-pl><summary class="hv-pl__btn"><span>See all ${BY_AREA.length} sizes side by side</span>${CHEV}</summary>
-<div class="hv-pl__body"><p class="hv-pl__lead">Listed by width, then length, with both typical prices.</p>${priceTable()}${priceFoot()}</div></details>`;
+// Round 17: the fold holds the table only; the small print under it is the live section's own, shown (liveNotes)
+const priceFold = () => `<details class="hv-pl" id="prices" data-hv-pl><summary class="hv-pl__btn"><span>Show all ${BY_AREA.length} sizes side by side</span>${CHEV}</summary>
+<div class="hv-pl__body"><p class="hv-pl__lead">Listed by width, then length, with both typical prices.</p>${priceTable()}</div></details>`;
+// Round 17: the live sizes section's two lines of small print, word for word and shown as on live (the price note, with its
+// effective date, and "Shown in Pewter Gray with a black roof and trim. The images are illustrations of each size."), taken
+// from pages.mjs buildingsSection at build time. The build stops if either is gone.
+const liveNotes = (p) => { const m = p.buildingsSection().match(/<p class="note cards__price">([^<]*)<\/p><p class="note">(Shown in Pewter Gray with a black roof and trim\. The images are illustrations of each size\.)<\/p><\/div><\/section>$/);
+  if (!m || !m[1].startsWith(PRICE_LINE) || !m[1].includes(`Prices effective ${PRICE_DATE}.`)) throw new Error('round 17: live sizes notes not found');
+  return `<div class="hv-pr__notes"><p class="note cards__price" id="prices-note">${m[1]}</p><p class="note">${m[2]}</p></div>`; };
 const railBlock = (p, { kicker = '' } = {}) => { const n = BY_AREA.length;
   return `${kicker}<a class="hv-skip" href="#sizes-end">Skip the building cards</a>
 <div class="cards hv-prail" data-hv-rail-track data-hv-count="${n}" role="region" aria-label="Our ${n} standard buildings, scroll sideways for more">${BY_AREA.map((s) => productCard(p, s)).join('')}</div>
 <div class="hv-pr__foot" id="sizes-end"><div class="hv-pr__prog" aria-hidden="true"><span class="hv-pr__bar"><i data-hv-prog-bar></i></span><span class="hv-pr__pos n" data-hv-prog>1 of ${n}</span></div></div>
-<div class="hv-pr__row"><p class="note hv-pr__note">Typical prices, plus tax. Pictures are illustrations of each size. <a class="o" href="#prices-note">What each price&nbsp;covers</a></p>
-${priceFold()}</div>
+<div class="hv-pr__row">${priceFold()}</div>
+${liveNotes(p)}
 ${askRow(p)}`; };
 // Round 16: the live sizes section's own heading and lead, word for word (pages.mjs buildingsSection)
 const liveSizesHead = (p) => { const m = p.buildingsSection().match(/<div class="eyebrow">Our buildings<\/div><h2>([^]*?)<\/h2><\/div><p class="lead">([^<]*)<\/p>/); if (!m) throw new Error('round 16: live sizes heading not found'); return { h: m[1], lead: m[2] }; };
@@ -834,7 +842,7 @@ const story3 = (p) => { const n = BY_AREA.length, lv = liveSizesHead(p);
   return `<section class="sec hv-st hv-pr" id="sizes" data-hv-r10><div class="wrap"><div class="hv-st__top"><div class="hv-st__tool"><div class="hv-st__hd">${PM_HEAD}</div>
 <div class="hv-st__ask"><p class="lead">Type a size, or pick one of our ${n} buildings below. Each shows its price on its own and with our slab.</p>
 ${finder({ id: 'hv3', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40' })}</div></div>
-${resPanel({ id: 'hv3', cls: 'hv-res--mini', sizes: '(max-width:900px) calc(100vw - 24px), (max-width:1099px) 644px, 700px' })}</div>
+${resPanel({ id: 'hv3', cls: 'hv-res--mini', sizes: '(max-width:900px) calc(100vw - 24px), (max-width:1023px) 644px, 700px' })}</div>
 <div class="hv-st__rail">${railBlock(p, { kicker: `<div class="hv-st__rh"><div class="hv-st__rt"><p class="eyebrow">Our buildings</p><h3 class="hv-st__rk">${lv.h}</h3><p class="hv-st__rl">${lv.lead}</p></div>${railArrows}</div>` })}</div></div></section>`; };
 
 // ================= Pages =================
@@ -845,7 +853,7 @@ const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay'
   'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
   // Round 10: no "base" (it restyles the hero's Google chip and the closing band); r10base carries what these blocks need.
   // Round 11: none of the blocks that restyle a live section (map, slab), and no numbers or layouts block (those sections are gone).
-  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b'], 'home-3': ['find', 'pr', 'lad', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c'] };
+  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b'], 'home-3': ['find', 'pr', 'lad', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).
