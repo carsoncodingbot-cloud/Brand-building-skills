@@ -1508,6 +1508,157 @@ main>.sec,main>.lbar{border-block:0}
 /* surfaces: hero on paper, the price section white, then alternating */
 .hv-st,#payment,.stk,#areas,.lbar,#builds,#faq{background:#fff}
 #reviews,#buildings,#concrete,#design-3d,#builds+.sec{background:var(--ink2)}
+/*@r18c*/
+/* ==== Round 18 · page 3: the row is the answer ==== */
+/* The answer line under the field and its chips: room for its longest line is kept at all times (two lines on big screens,
+   three on phones), so an answer appearing, changing or going never moves the rail or anything under it. The note for a
+   search that finds no size ("is not a building size we list", "Nothing matched") is shown in the same place. */
+.hv-st__ans{max-width:600px;min-height:calc(2 * 1.45em);margin-top:14px;color:var(--t2);font-size:14.5px;font-weight:700;line-height:1.45;text-wrap:pretty}
+.hv-st__say{margin:0}
+.hv-st__say b{color:var(--t1);font-weight:900;white-space:nowrap}
+.hv-st__t .hv-st__hn{color:var(--t2)}
+.hv-st__ans .hv-find__note{margin:0;font-size:inherit;line-height:inherit}
+.hv-st__alt{display:inline-flex;align-items:center;min-height:0;margin:-12px 0 -12px 10px;padding:12px 0;line-height:inherit;vertical-align:baseline;border:0;background:none;color:var(--t1);font:inherit;font-weight:900;cursor:pointer;white-space:nowrap}
+.hv-st__alt>span{box-shadow:0 2px 0 var(--orange)}
+.hv-st__alt svg{width:15px;height:15px;margin-left:6px;vertical-align:-2px;color:var(--orange)}
+.hv-st__alt:hover>span{box-shadow:0 3px 0 var(--orange)}
+.hv-st__alt:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:12px}
+@media(max-width:640px){.hv-st__ans{min-height:calc(3 * 1.45em);margin-top:12px;font-size:13.5px}.hv-st__alt{margin-left:0}}
+@media(max-width:374px){.hv-st__ans{min-height:calc(3 * 1.45em)}}
+/* The rail sits closer to the search (the answer line keeps its room above it); its top padding holds the "Your size" tab, the
+   same distance taken off above it so the cards stay where they were, and the rail's heading stays over that padding */
+.hv-st .hv-st__rail{margin-top:clamp(28px,3vw,40px)}
+@media(max-width:1023px){.hv-st .hv-st__rail{margin-top:14px;padding-top:22px}}
+@media(max-width:640px){.hv-st .hv-st__rl{margin-top:6px;font-size:14px;line-height:1.45}}
+.hv-st__rh{position:relative;z-index:2}
+.hv-st .hv-prail{padding-top:40px;margin-top:-28px}
+/* The card a search marks: a 3px orange ring round the live card (the card's own ink edge and lip stay), and a tab on its top
+   edge, in the rail's padding, never on the picture. Its price action becomes the solid button, its specs link a plain link
+   (each keeps its own box, so nothing in the card moves). Every other card looks as at rest. */
+.hv-prail>.card.hv-sel{box-shadow:0 0 0 3px var(--orange),0 8px 0 var(--t1)}
+.hv-prail>.card.hv-sel:hover{box-shadow:0 0 0 3px var(--orange),0 12px 0 var(--t1)}
+.hv-sel__tab{position:absolute;top:13px;z-index:3;display:flex;align-items:center;height:24px;padding:1px 12px 0;border-radius:12px 12px 0 0;background:var(--orange);color:var(--t1);font-size:11px;font-weight:900;letter-spacing:.09em;line-height:1;text-transform:uppercase;white-space:nowrap;pointer-events:none;transition:transform .35s var(--ease)}
+.hv-prail>.card.hv-sel:hover+.hv-sel__tab{transform:translateY(-4px)}
+.hv-prail>.card.hv-sel .card__btn{background:transparent;border-color:transparent;box-shadow:none;color:var(--t1)}
+.hv-prail>.card.hv-sel .card__btn svg{color:var(--orange)}
+.hv-prail>.card.hv-sel .card__btn:hover{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
+.hv-prail>.card.hv-sel .card__more{border:2px solid var(--t1);border-radius:14px;background:var(--orange);color:var(--t1);box-shadow:0 4px 0 var(--t1);font-size:13px;letter-spacing:.05em}
+.hv-prail>.card.hv-sel .card__more svg{color:var(--t1)}
+.hv-prail>.card.hv-sel .card__more:hover{color:var(--t1);transform:translateY(-1px);box-shadow:0 5px 0 var(--t1)}
+@media(prefers-reduced-motion:reduce){.hv-sel__tab{transition:none}.hv-prail>.card.hv-sel .card__more:hover{transform:none}}
+/* A card made for a size that has none of its own: the same card; a 16:9 layout picture shows whole in the card's frame */
+.hv-tmp.hv-tmp--w .ph img{object-fit:contain}
+.hv-tmp .cprice[hidden]{display:none}
+.hv-tmp .cprice.hv-tmp__one{grid-template-columns:minmax(0,1fr)}
+.hv-tmp__cap{margin:-4px 0 12px;color:var(--t3);font-size:12.5px;font-weight:700;line-height:1.35}
+.hv-tmp .card__row{justify-content:flex-start}
+/* What each price covers, under the rail, then the small print, shown */
+.hv-st__inc{margin-top:28px}
+.hv-st__ih{color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hv-st__inc .hv-inc{margin-top:12px}
+.hv-st .hv-pr__notes{margin-top:18px}
+/* ==== Round 18 · page 3: one real voice under the proof card's facts ==== */
+.hv-vo{margin:0;padding:14px 18px 15px;border-top:1px solid var(--line2);background:#fff}
+.hv-vo__q{margin:0;color:var(--t1);font-size:15px;font-weight:700;line-height:1.45;text-wrap:pretty}
+.hv-vo__q::before{content:"“"}.hv-vo__q::after{content:"”"}
+.hv-vo__by{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:8px;color:var(--t2);font-size:13.5px;font-weight:700;line-height:1.3}
+.hv-vo__st{display:inline-flex;gap:2px;color:var(--orange)}
+.hv-vo__st svg{width:14px;height:14px;fill:currentColor}
+.hv-vo__by b{color:var(--t1);font-weight:900}
+.hv-vo__go{margin-left:auto;color:var(--t1);font-weight:800;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
+.hv-vo__go:focus-visible{outline:3px solid var(--t1);outline-offset:2px}
+@media(max-width:599px){.hv-vo{padding:12px 16px 13px}.hv-vo__q{font-size:13px;font-weight:600;line-height:1.45}.hv-vo__by{font-size:13px}}
+@media(min-width:640px){.hv-vo{padding:16px 22px}}
+/* big screens: the card under the picture is that much taller (measured: 292px with the review on three lines below 1280px,
+   272px on two from 1280px), so the hero's foot keeps its 72px */
+@media(min-width:992px){.hero:has(.hv-pf--3){--hv-pfh:292px}}
+@media(min-width:1280px){.hero:has(.hv-pf--3){--hv-pfh:272px}}
+/*@r18d*/
+/* Round 18 F (all three drafts; replaces D1): under 768px the row shows two whole cards and a sliver of the third (24px from
+   360, 14px below), lined up with the page gutter. The owner's card in a compact phone form: the same card (border, radius,
+   shadow, the whole picture, every string), laid out for about 135–185px: the size, both prices stacked (label over price),
+   the spec list, then the action as a full-width button ("Price this", its full name kept) and "See the specs" under it.
+   The type pill, which sits on the picture, is not shown at this size. From 768px the card is exactly as it is. */
+@media(max-width:767px){
+  .hv-pr .hv-prail.hv-prail{grid-auto-columns:calc((100vw - var(--gut) - 20px - 24px) / 2);gap:10px;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);-webkit-mask-image:none;mask-image:none}
+  .hv-prail>.card{border-radius:16px;box-shadow:0 4px 0 var(--t1)}
+  .hv-prail>.card:hover{transform:none;box-shadow:0 4px 0 var(--t1)}
+  .hv-prail>.card:hover .ph img{transform:none}
+  .hv-prail>.card .card__tag{display:none}
+  .hv-prail>.card .card__bd{padding:12px 11px 8px}
+  .hv-prail>.card .card__bd h3.card__lock{font-size:clamp(17px,15.5cqi,26px)}
+  .hv-prail>.card .cprice{grid-template-columns:minmax(0,1fr);margin-top:10px;border-radius:12px}
+  .hv-prail>.card .cprice div{padding:6px 9px 7px}
+  .hv-prail>.card .cprice div+div{border-left:0;border-top:2px dashed var(--line)}
+  .hv-prail>.card .cprice dt{font-size:10px;letter-spacing:.06em}
+  .hv-prail>.card .cprice dd{margin-top:2px;font-size:clamp(19px,15cqi,22px)}
+  .hv-prail>.card .cprice__tax{margin-top:6px;font-size:11px;line-height:1.3}
+  .hv-prail>.card .card__row{flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+  .hv-prail>.card .card__area{min-height:26px;padding:1px 8px 0;border-radius:12px;box-shadow:0 2px 0 var(--t1);font-size:10.5px;letter-spacing:.06em}
+  .hv-prail>.card .card__rank{flex-direction:row-reverse;align-items:center;gap:6px}
+  .hv-prail>.card .card__bars{height:20px;gap:2px}
+  .hv-prail>.card .card__bars i{width:5px;border-width:1.5px;border-radius:2px}
+  .hv-prail>.card .card__rank small{font-size:10px;letter-spacing:.04em}
+  .hv-prail>.card .bcard__in{gap:5px;margin:10px 0 12px;padding-top:10px}
+  .hv-prail>.card .bcard__in li{padding-left:21px;font-size:12px;line-height:1.3}
+  .hv-prail>.card .bcard__in li::before{width:15px;height:15px;background-size:10px}
+  .hv-prail>.card .card__more{order:1;width:100%;margin-top:auto;min-height:44px;padding:0 8px;border:2px solid var(--t1);border-radius:12px;background:var(--orange);color:var(--t1);box-shadow:0 3px 0 var(--t1);font-size:12px;letter-spacing:.05em;white-space:nowrap}
+  .hv-prail>.card .card__more svg{color:var(--t1)}
+  .hv-prail>.card .card__btn{order:2;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin-top:6px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--t1);font-size:12px;letter-spacing:.05em}
+  .hv-prail>.card .card__btn svg{color:var(--orange)}
+  .hv-prail>.card .hv-cw{display:none}
+  .hv-prail>.card.hv-sel .card__more{font-size:12px;border-radius:12px}
+  .hv-prail>.card.hv-sel{box-shadow:0 0 0 3px var(--orange),0 4px 0 var(--t1)}
+  .hv-sel__tab{font-size:10px}
+}
+@media(max-width:389px){.hv-prail>.card .cprice dt{letter-spacing:.03em}.hv-prail>.card .card__btn{gap:4px;letter-spacing:.01em}.hv-prail>.card .card__btn svg{width:12px;height:12px}}
+@media(max-width:359px){.hv-pr .hv-prail.hv-prail{grid-auto-columns:calc((100vw - var(--gut) - 20px - 14px) / 2)}.hv-prail>.card .card__bd{padding:11px 9px 8px}.hv-prail>.card .cprice div{padding:6px 5px 7px 6px}.hv-prail>.card .cprice dt{letter-spacing:.02em}.hv-prail>.card .card__btn{letter-spacing:0;font-size:11.5px}}
+/* D2/E2: one position control over the row: previous, "3 of 9", the track, next. Beside the lead on wide screens; on phones a
+   full-width bar right above the cards, so it is on screen with the first card's picture. */
+.hv-pr .hv-rail__nav{align-items:center;gap:12px}
+.hv-rail__ctr{display:flex;align-items:center;gap:12px;min-width:0}
+.hv-rail__pos{min-width:7ch;color:var(--t1);font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hv-rail__ctr .hv-pr__bar{flex:none;width:88px}
+.hv-rail__hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:24px}
+.hv-rail__hd .hv-rail__lead{margin-bottom:0}
+@media(max-width:640px){
+  .hv-pr .hv-rail__nav.hv-rail__nav{display:flex;width:100%;gap:12px}
+  .hv-rail__hd,.hv-pr .hv-st__rh{flex-direction:column;align-items:stretch;gap:14px}
+  .hv-rail__hd{margin-bottom:6px}
+  .hv-rail__ctr{flex:1}
+  .hv-rail__ctr .hv-pr__bar{flex:1;width:auto}
+  .hv-pr .hv-rail__nav .hv-rail__b{flex:none;width:46px;height:46px}
+}
+html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{display:none}
+/* D3 (Draft 3): the nine sizes at a glance, under the search's hint line */
+.hv-st__hint{margin:12px 0 0;color:var(--t2);font-size:14px;font-weight:600;line-height:1.5}
+.hv-st__hint a{display:inline;padding-block:13px;margin-block:-13px;font-weight:800}
+.hv-st__strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hv-st__strip .hv-sz{justify-content:center;padding:0 14px;font-size:14px;font-variant-numeric:tabular-nums}
+.hv-st__strip .hv-sz.hv-sz--in{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 10%,#fff)}
+.hv-st__strip .hv-sz.hv-sz--sel,.hv-st__strip .hv-sz.hv-sz--sel:hover{border-color:var(--t1);background:var(--orange);color:var(--t1);box-shadow:0 3px 0 var(--t1)}
+@media(min-width:375px) and (max-width:640px){.hv-st__strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.hv-st__strip .hv-sz{padding:0 2px;font-size:13.5px}}
+@media(max-width:374px){.hv-st__strip{gap:6px}.hv-st__strip .hv-sz{padding:0 10px;font-size:13.5px}}
+@media(max-width:640px){.hv-st__hint{margin-top:10px;font-size:13.5px}.hv-st__strip{margin-top:12px}}
+/* E3 (all three drafts): the proof card on phones is two rows: the Google row (G, 4.8, the stars over "345+ Google reviews"),
+   then the three facts side by side, each column as wide as its words. "17 states" stands alone, centred. Two-column desktop:
+   the G at least 48px. */
+@media(max-width:599px){
+  .hv-pf1__g{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:10px;row-gap:3px;padding:12px 16px}
+  .hv-pf1__gr{display:contents}
+  .hv-pf1__gr>svg{grid-row:1/3;width:44px;height:44px}
+  .hv-pf1__gr>b{grid-row:1/3;font-size:34px}
+  .hv-pf1__st{grid-column:3;grid-row:1;align-self:end}
+  .hv-pf1__st svg{width:15px;height:15px}
+  .hv-pf1__gt{grid-column:3;grid-row:2;align-self:start;font-size:14px}
+  .hv-pf__l.hv-pf__l{grid-template-columns:auto auto auto}
+  .hv-pf__i+.hv-pf__i{border-top:0;border-left:1px solid var(--line2)}
+  .hv-pf__c.hv-pf__c{justify-content:center;gap:2px;padding:10px 12px 11px}
+  .hv-pf__n.hv-pf__n{font-size:16px}.hv-pf__t.hv-pf__t{font-size:12px}
+}
+@media(max-width:389px){.hv-pf1__gt{font-size:13px}.hv-pf1__gr>b{font-size:32px}}
+@media(max-width:359px){.hv-pf__c.hv-pf__c{padding:9px 8px 10px}.hv-pf__n.hv-pf__n{font-size:15px;white-space:normal}.hv-pf__t.hv-pf__t{font-size:11.5px}.hv-pf1__g{padding:12px}}
+@media(min-width:992px){.hv-pf1 .hv-pf1__gr>svg{width:clamp(48px,7.6cqi,56px);height:clamp(48px,7.6cqi,56px)}.hv-pf1 .hv-pf1__gr>b{font-size:clamp(40px,6.4cqi,46px)}}
 /*@h15c*/
 /* 15c phone hero tightening — owner approved Dec 15 2026, drafts only.
    Phones (<= 767px) only. Same words, same picture (whole, full width, same place), hotspots, size card, seal and quiz steps.
