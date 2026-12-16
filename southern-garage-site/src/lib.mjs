@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { SITE, LOGO, LOGO_ASPECT, LOGO_LIGHT, LOGO_LIGHT_ASPECT, PHOTOS, TYPES, SIZES, STATES, STATES_INDEXABLE, REGIONS, PRICES, PRICE_INFO } from './data.mjs';
+import { SITE, LOGO, LOGO_ASPECT, LOGO_LIGHT, LOGO_LIGHT_ASPECT, PHOTOS, TYPES, SIZES, STATES, STATES_INDEXABLE, REGIONS, PRICES, PRICE_INFO, CARPORTS, BARN_LAYOUT } from './data.mjs';
 
 // Long lists (town chips, town tables) open short and grow on a tap: five more, or all of them.
 // Every item stays in the HTML as a normal link. The extra ones are hidden only while JavaScript is running, so nothing is lost without it.
@@ -59,15 +59,21 @@ const company = [['Financing', '/financing/', 'Payment calculator and how to app
 function header(path) {
   // Buildings menu: two plain lists and one photo stage. The stage shows the building for whichever row is pointed at.
   const typeShot = { 'steel-garages': 's30x35', 'steel-workshops': 's30x60x14', 'commercial-steel-buildings': 's40x60' };
+  // Types with no size cover of their own show one of our own drawn designs: the raised-center barn, a carport, a tall carport.
+  const carp = (id) => CARPORTS.find((c) => c.id === id);
+  const layShot = { 'steel-barns': [BARN_LAYOUT.views[0], `A ${BARN_LAYOUT.name[0].toLowerCase()}${BARN_LAYOUT.name.slice(1)}`],
+    'steel-carports': [carp('carport-30x40').views[0], `A ${carp('carport-30x40').name} on ${carp('carport-30x40').kicker}`],
+    'rv-covers': [carp('carport-30x50x16-double-legs').views[0], `A 30×50×16 carport on ${carp('carport-30x50x16-double-legs').kicker}`] };
   const sizeOf = (key) => SIZES.find((s) => s.photo === key);
   const dims = (s) => `${s.w}′ × ${s.l}′ × ${s.h}′`;
-  const types = TYPES.map((t) => `<a class="mtype" href="/${t.slug}/"${typeShot[t.slug] ? ` data-show="t-${t.slug}"` : ' data-show=""'}><span><b>${t.short}</b><small>${t.blurb}</small></span><i aria-hidden="true">${ARROW}</i></a>`).join('');
+  const types = TYPES.map((t) => `<a class="mtype" href="/${t.slug}/"${typeShot[t.slug] || layShot[t.slug] ? ` data-show="t-${t.slug}"` : ' data-show=""'}><span><b>${t.short}</b><small>${t.blurb}</small></span><i aria-hidden="true">${ARROW}</i></a>`).join('');
   const sizes = SIZES.map((s) => `<a class="mega__row" href="/steel-buildings/${s.slug}/" data-show="s-${s.slug}"><b class="n">${dims(s)}</b><span>${num(s.w * s.l)} sq ft</span></a>`).join('');
   const shot = (id, key, href, on = false) => { const p = PHOTOS[key], wide = key === 'hero';
     return `<a class="mstage__shot${on ? ' is-in on' : ''}" data-shot="${id}" href="${href}"${on ? '' : ' tabindex="-1"'}><img src="${wide ? p.wide : p.small}" srcset="${wide ? `${p.wide} 800w, /covers/hero-1600.webp 1600w` : `${p.small} 640w, ${p.mid} 960w, ${p.src} 1280w`}" sizes="460px" width="${wide ? 800 : 640}" height="${wide ? 500 : 425}" alt="${esc(p.alt)}" loading="lazy" decoding="async"></a>`; };
+  const lshot = (id, v, href) => `<a class="mstage__shot mstage__shot--w" data-shot="${id}" href="${href}" tabindex="-1"><img src="${v.small}" srcset="${v.small} 640w, ${v.src} 1280w" sizes="460px" width="640" height="360" alt="${esc(v.alt)}" loading="lazy" decoding="async"></a>`;
   const cap = (id, head, sub, on = false) => `<p class="mstage__cap${on ? ' on' : ''}" data-cap="${id}"><b${/′/.test(head) ? ' class="n"' : ''}>${head}</b><span>${sub}</span></p>`;
-  const stage = `<div class="mstage" data-stage><div class="mstage__ph">${shot('', 'hero', '/steel-buildings/30x35/', true)}${TYPES.filter((t) => typeShot[t.slug]).map((t) => shot(`t-${t.slug}`, typeShot[t.slug], `/${t.slug}/`)).join('')}${SIZES.map((s) => shot(`s-${s.slug}`, s.photo, `/steel-buildings/${s.slug}/`)).join('')}</div>
-<div class="mstage__caps">${cap('', 'Not sure what you need?', 'Tell us what you’re building and your ZIP. We’ll send the whole number in writing.', true)}${TYPES.filter((t) => typeShot[t.slug]).map((t) => cap(`t-${t.slug}`, t.short, `A ${dims(sizeOf(typeShot[t.slug]))} shown in Pewter Gray`)).join('')}${SIZES.map((s) => cap(`s-${s.slug}`, dims(s), `${s.label} · ${num(s.w * s.l)} sq ft`)).join('')}</div>
+  const stage = `<div class="mstage" data-stage><div class="mstage__ph">${shot('', 'hero', '/steel-buildings/30x35/', true)}${TYPES.filter((t) => typeShot[t.slug] || layShot[t.slug]).map((t) => (typeShot[t.slug] ? shot(`t-${t.slug}`, typeShot[t.slug], `/${t.slug}/`) : lshot(`t-${t.slug}`, layShot[t.slug][0], `/${t.slug}/`))).join('')}${SIZES.map((s) => shot(`s-${s.slug}`, s.photo, `/steel-buildings/${s.slug}/`)).join('')}</div>
+<div class="mstage__caps">${cap('', 'Not sure what you need?', 'Tell us what you’re building and your ZIP. We’ll send the whole number in writing.', true)}${TYPES.filter((t) => typeShot[t.slug] || layShot[t.slug]).map((t) => cap(`t-${t.slug}`, t.short, typeShot[t.slug] ? `A ${dims(sizeOf(typeShot[t.slug]))} shown in Pewter Gray` : layShot[t.slug][1])).join('')}${SIZES.map((s) => cap(`s-${s.slug}`, dims(s), `${s.label} · ${num(s.w * s.l)} sq ft`)).join('')}</div>
 <a class="btn" href="/#sg-quote">Get my price ${ARROW}</a></div>`;
   const states = STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('');
   return `<header class="hdr" id="hdr">
@@ -75,7 +81,7 @@ function header(path) {
 <a class="logo" href="/" aria-label="${esc(SITE.name)} — home"><img src="${LOGO_LIGHT}"${logoSet(144)} alt="${esc(SITE.name)} — ${esc(SITE.tagline)}" width="${Math.round(52 * LOGO_LIGHT_ASPECT)}" height="52"></a>
 <nav class="nav" aria-label="Primary"><ul>
 <li class="nav__item has-mega"><button type="button" aria-expanded="false" aria-controls="m-b">Buildings<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-<div class="mega mega--b" id="m-b"><div class="mega__col"><p class="mega__h">What we build</p><div class="mtypes">${types}</div><a class="mega__all" href="/steel-buildings/">All steel buildings ${ARROW}</a></div>
+<div class="mega mega--b" id="m-b"><div class="mega__col"><p class="mega__h">What we build</p><div class="mtypes">${types}</div><a class="mega__all" href="/steel-buildings/">All steel buildings ${ARROW}</a><a class="mega__all mega__all--2" href="/metal-garage-layouts/">Layouts with prices ${ARROW}</a></div>
 <div class="mega__col"><p class="mega__h">By size</p>${sizes}<a class="mega__all" href="/sizes-and-prices/">All sizes &amp; prices ${ARROW}</a></div>
 ${stage}</div></li>
 ${nav.slice(0, 2).map(([n, h]) => `<li class="nav__item"><a href="${h}"${path === h ? ' aria-current="page"' : ''}>${n.replace('&', '&amp;')}</a></li>`).join('')}
@@ -91,7 +97,7 @@ ${nav.slice(2).map(([n, h]) => `<li class="nav__item"><a href="${h}"${path === h
 </div></header>
 <div class="drawer" id="drawer" aria-hidden="true"><div class="drawer__top"><img src="${LOGO_LIGHT}"${logoSet(116)} alt="${esc(SITE.name)}" width="${Math.round(42 * LOGO_LIGHT_ASPECT)}" height="42"><button type="button" id="closeDrawer" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
 <details><summary>Buildings</summary>${TYPES.map((t) => `<a href="/${t.slug}/">${t.short}</a>`).join('')}</details>
-<a class="drawer__big" href="/bundles/">Bundles</a><a class="drawer__big" href="/sizes-and-prices/">Sizes &amp; Prices</a>
+<a class="drawer__big" href="/bundles/">Bundles</a><a class="drawer__big" href="/sizes-and-prices/">Sizes &amp; Prices</a><a class="drawer__big" href="/metal-garage-layouts/">Layouts</a>
 <details><summary>Service Areas</summary>${STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('')}<a href="/service-areas/">All service areas</a></details>
 ${nav.slice(2).map(([n, h]) => `<a class="drawer__big" href="${h}">${n}</a>`).join('')}
 <details><summary>Company</summary>${company.map(([n, h]) => `<a href="${h}">${n}</a>`).join('')}</details>

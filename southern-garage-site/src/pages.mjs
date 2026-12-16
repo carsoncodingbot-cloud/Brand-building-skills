@@ -285,12 +285,26 @@ function heroShot(key, self = false) {
   // blank source keeps phones from downloading a picture they never show.
   return `<figure class="pscene"><picture><source media="(max-width:1100px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">${img('(max-width:900px) 100vw, 70vw', 'fetchpriority="high"')}</picture>${tag}</figure>`;
 }
+// The same hero scene for a type with no size cover of its own: one of our own drawn designs (a carport, the raised-center barn),
+// shown whole, with a tag that says exactly what it is and links to where its details are.
+function heroLayShot(v, head, sub, href, cta) {
+  const tag = `<a class="ptag" href="${href}"><b class="n">${head}</b><span>${sub}</span><i>${cta} ${ARROW}</i></a>`;
+  const img = (sizes, first = '') => `<img src="${v.src}" srcset="${v.small} 640w, ${v.src} 1280w, ${v.big} 2560w" sizes="${sizes}" width="1280" height="720" alt="${esc(v.alt)}" ${first || 'loading="lazy" decoding="async"'}>`;
+  if (HERO_STYLE === '2') return `<figure class="pframe">${img('(max-width:900px) 100vw, 600px')}${tag}</figure>`;
+  return `<figure class="pscene pscene--w"><picture><source media="(max-width:1100px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">${img('(max-width:900px) 100vw, 70vw', 'fetchpriority="high"')}</picture>${tag}</figure>`;
+}
+const carportOf = (id) => CARPORTS.find((c) => c.id === id);
+const TYPE_LAY = {
+  'steel-carports': () => { const c = carportOf('carport-30x40'); return heroLayShot(c.views[0], `${c.w}′ × ${c.l}′ × ${c.h}′`, `Carport on ${c.kicker} · ${num(c.w * c.l)} sq ft`, '#carport-prices', 'See carport prices'); },
+  'rv-covers': () => { const c = carportOf('carport-30x50x16-double-legs'); return heroLayShot(c.views[0], `${c.w}′ × ${c.l}′ × ${c.h}′`, `Carport on ${c.kicker} · ${num(c.w * c.l)} sq ft`, '/steel-carports/#carport-prices', 'See carport prices'); },
+  'steel-barns': () => heroLayShot(BARN_LAYOUT.views[0], BARN_LAYOUT.kicker, `${BARN_LAYOUT.w} feet wide · drawn to size`, '#barn-design', 'See this design'),
+};
 const LOCAL_SHOTS = ['s30x50', 's30x35', 's30x60x14', 's30x40', 's40x60', 's30x30', 's24x30'];
 const TYPE_SHOT = { 'steel-garages': 's30x35', 'steel-workshops': 's30x60x14', 'commercial-steel-buildings': 's40x60' };
 let localN = 0;
 const nextLocalShot = () => LOCAL_SHOTS[localN++ % LOCAL_SHOTS.length];
-function interiorHero({ trail, h1, lead, quiz = false, aside = '', cta = '', chip = false, shot = '', self = false, foot = '' }) {
-  const fig = quiz && shot ? heroShot(shot, self) : '';
+function interiorHero({ trail, h1, lead, quiz = false, aside = '', cta = '', chip = false, shot = '', self = false, foot = '', figure = '' }) {
+  const fig = quiz && figure ? figure : quiz && shot ? heroShot(shot, self) : '';
   return `<section class="phero${quiz || aside ? '' : ' phero--solo'}${aside && !quiz ? ' phero--bh' : ''}${fig ? ` phero--shot phero--v${HERO_STYLE}` : ''}"><div class="wrap phero__grid"><div class="phero__copy"><div class="phero__txt">${breadcrumbs(trail)}<h1>${h1}</h1><p class="lead">${lead}</p>${chip ? `<a class="gchip gchip--in" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Google rating ${RATING.value}, ${RATING.count} Google reviews">${GLOGO}<b class="n">${RATING.value}</b> <span class="stars">${STAR.repeat(5)}</span> <small>${RATING.count} Google reviews</small></a>` : ''}${cta ? `<div class="phero__cta">${cta}</div>` : ''}${foot}</div>${fig}</div>${quiz ? quizCard() : aside}</div></section>`;
 }
 
@@ -364,7 +378,7 @@ for (const t of TYPES) {
   const related = t.sizes.map((sl) => SIZES.find((s) => s.slug === sl)).filter(Boolean);
   add({ path: `/${t.slug}/`, quiz: true, preset: { building_type: t.quiz }, ld: [crumbLD([['Home', '/'], ['Steel buildings', '/steel-buildings/'], [t.name, `/${t.slug}/`]]), faqLD([...t.faq, ...FAQ_CORE.slice(0, 2)])],
     title: `${t.title || t.h1} | Southern Garage Co.`, desc: `${t.h1} from Southern Garage Co.: slab, steel, delivery and install on one invoice. Price locked in writing for 6 months.`, ogImage: t.og || (t.photo ? PHOTOS[t.photo].og || PHOTOS[t.photo].src : undefined),
-    body: `${interiorHero({ trail: [['Home', '/'], ['Steel buildings', '/steel-buildings/'], [t.name, `/${t.slug}/`]], h1: `${(t.h1[0] + t.h1.slice(1).toLowerCase()).replace(/\brv\b/g, 'RV').replace(/&/g, '&amp;')}.`, lead: t.lead + (t.open ? ` ${openPrice(t.open)}` : ''), quiz: true, shot: TYPE_SHOT[t.slug] || '' })}
+    body: `${interiorHero({ trail: [['Home', '/'], ['Steel buildings', '/steel-buildings/'], [t.name, `/${t.slug}/`]], h1: `${(t.h1[0] + t.h1.slice(1).toLowerCase()).replace(/\brv\b/g, 'RV').replace(/&/g, '&amp;')}.`, lead: t.lead + (t.open ? ` ${openPrice(t.open)}` : ''), quiz: true, shot: TYPE_SHOT[t.slug] || '', figure: TYPE_LAY[t.slug] ? TYPE_LAY[t.slug]() : '' })}
 <section class="sec"><div class="wrap${t.photo ? ' split' : ''}">${t.photo ? `<div class="${rv.trim()}">${photo(t.photo)}${t.shown ? `<p class="shown"><b class="n">${t.shown[0]}</b><span>${t.shown[1]}</span><span>${t.shown[2]}</span></p>` : ''}</div>` : ''}
 <div class="${rv.trim()}"${t.photo ? '' : ' style="max-width:760px"'}><div class="eyebrow">Why steel</div><h2>${t.short === 'Garages' ? 'Built to park, work and last.' : `Built for ${t.short.toLowerCase()}.`}</h2><ul class="checks">${t.why.map((w) => `<li><span>${w}</span></li>`).join('')}</ul></div></div></section>
 ${t.layouts ? layoutsSection(t, related[0]) : ''}${t.slug === 'steel-carports' ? carportSection() : ''}${t.slug === 'steel-barns' ? barnSection() : ''}
