@@ -2038,3 +2038,5 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 @media(min-width:1000px){
   .hv-ab.hv-ab:has(.hv-ab__wn:not([hidden])) .hv-rail__ctr.hv-rail__ctr{display:none}
 }
+/* Round 21 (owner: "cluttered and crammed"): the wall-height note is a quiet second line under the answer, not a second headline */
+.hv-ab .hv-ab__wn.hv-ab__wn,.hv-ab .hv-ab__txt>p.hv-ab__wn.hv-ab__wn{margin-top:2px;color:var(--t2);font-size:12.5px;font-weight:600;line-height:1.35}

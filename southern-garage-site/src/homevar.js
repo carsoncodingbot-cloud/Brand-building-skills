@@ -491,7 +491,7 @@
     /* Round 21 C1: a wall height typed inside the span of heights the data prices (9 to 16 ft) is quoted as typed; outside it
        (100, 1) it is not understood, and the listed building is what gets priced. Either way the note says which price is shown. */
     var hk = Object.keys(hs).map(Number), real = !p.h || (p.h % 1 === 0 && p.h >= Math.min.apply(null, hk) && p.h <= Math.max.apply(null, hk));
-    var wn = function (h0) { if (!p.h || p.h === h0) return ''; return real ? 'No ' + p.h + '-ft price listed for this size. Your quote covers your height.' : 'We could not match a ' + p.h + '-ft wall. This is the ' + h0 + '-ft price.'; };
+    var wn = function (h0) { if (!p.h || p.h === h0) return ''; return real ? h0 + '-ft price shown. Your quote covers ' + p.h + '-ft walls.' : 'We could not match a ' + p.h + '-ft wall. This is the ' + h0 + '-ft price.'; };
     var wall = function (h0) { var t = wn(h0); return t ? 'You typed ' + typed(w, l, p.h) + '. ' + t : ''; };
     var qh = function (h0) { return p.h && real ? p.h : h0; };
     var s = !force && d.s.filter(function (x) { return x[0] === w && x[1] === l; })[0];
