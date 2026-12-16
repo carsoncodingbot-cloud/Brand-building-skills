@@ -240,7 +240,10 @@ const productCard = (p, s, phone = false) => { const h = p.sizeCard(s, true), sm
   if (!phone) return h.replace(LIVE_SIZES, 'sizes="(max-width:640px) max(322px, 82vw), (max-width:1000px) max(322px, 41vw), 350px"').replace(set, `srcset="${small} 480w, /covers/${s.photo}-640.webp 640w`);
   const act = '>Price this building <svg';
   if (h.split(act).length !== 2) throw new Error(`productCard: live card action changed (${s.slug})`);
-  return h.replace(LIVE_SIZES, RAIL_SIZES).replace(act, ' aria-label="Price this building">Price this<span class="hv-cw"> building</span> <svg'); };
+  // Round 19 C2: "walk-in" never breaks at its hyphen (the door line, as the live card prints it)
+  const wi = /<li><span>([^<]*?)walk-in<\/span><\/li>/;
+  if (!wi.test(h)) throw new Error(`productCard: door line changed (${s.slug})`);
+  return h.replace(LIVE_SIZES, RAIL_SIZES).replace(act, ' aria-label="Price this building">Price this<span class="hv-cw"> building</span> <svg').replace(wi, '<li><span>$1<span class="hv-nw">walk-in</span></span></li>'); };
 const ASK = `<article class="card card--ask${rv}"><div><h3>Need a different size?</h3><p>Every building is built to order. Tell us the width and length and we’ll price it.</p></div><a class="btn" href="#sg-quote">Price my size ${ARROW}</a><a class="card__more" href="#prices">All sizes &amp; prices ${ARROW}</a></article>`;
 // Round 9 pages: the same end card (same words, same two links), with a plan drawing (a footprint with its width and length
 // marked, decorative) where the other cards have their picture, so the card is filled from top to bottom like its neighbours.
@@ -838,11 +841,11 @@ const liveNotes = (p) => { const m = p.buildingsSection().match(/<p class="note 
   return `<div class="hv-pr__notes"><p class="note cards__price" id="prices-note">${m[1]}</p><p class="note">${m[2]}</p></div>`; };
 // Round 18 E5: in the live section's order and words: the cards, "Need a different size?", "Show all 9 sizes", the small print
 // (Draft 3 adds what each price covers, over the small print)
-const railBlock = (p, { kicker = '', row = '' } = {}) => { const n = BY_AREA.length;
+const railBlock = (p, { kicker = '', row = '', sub = '' } = {}) => { const n = BY_AREA.length;
   return `${kicker}<div class="cards hv-prail" data-hv-rail-track data-hv-count="${n}"${row ? ` data-hv-row="${row}"` : ''} role="region" aria-label="Our ${n} standard buildings, scroll sideways for more">${BY_AREA.map((s) => productCard(p, s, true)).join('')}</div>
 ${askRow(p)}
 <div class="hv-pr__row">${priceFold()}</div>
-${row ? `<div class="hv-st__inc"><p class="hv-st__ih">What each price covers</p>${INCLUDES.replace('<div class="hv-inc rv">', '<div class="hv-inc">')}</div>
+${row ? `<div class="hv-st__inc">${sub}<p class="hv-st__ih">What each price covers</p>${INCLUDES.replace('<div class="hv-inc rv">', '<div class="hv-inc">')}</div>
 ` : ''}${liveNotes(p)}`; };
 // Round 16: the live sizes section's own heading and lead, word for word (pages.mjs buildingsSection)
 const liveSizesHead = (p) => { const m = p.buildingsSection().match(/<div class="eyebrow">Our buildings<\/div><h2>([^]*?)<\/h2><\/div><p class="lead">([^<]*)<\/p>/); if (!m) throw new Error('round 16: live sizes heading not found'); return { h: m[1], lead: m[2] }; };
@@ -860,14 +863,18 @@ ${railBlock(p)}</div></section>`; };
 // size exactly as typing it would. Phones wrap them (two rows at 390), never a hidden sideways scroll.
 const sizeStrip = (id) => `<div class="hv-st__strip" data-hv-strip="${id}" role="group" aria-label="Our ${BY_AREA.length} standard sizes">${BY_AREA.map((s) =>
   `<button type="button" class="hv-chip hv-sz n" data-hv-fill="${s.w}x${s.l}x${s.h}" data-hv-for="${id}" data-hv-href="/steel-buildings/${s.slug}/" aria-label="${s.w}×${s.l}×${s.h} ${esc(s.label)}">${s.w}×${s.l}</button>`).join('')}</div>`;
+// Round 19 A1: one answer bar directly above the cards: the answer (at rest, the live lead's first sentence and how to see
+// more), the price button for exactly the size searched (none at rest), and the position control. Same height in every state.
+const ansBar = (id, lv) => { const first = need((lv.lead.match(/^[^.]+\./) || [])[0], 'live sizes lead, first sentence');
+  return `<div class="hv-ab" data-hv-ans="${id}"><div class="hv-ab__txt"><p class="hv-ab__rest">${first} <span class="hv-ab__sw">Swipe for more.</span><span class="hv-ab__sc">Use the arrows for more.</span></p><p class="hv-st__say" data-hv-say aria-live="polite"></p></div><button type="button" class="btn hv-ab__go" data-hv-abgo hidden>Price this building ${ARROW}</button>${railArrows}</div>`; };
+// Round 19 A4: heading and lead on the left, the search, its hint and the nine sizes on the right (one column on phones); then
+// the answer bar and the row; under the row the live sizes heading and lead (word for word) open "What each price covers".
 const story3 = (p) => { const n = BY_AREA.length, lv = liveSizesHead(p);
-  return `<section class="sec hv-st hv-pr" id="sizes" data-hv-r10><div class="wrap"><div class="hv-st__top"><div class="hv-st__tool"><div class="hv-st__hd">${PM_HEAD}</div>
-<div class="hv-st__ask"><p class="lead">Type a size, or pick one of our ${n} buildings below. Each shows its price on its own and with our slab.</p>
-${finder({ id: 'hv3', variant: 'hero', go: 'See my price', placeholder: 'Like 30x40' })}
+  return `<section class="sec hv-st hv-pr" id="sizes" data-hv-r10><div class="wrap"><div class="hv-st__top"><div class="hv-st__tool"><div class="hv-st__hd">${PM_HEAD}<p class="lead">Type a size, or pick one of our ${n} buildings below. Each shows its price on its own and with our slab.</p></div>
+<div class="hv-st__ask">${finder({ id: 'hv3', variant: 'hero', go: 'See my price', placeholder: 'Like 30x40' })}
 <p class="hv-st__hint">Or type any size, like <span class="n hv-nw">28x36</span> or <span class="n hv-nw">30x50x14</span>. Need a carport? <a class="o" href="/steel-carports/">See our carports</a></p>
-${sizeStrip('hv3')}
-<div class="hv-st__ans" data-hv-ans="hv3"><p class="hv-st__say" data-hv-say aria-live="polite"></p></div></div></div></div>
-<div class="hv-st__rail">${railBlock(p, { row: 'hv3', kicker: `<div class="hv-st__rh"><div class="hv-st__rt"><p class="eyebrow">Our buildings</p><h3 class="hv-st__rk">${lv.h}</h3><p class="hv-st__rl">${lv.lead}</p></div>${railArrows}</div>` })}</div></div></section>`; };
+${sizeStrip('hv3')}</div></div></div>
+<div class="hv-st__rail">${ansBar('hv3', lv)}${railBlock(p, { row: 'hv3', sub: `<div class="hv-st__sub"><h3 class="hv-st__rk">${lv.h}</h3><p class="hv-st__rl">${lv.lead}</p></div>` })}</div></div></section>`; };
 
 // ================= Pages =================
 // Each draft's own styles: the blocks of homevar.css it uses, as one file (/assets/hv-<page>.css), written by build.mjs.
@@ -877,7 +884,7 @@ const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay'
   'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
   // Round 10: no "base" (it restyles the hero's Google chip and the closing band); r10base carries what these blocks need.
   // Round 11: none of the blocks that restyle a live section (map, slab), and no numbers or layouts block (those sections are gone).
-  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d'] };
+  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).

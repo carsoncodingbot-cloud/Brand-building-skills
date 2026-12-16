@@ -12,7 +12,7 @@ var sz = function (w, l, h) { return w + X + l + (h ? X + h : ''); };
 var BTN = 'Get my exact price';
 var WORD = { 'Garage': 'garage', 'Workshop / Shop': 'shop', 'Carport': 'carport', 'Barn': 'barn', 'Commercial Garage': 'commercial building' };
 var pk = null, back = null;
-var USER = ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'mousedown'], guards = [];
+var USER = ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'mousedown'], guards = [], lifting = 0;
 var lastIn = -1e9, KEYS = /^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End)$/;
 ['wheel', 'touchmove'].forEach(function (k) { window.addEventListener(k, function () { lastIn = performance.now(); }, { capture: true, passive: true }); });
 window.addEventListener('keydown', function (e) { if (KEYS.test(e.key)) lastIn = performance.now(); }, true);
@@ -28,6 +28,7 @@ stopAll();
 var raf = 0, t = 0, last = 0, g = guard(function () { cancelAnimationFrame(raf); clearTimeout(t); });
 function to(y) { window.scrollTo({ top: y, left: window.scrollX, behavior: 'instant' }); last = window.scrollY; }
 if (performance.now() - lastIn < 600) { g(); return; }
+if (lifting && performance.now() - lifting < 800) { t = setTimeout(function () { if (guards.indexOf(g) > -1) scrollOnce(need); }, 100); return; }
 function check() { if (guards.indexOf(g) < 0) return; if (Math.abs(window.scrollY - last) > 2) { g(); return; } var d = need(); if (Math.abs(d) > 1) to(window.scrollY + d); g(); }
 var d = need(); if (Math.abs(d) <= 1) { g(); return; }
 var y0 = last = window.scrollY, aim = Math.max(0, Math.min(y0 + d, document.documentElement.scrollHeight - innerHeight));
@@ -349,8 +350,10 @@ var real = !p.h || !!hs[p.h];
 var wall = function (h0) { if (!p.h || p.h === h0) return ''; return 'You typed ' + typed(w, l, p.h) + '. ' + (real ? 'Prices shown are for ' + h0 + '′ walls. Your quote will be for ' + p.h + '′.' : 'We don’t list ' + p.h + '′ walls, so these prices are for ' + h0 + '′ walls.'); };
 var qh = function (h0) { return p.h && real ? p.h : h0; };
 var s = !force && d.s.filter(function (x) { return x[0] === w && x[1] === l; })[0];
+if (s && p.h && p.h !== s[2]) { var tl = laysAt(d, w, l, p.h).filter(function (y) { if (y[8] === 'c' || !y[6].length) return false; var mm = String(y[3]).match(new RegExp('(?:^|\\D)' + w + '×' + l + '×(\\d+)')); return (mm ? +mm[1] : y[2]) === p.h; });
+if (tl.length) { s = null; force = tl[0][11]; } }
 var pill = function (h0) { return p.h && p.h !== h0 ? h0 + '-ft walls priced' : 'Your size'; };
-if (s) { var c = stdSpec(s, { head: wall(s[2]), pill: pill(s[2]) }); c.quote.o.size = w + 'x' + l + 'x' + qh(s[2]); c.quote.name = w + '×' + l + '×' + qh(s[2]) + ' garage'; c.std = s;
+if (s) { var c = stdSpec(s, { head: wall(s[2]), pill: pill(s[2]), you: p.h && p.h !== s[2] ? w + '×' + l + '×' + p.h : '' }); c.quote.o.size = w + 'x' + l + 'x' + qh(s[2]); c.quote.name = w + '×' + l + '×' + qh(s[2]) + ' garage'; c.std = s;
 c.say = plain(w + 'x' + l + 'x' + s[2]) + ', ' + s[3] + ': building only ' + s[5] + ' plus tax; building plus slab ' + s[6] + ' plus tax.' + (c.head ? ' ' + c.head.replace(/<[^>]+>/g, '') : ''); return c; }
 var ys = force ? d.y.filter(function (y) { return y[11] === force; }) : laysAt(d, w, l, p.h);
 if (ys.length) {
@@ -362,7 +365,7 @@ var c2 = { key: 'y' + y[11], pic: y[12] ? layPic(y) : near.pic, cap: y[12] ? '' 
 pill: force ? 'Your size' : pill(h0), label: y[4], name: m ? w + '×' + l + '×' + h0 : full, meta: y[8] === 'c' ? [y[5]] : [Number(w * l).toLocaleString('en-US') + ' sq ft', y[5]],
 prices: y[6].map(function (q) { return [q[0] && q[0] !== 'From' ? q[0] : (y[8] === 'c' ? 'Carport only' : 'Building only') + (q[0] === 'From' ? ', from' : ''), q[1]]; }), slab: !!y[6].length, unpriced: !y[6].length,
 head: force ? '' : wall(h0), quote: { o: o, name: o.size.replace(/x/g, '×') + (y[8] === 'c' ? ' carport' : y[8] === 'b' ? ' barn' : ' · ' + y[4]), txt: 'Price this ' + KW[y[8]] }, more: { href: y[7], txt: KSEE[y[8]], sr: '' } };
-c2.grp = y[13]; c2.kind = y[8]; c2.w = w; c2.l = l; c2.h = m ? h0 : y[2]; c2.door = y[5]; c2.stand = near;
+c2.grp = y[13]; c2.kind = y[8]; c2.you = !force && p.h && p.h !== h0 ? w + '×' + l + '×' + p.h : ''; c2.w = w; c2.l = l; c2.h = m ? h0 : y[2]; c2.door = y[5]; c2.stand = near;
 if (!force && ys.length > 1) { var other = ys[1]; c2.also = { href: other[7], txt: (other[8] === 'c' ? 'Also at this size: a carport' : 'Also at this size: ' + other[4].charAt(0).toLowerCase() + other[4].slice(1)) }; }
 c2.say = plain(c2.name.replace(/×/g, 'x')) + ', ' + y[4] + ': ' + (y[6].length ? c2.prices.map(function (q) { return q[0].toLowerCase() + ' ' + q[1] + ' plus tax'; }).join('; ') + '.' : 'priced on your written quote.') + (c2.cap ? ' ' + c2.cap : '');
 return c2;
@@ -480,7 +483,7 @@ var a = $('[data-st]:not([hidden])', el); if (!a || el.classList.contains('is-ex
 for (var x = el; x; x = x.parentElement) if (x.classList.contains('rv') && x.style.transition !== 'none') { x.style.transition = 'none'; x.classList.add('in'); }
 var vv = window.visualViewport; if (vv && vv.height < innerHeight * 0.75) { fitWait = field; guard(function () { fitWait = null; }); return; }
 var need = function () { var lift = 0; try { lift = new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0; } catch (e) {}
-var z = room(), b = $('[data-st]:not([hidden])', el) || a, k = keyOf(b, z.bot - z.top), dt = el.getBoundingClientRect().top - lift - z.top, db = k.bot - lift - z.bot; return db > dt ? Math.min(db, k.top - lift - z.top) : dt; };
+var ph = $('.hv-res__ph', a) || a, z = room(); return ph.getBoundingClientRect().top - lift - (z.top - 2); };
 if (Math.abs(need()) > 1) still();
 scrollOnce(need);
 }, fast ? 40 : 700);
@@ -526,7 +529,8 @@ function mkRow(id) {
 var slot = $('[data-hv-ans="' + id + '"]'), tr = $('[data-hv-row="' + id + '"]');
 if (!slot || !tr) return null;
 var line = $('[data-hv-say]', slot), inp = $('#' + id + '-q'), root = $('[data-hv-finder="' + id + '"]');
-var note = root && $('[data-hv-note]', root); if (note) slot.appendChild(note);
+var txt = $('.hv-ab__txt', slot) || slot, gob = $('[data-hv-abgo]', slot);
+var note = root && $('[data-hv-note]', root); if (note) txt.appendChild(note);
 var api = { row: true, note: note, el: slot, onBusy: null, quiet: false, under: function () {} };
 var sel = null, tmp = null, picN = 0, pend = null, alt = null, IDXT = {};
 var tab = document.createElement('span'); tab.className = 'hv-sel__tab'; tab.setAttribute('aria-hidden', 'true');
@@ -547,14 +551,14 @@ tr.scrollTo({ left: x, behavior: instant || RM ? 'auto' : 'smooth' });
 }
 tr.addEventListener('scrollend', function () { aimX = null; });
 document.addEventListener('contentvisibilityautostatechange', function (e) { if (pend && !e.skipped && e.target.contains(tr)) requestAnimationFrame(function () { if (pend) { var p = pend; pend = null; glide(p.c, true); } }); }, true);
-function posTab() { if (sel && tab.parentNode) tab.style.left = (sel.offsetLeft + 18) + 'px'; }
+function posTab() { if (sel && tab.parentNode) tab.style.left = (sel.offsetLeft + (sel.offsetWidth < 240 ? 8 : 18)) + 'px'; }
 window.addEventListener('resize', posTab); if (window.ResizeObserver) new ResizeObserver(posTab).observe(tr);
 var strip = $('[data-hv-strip="' + id + '"]'), onChip = null;
 function chipFor(c) { var lk = c && $('.card__ph', c); return strip && lk && $('[data-hv-href="' + lk.getAttribute('href') + '"]', strip) || null; }
 function selChip(c) { var ch = chipFor(c); if (onChip && onChip !== ch) { onChip.classList.remove('hv-sz--sel'); onChip.setAttribute('aria-pressed', 'false'); } onChip = ch; if (ch) { ch.classList.add('hv-sz--sel'); ch.setAttribute('aria-pressed', 'true'); } }
 if (strip) $$('.hv-sz', strip).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
 function unmark() { if (sel) { sel.classList.remove('hv-sel'); sel.removeAttribute('aria-current'); } sel = null; if (tab.parentNode) tab.remove(); }
-function mark(c, words) { unmark(); sel = c; c.classList.add('hv-sel'); c.setAttribute('aria-current', 'true'); tab.textContent = words; c.parentNode.insertBefore(tab, c.nextSibling); posTab(); }
+function mark(c, words, short) { unmark(); sel = c; c.classList.add('hv-sel'); c.setAttribute('aria-current', 'true'); tab.innerHTML = '<span class="hv-tab__l">' + esc(words) + '</span><span class="hv-tab__s">' + esc(short || words) + '</span>'; c.parentNode.insertBefore(tab, c.nextSibling); posTab(); }
 function dropTmp() { if (tmp) { if (tmp === sel) unmark(); tmp.remove(); tmp = null; } }
 function build(c) {
 var base = cards().filter(function (x) { return !x.hasAttribute('data-hv-tmp'); })[0], a = base.cloneNode(true), ph = c.pic;
@@ -572,7 +576,7 @@ var tx = $('.cprice__tax', a); if (tx && c.unpriced) tx.textContent = 'Priced on
 var rk = $('.card__rank', a); if (rk) rk.remove();
 var ar = $('.card__area', a); if (ar) ar.textContent = Number(c.w * c.l).toLocaleString('en-US') + ' sq ft';
 var ul = $('.bcard__in', a); ul.innerHTML = '';
-(c.kind === 'c' ? [c.door] : [c.h + '′ walls', c.door]).forEach(function (t) { var li = document.createElement('li'), sp = document.createElement('span'); sp.textContent = t; li.appendChild(sp); ul.appendChild(li); });
+(c.kind === 'c' ? [c.door] : [c.h + '′ walls', c.door]).forEach(function (t) { var li = document.createElement('li'), sp = document.createElement('span'); sp.innerHTML = esc(t).replace(/walk-in/g, '<span class="hv-nw">walk-in</span>'); li.appendChild(sp); ul.appendChild(li); });
 var sp = $('.card__btn', a); sp.href = c.more.href; sp.innerHTML = esc(c.more.txt) + ' ' + ARROW;
 var q = $('.card__more', a); q.removeAttribute('data-quote-size'); q.setAttribute('data-hv-quote', JSON.stringify(c.quote.o)); q.setAttribute('data-hv-pick', c.quote.name); q.setAttribute('aria-label', c.quote.txt);
 var qm = /^(Price this)( .+)$/.exec(c.quote.txt); q.innerHTML = (qm ? esc(qm[1]) + '<span class="hv-cw">' + esc(qm[2]) + '</span>' : esc(c.quote.txt)) + ' ' + ARROW;
@@ -580,19 +584,22 @@ return a;
 }
 function place(a) { if (a.parentNode === tr) return; var ar = area(a), nx = cards().filter(function (x) { return x !== a && area(x) > ar; })[0]; tr.insertBefore(a, nx || null); }
 function say(c, card) {
-var name = '<b class="n">' + xs(c.name) + '</b>', h = '';
+var name = '<b class="n">' + xs(c.name) + '</b>', h = '', o, pick, lab;
 if (c.near) { var tw = c.alt.name.replace(/ garage$/, '');
 h = 'We build <b class="n">' + xs(tw) + '</b> to order. Closest standard size: ' + name + '.';
-alt = alt || document.createElement('button'); alt.type = 'button'; alt.className = 'hv-st__alt'; alt.setAttribute('data-hv-quote', JSON.stringify(c.alt.o)); alt.setAttribute('data-hv-pick', c.alt.name); alt.innerHTML = '<span>Price my <span class="n hv-nw">' + xs(tw) + '</span></span>' + ARROW;
+o = c.alt.o; pick = c.alt.name; lab = 'Price my <span class="hv-nw">' + xs(tw) + '</span>';
 } else {
 var ps = $$('.cprice > div', card).filter(function () { return !$('.cprice', card).hidden; }).map(function (d) { var lb = $('dt', d).textContent, v = $('dd', d).textContent;
 lb = /^Building \+ slab$/i.test(lb) ? 'with our slab' : lb.charAt(0).toLowerCase() + lb.slice(1);
 return /, from$/.test(lb) ? 'from <b class="n">' + esc(v) + '</b> ' + esc(lb.replace(/, from$/, '')) : '<b class="n">' + esc(v) + '</b> ' + esc(lb); });
+o = c.quote.o; pick = c.quote.name;
+var qs = String(o.size || '').replace(/x/g, '×'), mine = c.you && qs && qs !== c.name;
 h = name + (ps.length ? ' · ' + ps.join(' · ') + ' · plus tax' : ' · Priced on your written quote.');
-if (c.head) h += ' <span class="hv-st__hn">' + c.head + '</span>';
+lab = mine ? 'Price my <span class="hv-nw">' + xs(qs) + '</span>' : c.kind === 'c' ? 'Price this carport' : 'Price this building';
 }
 line.innerHTML = '<span class="hv-st__t">' + h + '</span>';
-if (c.near) line.appendChild(alt); else if (alt && alt.parentNode) alt.remove();
+if (gob) { gob.setAttribute('data-hv-quote', JSON.stringify(o)); gob.setAttribute('data-hv-pick', pick); gob.innerHTML = '<span>' + lab + '</span> ' + ARROW;
+gob.setAttribute('aria-label', gob.textContent.trim() + (/^Price this/.test(lab) ? ', ' + String(c.name) : '')); gob.hidden = false; }
 slot.classList.add('is-on');
 }
 function busy(on) { if (api.onBusy) api.onBusy(on); }
@@ -619,7 +626,7 @@ else { isTmp = true; card = tmp && tmp.getAttribute('data-hv-tmp') === c.key ? t
 if (!card) return null;
 whenPic($('img', card), n, function () {
 if (isTmp) { if (tmp !== card) dropTmp(); tmp = card; place(card); } else dropTmp();
-mark(card, c.near ? 'Closest standard size' : c.pill); selChip(c.std ? card : null);
+mark(card, c.near ? 'Closest standard size' : c.pill, c.near ? 'Closest size' : String(c.pill).replace(/ priced$/, '')); selChip(c.std ? card : null);
 say(c, card);
 var s = c.std; hit(s ? s[0] + 'x' + s[1] : '');
 glide(card, quiet);
@@ -629,25 +636,18 @@ if (done) done(c);
 return c;
 };
 api.cancel = function () { picN++; busy(false); };
-api.reset = function () { api.cancel(); stopFit(); unmark(); selChip(null); dropTmp(); hit(''); line.innerHTML = ''; slot.classList.remove('is-on'); glide(null); };
-document.addEventListener('keydown', function (e) {
-if (e.key !== 'Tab' || !sel || !root) return;
-var act = $('.card__more', sel); if (!act) return;
-var chips = $$('.hv-chip', strip || root).filter(function (x) { return x.offsetParent; }), last = alt && alt.parentNode ? alt : chips[chips.length - 1] || $('[data-hv-go]', root) || inp;
-if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); act.focus(); }
-else if (e.shiftKey && document.activeElement === act) { e.preventDefault(); last.focus(); }
-}, true);
+api.reset = function () { api.cancel(); stopFit(); unmark(); selChip(null); dropTmp(); hit(''); line.innerHTML = ''; slot.classList.remove('is-on');
+if (gob) { gob.hidden = true; gob.removeAttribute('data-hv-quote'); gob.removeAttribute('aria-label'); } glide(null); };
 var fitT = 0, fitG = null, fitWait = false;
 function stopFit() { clearTimeout(fitT); if (fitG) { fitG(); fitG = null; } }
 function need() {
 if (!sel) return 0;
-var z = room(), top = z.top, bot = z.bot, r = sel.getBoundingClientRect(), wide = innerWidth >= 1024, k = { top: tab.parentNode ? Math.min(r.top, tab.getBoundingClientRect().top) : r.top, bot: r.bottom };
-if (!wide) { var pr = $('.cprice', sel), h3 = $('.card__lock', sel), pe = pr && !pr.hidden ? pr : h3; k.bot = pe.getBoundingClientRect().bottom; }
-if (k.top >= top - 1 && k.bot <= bot + 1) return 0;
-var f = $('.hv-find__box', root).getBoundingClientRect();
-if (k.bot - f.top <= bot - top) return k.bot > bot ? k.bot - bot : f.top - top;
-if (k.bot - k.top <= bot - top) return k.top - top;
-return k.bot - bot;
+var z = room(), hb = z.top - 12, bot = z.bot, aim = hb + 10, b = slot.getBoundingClientRect(), r = sel.getBoundingClientRect();
+var top = tab.parentNode ? Math.min(r.top, tab.getBoundingClientRect().top) : r.top;
+var pr = $('.cprice', sel), pe = pr && !pr.hidden ? ($('.cprice > div', sel) || pr) : $('.card__lock', sel);
+var low = r.bottom - b.top <= bot - aim ? r.bottom : pe.getBoundingClientRect().bottom;
+if (b.top >= hb && top >= hb && low <= bot + 1) return 0;
+return b.top - aim;
 }
 api.fit = function (box, fast) {
 stopFit();
@@ -724,6 +724,9 @@ var row = o.closest('.hv-row'), q = o.hasAttribute('data-hv-quote') ? o : row &&
 (q || o).click();
 return true;
 }
+function noMatch(v) { var t = String(v).trim(); if (t.length > 24) t = t.slice(0, 23) + '…'; return 'Nothing matched <b>“' + esc(t) + '”</b>. Try a size like <b>30x40</b>' + (pan && pan.row ? '.' : ', a town name, or a word like slab, warranty or carport.'); }
+var EMPTYQ = 'Type the width and length in feet, like <b>30x40</b>.';
+function empty() { if (!pan) return; pan.reset(); urlSize(''); tell(pan.row ? EMPTYQ : '', true); }
 function run(go) {
 var v = inp.value, me = ++seq;
 clr.hidden = !v;
@@ -738,13 +741,13 @@ else if (h0 === 'restore' && urlLoad && pan.row) { urlLoad = false; if (window.s
 if (pr && !pr.bad) { clearTimeout(busyT); tell(''); setOpen(false); return; }
 if (!pan) { paint(search(d, v)); setOpen(true); if (go === true) first(); return; }
 urlSize('');
-var BADQ = '<b>“' + esc(v.trim()) + '”</b> is not a building size we list. Type the width and length in feet, like <b>30x40</b>.';
-if (h0 === 'restore') { pan.reset(); setOpen(false); tell(BADQ, true); return; }
+var BADQ = '<b>“' + esc(v.trim().slice(0, 24)) + '”</b> is not a building size we list. ' + (pan.row ? 'Try a size like' : 'Type the width and length in feet, like') + ' <b>30x40</b>.', NOQ = noMatch(v);
+if (h0 === 'restore') { pan.reset(); setOpen(false); tell(parseSize(v.trim()) ? BADQ : NOQ, true); return; }
 var r = sizeHint(d, v);
 var p0 = parseSize(v.trim());
 if (!r && ((pr && pr.bad) || (p0 && p0.w !== undefined))) { clearTimeout(busyT); pan.reset(); setOpen(false); say(''); tell(BADQ, go === true); return; }
 if (r) pan.cancel(); else { r = search(d, v); pan.reset(); }
-if (r.none) { clearTimeout(busyT); setOpen(false); say(''); tell('Nothing matched <b>“' + esc(v.trim()) + '”</b>. Try a size like <b>30x40</b>, a town name, or a word like slab, warranty or carport.', go === true); return; }
+if (r.none) { clearTimeout(busyT); setOpen(false); say(''); tell(NOQ, go === true); return; }
 tell(''); paint(r); setOpen(true); if (go === true) first(); })
 .catch(function () {
 clearTimeout(busyT); if (me !== seq || inp.value !== v) return;
@@ -759,8 +762,8 @@ if (innerWidth > 900 && box.bottom + 340 < innerHeight) return;
 var pnl = innerWidth > 900 && $('[data-hv-panel="' + root.getAttribute('data-hv-finder') + '"]'), pr = pnl && pnl.getBoundingClientRect();
 var y = Math.min(box.top, pr && pr.height && pr.left >= box.right ? pr.top : box.top) + scrollY - hh - 16;
 if (Math.abs(scrollY - y) > 8) {
-window.scrollTo({ top: y, behavior: BEH });
-var done = function () { window.removeEventListener('scrollend', done); clearTimeout(t); fit(); }, t = setTimeout(done, 700);
+window.scrollTo({ top: y, behavior: BEH }); lifting = performance.now();
+var done = function () { window.removeEventListener('scrollend', done); clearTimeout(t); lifting = 0; fit(); }, t = setTimeout(done, 700);
 window.addEventListener('scrollend', done);
 }
 }
@@ -771,7 +774,7 @@ inp.addEventListener('keydown', function (e) {
 var k = e.key;
 if (k === 'ArrowDown') { e.preventDefault(); if (!open) { run(); return; } setAct(act + 1 < opts.length ? act + 1 : act); }
 else if (k === 'ArrowUp') { e.preventDefault(); if (open) setAct(act > 0 ? act - 1 : -1); }
-else if (k === 'Enter') { e.preventDefault(); if (open && act > -1 && opts[act]) opts[act].click(); else if (inp.value) { clearTimeout(timer); run(true); } }
+else if (k === 'Enter') { e.preventDefault(); if (open && act > -1 && opts[act]) opts[act].click(); else if (inp.value) { clearTimeout(timer); run(true); } else { clearTimeout(timer); empty(); } }
 else if (k === 'Escape') {
 if (open) { e.preventDefault(); e.stopPropagation(); setOpen(false); }
 else if (inp.value) { e.preventDefault(); e.stopPropagation(); inp.value = ''; clr.hidden = true; seq++; }
@@ -781,7 +784,7 @@ else if (k === 'Home' || k === 'End') setAct(-1);
 });
 inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !inp.value && pan) pan.reset(); });
 clr.addEventListener('click', function () { inp.value = ''; inp.focus(); run(); });
-root.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); if (inp.value) run(true); else { if (pan) { pan.reset(); urlSize(''); tell(''); } inp.focus({ preventScroll: true }); lift(); } });
+root.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); if (inp.value) run(true); else { empty(); inp.focus({ preventScroll: true }); lift(); } });
 pop.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
 pop.addEventListener('mousemove', function (e) { var o = e.target.closest('[role=option]'); if (o && opts.indexOf(o) !== act) setAct(opts.indexOf(o)); });
 pop.addEventListener('click', function (e) {
@@ -821,6 +824,7 @@ bar.style.width = Math.min(100, cw / sw * 100) + '%'; bar.style.left = (sl / sw 
 if (!a) a = z = n;
 var t = (a === z ? a : a + '–' + z) + ' of ' + n; poss.forEach(function (p) { if (p.textContent !== t) p.textContent = t; });
 if (strip) { var lc = cs[a - 1], lk = lc && $('.card__ph', lc), ch = lk && $('[data-hv-href="' + lk.getAttribute('href') + '"]', strip) || null;
+if (sl < 3 || $('.hv-sz--sel', strip)) ch = null;
 if (ch !== inV) { if (inV) inV.classList.remove('hv-sz--in'); inV = ch; if (ch) ch.classList.add('hv-sz--in'); } }
 }
 function upd() {
@@ -837,8 +841,11 @@ if (k < 2) return;
 var fill = tr.clientWidth - padL() - (k * step - gap()); if (fill > pr + 1) { tr.style.gridAutoColumns = cw + 'px'; tr.style.paddingRight = Math.round(fill) + 'px'; } }
 function move(dir) { var r = tr.getBoundingClientRect(), base = r.left + padL(), cs = $$(':scope > .card, :scope > .hv-rail__all, :scope > .hv-lc', tr), i0 = -1, k = 1, i;
 for (i = 0; i < cs.length; i++) { if (cs[i].getBoundingClientRect().left - base > -2) { i0 = i; break; } } if (i0 < 0) return;
-if (innerWidth < 768) k = Math.max(1, cs.filter(function (c) { var b = c.getBoundingClientRect(); return b.left >= r.left - 1 && b.right <= r.right + 1; }).length);
-var t = Math.max(0, Math.min(cs.length - 1, i0 + dir * k)), x = cs[t].getBoundingClientRect().left - base;
+if (n || innerWidth < 768) k = Math.max(1, cs.filter(function (c) { var b = c.getBoundingClientRect(); return b.left >= r.left - 1 && b.right <= r.right + 1; }).length);
+var t;
+t = Math.max(0, Math.min(cs.length - 1, i0 + dir * k));
+var x = cs[t].getBoundingClientRect().left - base;
+if (dir < 0 && t === 0) x = -tr.scrollLeft;
 if (Math.abs(x) > 2) tr.scrollBy({ left: x, behavior: BEH }); }
 bs.forEach(function (b) { b.addEventListener('click', function () { move(+b.getAttribute('data-hv-rail')); }); });
 var started = false;

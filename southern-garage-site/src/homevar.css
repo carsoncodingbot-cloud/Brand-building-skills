@@ -1533,19 +1533,11 @@ main>.sec,main>.lbar{border-block:0}
 .hv-st__rh{position:relative;z-index:2}
 .hv-st .hv-prail{padding-top:40px;margin-top:-28px}
 /* The card a search marks: a 3px orange ring round the live card (the card's own ink edge and lip stay), and a tab on its top
-   edge, in the rail's padding, never on the picture. Its price action becomes the solid button, its specs link a plain link
-   (each keeps its own box, so nothing in the card moves). Every other card looks as at rest. */
+   edge, in the rail's padding, never on the picture. Round 19: its own buttons stay exactly as at rest. */
 .hv-prail>.card.hv-sel{box-shadow:0 0 0 3px var(--orange),0 8px 0 var(--t1)}
 .hv-prail>.card.hv-sel:hover{box-shadow:0 0 0 3px var(--orange),0 12px 0 var(--t1)}
 .hv-sel__tab{position:absolute;top:13px;z-index:3;display:flex;align-items:center;height:24px;padding:1px 12px 0;border-radius:12px 12px 0 0;background:var(--orange);color:var(--t1);font-size:11px;font-weight:900;letter-spacing:.09em;line-height:1;text-transform:uppercase;white-space:nowrap;pointer-events:none;transition:transform .35s var(--ease)}
 .hv-prail>.card.hv-sel:hover+.hv-sel__tab{transform:translateY(-4px)}
-.hv-prail>.card.hv-sel .card__btn{background:transparent;border-color:transparent;box-shadow:none;color:var(--t1)}
-.hv-prail>.card.hv-sel .card__btn svg{color:var(--orange)}
-.hv-prail>.card.hv-sel .card__btn:hover{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
-.hv-prail>.card.hv-sel .card__more{border:2px solid var(--t1);border-radius:14px;background:var(--orange);color:var(--t1);box-shadow:0 4px 0 var(--t1);font-size:13px;letter-spacing:.05em}
-.hv-prail>.card.hv-sel .card__more svg{color:var(--t1)}
-.hv-prail>.card.hv-sel .card__more:hover{color:var(--t1);transform:translateY(-1px);box-shadow:0 5px 0 var(--t1)}
-@media(prefers-reduced-motion:reduce){.hv-sel__tab{transition:none}.hv-prail>.card.hv-sel .card__more:hover{transform:none}}
 /* A card made for a size that has none of its own: the same card; a 16:9 layout picture shows whole in the card's frame */
 .hv-tmp.hv-tmp--w .ph img{object-fit:contain}
 .hv-tmp .cprice[hidden]{display:none}
@@ -1607,7 +1599,6 @@ main>.sec,main>.lbar{border-block:0}
   .hv-prail>.card .card__btn{order:2;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin-top:6px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--t1);font-size:12px;letter-spacing:.05em}
   .hv-prail>.card .card__btn svg{color:var(--orange)}
   .hv-prail>.card .hv-cw{display:none}
-  .hv-prail>.card.hv-sel .card__more{font-size:12px;border-radius:12px}
   .hv-prail>.card.hv-sel{box-shadow:0 0 0 3px var(--orange),0 4px 0 var(--t1)}
   .hv-sel__tab{font-size:10px}
 }
@@ -1659,6 +1650,142 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 @media(max-width:389px){.hv-pf1__gt{font-size:13px}.hv-pf1__gr>b{font-size:32px}}
 @media(max-width:359px){.hv-pf__c.hv-pf__c{padding:9px 8px 10px}.hv-pf__n.hv-pf__n{font-size:15px;white-space:normal}.hv-pf__t.hv-pf__t{font-size:11.5px}.hv-pf1__g{padding:12px}}
 @media(min-width:992px){.hv-pf1 .hv-pf1__gr>svg{width:clamp(48px,7.6cqi,56px);height:clamp(48px,7.6cqi,56px)}.hv-pf1 .hv-pf1__gr>b{font-size:clamp(40px,6.4cqi,46px)}}
+/*@r19*/
+/* ==== Round 19 (all three drafts) ==== */
+/* B1: from 1700px the proof card goes back under the quiz card, in its column (the picture's column is shorter there, so the
+   card under the picture left an empty column beside it); the hero's height is then set by its columns alone */
+@media(min-width:1700px){
+  .hv-pf.hv-pf{position:relative;top:auto;left:auto;right:auto;z-index:2;width:100%;max-width:none;margin:28px 0 0}
+  .hv-pf1.hv-pf1{min-height:0}
+  .hero:has(.hv-pf)>.hero__grid{min-height:0}
+}
+/* B2: "345+ Google reviews" right beside the 4.8 and its stars */
+@media(min-width:600px){.hv-pf1__g.hv-pf1__g{justify-content:flex-start;column-gap:18px}}
+/* C (phones, under 768px): the compact card keeps the owner's button order and roles: "See the specs" is the orange button,
+   "Price this building" the text link under it (both 44px tall); "walk-in" never breaks; no text under 11px; the size meter
+   ("Size n of 9") is left out (the position control above the row says where you are); tighter spacing, nothing cut. */
+@media(max-width:767px){
+  .hv-prail>.card .card__bd{padding:9px 10px 3px}
+  .hv-prail>.card .cprice{margin-top:7px}
+  .hv-prail>.card .cprice div{padding:4px 8px 5px}
+  .hv-prail>.card .cprice dt{font-size:11px;letter-spacing:.04em;line-height:1.15}
+  .hv-prail>.card .cprice dd{margin-top:1px;font-size:clamp(17px,13.4cqi,20px)}
+  .hv-prail>.card .cprice__tax{margin-top:4px;line-height:1.25}
+  .hv-prail>.card .card__rank{display:none}
+  .hv-prail>.card .card__row{margin-top:7px}
+  .hv-prail>.card .card__area{min-height:24px;font-size:11px;letter-spacing:.05em}
+  .hv-prail>.card .bcard__in{gap:2px;margin:7px 0 7px;padding-top:7px}
+  .hv-prail>.card .bcard__in li{line-height:1.28}
+  .hv-prail>.card .card__btn{order:1;width:100%;min-height:44px;margin-top:auto;padding:0 6px;border:2px solid var(--t1);border-radius:12px;background:var(--orange);color:var(--t1);box-shadow:0 3px 0 var(--t1);font-size:12px;letter-spacing:.03em}
+  .hv-prail>.card .card__btn svg{color:var(--t1)}
+  .hv-prail>.card .card__more{order:2;width:100%;min-height:44px;margin-top:0;padding:0 4px;border:0;border-radius:12px;background:transparent;box-shadow:none;color:var(--t1);font-size:12px;letter-spacing:.04em}
+  .hv-prail>.card .card__more svg{color:var(--orange)}
+  .hv-sel__tab{font-size:11px}
+  /* a card made for a priced size with no picture of its own: its picture line as small as the card's other small print */
+  .hv-prail>.card .hv-tmp__cap{margin:0 0 4px;font-size:11px;line-height:1.25}
+}
+@media(max-width:389px){.hv-prail>.card .card__btn{gap:5px;letter-spacing:.01em}.hv-prail>.card .card__more{gap:4px;letter-spacing:.01em}.hv-prail>.card .card__more svg{width:12px;height:12px}}
+@media(min-width:360px) and (max-width:374px){.hv-prail>.card .cprice dt{letter-spacing:0}}
+@media(max-width:359px){.hv-prail>.card .cprice dt{text-transform:none;letter-spacing:.01em}.hv-prail>.card .card__bd{padding:9px 8px 3px}.hv-prail>.card .card__btn{letter-spacing:0;padding:0 4px;font-size:11px}.hv-prail>.card .card__btn svg{width:12px;height:12px}.hv-prail>.card .cprice div{padding:5px 6px 6px}}
+/* A2: the marked card keeps its own buttons exactly as at rest (round 18 swapped them): only the ring and the tab mark it.
+   The tab says "Closest size" where the card is narrow, and never runs past the card's edge. */
+.hv-sel__tab .hv-tab__s{display:none}
+@media(max-width:767px){.hv-sel__tab .hv-tab__l{display:none}.hv-sel__tab .hv-tab__s{display:inline}.hv-sel__tab{padding:1px 10px 0}}
+/* B3 (page 3, phones): the card with its review at 230px or less (390px wide), nothing cut: tighter rows, the review at 14px,
+   the name, "on Google" and "Read the reviews" on one line where they fit */
+@media(max-width:599px){
+  .hv-pf--3 .hv-pf1__g{padding:7px 16px}
+  .hv-pf--3 .hv-pf__c.hv-pf__c{padding:7px 10px}
+  .hv-pf--3 .hv-vo{padding:9px 12px 6px}
+  .hv-pf--3 .hv-vo__q{font-size:14px;font-weight:600;line-height:1.34;letter-spacing:-.005em;text-wrap:wrap}
+  .hv-pf--3 .hv-vo__by{gap:2px 8px;margin-top:5px;font-size:13px;line-height:1.2}
+  .hv-pf--3 .hv-vo__st svg{width:12px;height:12px}
+  .hv-pf--3 .hv-vo__go{min-height:24px;display:inline-flex;align-items:center}
+}
+/*@r19b*/
+/* ==== Round 19 · page 2 (D2): the price section on the hero's cream, so there is no seam under the proof card; the row
+   section below on white, then alternating ==== */
+#price,#reviews,#buildings,#concrete,#design-3d,#builds+.sec{background:var(--ink2)}
+#sizes,#payment,.stk,#areas,.lbar,#builds,#faq{background:#fff}
+/*@r19c*/
+/* phones: a made card's picture note follows its price, so the first price is in view after a search even at 320x568 */
+@media(max-width:767px){[data-hv-tmp] .card__bd>.card__lock,[data-hv-tmp] .card__bd>.cprice,[data-hv-tmp] .card__bd>.cprice__tax{order:-1}[data-hv-tmp] .card__bd>.hv-tmp__cap{margin:4px 0 0}}
+/* G2: no rule above the "Show all 9 sizes" link (the live details border) */
+.hv-pr__row>.hv-pl{border-top:0}
+/* ==== Round 19 · page 3: the answer bar ==== */
+/* A4: the head. Phones and tablets: one column (heading, lead, search, hint, the nine sizes). 1024px up: the heading and the
+   lead on the left, the search, its hint and the nine sizes on the right, both columns starting on one line. */
+.hv-st .hv-st__hd .lead{margin-top:20px;max-width:34em}
+.hv-st .hv-st__ask .hv-find{margin-top:24px}
+@media(min-width:1024px){
+  .hv-st__tool.hv-st__tool{align-items:start}
+  .hv-st .hv-st__ask .hv-find{margin-top:6px}
+  .hv-st .hv-st__hd .lead{margin-top:22px}
+}
+@media(max-width:640px){.hv-st .hv-st__hd .lead{margin-top:14px;font-size:15.5px}.hv-st .hv-st__ask .hv-find{margin-top:18px}}
+/* the row and its bar: no hairline and no second heading above them any more (the bar is the row's head) */
+.hv-st .hv-st__rail.hv-st__rail{margin-top:clamp(24px,2.6vw,36px);padding-top:0;border-top:0}
+/* A1: one bar directly above the cards. Its parts keep their places in every state (rest, an answer, a note), so its height
+   never changes and nothing under it moves: the answer (or the note, or the resting line), the price button (kept in place
+   but hidden at rest), the position control. A pale panel in the page's paper, the radius of the cards. */
+.hv-ab{--lh:1.42;--l:2;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"t g n";align-items:center;column-gap:24px;row-gap:12px;padding:9px 16px 9px 22px;border-radius:16px;background:var(--ink2);color:var(--t1)}
+.hv-ab__txt{grid-area:t;display:flex;flex-direction:column;justify-content:center;min-width:0;height:calc(var(--l) * var(--lh) * 1em);font-size:15px;font-weight:700;line-height:var(--lh);text-wrap:pretty;overflow:hidden}
+.hv-ab__txt>p{margin:0}
+.hv-ab__rest{color:var(--t2)}
+.hv-ab__rest .hv-ab__sw{display:none}
+.hv-ab.is-on .hv-ab__rest.hv-ab__rest,.hv-ab:has(.hv-find__note:not([hidden])) .hv-ab__rest.hv-ab__rest,.hv-ab:has(.hv-find__note:not([hidden])) .hv-st__say.hv-st__say{display:none}
+.hv-ab .hv-st__say{color:var(--t2)}
+.hv-ab .hv-st__say.hv-st__say:empty{display:none}
+.hv-ab .hv-st__say b{color:var(--t1);font-weight:900}
+.hv-ab .hv-find__note{margin:0;color:var(--t1);font-size:inherit;font-weight:700;line-height:inherit}
+.hv-ab__go{grid-area:g;min-height:48px;padding:0 22px;color:var(--t1);border-color:var(--t1);box-shadow:0 3px 0 var(--t1)}
+.hv-ab__go:hover{color:var(--t1);border-color:var(--t1)}
+.hv-ab__go:focus-visible{outline:3px solid var(--t1);outline-offset:3px}
+.hv-ab__go[hidden]{display:inline-flex;visibility:hidden}
+/* with no button (at rest, or a note) the words may use its place too; the bar keeps its height */
+@media(min-width:1100px){.hv-ab:has(.hv-ab__go[hidden]) .hv-ab__txt{grid-column:1/3;grid-row:1}}
+.hv-ab__go .n{font-variant-numeric:normal}
+.hv-ab .hv-rail__nav.hv-rail__nav{grid-area:n;display:flex;align-items:center;gap:12px;margin:0}
+.hv-ab .hv-rail__b{width:46px;height:46px}
+.hv-ab .hv-rail__ctr .hv-pr__bar{width:72px;background:var(--line2)}
+.hv-ab .hv-rail__pos{min-width:6.6ch;text-align:center}
+/* 1000-1099 (a 1024 tablet on its side): one row, so the marked card's first price clears the sleigh */
+@media(min-width:1000px) and (max-width:1099px){.hv-ab{column-gap:16px;padding:6px 12px 6px 18px}.hv-ab__txt{font-size:13.5px;--lh:1.36}.hv-ab .hv-rail__ctr .hv-pr__bar{width:48px}}
+@media(min-width:641px) and (max-width:999px){
+  .hv-ab{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "g n";padding:14px 16px 14px 20px}
+  .hv-ab__go{justify-self:start}
+}
+/* phones: the answer (two lines kept; three under 360px), then the price button beside the two arrows. Where you are in the
+   row sits in the bar's top corner ("1–2 of 9", the answer wraps round it) and its track runs along the bar's foot. */
+@media(max-width:640px){
+  .hv-ab{--l:2;--lh:1.36;position:relative;grid-template-columns:minmax(0,1fr) 44px 44px;grid-template-areas:"t t t" "g p x";column-gap:8px;row-gap:10px;margin-inline:-6px;padding:10px 12px 12px}
+  .hv-ab__txt{display:block;font-size:13.5px}
+  .hv-ab__txt::before{content:"";float:right;width:64px;height:1em}
+  .hv-ab__txt>p,.hv-ab__txt>.hv-find__note{display:inline}
+  .hv-ab .hv-rail__nav.hv-rail__nav,.hv-ab .hv-rail__ctr{display:contents}
+  .hv-ab .hv-rail__b{width:44px;height:44px}
+  .hv-ab .hv-rail__b[data-hv-rail="-1"]{grid-area:p}
+  .hv-ab .hv-rail__b[data-hv-rail="1"]{grid-area:x}
+  .hv-ab .hv-rail__pos.hv-rail__pos{position:absolute;top:10px;right:12px;min-width:0;color:var(--t2);font-size:12.5px;line-height:1.47;text-align:right}
+  .hv-ab .hv-rail__ctr .hv-pr__bar{position:absolute;left:14px;right:14px;bottom:5px;width:auto;height:3px}
+  .hv-ab__go{min-height:44px;padding:0 12px;font-size:13px;letter-spacing:.03em;gap:8px}
+}
+@media(max-width:359px){.hv-ab{--l:3}}
+@media(max-width:767px){.hv-ab__rest .hv-ab__sw{display:inline}.hv-ab__rest .hv-ab__sc{display:none}}
+@media(max-width:374px){.hv-ab__go{font-size:12px;letter-spacing:.01em;padding:0 8px}}
+@media(max-width:359px){.hv-ab__go{font-size:11.5px;letter-spacing:0;padding:0 6px;gap:5px}.hv-ab__go svg{width:13px;height:13px}}
+@media(prefers-reduced-motion:reduce){.hv-sel__tab{transition:none}}
+/* the cards right under the bar; the rail's top padding holds the tab, which sits on the marked card's top edge */
+.hv-st .hv-prail.hv-prail{margin-top:0;padding-top:34px}
+.hv-st .hv-sel__tab{top:10px}
+@media(max-width:640px){.hv-st .hv-prail.hv-prail{padding-top:26px}.hv-st .hv-sel__tab{top:4px;height:22px}}
+/* A4: under the row, the live sizes heading and its lead open "What each price covers" */
+.hv-st__sub{margin-bottom:18px}
+.hv-st__sub .hv-st__rk{font-size:clamp(20px,2.2vw,26px)}
+.hv-st__sub .hv-st__rl{margin-top:8px}
+.hv-st .hv-st__inc{margin-top:36px}
+/* A5: the size chips: nothing looks chosen at rest; the chip of the card at the row's left edge after a swipe is only outlined */
+.hv-st__strip .hv-sz.hv-sz--in{border-color:var(--orange);background:#fff}
 /*@h15c*/
 /* 15c phone hero tightening — owner approved Dec 15 2026, drafts only.
    Phones (<= 767px) only. Same words, same picture (whole, full width, same place), hotspots, size card, seal and quiz steps.
