@@ -1098,14 +1098,13 @@ html:not(.js) .hv-find__try,html:not(.js) .hv-rail__nav{display:none}
 /* B4 · no section heading larger than the hero's H1 */
 .hv-pm h2,.hv-st h2{font-size:clamp(28px,4vw,52px)}
 .fin__intro h2{font-size:clamp(28px,3.3vw,44px)}
-/* B3 · payments on phones: the eyebrow back, the usual top padding, the lead under the H2, then the trust line, then the card */
+/* B3 · payments on phones (round 23 S1: the eyebrow stays hidden, as on live): the usual top padding, the lead under the H2, then the trust line, then the card */
 @media(max-width:1023px){
   .fin__grid{grid-template-areas:"intro" "lead" "trust" "card" "gets"}
   .fin__lead{margin-top:20px}
   .fin__trust{margin-top:24px}
   .fin__card{margin-top:32px}
 }
-@media(max-width:560px){.fin__intro .eyebrow{display:flex}}
 /* B5 · the 3D designer's head starts at the container's edge like every other section */
 .d3__head{margin:0;text-align:left}
 .d3__head .eyebrow{justify-content:flex-start}
@@ -1172,7 +1171,7 @@ html:not(.js) .hv-find__try,html:not(.js) .hv-rail__nav{display:none}
 /* D3 · "+ 5 more" is an outline pill like "Show all" */
 .more__btn--go{background:#fff}
 /* D4 · footer links on phones: one 44px row each */
-@media(max-width:640px){.ftr__grid a:not(.ftr__tel),.ftr__states a{display:flex;align-items:center;min-height:44px;padding-block:0}.ftr__states p{row-gap:0}.ftr__legal a{min-height:44px;display:inline-flex;align-items:center;padding-block:0}}
+@media(max-width:640px){.ftr__grid a:not(.ftr__tel),.ftr__states a{display:block;min-height:44px;padding-block:calc((44px - 1lh)/2)}.ftr__states p{row-gap:0}.ftr__legal a{min-height:44px;display:inline-flex;align-items:center;padding-block:0}}
 @media(min-width:701px){.tile--txt .tile__bd{grid-row:1 / span 2;border-top:0}}
 .d3__stage{margin-top:32px}
 @media(min-width:641px){.d3__stage{margin-top:48px}}
@@ -1648,7 +1647,7 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
   .hv-pf__n.hv-pf__n{font-size:16px}.hv-pf__t.hv-pf__t{font-size:12px}
 }
 @media(max-width:389px){.hv-pf1__gt{font-size:13px}.hv-pf1__gr>b{font-size:32px}}
-@media(max-width:359px){.hv-pf__c.hv-pf__c{padding:9px 8px 10px}.hv-pf__n.hv-pf__n{font-size:15px;white-space:normal}.hv-pf__t.hv-pf__t{font-size:11.5px}.hv-pf1__g{padding:12px}}
+@media(max-width:359px){.hv-pf__c.hv-pf__c{padding:15px 5px 16px}.hv-pf__n.hv-pf__n{font-size:15px;white-space:nowrap}.hv-pf__t.hv-pf__t{font-size:11.5px}.hv-pf1__g{padding:12px}}
 @media(min-width:992px){.hv-pf1 .hv-pf1__gr>svg{width:clamp(48px,7.6cqi,56px);height:clamp(48px,7.6cqi,56px)}.hv-pf1 .hv-pf1__gr>b{font-size:clamp(40px,6.4cqi,46px)}}
 /*@r19*/
 /* ==== Round 19 (all three drafts) ==== */
@@ -1984,7 +1983,7 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
   .hv-pf--3 .hv-pf1__g .hv-pf1__gr>svg{width:44px;height:44px}
   .hv-pf--3 .hv-pf__c.hv-pf__c.hv-pf__c{padding:10px 12px 11px}
 }
-@media(max-width:359px){.hv-pf--3 .hv-pf__c.hv-pf__c.hv-pf__c{padding:9px 8px 10px}.hv-pf--3 .hv-pf1__g.hv-pf1__g{padding:12px 14px}}
+@media(max-width:359px){.hv-pf--3 .hv-pf__c.hv-pf__c.hv-pf__c{padding:15px 5px 16px}.hv-pf--3 .hv-pf1__g.hv-pf1__g{padding:12px 14px}}
 @media(min-width:600px) and (max-width:767px){.hv-pf--3 .hv-pf__c.hv-pf__c.hv-pf__c{padding:13px 12px 14px}.hv-pf--3 .hv-pf1__g.hv-pf1__g{padding:14px 18px}}
 /* B3: the resting bar on phones is one compact row ("Swipe for more." at the left, the arrows at the right) with the track and
    the counter right under it; with an answer (or a note) it is the three-row bar of round 20 */
@@ -2073,6 +2072,10 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 /* F6: an unlisted size's answer on phones leads with "Closest to 28×36:" and may take a third line, so its prices and "plus tax" are never cut */
 .hv-say__s{display:none}
 @media(max-width:767px){ .hv-ab .hv-say__l{display:none} .hv-ab .hv-say__s{display:inline} .hv-ab .hv-ab__txt>p.hv-st__say.hv-st__say:has(.hv-say__s){max-height:calc(3 * 1.36 * 13.5px)} }
+/* round 23a */
+.hv-tmp__kk.hv-tmp__kk{aspect-ratio:auto;height:22px}
+@media(max-width:767px){.hv-tmp__kk.hv-tmp__kk{height:16px}}
+@media(min-width:1024px){.hv-st__tool.hv-st__tool.hv-st__tool{align-items:end}}
 /*@r21e*/
 /* ==== Round 21e · Drafts 1 and 2: the price section is one panel inside the content grid, and the phone answer card is short
    enough that its picture, size, first price and orange button sit between the header and the bottom bar ==== */

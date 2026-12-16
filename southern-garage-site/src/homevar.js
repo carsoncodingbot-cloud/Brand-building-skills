@@ -739,7 +739,7 @@
      field says the size and the card's own prices, word for word as the card prints them. A priced size with no card in the
      rail gets one for as long as it is searched, made from a rail card's own markup and placed in size order; a size we do not
      list marks the closest standard card; anything else clears the mark and the rail goes back to its start. A card is marked
-     only once its picture is decoded (until then the rail stays as it was and the search shows it is busy), and the page moves
+     at once on the commit (round 23: its picture paints in its sized box when it arrives), and the page moves
      at most once, only when the card's size and first price (big screens: the whole card) are not in view. */
   function mkRow(id) {
     var slot = $('[data-hv-ans="' + id + '"]'), tr = $('[data-hv-row="' + id + '"]');
@@ -779,7 +779,9 @@
     window.addEventListener('resize', posTab); if (window.ResizeObserver) new ResizeObserver(posTab).observe(tr);
     var strip = $('[data-hv-strip="' + id + '"]'), onChip = null;
     function chipFor(c) { var lk = c && $('.card__ph', c); return strip && lk && $('[data-hv-href="' + lk.getAttribute('href') + '"]', strip) || null; }
-    function selChip(c) { var ch = chipFor(c); if (onChip && onChip !== ch) { onChip.classList.remove('hv-sz--sel'); onChip.setAttribute('aria-pressed', 'false'); } onChip = ch; if (ch) { ch.classList.add('hv-sz--sel'); ch.setAttribute('aria-pressed', 'true'); } }
+    function selChip(c) { var ch = chipFor(c); if (onChip && onChip !== ch) { onChip.classList.remove('hv-sz--sel'); onChip.setAttribute('aria-pressed', 'false'); } onChip = ch; if (ch) { ch.classList.add('hv-sz--sel'); ch.setAttribute('aria-pressed', 'true'); }
+      /* Round 23 C4: the chips' one Tab stop is the selected chip, or the first chip when none is selected */
+      if (strip) { var all = $$('.hv-sz', strip), on = ch || all[0]; all.forEach(function (x) { x.tabIndex = x === on ? 0 : -1; }); } }
     if (strip) $$('.hv-sz', strip).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     function unmark() { if (sel) { sel.classList.remove('hv-sel'); sel.removeAttribute('aria-current'); } sel = null; if (tab.parentNode) tab.remove(); }
     /* the tab's words, and a shorter form for the narrow phone card ("Closest size") */
@@ -795,13 +797,13 @@
       /* Round 22 F3: a card whose picture is the closest size we have pictured says so in the picture's caption band (the band
          the layouts' wide pictures use), not in the card body; a standard picture sits whole in a layout picture's box (16:9) */
       var stn = c.cap && c.stand ? Math.min(c.stand[0], c.stand[1]) + '×' + Math.max(c.stand[0], c.stand[1]) + (c.stand.h ? '×' + c.stand.h : '') : '';
-      a.classList.toggle('hv-tmp--w', !!ph.wide || !!stn); a.classList.toggle('hv-tmp--c', !!stn && !ph.wide);
+      a.classList.toggle('hv-tmp--w', !!ph.wide || !!stn); a.classList.toggle('hv-tmp--c', false);
       /* Round 20: the room a wide picture leaves over the size name is a labelled strip (words from 768px), not a blank band */
       var kk = $('.hv-tmp__kk', a); if (kk) kk.parentNode.removeChild(kk);
-      if (ph.wide || stn) { kk = document.createElement('p'); kk.className = 'hv-tmp__kk'; kk.innerHTML = stn ? '<span class="hv-kk__l">Picture shows our ' + stn + '</span><span class="hv-kk__s">Pictured: ' + stn + '</span>' : '<span class="hv-kk__l">One of our layouts</span><span class="hv-kk__s">Our layout</span>'; if (stn) kk.setAttribute('aria-hidden', 'true'); var lk0 = $('.card__ph', a); lk0.parentNode.insertBefore(kk, lk0.nextSibling); }
+      if (ph.wide || stn) { kk = document.createElement('p'); kk.className = 'hv-tmp__kk'; kk.innerHTML = stn ? '<span class="hv-kk__l">Pictured: ' + stn + '</span><span class="hv-kk__s">Pictured: ' + stn + '</span>' : '<span class="hv-kk__l">One of our layouts</span><span class="hv-kk__s">Our layout</span>'; if (stn) kk.setAttribute('aria-hidden', 'true'); var lk0 = $('.card__ph', a); lk0.parentNode.insertBefore(kk, lk0.nextSibling); }
       /* Round 20 C1: a wide picture keeps its own shape (never cropped, no bands): its box takes the picture's proportions and
          the height left over is white card space under it (CSS), so the size name sits where the neighbours' do */
-      var fg = $('.ph', a); if (fg) fg.style.setProperty('--ar', stn && !ph.wide ? '1280/720' : ph.w + '/' + ph.h);
+      var fg = $('.ph', a); if (fg) fg.style.setProperty('--ar', ph.w + '/' + ph.h); /* Round 23 C3: every picture spans the card at its own shape */
       var tg = $('.card__tag', a); if (tg) tg.textContent = c.grp || c.label;
       var bd = $('.card__bd', a), cap = document.createElement('p'); cap.className = 'hv-tmp__cap';
       /* Round 20 C2: the picture note follows the price note at every width, so the size name sits where its neighbours' do */
@@ -839,7 +841,12 @@
     /* Round 20 C4: a made card with one price keeps one price cell (the index has one), in the neighbours' cell style; the
        height the second cell would take is card spacing under the price notes, so its square feet, lines and buttons start
        where the neighbours' do */
-    function evenTmp() { if (!tmp || !tmp.parentNode) return; var dl = $('.cprice.hv-tmp__one', tmp), rw = $('.card__row', tmp); if (!dl || !rw) return; rw.style.marginTop = '';
+    function evenTmp() { if (!tmp || !tmp.parentNode) return;
+      /* Round 23 C3: a wide picture and its fixed caption band are shorter than a neighbour's picture: the rest is white card
+         space over the size name, so the name sits where the neighbours' does (a taller picture leaves it the band lower) */
+      var bd0 = $('.card__bd', tmp), nb0 = cards().filter(function (x) { return !x.hasAttribute('data-hv-tmp'); })[0], l0 = $('.card__lock', tmp), l1 = nb0 && $('.card__lock', nb0);
+      if (bd0 && l0 && l1) { bd0.style.marginTop = ''; var dd = (l1.getBoundingClientRect().top - nb0.getBoundingClientRect().top) - (l0.getBoundingClientRect().top - tmp.getBoundingClientRect().top); if (dd > 0.5) bd0.style.marginTop = dd + 'px'; }
+      var dl = $('.cprice.hv-tmp__one', tmp), rw = $('.card__row', tmp); if (!dl || !rw) return; rw.style.marginTop = '';
       var nb = cards().filter(function (x) { return !x.hasAttribute('data-hv-tmp'); })[0], q = nb && $('.cprice', nb), d = q ? q.offsetHeight - dl.offsetHeight : 0;
       if (d > 1) rw.style.marginTop = (parseFloat(getComputedStyle(rw).marginTop) + d) + 'px'; }
     /* The answer: the size, then the card's own prices as the card prints them, then "plus tax". The bar's button prices exactly what was asked: the marked card's size,
@@ -903,7 +910,9 @@
       else if (c.near) card = cardFor(c.near[0] + 'x' + c.near[1]);
       else { isTmp = true; card = tmp && tmp.getAttribute('data-hv-tmp') === c.key ? tmp : build(c); }
       if (!card) return null;
-      whenPic($('img', card), n, function () {
+      /* Round 23 C1: the answer, the bar button, the mark and the glide are written at once on the commit; the card's picture
+         box already has its size, and the picture paints in it when it arrives (asked for first, before the rest of the row) */
+      (function (im, cb) { if (im) { im.loading = 'eager'; if ('fetchPriority' in im) im.fetchPriority = 'high'; } if (n === picN) cb(); })($('img', card), function () {
         if (isTmp) { if (tmp !== card) dropTmp(); tmp = card; place(card); } else dropTmp();
         var pl = String(c.pill).replace(/^(\d+)-ft walls priced$/, 'Priced at $1 ft'); mark(card, c.near ? 'Closest standard size' : pl, c.near ? 'Closest size' : pl); selChip(c.std ? card : null);
         say(c, card);
@@ -1188,7 +1197,7 @@
 /*@r10end*/
 /*@r10*/      if (strip) { var lc = cs[a - 1], lk = lc && $('.card__ph', lc), ch = lk && $('[data-hv-href="' + lk.getAttribute('href') + '"]', strip) || null;
         /* Round 19 A5: only once the row has been moved, and never beside a chip that is pressed */
-        if (sl < 3 || $('.hv-sz--sel', strip)) ch = null;
+        if (sl < 3 || $('.hv-sz--sel', strip) || $('.hv-sel', tr)) ch = null; /* Round 23 C4: and never beside an answer */
         if (ch !== inV) { if (inV) inV.classList.remove('hv-sz--in'); inV = ch; if (ch) ch.classList.add('hv-sz--in'); } }
 /*@r10end*/
     }

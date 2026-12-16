@@ -573,7 +573,8 @@ function posTab() { if (sel && tab.parentNode) tab.style.left = (sel.offsetLeft 
 window.addEventListener('resize', posTab); if (window.ResizeObserver) new ResizeObserver(posTab).observe(tr);
 var strip = $('[data-hv-strip="' + id + '"]'), onChip = null;
 function chipFor(c) { var lk = c && $('.card__ph', c); return strip && lk && $('[data-hv-href="' + lk.getAttribute('href') + '"]', strip) || null; }
-function selChip(c) { var ch = chipFor(c); if (onChip && onChip !== ch) { onChip.classList.remove('hv-sz--sel'); onChip.setAttribute('aria-pressed', 'false'); } onChip = ch; if (ch) { ch.classList.add('hv-sz--sel'); ch.setAttribute('aria-pressed', 'true'); } }
+function selChip(c) { var ch = chipFor(c); if (onChip && onChip !== ch) { onChip.classList.remove('hv-sz--sel'); onChip.setAttribute('aria-pressed', 'false'); } onChip = ch; if (ch) { ch.classList.add('hv-sz--sel'); ch.setAttribute('aria-pressed', 'true'); }
+if (strip) { var all = $$('.hv-sz', strip), on = ch || all[0]; all.forEach(function (x) { x.tabIndex = x === on ? 0 : -1; }); } }
 if (strip) $$('.hv-sz', strip).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
 function unmark() { if (sel) { sel.classList.remove('hv-sel'); sel.removeAttribute('aria-current'); } sel = null; if (tab.parentNode) tab.remove(); }
 function mark(c, words, short) { unmark(); sel = c; c.classList.add('hv-sel'); c.setAttribute('aria-current', 'true'); tab.innerHTML = '<span class="hv-tab__l">' + esc(words) + '</span><span class="hv-tab__s">' + esc(short || words) + '</span>'; c.parentNode.insertBefore(tab, c.nextSibling); posTab(); }
@@ -584,10 +585,10 @@ a.classList.add('hv-tmp', 'in'); a.removeAttribute('aria-current'); a.classList.
 var lk = $('.card__ph', a); lk.href = c.more.href; lk.setAttribute('aria-label', c.name + ' ' + c.label + ': ' + c.more.txt.toLowerCase());
 var img = $('img', a); img.removeAttribute('srcset'); img.loading = 'eager'; img.width = ph.w; img.height = ph.h; img.alt = ph.alt || ''; img.srcset = ph.set; img.src = ph.src;
 var stn = c.cap && c.stand ? Math.min(c.stand[0], c.stand[1]) + '×' + Math.max(c.stand[0], c.stand[1]) + (c.stand.h ? '×' + c.stand.h : '') : '';
-a.classList.toggle('hv-tmp--w', !!ph.wide || !!stn); a.classList.toggle('hv-tmp--c', !!stn && !ph.wide);
+a.classList.toggle('hv-tmp--w', !!ph.wide || !!stn); a.classList.toggle('hv-tmp--c', false);
 var kk = $('.hv-tmp__kk', a); if (kk) kk.parentNode.removeChild(kk);
-if (ph.wide || stn) { kk = document.createElement('p'); kk.className = 'hv-tmp__kk'; kk.innerHTML = stn ? '<span class="hv-kk__l">Picture shows our ' + stn + '</span><span class="hv-kk__s">Pictured: ' + stn + '</span>' : '<span class="hv-kk__l">One of our layouts</span><span class="hv-kk__s">Our layout</span>'; if (stn) kk.setAttribute('aria-hidden', 'true'); var lk0 = $('.card__ph', a); lk0.parentNode.insertBefore(kk, lk0.nextSibling); }
-var fg = $('.ph', a); if (fg) fg.style.setProperty('--ar', stn && !ph.wide ? '1280/720' : ph.w + '/' + ph.h);
+if (ph.wide || stn) { kk = document.createElement('p'); kk.className = 'hv-tmp__kk'; kk.innerHTML = stn ? '<span class="hv-kk__l">Pictured: ' + stn + '</span><span class="hv-kk__s">Pictured: ' + stn + '</span>' : '<span class="hv-kk__l">One of our layouts</span><span class="hv-kk__s">Our layout</span>'; if (stn) kk.setAttribute('aria-hidden', 'true'); var lk0 = $('.card__ph', a); lk0.parentNode.insertBefore(kk, lk0.nextSibling); }
+var fg = $('.ph', a); if (fg) fg.style.setProperty('--ar', ph.w + '/' + ph.h); /* Round 23 C3: every picture spans the card at its own shape */
 var tg = $('.card__tag', a); if (tg) tg.textContent = c.grp || c.label;
 var bd = $('.card__bd', a), cap = document.createElement('p'); cap.className = 'hv-tmp__cap';
 if (stn) { cap.textContent = 'Picture shows our ' + stn + ', the closest size we have pictured.'; var tx0 = $('.cprice__tax', bd); if (tx0) tx0.parentNode.insertBefore(cap, tx0.nextSibling); else bd.insertBefore(cap, bd.firstChild); }
@@ -610,7 +611,10 @@ var qm = /^(Price this)( .+)$/.exec(c.quote.txt); q.innerHTML = (qm ? esc(qm[1])
 return a;
 }
 function place(a) { if (a.parentNode === tr) return; var ar = area(a), nx = cards().filter(function (x) { return x !== a && area(x) > ar; })[0]; tr.insertBefore(a, nx || null); evenTmp(); }
-function evenTmp() { if (!tmp || !tmp.parentNode) return; var dl = $('.cprice.hv-tmp__one', tmp), rw = $('.card__row', tmp); if (!dl || !rw) return; rw.style.marginTop = '';
+function evenTmp() { if (!tmp || !tmp.parentNode) return;
+var bd0 = $('.card__bd', tmp), nb0 = cards().filter(function (x) { return !x.hasAttribute('data-hv-tmp'); })[0], l0 = $('.card__lock', tmp), l1 = nb0 && $('.card__lock', nb0);
+if (bd0 && l0 && l1) { bd0.style.marginTop = ''; var dd = (l1.getBoundingClientRect().top - nb0.getBoundingClientRect().top) - (l0.getBoundingClientRect().top - tmp.getBoundingClientRect().top); if (dd > 0.5) bd0.style.marginTop = dd + 'px'; }
+var dl = $('.cprice.hv-tmp__one', tmp), rw = $('.card__row', tmp); if (!dl || !rw) return; rw.style.marginTop = '';
 var nb = cards().filter(function (x) { return !x.hasAttribute('data-hv-tmp'); })[0], q = nb && $('.cprice', nb), d = q ? q.offsetHeight - dl.offsetHeight : 0;
 if (d > 1) rw.style.marginTop = (parseFloat(getComputedStyle(rw).marginTop) + d) + 'px'; }
 function say(c, card) {
@@ -662,7 +666,7 @@ if (c.std) card = cardFor(c.std[0] + 'x' + c.std[1]);
 else if (c.near) card = cardFor(c.near[0] + 'x' + c.near[1]);
 else { isTmp = true; card = tmp && tmp.getAttribute('data-hv-tmp') === c.key ? tmp : build(c); }
 if (!card) return null;
-whenPic($('img', card), n, function () {
+(function (im, cb) { if (im) { im.loading = 'eager'; if ('fetchPriority' in im) im.fetchPriority = 'high'; } if (n === picN) cb(); })($('img', card), function () {
 if (isTmp) { if (tmp !== card) dropTmp(); tmp = card; place(card); } else dropTmp();
 var pl = String(c.pill).replace(/^(\d+)-ft walls priced$/, 'Priced at $1 ft'); mark(card, c.near ? 'Closest standard size' : pl, c.near ? 'Closest size' : pl); selChip(c.std ? card : null);
 say(c, card);
@@ -873,7 +877,7 @@ bar.style.width = Math.min(100, cw / sw * 100) + '%'; bar.style.left = (sl / sw 
 if (!a) a = z = n;
 var t = (a === z ? a : a + '–' + z) + ' of ' + n; poss.forEach(function (p) { if (p.textContent !== t) p.textContent = t; });
 if (strip) { var lc = cs[a - 1], lk = lc && $('.card__ph', lc), ch = lk && $('[data-hv-href="' + lk.getAttribute('href') + '"]', strip) || null;
-if (sl < 3 || $('.hv-sz--sel', strip)) ch = null;
+if (sl < 3 || $('.hv-sz--sel', strip) || $('.hv-sel', tr)) ch = null; /* Round 23 C4: and never beside an answer */
 if (ch !== inV) { if (inV) inV.classList.remove('hv-sz--in'); inV = ch; if (ch) ch.classList.add('hv-sz--in'); } }
 }
 function upd() {

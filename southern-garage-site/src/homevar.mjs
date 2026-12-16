@@ -267,7 +267,7 @@ const ladder = ({ head = true } = {}) => `<div class="hv-lad${rv}" data-hv-lad>$
 <button type="button" class="btn btn--ghost hv-lad__more" data-hv-lad-more aria-expanded="false" aria-controls="hv-lad-list">Show all ${BY_WL.length} sizes</button>
 <p class="hv-lad__cta"><a class="btn" href="#sg-quote">${BTN} ${ARROW}</a></p>`;
 // What each price covers, as one table, so both columns line up at every width.
-const INC_ROWS = [['The size shown', 1, 1], ['Two garage doors', 1, 1], ['One walk-in door', 1, 1], ['Delivery and install', 1, 1], ['The concrete slab, poured by our crew', 0, 1]];
+const INC_ROWS = [['The size shown', 1, 1], ['The doors on its card', 1, 1], ['Delivery and install', 1, 1], ['The concrete slab, poured by our crew', 0, 1]];
 const TICK = `<svg ${S} stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 const INCLUDES = `<div class="hv-inc rv"><table><caption class="sr">What each price covers</caption><thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Building only</th><th scope="col">Building + slab</th></tr></thead><tbody>${INC_ROWS.map(([t, a, b]) => `<tr><th scope="row">${t}</th>${[a, b].map((x) => `<td>${x ? `${TICK}<span class="sr">Included</span>` : '<span aria-hidden="true">–</span><span class="sr">Not included</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="hv-inc__note">Building + slab puts the slab and the steel on one invoice.</p></div>`;
 // The two small slab photos keep only "Job photo" under them at every width (with the company name the label wrapped onto two
@@ -802,7 +802,7 @@ ${BY_AREA.filter((s) => `${s.w}x${s.l}` === EXAMPLE).map((s) => resItem(s, sizes
 const PM_LEAD = 'Type a width and length, like 30x40. You see two typical prices at once: the building on its own, and the building with the slab our crew pours.';
 // Round 14, page 1 on phones and tablets (the table is for big screens): the same rows as the table, as two short ticked lists.
 const COV = () => { const only = INC_ROWS.filter((r) => r[1]).map((r) => r[0]), slab = INC_ROWS.filter((r) => !r[1] && r[2]).map((r) => r[0]);
-  need(only.length === 4 && slab.length === 1, 'covers rows');
+  need(only.length === 3 && slab.length === 1, 'covers rows');
   return `<div class="hv-cov" role="group" aria-label="What each price covers"><p class="hv-cov__h">What each price covers</p><div class="hv-cov__c"><p class="hv-cov__t">Building only</p><ul>${only.map((t) => `<li>${TICK}${t}</li>`).join('')}</ul></div><div class="hv-cov__c hv-cov__c--s"><p class="hv-cov__t">Building + slab</p><ul><li>${TICK}All of that, plus</li>${slab.map((t) => `<li>${TICK}${t}</li>`).join('')}</ul></div></div>`; };
 const pmNote = () => `<p class="note hv-pm__note">Typical prices, plus tax. The images are illustrations of each size. <a class="o" href="#prices-note">What each price&nbsp;covers</a></p>`;
 // Round 20 B4: the screen-reader hint says what each draft does: a full size shows its price (Drafts 1 and 2: in the result
@@ -861,6 +861,10 @@ const priceFold = () => `<details class="hv-pl" id="prices" data-hv-pl><summary 
 // from pages.mjs buildingsSection at build time. The build stops if either is gone.
 const liveNotes = (p) => { const m = p.buildingsSection().match(/<p class="note cards__price">([^<]*)<\/p><p class="note">(Shown in Pewter Gray with a black roof and trim\. The images are illustrations of each size\.)<\/p><\/div><\/section>$/);
   if (!m || !m[1].startsWith(PRICE_LINE) || !m[1].includes(`Prices effective ${PRICE_DATE}.`)) throw new Error('round 17: live sizes notes not found');
+  // Round 23 S3: a search can answer with a one-door or a three-door building, so the drafts' line says "the doors on its card"
+  const DOORS = 'Building only covers the size shown, its two garage doors, one walk-in door, delivery and install.';
+  if (m[1].split(DOORS).length !== 2) throw new Error('round 23: live doors sentence not found once');
+  m[1] = m[1].replace(DOORS, () => 'Building only covers the size shown, the doors on its card, delivery and install.');
   return `<div class="hv-pr__notes"><p class="note cards__price" id="prices-note">${m[1]}</p><p class="note">${m[2]}</p></div>`; };
 // Round 18 E5: in the live section's order and words: the cards, "Need a different size?", "Show all 9 sizes", the small print
 // (Draft 3 adds what each price covers, over the small print)
@@ -868,8 +872,7 @@ const railBlock = (p, { kicker = '', row = '', sub = '' } = {}) => { const n = B
   return `${kicker}<div class="cards hv-prail" data-hv-rail-track data-hv-count="${n}"${row ? ` data-hv-row="${row}"` : ''} role="region" aria-label="Our ${n} standard buildings, scroll sideways for more">${BY_AREA.map((s) => productCard(p, s, true)).join('')}</div>
 ${askRow(p)}
 <div class="hv-pr__row">${priceFold()}</div>
-${row ? `<div class="hv-st__inc">${sub}<p class="hv-st__ih">What each price covers</p>${INCLUDES.replace('<div class="hv-inc rv">', '<div class="hv-inc">')}</div>
-` : ''}${liveNotes(p)}`; };
+${liveNotes(p)}`; };
 // Round 16: the live sizes section's own heading and lead, word for word (pages.mjs buildingsSection)
 const liveSizesHead = (p) => { const m = p.buildingsSection().match(/<div class="eyebrow">Our buildings<\/div><h2>([^]*?)<\/h2><\/div><p class="lead">([^<]*)<\/p>/); if (!m) throw new Error('round 16: live sizes heading not found'); return { h: m[1], lead: m[2] }; };
 // Pages 1 and 2: the rail as its own section, under the live heading the owner kept ("Our buildings / Pick a building. See both prices.")
