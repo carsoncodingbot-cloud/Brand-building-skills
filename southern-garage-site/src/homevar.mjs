@@ -595,8 +595,8 @@ const critRules = (css, used) => splitRules(css).map(([pre, body]) => {
    already tapping the quiz. Each keeps a placeholder height close to its real one at that width (measured), and the real
    height is remembered once drawn, so nothing jumps and links to #sizes land where they should. */
 const CV = {
-  'home-1': '#price{contain-intrinsic-block-size:auto 1418px}#sizes{contain-intrinsic-block-size:auto 1665px}@media(max-width:374px){#price{contain-intrinsic-block-size:auto 1618px}#sizes{contain-intrinsic-block-size:auto 1807px}}@media(min-width:641px){#price{contain-intrinsic-block-size:auto 1544px}#sizes{contain-intrinsic-block-size:auto 1506px}}@media(min-width:768px){#sizes{contain-intrinsic-block-size:auto 1609px}}@media(min-width:1024px){#price{contain-intrinsic-block-size:auto 1068px}#sizes{contain-intrinsic-block-size:auto 1691px}}@media(min-width:1280px){#price{contain-intrinsic-block-size:auto 1027px}#sizes{contain-intrinsic-block-size:auto 1675px}}',
-  'home-2': '#price{contain-intrinsic-block-size:auto 998px}#sizes{contain-intrinsic-block-size:auto 1665px}@media(max-width:374px){#price{contain-intrinsic-block-size:auto 1030px}#sizes{contain-intrinsic-block-size:auto 1807px}}@media(min-width:641px){#price{contain-intrinsic-block-size:auto 1526px}#sizes{contain-intrinsic-block-size:auto 1506px}}@media(min-width:768px){#sizes{contain-intrinsic-block-size:auto 1609px}}@media(min-width:1024px){#price{contain-intrinsic-block-size:auto 847px}#sizes{contain-intrinsic-block-size:auto 1691px}}@media(min-width:1280px){#price{contain-intrinsic-block-size:auto 912px}#sizes{contain-intrinsic-block-size:auto 1675px}}',
+  'home-1': '#price{contain-intrinsic-block-size:auto 925px}#sizes{contain-intrinsic-block-size:auto 1665px}@media(max-width:374px){#price{contain-intrinsic-block-size:auto 912px}#sizes{contain-intrinsic-block-size:auto 1807px}}@media(min-width:641px){#price{contain-intrinsic-block-size:auto 1362px}#sizes{contain-intrinsic-block-size:auto 1506px}}@media(min-width:768px){#sizes{contain-intrinsic-block-size:auto 1609px}}@media(min-width:1024px){#price{contain-intrinsic-block-size:auto 974px}#sizes{contain-intrinsic-block-size:auto 1691px}}@media(min-width:1280px){#price{contain-intrinsic-block-size:auto 1058px}#sizes{contain-intrinsic-block-size:auto 1675px}}',
+  'home-2': '#price{contain-intrinsic-block-size:auto 1216px}#sizes{contain-intrinsic-block-size:auto 1665px}@media(max-width:374px){#price{contain-intrinsic-block-size:auto 1181px}#sizes{contain-intrinsic-block-size:auto 1807px}}@media(min-width:641px){#price{contain-intrinsic-block-size:auto 1492px}#sizes{contain-intrinsic-block-size:auto 1506px}}@media(min-width:768px){#sizes{contain-intrinsic-block-size:auto 1609px}}@media(min-width:1024px){#price{contain-intrinsic-block-size:auto 1158px}#sizes{contain-intrinsic-block-size:auto 1691px}}@media(min-width:1280px){#price{contain-intrinsic-block-size:auto 1289px}#sizes{contain-intrinsic-block-size:auto 1675px}}',
   'home-3': '.hv-st__rail{overflow-clip-margin:2000px}#sizes{contain-intrinsic-block-size:auto 2508px}.hv-st__rail{contain-intrinsic-block-size:auto 1874px}@media(max-width:374px){#sizes{contain-intrinsic-block-size:auto 2949px}.hv-st__rail{contain-intrinsic-block-size:auto 2196px}}@media(min-width:641px){#sizes{contain-intrinsic-block-size:auto 2323px}.hv-st__rail{contain-intrinsic-block-size:auto 1716px}}@media(min-width:768px){#sizes{contain-intrinsic-block-size:auto 2408px}.hv-st__rail{contain-intrinsic-block-size:auto 1795px}}@media(min-width:1024px){#sizes{contain-intrinsic-block-size:auto 2423px}.hv-st__rail{contain-intrinsic-block-size:auto 1857px}}@media(min-width:1280px){#sizes{contain-intrinsic-block-size:auto 2387px}.hv-st__rail{contain-intrinsic-block-size:auto 1806px}}' };
 const CV_SEL = { 'home-1': '#price,#sizes', 'home-2': '#price,#sizes', 'home-3': '#sizes,.hv-st__rail' };
 /* Round 14b, page 2 only: its rail and price list stand right under the price block, close enough to the screen that the
@@ -630,6 +630,12 @@ if('IntersectionObserver' in w){io=new IntersectionObserver(function(es){if(es.s
 if(location.hash||/[?&]size=/.test(location.search)){if(/[?&]size=/.test(location.search))ix();go()}
 function idle(){w.requestIdleCallback?requestIdleCallback(go,{timeout:1200}):setTimeout(go,300)}
 d.readyState=='complete'?idle():w.addEventListener('load',idle)})(window,document)`.replace(/\n/g, '');
+// Round 21e E5, Draft 1 only: its script and full stylesheet wait for the price section itself to come within 300px of the
+// screen (or the first scroll, touch move, key, focus or use of the search), not for the proof card in the hero or the page's
+// load plus a moment of idle. Draft 1's script measures its answer card as it starts, which was main-thread work during load.
+const PRE_FOR = { 'home-1': (pre) => { const one = (t, a, b) => { if (t.split(a).length !== 2) throw new Error('PRE_FOR: ' + a); return t.replace(a, b); };
+  pre = one(pre, ",{rootMargin:'1200px 0px'});['#proof','#price']", ",{rootMargin:'300px 0px'});['#price']");
+  return one(pre, "d.readyState=='complete'?idle():w.addEventListener('load',idle)", ''); } };
 const draftAssets = (slug, own) => (html) => {
   const hvUrl = `/assets/hv-${slug}.css?v=${hash(HV_CSS[slug])}`;
   if (html.split(SITE_LINK).length !== 2 || html.split(LIVE_TAIL).length !== 2 || html.split('</head>').length !== 2) throw new Error('draftAssets: page shell changed');
@@ -639,7 +645,7 @@ const draftAssets = (slug, own) => (html) => {
   // Round 21 E2: one chip format on these pages ("40 by 60" reads 40x60, like its neighbours; it searches the same size).
   html = html.replace(/<button type="button" class="hv-chip" data-hv-fill="(\d+) by (\d+)">\1 by \2<\/button>/g, '<button type="button" class="hv-chip" data-hv-fill="$1x$2">$1x$2</button>');
   return html.replace('</head>', () => `<style data-hv-crit>${CV_SEL[slug]}{content-visibility:auto}${CV[slug]}${CV_HOLD[slug] || ''}${crit}${HERO_15C}</style>\n<noscript><link rel="stylesheet" href="${hvUrl}"></noscript>\n</head>`)
-    .replace(LIVE_TAIL, () => `${LIVE_TAIL}\n<script>${PRE.replace('@CSS', hvUrl).replace('@JS', `/assets/hv10.js?v=${ASSETS.j10}`).replaceAll('@IX', `/assets/hv-search.json?v=${ASSETS.iv}`)}</script>`); };
+    .replace(LIVE_TAIL, () => `${LIVE_TAIL}\n<script>${(PRE_FOR[slug] || ((x) => x))(PRE).replace('@CSS', hvUrl).replace('@JS', `/assets/hv10.js?v=${ASSETS.j10}`).replaceAll('@IX', `/assets/hv-search.json?v=${ASSETS.iv}`)}</script>`); };
 
 // The coverage map: its 268 city dots are drawn by hv.js from /assets/hv-map.json when the map comes near the screen (they are
 // for the mouse only; the state panel is the route to the town pages). The whole map is one tab stop: the selected state.
@@ -808,9 +814,11 @@ const PM_HEAD = '<div class="eyebrow">Your price</div><h2>See your price. <span 
 // 1 · Dark, full width. The search and what each price covers on the left; the example, large, on the right (under it on phones).
 // Round 16, 1 · "statement": dark; the words, the search and what each price covers on the left, the answer card on the right.
 // Phones: heading, search, the card and one line under it (its link opens what each price covers in the price list).
-const price1 = () => `<section class="sec hv-pm hv-pm--1" id="price"><div class="wrap hv-pm__grid"><div class="hv-pm__copy">${PM_HEAD}<p class="lead">${PM_LEAD}</p>
-${finder({ id: 'hv1', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40', hint: HINT12 })}<div class="hv-pm__inc">${INCLUDES}</div></div>
-<div class="hv-pm__out rv">${resPanel({ id: 'hv1', cls: 'hv-res--card', sizes: '(max-width:640px) calc(100vw - 24px), (max-width:900px) 640px, (max-width:1279px) 520px, 620px' })}${pmNote()}</div></div></section>`;
+// Round 21e E3: the dark section is an inset panel inside the content grid (the cream page shows round it), the site's card
+// radius and hard shadow; what each price covers is the two short ticked lists (COV), at the foot of the words column.
+const price1 = () => `<section class="sec hv-pm hv-pm--1" id="price"><div class="wrap"><div class="hv-pm__panel hv-pm__grid"><div class="hv-pm__copy">${PM_HEAD}<p class="lead">${PM_LEAD}</p>
+${finder({ id: 'hv1', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40', hint: HINT12 })}${COV()}</div>
+<div class="hv-pm__out rv">${resPanel({ id: 'hv1', cls: 'hv-res--card', sizes: '(max-width:640px) calc(100vw - 56px), (max-width:900px) calc(100vw - 148px), (max-width:1279px) 480px, 560px' })}${pmNote()}</div></div></div></section>`;
 // 2 · Split, on white. The search, its chips and three steps on one side; the example as a price tag on the other.
 // Round 16, 2 · "centre stage": on the hero's own paper, one centred column: the heading, one line, the search, then the answer
 // card as the centre piece (picture across the top, the two prices side by side under it, the button), and what each price
@@ -821,9 +829,11 @@ const cov2 = () => { const head = '<div class="hv-cov" role="group" aria-label="
   const cols = all.slice(head.length, -6);
   return `<div class="hv-cov hv-cov--2" role="group" aria-label="What each price covers"><p class="hv-cov__h">What each price covers</p>${cols}</div>
 <details class="hv-cov--fold"><summary class="hv-cov__sum">What each price covers${CHEV}</summary><div class="hv-cov hv-cov--2b">${cols}</div></details>`; };
-const price2 = () => `<section class="sec hv-pm hv-pm--2" id="price"><div class="wrap hv-pm__col"><div class="hv-pm__copy">${PM_HEAD}<p class="lead">${PM2_LEAD}</p>
+// Round 21e E4: one raised white panel inside the content grid: the search centred at its top, the answer under it (picture
+// left, words right from 1024px; picture first, stacked, below that), what each price covers at its foot.
+const price2 = () => `<section class="sec hv-pm hv-pm--2" id="price"><div class="wrap"><div class="hv-pm__panel hv-pm__col"><div class="hv-pm__copy">${PM_HEAD}<p class="lead">${PM2_LEAD}</p>
 ${finder({ id: 'hv2', variant: 'hero', go: 'See my price', chips: 'pairs', placeholder: 'Like 30x40', hint: HINT12 })}</div>
-<div class="hv-pm__out rv">${resPanel({ id: 'hv2', cls: 'hv-res--tag', sizes: '(max-width:720px) calc(100vw - 24px), 640px' })}${cov2()}</div></div></section>`;
+<div class="hv-pm__out rv">${resPanel({ id: 'hv2', cls: 'hv-res--tag', sizes: '(max-width:640px) calc(100vw - 56px), (max-width:1023px) 680px, 580px' })}${cov2()}</div></div></div></section>`;
 // 3 · One section: the search and its answer on the left, the live product rail on the right (under it below 1100px). Typing
 // a size shows its card on the left and brings the same card into view in the rail, marked.
 // Round 18 D2/E2: one position control, over the row (beside its heading on wide screens, right above the cards on phones, so it
@@ -903,7 +913,7 @@ const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay'
   'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
   // Round 10: no "base" (it restyles the hero's Google chip and the closing band); r10base carries what these blocks need.
   // Round 11: none of the blocks that restyle a live section (map, slab), and no numbers or layouts block (those sections are gone).
-  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19', 'r20', 'r21'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b', 'r20', 'r21'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c', 'r20', 'r20c', 'r21', 'r21c'] };
+  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19', 'r20', 'r21', 'r21e', 'r21e1'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b', 'r20', 'r21', 'r21e', 'r21e2'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c', 'r20', 'r20c', 'r21', 'r21c'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).
