@@ -350,7 +350,7 @@ var real = !p.h || !!hs[p.h];
 var wall = function (h0) { if (!p.h || p.h === h0) return ''; return 'You typed ' + typed(w, l, p.h) + '. ' + (real ? 'Prices shown are for ' + h0 + '′ walls. Your quote will be for ' + p.h + '′.' : 'We don’t list ' + p.h + '′ walls, so these prices are for ' + h0 + '′ walls.'); };
 var qh = function (h0) { return p.h && real ? p.h : h0; };
 var s = !force && d.s.filter(function (x) { return x[0] === w && x[1] === l; })[0];
-if (s && p.h && p.h !== s[2]) { var tl = laysAt(d, w, l, p.h).filter(function (y) { if (y[8] === 'c' || !y[6].length) return false; var mm = String(y[3]).match(new RegExp('(?:^|\\D)' + w + '×' + l + '×(\\d+)')); return (mm ? +mm[1] : y[2]) === p.h; });
+if (s && p.h && p.h !== s[2]) { var tl = laysAt(d, w, l, p.h).filter(function (y) { return y[8] !== 'c' && y[6].length && y[0] === w && y[1] === l && y[2] === p.h && !/ or /.test(String(y[3])); });
 if (tl.length) { s = null; force = tl[0][11]; } }
 var pill = function (h0) { return p.h && p.h !== h0 ? h0 + '-ft walls priced' : 'Your size'; };
 if (s) { var c = stdSpec(s, { head: wall(s[2]), pill: pill(s[2]), you: p.h && p.h !== s[2] ? w + '×' + l + '×' + p.h : '' }); c.quote.o.size = w + 'x' + l + 'x' + qh(s[2]); c.quote.name = w + '×' + l + '×' + qh(s[2]) + ' garage'; c.std = s;

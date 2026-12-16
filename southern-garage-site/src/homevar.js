@@ -473,9 +473,11 @@
     var qh = function (h0) { return p.h && real ? p.h : h0; };
     var s = !force && d.s.filter(function (x) { return x[0] === w && x[1] === l; })[0];
     /* Round 19 A6: a standard footprint typed with another wall height that the index prices as a layout of its own (30x50x14,
-       the camper bay; 30x60x12, the insulated layout): that layout's card, not the standard card with other walls. Carports
-       are left out (a carport is not the building asked for); without such an entry the standard card stays, as before. */
-    if (s && p.h && p.h !== s[2]) { var tl = laysAt(d, w, l, p.h).filter(function (y) { if (y[8] === 'c' || !y[6].length) return false; var mm = String(y[3]).match(new RegExp('(?:^|\\D)' + w + '×' + l + '×(\\d+)')); return (mm ? +mm[1] : y[2]) === p.h; });
+       the camper bay): that layout's card, not the standard card with other walls. Only a layout whose one and only size is
+       exactly the size typed: a layout sold in two sizes carries one "from" price that belongs to its smaller size, so it is
+       never shown under the larger size's name. Carports are left out (a carport is not the building asked for); without
+       such an entry the standard card stays, as before. */
+    if (s && p.h && p.h !== s[2]) { var tl = laysAt(d, w, l, p.h).filter(function (y) { return y[8] !== 'c' && y[6].length && y[0] === w && y[1] === l && y[2] === p.h && !/ or /.test(String(y[3])); });
       if (tl.length) { s = null; force = tl[0][11]; } }
     /* Round 17: the note sits under the buttons, so the pill says on its own what the prices are for */
     var pill = function (h0) { return p.h && p.h !== h0 ? h0 + '-ft walls priced' : 'Your size'; };
