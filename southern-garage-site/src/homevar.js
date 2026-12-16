@@ -67,12 +67,21 @@
     if (performance.now() - lastIn < 600) { g(); return; }
     /* Round 19: the field's own lift (a short smooth scroll when it takes focus) may still be running when an answer is
        ready (a paste and Enter at once); the card's move waits for it to end, so it is not mistaken for the visitor's */
-    function check() { if (guards.indexOf(g) < 0) return; if (Math.abs(window.scrollY - last) > 2) { g(); return; } var d = need(); if (Math.abs(d) > 1) to(window.scrollY + d); g(); }
-    var d = need(); if (Math.abs(d) <= 1) { g(); return; }
+    /* Round 21 A2: a position this script did not write is the visitor's only when the visitor gave an input that scrolls
+       (wheel, swipe, scroll key) just before. Anything else (the browser's own smooth scroll-into-view of a pressed button or
+       a focused field, which html{scroll-behavior:smooth} animates and which starts just as an answer is asked for) is not
+       the visitor: this move takes over from it (an instant write stops the browser's animation) and lands where it aims. */
+    function moved() { return Math.abs(window.scrollY - last) > 2 && performance.now() - lastIn < 600; }
+    /* two checks after the move (or after deciding not to move): each lands the page by need() if anything but the visitor
+       moved it; then it lets go */
+    var n = 0;
+    function check() { if (guards.indexOf(g) < 0) return; if (moved()) { g(); return; } var d = need(); to(Math.abs(d) > 1 ? window.scrollY + d : window.scrollY);
+      if (++n < 2) t = setTimeout(check, 350); else g(); }
+    var d = need(); last = window.scrollY; if (Math.abs(d) <= 1) { to(window.scrollY); t = setTimeout(check, 100); return; }
     var y0 = last = window.scrollY, aim = Math.max(0, Math.min(y0 + d, document.documentElement.scrollHeight - innerHeight));
     if (RM) { to(aim); t = setTimeout(check, 120); return; }
-    var t0 = 0, D = 450;
-    function step(now) { if (guards.indexOf(g) < 0) return; if (Math.abs(window.scrollY - last) > 2) { g(); return; } if (!t0) t0 = now; var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+    var t0 = 0, D = 450; to(y0);
+    function step(now) { if (guards.indexOf(g) < 0) return; if (moved()) { g(); return; } if (!t0) t0 = now; var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
       to(Math.round(y0 + (aim - y0) * e)); if (k < 1) raf = requestAnimationFrame(step); else t = setTimeout(check, 80); }
     raf = requestAnimationFrame(step);
   }
@@ -89,7 +98,10 @@
       if (!t) return;
       var f = t.closest && t.closest('[data-hv-finder]');
       if (f) t = $('.hv-find__in', f);
-      t.scrollIntoView({ behavior: BEH, block: 'center' }); t.focus({ preventScroll: true });
+/*@r10*/      /* Round 21 A2: back to the field by the one scroll owner (the field's box 10px under the header), never the browser's own smooth scroll */
+      var bx = t.closest('.hv-find__box') || t; scrollOnce(function () { var z = room(); return bx.getBoundingClientRect().top - (z.top - 2); }); t.focus({ preventScroll: true });
+/*@r10else*/      t.scrollIntoView({ behavior: BEH, block: 'center' }); t.focus({ preventScroll: true });
+/*@r10end*/
     });
     return pk;
   }
@@ -476,8 +488,11 @@
   function answer(d, v, force) {
     var p = parseSize(String(v).trim()); if (!p || p.w === undefined || !sane(p)) return null;
     var w = p.w, l = p.l, hs = {}; d.s.forEach(function (s) { hs[s[2]] = 1; }); d.y.forEach(function (y) { hs[y[2]] = 1; });
-    var real = !p.h || !!hs[p.h];
-    var wall = function (h0) { if (!p.h || p.h === h0) return ''; return 'You typed ' + typed(w, l, p.h) + '. ' + (real ? 'Prices shown are for ' + h0 + '′ walls. Your quote will be for ' + p.h + '′.' : 'We don’t list ' + p.h + '′ walls, so these prices are for ' + h0 + '′ walls.'); };
+    /* Round 21 C1: a wall height typed inside the span of heights the data prices (9 to 16 ft) is quoted as typed; outside it
+       (100, 1) it is not understood, and the listed building is what gets priced. Either way the note says which price is shown. */
+    var hk = Object.keys(hs).map(Number), real = !p.h || (p.h % 1 === 0 && p.h >= Math.min.apply(null, hk) && p.h <= Math.max.apply(null, hk));
+    var wn = function (h0) { if (!p.h || p.h === h0) return ''; return real ? 'No ' + p.h + '-ft price listed for this size. Your quote covers your height.' : 'We could not match a ' + p.h + '-ft wall. This is the ' + h0 + '-ft price.'; };
+    var wall = function (h0) { var t = wn(h0); return t ? 'You typed ' + typed(w, l, p.h) + '. ' + t : ''; };
     var qh = function (h0) { return p.h && real ? p.h : h0; };
     var s = !force && d.s.filter(function (x) { return x[0] === w && x[1] === l; })[0];
     /* Round 19 A6: a standard footprint typed with another wall height that the index prices as a layout of its own (30x50x14,
@@ -489,7 +504,7 @@
       if (tl.length) { s = null; force = tl[0][11]; } }
     /* Round 17: the note sits under the buttons, so the pill says on its own what the prices are for */
     var pill = function (h0) { return p.h && p.h !== h0 ? h0 + '-ft walls priced' : 'Your size'; };
-    if (s) { var c = stdSpec(s, { head: wall(s[2]), pill: pill(s[2]), you: p.h && p.h !== s[2] ? w + '×' + l + '×' + p.h : '' }); c.quote.o.size = w + 'x' + l + 'x' + qh(s[2]); c.quote.name = w + '×' + l + '×' + qh(s[2]) + ' garage'; c.std = s;
+    if (s) { var c = stdSpec(s, { head: wall(s[2]), wn: wn(s[2]), pill: pill(s[2]), you: p.h && p.h !== s[2] ? w + '×' + l + '×' + p.h : '' }); c.quote.o.size = w + 'x' + l + 'x' + qh(s[2]); c.quote.name = w + '×' + l + '×' + qh(s[2]) + ' garage'; c.std = s;
       c.say = plain(w + 'x' + l + 'x' + s[2]) + ', ' + s[3] + ': building only ' + s[5] + ' plus tax; building plus slab ' + s[6] + ' plus tax.' + (c.head ? ' ' + c.head.replace(/<[^>]+>/g, '') : ''); return c; }
     var ys = force ? d.y.filter(function (y) { return y[11] === force; }) : laysAt(d, w, l, p.h);
     if (ys.length) {
@@ -500,7 +515,7 @@
       var c2 = { key: 'y' + y[11], pic: y[12] ? layPic(y) : near.pic, cap: y[12] ? '' : 'Picture shows our ' + Math.min(near[0], near[1]) + '×' + Math.max(near[0], near[1]) + ', the closest size we have pictured.',
         pill: force ? 'Your size' : pill(h0), label: y[4], name: m ? w + '×' + l + '×' + h0 : full, meta: y[8] === 'c' ? [y[5]] : [Number(w * l).toLocaleString('en-US') + ' sq ft', y[5]],
         prices: y[6].map(function (q) { return [q[0] && q[0] !== 'From' ? q[0] : (y[8] === 'c' ? 'Carport only' : 'Building only') + (q[0] === 'From' ? ', from' : ''), q[1]]; }), slab: !!y[6].length, unpriced: !y[6].length,
-        head: force ? '' : wall(h0), quote: { o: o, name: o.size.replace(/x/g, '×') + (y[8] === 'c' ? ' carport' : y[8] === 'b' ? ' barn' : ' · ' + y[4]), txt: 'Price this ' + KW[y[8]] }, more: { href: y[7], txt: KSEE[y[8]], sr: '' } };
+        head: force ? '' : wall(h0), wn: force ? '' : wn(h0), quote: { o: o, name: o.size.replace(/x/g, '×') + (y[8] === 'c' ? ' carport' : y[8] === 'b' ? ' barn' : ' · ' + y[4]), txt: 'Price this ' + KW[y[8]] }, more: { href: y[7], txt: KSEE[y[8]], sr: '' } };
       c2.grp = y[13]; c2.kind = y[8]; c2.you = !force && p.h && p.h !== h0 ? w + '×' + l + '×' + p.h : ''; c2.w = w; c2.l = l; c2.h = m ? h0 : y[2]; c2.door = y[5]; c2.stand = near;
       if (!force && ys.length > 1) { var other = ys[1]; c2.also = { href: other[7], txt: (other[8] === 'c' ? 'Also at this size: a carport' : 'Also at this size: ' + other[4].charAt(0).toLowerCase() + other[4].slice(1)) }; }
       c2.say = plain(c2.name.replace(/×/g, 'x')) + ', ' + y[4] + ': ' + (y[6].length ? c2.prices.map(function (q) { return q[0].toLowerCase() + ' ' + q[1] + ' plus tax'; }).join('; ') + '.' : 'priced on your written quote.') + (c2.cap ? ' ' + c2.cap : '');
@@ -656,7 +671,12 @@
            its prices and button run on below (they were brought up before, and the picture went above the screen) */
         rest = performance.now();
         var need = function () { var lift = 0; try { lift = new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0; } catch (e) {}
-          var ph = $('.hv-res__ph', a) || a, z = room(); return ph.getBoundingClientRect().top - lift - (z.top - 2); };
+          var ph = $('.hv-res__ph', a) || a, z = room(), zz = zone();
+          /* Round 21 A2: when the picture, the size name, the first price and the orange button are all in view between the
+             header and the bottom bar already, the page stays where it is; otherwise one move, the card's top 10px under the header */
+          var key = [ph, $('.hv-res__sz', a), $('.hv-res__pr > div', a), $('.hv-res__act > .btn', a)].filter(Boolean);
+          if (key.every(function (x) { var r = x.getBoundingClientRect(); return r.height > 0 && r.top - lift >= zz.top - 1 && r.bottom - lift <= zz.bot + 1; })) return 0;
+          return ph.getBoundingClientRect().top - lift - (z.top - 2); };
         if (Math.abs(need()) > 1) still();
         scrollOnce(need);
       }, fast ? 40 : 700);
@@ -699,7 +719,9 @@
     }
     /* While the suggestion list is open over the card, the card steps back */
     function under(pop) { var a = $('[data-st]:not([hidden])', el), on = false; if (pop && !pop.hidden && a) { var p = pop.getBoundingClientRect(), r = el.getBoundingClientRect(); on = p.bottom > r.top && p.top < r.bottom && p.right > r.left && p.left < r.right; } el.classList.toggle('hv-res--under', on); }
-    api = { run: run, reset: reset, cancel: cancel, fit: fit, el: el, under: under, onBusy: null };
+    /* Round 21 C3: the answer's own price button (ArrowDown from the field goes to it) */
+    function act() { if (el.classList.contains('is-ex')) return null; var a = $('[data-st="dyn"]:not([hidden])', el); return a ? $('.hv-res__act > [data-hv-quote]', a) : null; }
+    api = { run: run, reset: reset, cancel: cancel, fit: fit, el: el, under: under, onBusy: null, act: act };
     reset();
     return api;
   }
@@ -719,6 +741,8 @@
        line; its button prices exactly the size searched (hidden at rest, its place kept) */
     var txt = $('.hv-ab__txt', slot) || slot, gob = $('[data-hv-abgo]', slot);
     var note = root && $('[data-hv-note]', root); if (note) txt.appendChild(note);
+    /* Round 21 C1: the line under the answer that says which wall height the price is for, when another was typed */
+    var wnEl = document.createElement('p'); wnEl.className = 'hv-ab__wn'; wnEl.hidden = true; wnEl.setAttribute('aria-live', 'polite'); txt.insertBefore(wnEl, note && note.parentNode === txt ? note : null);
     var api = { row: true, note: note, el: slot, onBusy: null, quiet: false, under: function () {} };
     var sel = null, tmp = null, picN = 0, pend = null, alt = null, IDXT = {};
     var tab = document.createElement('span'); tab.className = 'hv-sel__tab'; tab.setAttribute('aria-hidden', 'true');
@@ -763,7 +787,7 @@
       a.classList.toggle('hv-tmp--w', !!ph.wide);
       /* Round 20: the room a wide picture leaves over the size name is a labelled strip (words from 768px), not a blank band */
       var kk = $('.hv-tmp__kk', a); if (kk) kk.parentNode.removeChild(kk);
-      if (ph.wide) { kk = document.createElement('p'); kk.className = 'hv-tmp__kk'; kk.innerHTML = '<span>One of our layouts</span>'; var lk0 = $('.card__ph', a); lk0.parentNode.insertBefore(kk, lk0.nextSibling); }
+      if (ph.wide) { kk = document.createElement('p'); kk.className = 'hv-tmp__kk'; kk.innerHTML = '<span class="hv-kk__l">One of our layouts</span><span class="hv-kk__s">Our layout</span>'; var lk0 = $('.card__ph', a); lk0.parentNode.insertBefore(kk, lk0.nextSibling); }
       /* Round 20 C1: a wide picture keeps its own shape (never cropped, no bands): its box takes the picture's proportions and
          the height left over is white card space under it (CSS), so the size name sits where the neighbours' do */
       var fg = $('.ph', a); if (fg) fg.style.setProperty('--ar', ph.w + '/' + ph.h);
@@ -784,7 +808,7 @@
       /* Round 20 C3: the neighbours' short form, one fact a line: the walls, then each part of the layout's door line as the
          index words it (split at its commas), with the sizes written 12′×12′ as on the standard cards. Nothing added. */
       var facts = (c.kind === 'c' ? [] : [c.h + '′ walls']).concat(String(c.door || '').split(/,\s+/).filter(Boolean));
-      facts.forEach(function (t) { var li = document.createElement('li'), sp = document.createElement('span'); sp.innerHTML = esc(t).replace(/\s*×\s*/g, X).replace(/walk-in/g, '<span class="hv-nw">walk-in</span>'); if (/^\d+′ walls$/.test(t)) sp.className = 'n'; li.appendChild(sp); ul.appendChild(li); });
+      facts.forEach(function (t) { var li = document.createElement('li'), sp = document.createElement('span'); sp.innerHTML = esc(t).replace(/\s*×\s*/g, X).replace(/(\+ )?walk-in/g, '<span class="hv-wi">$1<span class="hv-nw">walk-in</span></span>'); if (/^\d+′ walls$/.test(t)) sp.className = 'n'; li.appendChild(sp); ul.appendChild(li); });
       /* Round 20 C5: on the narrow phone card the button says the short form ("The layout"), its full words kept for screen
          readers, so the label never runs to the button's edge */
       var sp = $('.card__btn', a); sp.href = c.more.href; var shortT = c.more.txt.replace(/^See t/, 'T');
@@ -821,6 +845,7 @@
         lab = mine ? 'Price my <span class="hv-nw">' + xs(qs) + '</span>' : c.kind === 'c' ? 'Price this carport' : 'Price this building';
       }
       line.innerHTML = '<span class="hv-st__t">' + h + '</span>';
+      wnEl.textContent = c.wn || ''; wnEl.hidden = !c.wn;
       if (gob) { gob.setAttribute('data-hv-quote', JSON.stringify(o)); gob.setAttribute('data-hv-pick', pick); gob.innerHTML = '<span>' + lab + '</span> ' + ARROW;
         gob.setAttribute('aria-label', gob.textContent.trim() + (/^Price this/.test(lab) ? ', ' + String(c.name) : '')); gob.hidden = false; }
       slot.classList.add('is-on');
@@ -851,7 +876,7 @@
       if (!card) return null;
       whenPic($('img', card), n, function () {
         if (isTmp) { if (tmp !== card) dropTmp(); tmp = card; place(card); } else dropTmp();
-        mark(card, c.near ? 'Closest standard size' : c.pill, c.near ? 'Closest size' : String(c.pill).replace(/^(\d+)-ft walls priced$/, 'Priced at $1 ft')); selChip(c.std ? card : null);
+        var pl = String(c.pill).replace(/^(\d+)-ft walls priced$/, 'Priced at $1 ft'); mark(card, c.near ? 'Closest standard size' : pl, c.near ? 'Closest size' : pl); selChip(c.std ? card : null);
         say(c, card);
         var s = c.std; hit(s ? s[0] + 'x' + s[1] : '');
         glide(card, quiet);
@@ -861,7 +886,8 @@
       return c;
     };
     api.cancel = function () { picN++; busy(false); };
-    api.reset = function () { api.cancel(); stopFit(); unmark(); selChip(null); dropTmp(); hit(''); line.innerHTML = ''; slot.classList.remove('is-on');
+    api.act = function () { return gob && !gob.hidden && slot.classList.contains('is-on') ? gob : null; };
+    api.reset = function () { api.cancel(); stopFit(); unmark(); selChip(null); dropTmp(); hit(''); line.innerHTML = ''; wnEl.hidden = true; wnEl.textContent = ''; slot.classList.remove('is-on');
       if (gob) { gob.hidden = true; gob.removeAttribute('data-hv-quote'); gob.removeAttribute('aria-label'); } glide(null); };
     /* Round 19: no Tab trap any more. The bar's own button, right after the size chips, is the action for the size searched. */
     /* Round 19 A3: one page move, at most, after an answer: the answer bar's top 10px under the sticky header, and only when
@@ -914,7 +940,9 @@
     var phL = inp.getAttribute('placeholder'), phS = inp.getAttribute('data-hv-short');
     if (phS && window.matchMedia) { var mq = matchMedia('(max-width:480px)'), ph = function () { inp.setAttribute('placeholder', mq.matches ? phS : phL); }; ph(); if (mq.addEventListener) mq.addEventListener('change', ph); }
     var api = { root: root, inp: inp, isOpen: function () { return open; } };
-/*@r10*/    var pan = mkPanel(id) || mkRow(id), how = 'type', force = null, note = $('[data-hv-note]', root) || (pan && pan.note), noteT = null;
+/*@r10*/    /* Round 21 B6: the clear button is not a Tab stop (Escape clears the field, as before) */
+    clr.tabIndex = -1;
+    var pan = mkPanel(id) || mkRow(id), how = 'type', force = null, note = $('[data-hv-note]', root) || (pan && pan.note), noteT = null;
     inp.addEventListener('input', function () { how = 'type'; force = null; });
     /* Round 17: while an answer's picture is on its way, the field and its button say so (the card already there stays) */
     if (pan) pan.onBusy = function (on) { root.classList.toggle('hv-busy', on); if (on) { root.setAttribute('aria-busy', 'true'); live.textContent = 'Loading the answer…'; } else root.removeAttribute('aria-busy'); };
@@ -996,21 +1024,21 @@
            its top brought to 12px under the header. The quiz is never touched and focus stays where it was. */
         /* Round 17: the card is shown (and the page brought to it) once its picture is ready; until then the card already there stays */
         if (pan) pan.quiet = quiet;
-        var pr = pan && pan.run(d, v, force && force.v === v ? force.y : null, function (c) { if (me !== seq) return; if (!quiet) { if (!pan.row) say(c.say, fast ? 60 : 450); pan.fit(root.querySelector('.hv-find__box'), fast); }
+        var pr = pan && pan.run(d, v, force && force.v === v ? force.y : null, function (c) { if (me !== seq) return; if (!quiet) { if (!pan.row) say(c.say, fast ? 60 : 450); /* Round 21 A1: the page moves only on a commit, never on a live answer while typing */ if (fast) pan.fit(root.querySelector('.hv-find__box'), true); }
           /* Round 18 E6: a size in the address on first load: once the page has settled, the one A7 move brings its card into
              view, unless the visitor has already moved the page (any input stops it) */
           else if (h0 === 'restore' && urlLoad && pan.row) { urlLoad = false; if (window.scrollY < 40) pan.fit(root.querySelector('.hv-find__box'), false); } });
         if (pr && !pr.bad) { if (!quiet) rest = performance.now(); clearTimeout(busyT); tell(''); setOpen(false); return; }
         if (!pan) { paint(search(d, v)); setOpen(true); if (go === true) first(); return; }
         urlSize('');
-        var BADQ = '<b>“' + esc(v.trim().slice(0, 24)) + '”</b> is not a building size we list. ' + (pan.row ? 'Try a size like' : 'Type the width and length in feet, like') + ' <b>30x40</b>.', NOQ = noMatch(v);
+        var NOQ = noMatch(v), BADQ = pan.row ? NOQ : '<b>“' + esc(v.trim().slice(0, 24)) + '”</b> is not a building size we list. Type the width and length in feet, like <b>30x40</b>.';
         /* Round 17: whatever does not give a card puts the example card back (no "Your size" or "You typed" left from before) */
-        if (h0 === 'restore') { pan.reset(); setOpen(false); tell(parseSize(v.trim()) ? BADQ : NOQ, true); return; }
+        if (h0 === 'restore') { pan.reset(); setOpen(false); tell(parseSize(v.trim()) ? BADQ : NOQ, true); if (urlLoad && pan.row && pan.noteFit) { urlLoad = false; if (window.scrollY < 40) pan.noteFit(); } return; }
         var r = sizeHint(d, v);
         var p0 = parseSize(v.trim());
-        if (!r && ((pr && pr.bad) || (p0 && p0.w !== undefined))) { clearTimeout(busyT); pan.reset(); setOpen(false); say(''); tell(BADQ, go === true); if (go === true && pan.noteFit) pan.noteFit(); return; }
+        if (!r && ((pr && pr.bad) || (p0 && p0.w !== undefined))) { clearTimeout(busyT); pan.reset(); setOpen(false); say(''); tell(pan.row && go !== true ? '' : BADQ, go === true); if (go === true && pan.noteFit) pan.noteFit(); return; }
         if (r) pan.cancel(); else { r = search(d, v); pan.reset(); }
-        if (r.none) { clearTimeout(busyT); setOpen(false); say(''); tell(NOQ, go === true); if (go === true && pan.noteFit) pan.noteFit(); return; }
+        if (r.none) { clearTimeout(busyT); setOpen(false); say(''); tell(pan.row && go !== true ? '' : NOQ, go === true); if (go === true && pan.noteFit) pan.noteFit(); return; }
         tell(''); paint(r); setOpen(true); if (go === true) first(); })/*@r10else*/paint(search(d, v)); setOpen(true); if (go === true) first(); })/*@r10end*/
         .catch(function () {
           clearTimeout(busyT); if (me !== seq || inp.value !== v) return;
@@ -1020,16 +1048,16 @@
         });
     }
     /* Bring the field up under the header so the results have room: always on a phone, and on a big screen when they would fall below the fold. */
-    function lift() {
-      var hdr = $('.hdr'), hh = hdr ? hdr.getBoundingClientRect().height : 0, box = root.querySelector('.hv-find__box').getBoundingClientRect();
+/*@r10*/    /* Round 21 C3: focus to the answer's price button; the page moves (once) only if that button is not in view */
+    function toAct(ab) { ab.focus({ preventScroll: true }); var z = zone(), r = ab.getBoundingClientRect(); if (r.top >= z.top && r.bottom <= z.bot) return;
+      scrollOnce(function () { var q = ab.getBoundingClientRect(), y = zone(); return q.top < y.top ? q.top - y.top - 10 : q.bottom > y.bot ? q.bottom - y.bot + 12 : 0; }); }
+/*@r10end*/    function lift() {
+/*@r10*/      /* Round 21 A1: never on the round-10 pages. The page moves by script only on a commit (Enter, the button, a chip, a
+         suggestion, the address, a price press); never when the field takes focus, never while typing. */
+/*@r10else*/      var hdr = $('.hdr'), hh = hdr ? hdr.getBoundingClientRect().height : 0, box = root.querySelector('.hv-find__box').getBoundingClientRect();
       if (innerWidth > 900 && box.bottom + 340 < innerHeight) return;
-/*@r10*/      /* a result panel beside the field (big screens): bring up whichever top is higher, so its size and prices stay in view */
-      var pnl = innerWidth > 900 && $('[data-hv-panel="' + root.getAttribute('data-hv-finder') + '"]'), pr = pnl && pnl.getBoundingClientRect();
-      var y = Math.min(box.top, pr && pr.height && pr.left >= box.right ? pr.top : box.top) + scrollY - hh - 10;
-/*@r10else*/      var y = box.top + scrollY - hh - 16;
-/*@r10end*/
-/*@r10*/      if (Math.abs(scrollY - y) > 8 && !resting() && !guards.length) scrollOnce(function () { return y - window.scrollY; }, function () { if (open) fit(); });
-/*@r10else*/      if (Math.abs(scrollY - y) > 8) {
+      var y = box.top + scrollY - hh - 16;
+      if (Math.abs(scrollY - y) > 8) {
         window.scrollTo({ top: y, behavior: BEH });
         var done = function () { window.removeEventListener('scrollend', done); clearTimeout(t); fit(); }, t = setTimeout(done, 700);
         window.addEventListener('scrollend', done);
@@ -1042,7 +1070,7 @@
     inp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 60); });
     inp.addEventListener('keydown', function (e) {
       var k = e.key;
-      if (k === 'ArrowDown') { e.preventDefault(); if (!open) { run(); return; } setAct(act + 1 < opts.length ? act + 1 : act); }
+      if (k === 'ArrowDown') { e.preventDefault(); if (!open) {/*@r10*/ var p0 = parseSize(inp.value.trim()), ab = p0 && p0.w !== undefined && pan && pan.act && pan.act(); if (ab) { toAct(ab); return; }/*@r10end*/ run(); return; } setAct(act + 1 < opts.length ? act + 1 : act); }
       else if (k === 'ArrowUp') { e.preventDefault(); if (open) setAct(act > 0 ? act - 1 : -1); }
       /* Enter opens the highlighted result; with none highlighted, the first result with a price (its quiz hand-off) */
       else if (k === 'Enter') { e.preventDefault(); if (open && act > -1 && opts[act]) opts[act].click(); else if (inp.value) { clearTimeout(timer); run(true); }/*@r10*/ else { clearTimeout(timer); empty(); }/*@r10end*/ }
@@ -1083,6 +1111,22 @@
 /*@r10end*/
     finders.push(api);
   });
+/*@r10*/
+  /* Round 21 B6: a strip of chips is one Tab stop. Left/Right (and Up/Down) move between its chips, Home/End to the first
+     and last, Enter or Space presses one (they are buttons); the chip last focused keeps the Tab stop. */
+  $$('[data-hv-strip], .hv-find__try').forEach(function (g) {
+    var cs = $$('.hv-chip', g); if (cs.length < 2) return;
+    if (!g.hasAttribute('role')) { g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Try one of these searches'); }
+    function stop(c) { cs.forEach(function (x) { x.tabIndex = x === c ? 0 : -1; }); }
+    stop(cs[0]);
+    g.addEventListener('focusin', function (e) { if (cs.indexOf(e.target) > -1) stop(e.target); });
+    g.addEventListener('keydown', function (e) {
+      var on = cs.filter(function (c) { return c.offsetParent; }), i = on.indexOf(document.activeElement), n = on.length; if (i < 0) return;
+      var j = /^(ArrowRight|ArrowDown)$/.test(e.key) ? (i + 1) % n : /^(ArrowLeft|ArrowUp)$/.test(e.key) ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+      if (j < 0) return; e.preventDefault(); stop(on[j]); on[j].focus();
+    });
+  });
+/*@r10end*/
   /* Chips outside a search box fill the right one */
   document.addEventListener('click', function (e) {
     var c = e.target.closest && e.target.closest('[data-hv-fill]');
@@ -1124,7 +1168,9 @@
       if (nav) nav.style.visibility = max > 0 ? '' : 'hidden';
       bs.forEach(function (b) { b.disabled = +b.getAttribute('data-hv-rail') < 0 ? tr.scrollLeft <= 2 : tr.scrollLeft >= max; });
       if (bar && pos && !raf) raf = requestAnimationFrame(prog);
-    }
+/*@r10*/      /* Round 21 B4: the edge fade shows only while the row can still go further right (none at its end) */
+      tr.classList.toggle('hv-fr', tr.scrollLeft < max);
+/*@r10end*/    }
 /*@r10*/    /* Round 12: an arrow moves exactly one card: to the start of the next card that is not yet at the rail's left edge (or the
        one before it). The rail's end padding is set so that, scrolled to the end, a whole card starts at that edge (no sliver of
        the card before it), and the last card still ends where the others would. */

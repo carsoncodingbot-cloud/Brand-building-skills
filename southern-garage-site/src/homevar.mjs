@@ -241,9 +241,9 @@ const productCard = (p, s, phone = false) => { const h = p.sizeCard(s, true), sm
   const act = '>Price this building <svg';
   if (h.split(act).length !== 2) throw new Error(`productCard: live card action changed (${s.slug})`);
   // Round 19 C2: "walk-in" never breaks at its hyphen (the door line, as the live card prints it)
-  const wi = /<li><span>([^<]*?)walk-in<\/span><\/li>/;
+  const wi = /<li><span>([^<]*?)(\+ )?walk-in<\/span><\/li>/;
   if (!wi.test(h)) throw new Error(`productCard: door line changed (${s.slug})`);
-  return h.replace(LIVE_SIZES, RAIL_SIZES).replace(act, ' aria-label="Price this building">Price this<span class="hv-cw"> building</span> <svg').replace(wi, '<li><span>$1<span class="hv-nw">walk-in</span></span></li>'); };
+  return h.replace(LIVE_SIZES, RAIL_SIZES).replace(act, ' aria-label="Price this building">Price this<span class="hv-cw"> building</span> <svg').replace(wi, '<li><span>$1<span class="hv-wi">$2<span class="hv-nw">walk-in</span></span></span></li>'); };
 const ASK = `<article class="card card--ask${rv}"><div><h3>Need a different size?</h3><p>Every building is built to order. Tell us the width and length and we’ll price it.</p></div><a class="btn" href="#sg-quote">Price my size ${ARROW}</a><a class="card__more" href="#prices">All sizes &amp; prices ${ARROW}</a></article>`;
 // Round 9 pages: the same end card (same words, same two links), with a plan drawing (a footprint with its width and length
 // marked, decorative) where the other cards have their picture, so the card is filled from top to bottom like its neighbours.
@@ -636,6 +636,8 @@ const draftAssets = (slug, own) => (html) => {
   const used = new Set(['js', ...[...own.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/))]);
   const crit = critRules(HV_CSS[slug], used);
   if (HERO_15C.length < 200 || !CV[slug] || crit.length < 2000) throw new Error('draftAssets: no critical rules for ' + slug);
+  // Round 21 E2: one chip format on these pages ("40 by 60" reads 40x60, like its neighbours; it searches the same size).
+  html = html.replace(/<button type="button" class="hv-chip" data-hv-fill="(\d+) by (\d+)">\1 by \2<\/button>/g, '<button type="button" class="hv-chip" data-hv-fill="$1x$2">$1x$2</button>');
   return html.replace('</head>', () => `<style data-hv-crit>${CV_SEL[slug]}{content-visibility:auto}${CV[slug]}${CV_HOLD[slug] || ''}${crit}${HERO_15C}</style>\n<noscript><link rel="stylesheet" href="${hvUrl}"></noscript>\n</head>`)
     .replace(LIVE_TAIL, () => `${LIVE_TAIL}\n<script>${PRE.replace('@CSS', hvUrl).replace('@JS', `/assets/hv10.js?v=${ASSETS.j10}`).replaceAll('@IX', `/assets/hv-search.json?v=${ASSETS.iv}`)}</script>`); };
 
@@ -761,7 +763,10 @@ const VOICE = (() => { const r = [...REVIEWS].filter((x) => x.rating === 5 && /[
   return need(r && r.text.length <= 150 && r, 'a five-star review of 150 characters or fewer'); })();
 // Round 20 D3/D4: the review is on all three drafts (where the card has room). Its words are split, unchanged, after its second
 // sentence, so a short card can show the first two sentences whole (never a cut mid-sentence, never an ellipsis).
-const voiceQ = () => { const m = VOICE.text.match(/^((?:[^.!?]+[.!?]\s+){2})([\s\S]+)$/); return m ? `<span class="hv-vo__a">${esc(m[1].trim())}</span><span class="hv-vo__b"> ${esc(m[2].trim())}</span>` : esc(VOICE.text); };
+// Round 21 B2: the first sentence is its own span too, so Draft 3's phone card can show that one sentence, whole.
+const voiceQ = () => { const m = VOICE.text.match(/^((?:[^.!?]+[.!?]\s+){2})([\s\S]+)$/); if (!m) return esc(VOICE.text);
+  const a = m[1].trim(), s1 = need(a.match(/^[^.!?]+[.!?]/), 'first review sentence')[0], s2 = a.slice(s1.length).trim();
+  return `<span class="hv-vo__a"><span class="hv-vo__a1">${esc(s1)}</span><span class="hv-vo__a2"> ${esc(s2)}</span></span><span class="hv-vo__b"> ${esc(m[2].trim())}</span>`; };
 const voice = (p) => `<figure class="hv-vo"><blockquote class="hv-vo__q">${voiceQ()}</blockquote><figcaption class="hv-vo__by"><span class="hv-vo__st" role="img" aria-label="5 out of 5 stars">${p.STAR.repeat(5)}</span><b>${esc(VOICE.name)}</b><span class="hv-vo__src">on Google</span><a class="hv-vo__go" href="#reviews">Read the reviews<span aria-hidden="true">&nbsp;→</span></a></figcaption></figure>`;
 // Round 14d: one proof block on all three pages (the owner's pick); the pages differ in its surface (homevar.css).
 const proof = (p, k) => proof1(p, k);
@@ -880,9 +885,9 @@ const ansBar = (id) => {
 // Round 19 A4: heading and lead on the left, the search, its hint and the nine sizes on the right (one column on phones); then
 // the answer bar and the row; under the row the live sizes heading and lead (word for word) open "What each price covers".
 const story3 = (p) => { const n = BY_AREA.length, lv = liveSizesHead(p);
-  return `<section class="sec hv-st hv-pr" id="sizes" data-hv-r10><div class="wrap"><div class="hv-st__top"><div class="hv-st__tool"><div class="hv-st__hd">${PM_HEAD}<p class="lead">Type a size, or pick one of our ${n} buildings below. Each shows its price on its own and with our slab.</p></div>
+  return `<section class="sec hv-st hv-pr" id="sizes" data-hv-r10><div class="wrap"><div class="hv-st__top"><div class="hv-st__tool"><div class="hv-st__hd">${PM_HEAD}<p class="lead">Type a size, or pick one of our ${n} buildings below. Each shows its price on its own and with our slab.</p>
+<p class="hv-st__hint">Or type any size, like <span class="n hv-nw">28x36</span> or <span class="n hv-nw">30x50x14</span>. Need a carport? <a class="o" href="/steel-carports/">See our carports</a></p></div>
 <div class="hv-st__ask">${finder({ id: 'hv3', variant: 'hero', go: 'See my price', placeholder: 'Like 30x40', hint: HINT3 })}
-<p class="hv-st__hint">Or type any size, like <span class="n hv-nw">28x36</span> or <span class="n hv-nw">30x50x14</span>. Need a carport? <a class="o" href="/steel-carports/">See our carports</a></p>
 ${sizeStrip('hv3')}</div></div></div>
 <div class="hv-st__rail">${subHead(lv)}${ansBar('hv3')}${railBlock(p, { row: 'hv3' })}</div></div></section>`; };
 // Round 20 B1: the live sizes head, complete and word for word (the eyebrow "Our buildings", the heading, its sentence), as a
@@ -898,7 +903,7 @@ const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay'
   'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
   // Round 10: no "base" (it restyles the hero's Google chip and the closing band); r10base carries what these blocks need.
   // Round 11: none of the blocks that restyle a live section (map, slab), and no numbers or layouts block (those sections are gone).
-  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19', 'r20'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b', 'r20'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c', 'r20', 'r20c'] };
+  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19', 'r20', 'r21'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b', 'r20', 'r21'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c', 'r20', 'r20c', 'r21', 'r21c'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).
