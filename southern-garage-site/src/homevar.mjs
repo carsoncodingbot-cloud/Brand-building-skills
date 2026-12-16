@@ -1033,6 +1033,14 @@ ${productRail(p, { ask: ASK9 })}${ladderSection({ dark: false })}${slabPair(p.sl
   const M = p.HOME_META;
   for (const k of [1, 2, 3]) pages.push({ ...common, ld: M.ld, desc: M.desc, ogImage: M.ogImage, path: `/preview/home-${k}/`, quiz: true, post: draftAssets(`home-${k}`, proof(p, k) + ORDER[k].filter((x) => !(x in L) || x === 'rail').map((x) => (x in L ? L[x] : x)).join('')), title: `Home draft ${k}: ${NAMES[k]} | Southern Garage Co.`,
     body: `${heroWith(k)}\n${ORDER[k].map((x) => (x in L ? L[x] : x)).join('')}` });
+  // Round 22 F10a (Draft 3 only, nothing visible changes): a live control whose accessible name left out its visible words
+  // gets a name that starts with them: the payment sizes ("24×30, 24 by 30 by 10"); the reviews' Google summary link is named
+  // by its own words ("Google Reviews 4.8 345+ reviews", its Google mark labelled "Google").
+  { const d3 = pages.find((x) => x.path === '/preview/home-3/'); let n = 0;
+    d3.body = d3.body.replace(/(data-fin-size="\d+x\d+" aria-pressed="(?:true|false)" aria-label=")(\d+) by (\d+) by (\d+)"/g, (m, a, w, l, h) => { n++; return `${a}${w}×${l}, ${w} by ${l} by ${h}"`; });
+    const rs = 'class="rsum__g" href="' + SITE.mapUrl + '" rel="noopener" target="_blank" aria-label="See our reviews on Google"';
+    if (n < 5 || d3.body.split(rs).length !== 2) throw new Error('round 22: payment sizes or review summary link not found');
+    d3.body = d3.body.replace(rs, rs.replace(' aria-label="See our reviews on Google"', '')); }
   // The team page waits for real people. Until then there is no page and nothing links to it.
   if (TEAM.length) pages.push(teamPage(p, TEAM, common));
   // Layout sample for review only: HV_TEAM_DEMO=1 HV_TEAM_DEMO_OUT=<a folder outside this repo>. Fake entries, never written to dist.

@@ -2040,6 +2040,39 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 }
 /* Round 21 (owner: "cluttered and crammed"): the wall-height note is a quiet second line under the answer, not a second headline */
 .hv-ab .hv-ab__wn.hv-ab__wn,.hv-ab .hv-ab__txt>p.hv-ab__wn.hv-ab__wn{margin-top:2px;color:var(--t2);font-size:12.5px;font-weight:600;line-height:1.35}
+/* round 22 */
+/* ==== Round 22 · page 3 only (this block sits in r21c) ==== */
+/* F2 (phones): one left and one right edge in the price section: everything 12px from the screen's edges (the cards' row is
+   unchanged: full width, its first card 12px in) */
+@media(max-width:767px){
+  #sizes.hv-st>.wrap{padding-inline:12px}
+  #sizes.hv-st .hv-ab.hv-ab.hv-ab{margin-inline:0}
+  #sizes.hv-st .hv-prail.hv-prail.hv-prail{margin-inline:-12px}
+}
+/* F3: a made card whose picture is the closest size we have pictured: the picture whole in a layout picture's box, the
+   caption in the band under it; the long caption stays in the card for screen readers only */
+.hv-tmp.hv-tmp--c .ph img{left:7.647%;right:auto;width:84.706%}
+[data-hv-tmp] .card__bd>.hv-tmp__cap.hv-tmp__cap{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* F5 (1024px up): the quiz card's foot from 1440px; the compact proof card's top 20px under the picture, so its foot meets
+   the quiz card's; the slim proof row ends at the quiz card's foot, the picture's box giving up the row's room (this sheet
+   is Draft 3's own, so hero classes alone scope it) */
+@media(min-width:1440px){.hero.hero{--hv-q:1124px}}
+@media(min-width:1024px) and (min-height:821px) and (max-height:960px){.hero.hero{--pf-g:20px}}
+@media(min-width:1024px) and (min-height:961px){
+  .hero.hero .hero__media.hero__media{height:calc(var(--hv-q) - var(--hdr) - var(--pf-g) - 96px)}
+  .hero.hero .hv-pf.hv-pf{top:calc(var(--hv-q) - var(--hdr) - 96px)}
+  .hero.hero>.hero__grid.hero__grid{min-height:calc(var(--hv-q) - var(--hdr) + 40px)}
+}
+/* F7 (768px up): the search field as wide as the size chips and the answer bar */
+@media(min-width:768px){#sizes.hv-st .hv-st__ask .hv-find.hv-find{max-width:none}}
+/* F9 (under 360px): the card's price labels in capitals, as at 360px up */
+@media(max-width:359px){#sizes.hv-st .hv-prail>.card .cprice dt{text-transform:uppercase;letter-spacing:0}}
+/* F10b: with text at 200% the slab checklist wraps inside the screen (a line may break inside a long word when it must) */
+#concrete .slab__checks{min-width:0}
+#concrete .slab__checks li>span{min-width:0;overflow-wrap:anywhere}
+/* F6: an unlisted size's answer on phones leads with "Closest to 28×36:" and may take a third line, so its prices and "plus tax" are never cut */
+.hv-say__s{display:none}
+@media(max-width:767px){ .hv-ab .hv-say__l{display:none} .hv-ab .hv-say__s{display:inline} .hv-ab .hv-ab__txt>p.hv-st__say.hv-st__say:has(.hv-say__s){max-height:calc(3 * 1.36 * 13.5px)} }
 /*@r21e*/
 /* ==== Round 21e · Drafts 1 and 2: the price section is one panel inside the content grid, and the phone answer card is short
    enough that its picture, size, first price and orange button sit between the header and the bottom bar ==== */

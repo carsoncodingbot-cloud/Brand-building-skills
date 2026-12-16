@@ -131,6 +131,9 @@ var r = b.getBoundingClientRect(), bar = $('.obar'), bt = bar ? bar.getBoundingC
 if (r.top > Math.min(innerHeight, bt) - 160) window.scrollBy({ top: r.top - Math.min(innerHeight, bt) + 260, behavior: BEH });
 });
 });
+(function () { var sp = $('.hero [data-spots]'); if (!sp || !$('.hv-pf--3') || !window.ResizeObserver) return; var w0 = -1, h0 = -1, vw = innerWidth, vh = innerHeight;
+new ResizeObserver(function () { var w = sp.clientWidth, h = sp.clientHeight, real = vw !== innerWidth || vh !== innerHeight; vw = innerWidth; vh = innerHeight;
+if (w === w0 && h === h0) return; w0 = w; h0 = h; if (!real) window.dispatchEvent(new Event('resize')); }).observe(sp); })();
 var SCR = document.currentScript || $('script[data-hv-index]');
 var IDX_URL = SCR && SCR.getAttribute('data-hv-index');
 var IDX = null, loading = null;
@@ -580,23 +583,26 @@ var base = cards().filter(function (x) { return !x.hasAttribute('data-hv-tmp'); 
 a.classList.add('hv-tmp', 'in'); a.removeAttribute('aria-current'); a.classList.remove('hv-sel'); a.setAttribute('data-hv-tmp', c.key); a.setAttribute('data-hv-wl', c.w + 'x' + c.l);
 var lk = $('.card__ph', a); lk.href = c.more.href; lk.setAttribute('aria-label', c.name + ' ' + c.label + ': ' + c.more.txt.toLowerCase());
 var img = $('img', a); img.removeAttribute('srcset'); img.loading = 'eager'; img.width = ph.w; img.height = ph.h; img.alt = ph.alt || ''; img.srcset = ph.set; img.src = ph.src;
-a.classList.toggle('hv-tmp--w', !!ph.wide);
+var stn = c.cap && c.stand ? Math.min(c.stand[0], c.stand[1]) + '×' + Math.max(c.stand[0], c.stand[1]) + (c.stand.h ? '×' + c.stand.h : '') : '';
+a.classList.toggle('hv-tmp--w', !!ph.wide || !!stn); a.classList.toggle('hv-tmp--c', !!stn && !ph.wide);
 var kk = $('.hv-tmp__kk', a); if (kk) kk.parentNode.removeChild(kk);
-if (ph.wide) { kk = document.createElement('p'); kk.className = 'hv-tmp__kk'; kk.innerHTML = '<span class="hv-kk__l">One of our layouts</span><span class="hv-kk__s">Our layout</span>'; var lk0 = $('.card__ph', a); lk0.parentNode.insertBefore(kk, lk0.nextSibling); }
-var fg = $('.ph', a); if (fg) fg.style.setProperty('--ar', ph.w + '/' + ph.h);
+if (ph.wide || stn) { kk = document.createElement('p'); kk.className = 'hv-tmp__kk'; kk.innerHTML = stn ? '<span class="hv-kk__l">Picture shows our ' + stn + '</span><span class="hv-kk__s">Pictured: ' + stn + '</span>' : '<span class="hv-kk__l">One of our layouts</span><span class="hv-kk__s">Our layout</span>'; if (stn) kk.setAttribute('aria-hidden', 'true'); var lk0 = $('.card__ph', a); lk0.parentNode.insertBefore(kk, lk0.nextSibling); }
+var fg = $('.ph', a); if (fg) fg.style.setProperty('--ar', stn && !ph.wide ? '1280/720' : ph.w + '/' + ph.h);
 var tg = $('.card__tag', a); if (tg) tg.textContent = c.grp || c.label;
 var bd = $('.card__bd', a), cap = document.createElement('p'); cap.className = 'hv-tmp__cap';
-if (c.cap && c.stand) { cap.textContent = 'Picture shows our ' + Math.min(c.stand[0], c.stand[1]) + '×' + Math.max(c.stand[0], c.stand[1]) + (c.stand.h ? '×' + c.stand.h : '') + ', the closest size we have pictured.'; var tx0 = $('.cprice__tax', bd); if (tx0) tx0.parentNode.insertBefore(cap, tx0.nextSibling); else bd.insertBefore(cap, bd.firstChild); }
+if (stn) { cap.textContent = 'Picture shows our ' + stn + ', the closest size we have pictured.'; var tx0 = $('.cprice__tax', bd); if (tx0) tx0.parentNode.insertBefore(cap, tx0.nextSibling); else bd.insertBefore(cap, bd.firstChild); }
 $('.card__lock', a).innerHTML = xs(c.name) + '<span class="sr"> ' + esc(c.label) + '</span>';
 var dl = $('.cprice', a); dl.innerHTML = ''; dl.hidden = !c.prices.length; dl.classList.remove('hv-tmp__one');
 c.prices.forEach(function (q) { var dv = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = q[0]; dd.className = 'n'; dd.textContent = q[1]; dv.appendChild(dt); dv.appendChild(dd); dl.appendChild(dv); });
 if (c.prices.length === 1) { var d2 = document.createElement('div'); d2.className = 'hv-tmp__q'; d2.innerHTML = '<dt>' + (c.kind === 'c' ? 'Carport' : 'Building') + ' + slab</dt><dd class="hv-tmp__qv"><span>On your quote</span></dd>'; dl.appendChild(d2); }
 var tx = $('.cprice__tax', a); if (tx && c.unpriced) tx.textContent = 'Priced on your written quote.';
-var rk = $('.card__rank', a); if (rk) rk.remove();
+var rk = $('.card__rank', a); if (rk) { rk.style.visibility = 'hidden'; rk.setAttribute('aria-hidden', 'true'); }
 var ar = $('.card__area', a); if (ar) ar.textContent = Number(c.w * c.l).toLocaleString('en-US') + ' sq ft';
 var ul = $('.bcard__in', a); ul.innerHTML = '';
 var facts = (c.kind === 'c' ? [] : [c.h + '′ walls']).concat(String(c.door || '').split(/,\s+/).filter(Boolean));
-facts.forEach(function (t) { var li = document.createElement('li'), sp = document.createElement('span'); sp.innerHTML = esc(t).replace(/\s*×\s*/g, X).replace(/(\+ )?walk-in/g, '<span class="hv-wi">$1<span class="hv-nw">walk-in</span></span>'); if (/^\d+′ walls$/.test(t)) sp.className = 'n'; li.appendChild(sp); ul.appendChild(li); });
+facts.forEach(function (t) { var li = document.createElement('li'), sp = document.createElement('span');
+var t2 = String(t).replace(/\s*×\s*/g, '×'), k = /walk-in/.test(t2) ? -1 : t2.lastIndexOf(' ', t2.lastIndexOf(' ') - 1), fm = function (s) { return esc(s).replace(/(\S*)×(\S*)/g, function (m, a, b) { return '<span class="hv-nw">' + a + X + b + '</span>'; }).replace(/(\+ )?walk-in/g, '<span class="hv-wi">$1<span class="hv-nw">walk-in</span></span>'); };
+sp.innerHTML = k > 0 ? fm(t2.slice(0, k)) + ' <span class="hv-nw">' + fm(t2.slice(k + 1)) + '</span>' : fm(t2); if (/^\d+′ walls$/.test(t)) sp.className = 'n'; li.appendChild(sp); ul.appendChild(li); });
 var sp = $('.card__btn', a); sp.href = c.more.href; var shortT = c.more.txt.replace(/^See t/, 'T');
 sp.innerHTML = '<span class="hv-bt__l">' + esc(c.more.txt) + '</span><span class="hv-bt__s" aria-hidden="true">' + esc(shortT) + '</span> ' + ARROW; sp.setAttribute('aria-label', c.more.txt + ', ' + c.name);
 var q = $('.card__more', a); q.removeAttribute('data-quote-size'); q.setAttribute('data-hv-quote', JSON.stringify(c.quote.o)); q.setAttribute('data-hv-pick', c.quote.name); q.setAttribute('aria-label', c.quote.txt);
@@ -609,20 +615,20 @@ var nb = cards().filter(function (x) { return !x.hasAttribute('data-hv-tmp'); })
 if (d > 1) rw.style.marginTop = (parseFloat(getComputedStyle(rw).marginTop) + d) + 'px'; }
 function say(c, card) {
 var name = '<b class="n">' + xs(c.name) + '</b>', h = '', o, pick, lab;
-if (c.near) { var tw = c.alt.name.replace(/ garage$/, '');
-h = 'We build <b class="n">' + xs(tw) + '</b> to order. Closest standard size: ' + name + '.';
-o = c.alt.o; pick = c.alt.name; lab = 'Price my <span class="hv-nw">' + xs(tw) + '</span>';
-} else {
 var ps = $$('.cprice > div:not(.hv-tmp__q)', card).filter(function () { return !$('.cprice', card).hidden; }), n = ps.length; ps = ps.map(function (d, i) { var lb = $('dt', d).textContent, v = $('dd', d).textContent;
 lb = /^Building \+ slab$/i.test(lb) ? 'with our slab' : lb.charAt(0).toLowerCase() + lb.slice(1);
 return /, from$/.test(lb) ? 'from <b class="n">' + esc(v) + '</b> ' + esc(lb.replace(/, from$/, '')) : '<b class="n">' + esc(v) + '</b>' + (i === 0 && n > 1 ? '<span class="hv-ab__pl1"> ' + esc(lb) + '</span>' : ' ' + esc(lb)); });
+if (c.near) { var tw = c.alt.name.replace(/ garage$/, '');
+h = '<span class="hv-say__l">We build <b class="n">' + xs(tw) + '</b> to order. Closest standard size: </span><span class="hv-say__s">Closest to <b class="n">' + xs(tw) + '</b>: </span>' + name + (ps.length ? ' · ' + ps.join(' · ') + ' · plus tax' : '') + '.';
+o = c.alt.o; pick = c.alt.name; lab = 'Price my <span class="hv-nw">' + xs(tw) + '</span>';
+} else {
 o = c.quote.o; pick = c.quote.name;
 var qs = String(o.size || '').replace(/x/g, '×'), mine = c.you && qs && qs !== c.name;
 h = name + (ps.length ? ' · ' + ps.join(' · ') + ' · plus tax' : ' · Priced on your written quote.');
 lab = mine ? 'Price my <span class="hv-nw">' + xs(qs) + '</span>' : c.kind === 'c' ? 'Price this carport' : 'Price this building';
 }
 line.innerHTML = '<span class="hv-st__t">' + h + '</span>';
-wnEl.textContent = c.wn || ''; wnEl.hidden = !c.wn;
+wnEl.innerHTML = c.wn ? '<span aria-hidden="true">' + esc(c.wn).replace(/(\d)-ft\b/g, '$1‑ft') + '</span><span class="sr">' + esc(c.wn) + '</span>' : ''; wnEl.hidden = !c.wn;
 if (gob) { gob.setAttribute('data-hv-quote', JSON.stringify(o)); gob.setAttribute('data-hv-pick', pick); gob.innerHTML = '<span>' + lab + '</span> ' + ARROW;
 gob.setAttribute('aria-label', gob.textContent.trim() + (/^Price this/.test(lab) ? ', ' + String(c.name) : '')); gob.hidden = false; }
 slot.classList.add('is-on');
@@ -638,6 +644,13 @@ function go() { if (fin) return; fin = true; clearTimeout(tB); clearTimeout(tE);
 var warm = false; function preload() { if (warm) return; warm = true; $$('img[loading=lazy]', tr).forEach(function (im) { im.loading = 'eager'; }); }
 if (inp) { inp.addEventListener('focus', preload); inp.addEventListener('input', preload); }
 if (root) root.addEventListener('click', preload, true);
+var warmed = false, idle = function (f) { return window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 60); };
+function warmUp() { if (warmed) return; warmed = true;
+load().then(function (d) { idle(function () { try { ['30x40', '30x40x16', '28x36', '24x40'].forEach(function (v) { answer(d, v); }); sizeHint(d, '30x4'); } catch (e) {}
+idle(function () { $$('img', tr).forEach(function (im) { if (im.complete && im.naturalWidth && im.decode) im.decode().catch(function () {}); }); }); }); }, function () { warmed = false; }); }
+if (inp) { inp.addEventListener('pointerdown', function () { preload(); warmUp(); }); inp.addEventListener('focus', warmUp); }
+if (window.IntersectionObserver) { var wio = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { wio.disconnect(); warmUp(); } }, { rootMargin: '100% 0px' }); wio.observe(slot.closest('section') || slot); }
+if (document.readyState === 'complete') idle(warmUp); else window.addEventListener('load', function () { idle(warmUp); });
 api.run = function (d, v, force, done) {
 IDXT = d.t || {};
 var c = answer(d, v, force);
