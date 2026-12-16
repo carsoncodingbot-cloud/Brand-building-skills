@@ -143,7 +143,7 @@
   var SIZE_RE = new RegExp('^' + NUM + '\\s*x\\s*' + NUM + '(?:\\s*x\\s*' + NUM + ')?(?:\\s+[a-z][a-z\\s]*)?$');
   var PAIR_RE = new RegExp('^' + NUM + '\\s+' + NUM + '(?:\\s+' + NUM + ')?$');
   function parseSize(q) {
-    var n = q.toLowerCase().replace(/[′'’‘"”“″]/g, ' ').replace(/\b(ft|feet|foot)\b\.?/g, ' ').replace(/[×*]/g, 'x').replace(/\bby\b/g, 'x').replace(/\s+/g, ' ').trim();
+    var n = q.toLowerCase().replace(/[′'’‘"”“″]/g, ' ').replace(/\b(ft|feet|foot)\b\.?/g, ' ').replace(/[×*]/g, 'x').replace(/\bby\b/g, 'x')/*@r10*/.replace(/(\d)\s*by\s*(?=\d)/g, '$1x').replace(/(\d)\s*(?:ft|feet|foot)(?=\s*x|$)/g, '$1')/*@r10end*/.replace(/\s+/g, ' ').trim();
     var m = n.match(SIZE_RE) || n.match(PAIR_RE);
     if (m) { var a = +m[1], b = +m[2]; return { w: Math.min(a, b), l: Math.max(a, b), h: m[3] ? +m[3] : 0 }; }
     m = n.match(/^(\d{1,3})\s*x?$/);
@@ -164,6 +164,14 @@
   function qBtn(o, what, pick) {
     return '<button type="button" class="hv-o hv-o--q" role="option" data-hv-quote="' + esc(JSON.stringify(o)) + '"' + (pick ? ' data-hv-pick="' + esc(pick) + '"' : '') + ' aria-label="' + esc(BTN + ': ' + what) + '">' + BTN + ' ' + ARROW + '</button>';
   }
+/*@r10*/
+  /* Round 16: a size in the suggestion list is its picture (whole), its name and one short label; no prices. Choosing it fills
+     the field and shows that size's card in place (the page does not move on). A layout without a picture of its own is not
+     offered here (typing its size still shows its card). */
+  function szRow(v, name, sub, img, y) { return '<button type="button" class="hv-o hv-o--sz" role="option" data-hv-pickv="' + esc(v) + '"' + (y ? ' data-hv-y="' + esc(y) + '"' : '') + '><span class="hv-o__th"><img src="' + esc(img) + '" alt="" width="72" height="48" loading="lazy" decoding="async"></span><span class="hv-o__tx"><span class="hv-o__t n">' + xs(name) + '</span><span class="hv-o__s">' + xs(sub) + '</span></span></button>'; }
+  function stdRow(s) { return szRow(s[0] + 'x' + s[1], s[0] + '×' + s[1] + '×' + s[2], s[3], '/covers/' + s[8] + '-480.webp'); }
+  function layRow(y) { if (!y[12]) return ''; var n = String(y[3]).match(/^\d+×\d+×\d+/); n = n ? n[0] : y[0] + '×' + y[1] + '×' + y[2]; return szRow(n.replace(/×/g, 'x'), n, (y[8] === 'c' ? 'Carport · ' : y[8] === 'b' ? '' : '') + y[4], y[12][0], y[11]); }
+/*@r10else*/
   /* h: the wall height to quote, when the visitor typed one we build */
   function stdRow(s, big, h) {
     var hh = h || s[2];
@@ -177,6 +185,7 @@
     if (w && !(y[0] === w && y[1] === l)) { var m = y[3].match(new RegExp('(?:^|\\D)' + w + '×' + l + '×(\\d+)')); if (m) o.size = w + 'x' + l + 'x' + m[1]; }
     return '<div class="hv-row" role="none"><a class="hv-o" role="option" href="' + esc(y[7]) + '"><span class="hv-o__tx"><span class="hv-o__t">' + xs(y[3]) + ' · ' + esc(y[4]) + '</span><span class="hv-o__s">' + xs(y[5]) + '</span>' + priceRow(y[6], y[8]) + '</span></a>' + qBtn(o, 'this ' + KIND[y[8]] + ', ' + o.size.replace(/x/g, ' by '), o.size.replace(/x/g, '×') + (y[8] === 'c' ? ' carport' : y[8] === 'b' ? ' barn' : ' · ' + y[4])) + '</div>';
   }
+/*@r10end*/
   var GICON = {
     t: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M7 20v-8h10v8"/></svg>',
     c: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>',
@@ -190,7 +199,8 @@
   }
   /* At most five rows a group; past that, a "See all" row to the page that lists them all */
   function group(label, rows, cls, more) {
-    if (!rows.length) return '';
+/*@r10*/    rows = rows.filter(Boolean);
+/*@r10end*/    if (!rows.length) return '';
     var cut = rows.length > 5;
     if (cut) rows = rows.slice(0, 5);
     return '<div class="hv-gr' + (cls ? ' ' + cls : '') + '" role="group" aria-label="' + esc(label) + '"><p class="hv-gr__h" aria-hidden="true">' + esc(label) + '</p>' + rows.join('') + (cut && more ? '<a class="hv-o hv-o--more" role="option" href="' + esc(more) + '">See all ' + esc(label.toLowerCase()) + '</a>' : '') + '</div>';
@@ -198,7 +208,8 @@
   function sugGroup(d, label) { return group(label || 'Try one', d.q.slice(0, 5).map(function (s) { return '<button type="button" class="hv-o hv-o--sug" role="option" data-hv-fill="' + esc(s) + '">' + esc(s) + '</button>'; }), 'hv-gr--sug'); }
   /* One footnote for every list with prices, with the same effective date as the size table on the page */
   function foot(d) {
-    return d.line + ' Every price is plus tax. Standard-size prices effective ' + d.pd + '.';
+/*@r10*/    return '';
+/*@r10end*/    return d.line + ' Every price is plus tax. Standard-size prices effective ' + d.pd + '.';
   }
   /* Layouts by what they are. A carport never sits under garages. */
   var TYPES = [['g', 'Garages', '/metal-garage-layouts/'], ['s', 'Shops and RV bays', '/metal-garage-layouts/#big-door'], ['w', 'Walk-in door buildings', '/metal-garage-layouts/#walk-in'], ['c', 'Carports', '/steel-carports/'], ['b', 'Barns', '/steel-barns/']];
@@ -353,172 +364,206 @@
   function whenCss(f) { var l = $('link[rel=stylesheet][href*="/assets/hv-home-"]'), done = false, go = function () { if (!done) { done = true; f(); } };
     if (!l || l.sheet) { go(); return; } l.addEventListener('load', go); l.addEventListener('error', go); setTimeout(go, 4000); }
   function urlGet() { try { var v = new URLSearchParams(location.search).get('size') || ''; return /^\d{1,3}x\d{1,3}(x\d{1,2})?$/.test(v) ? v : ''; } catch (e) { return ''; } }
+  /* Round 16. Every answer is one picture-first card, the example's own markup filled with the answer's words, figures and
+     picture (no answer shows a price without a large picture of a building):
+       - a standard size: its card (when a wall height was typed that is not the one priced, the card says so at its top);
+       - a size we only have as a priced layout (or carport, or barn): that layout's own picture, true name and price(s), and,
+         where it has one price, the live line on the slab; a priced size with no picture of its own shows the closest size we
+         have pictured, with a line under the picture saying so;
+       - a size we do not list but could build: the closest standard size's card, headed "Closest standard size", with the live
+         "Need a different size?" lines naming what was typed, and "Price my size" for the exact size;
+       - anything else is no card at all: the search field says so in one short line (the finder does that). */
+  var KW = { g: 'layout', s: 'layout', w: 'layout', c: 'carport', b: 'barn' };
+  var KSEE = { g: 'See the layout', s: 'See the layout', w: 'See the layout', c: 'See the carport', b: 'See the layout' };
+  function fullOf(y) { var m = String(y[3]).match(/^\d+×\d+×\d+/); return m ? m[0] : y[0] + '×' + y[1] + '×' + y[2]; }
+  /* The sizes we could build: both sides inside the span of everything we list, with a fifth to a quarter to spare */
+  function span(d) { var w = [], l = []; d.s.concat(d.y).forEach(function (x) { w.push(Math.min(x[0], x[1])); l.push(Math.max(x[0], x[1])); });
+    return { w0: Math.floor(Math.min.apply(null, w) * 0.8), w1: Math.ceil(Math.max.apply(null, w) * 1.25), l0: Math.floor(Math.min.apply(null, l) * 0.8), l1: Math.ceil(Math.max.apply(null, l) * 1.25) }; }
+  function plausible(d, p) { var r = span(d); return p.w >= r.w0 && p.w <= r.w1 && p.l >= r.l0 && p.l <= r.l1; }
+  /* Closest: the width counts three times the length (a 40-wide building looks most like another 40-wide one) */
+  function dist(a, w, l) { return Math.abs(Math.min(a[0], a[1]) - w) * 3 + Math.abs(Math.max(a[0], a[1]) - l); }
+  function closest(list, w, l) { return list.slice().sort(function (a, b) { return dist(a, w, l) - dist(b, w, l); })[0]; }
+  function sameFoot(y, w, l) { return (y[0] === w && y[1] === l) || (y[0] === l && y[1] === w) || new RegExp('(?:^|\\D)' + w + '×' + l + '×').test(y[3]); }
+  /* the layouts listed at a footprint, best first: the wall height typed, then one with its own picture, then garages, then priced */
+  function laysAt(d, w, l, h) { return d.y.filter(function (y) { return sameFoot(y, w, l); }).sort(function (a, b) { return ((b[2] === h) - (a[2] === h)) || ((!!b[12]) - (!!a[12])) || ((b[8] === 'g') - (a[8] === 'g')) || ((b[6].length > 0) - (a[6].length > 0)); }); }
+  function coverPic(s) { return { src: '/covers/' + s[8] + '-640.webp', set: '/covers/' + s[8] + '-480.webp 480w, /covers/' + s[8] + '-640.webp 640w, /covers/' + s[8] + '-960.webp 960w, /covers/' + s[8] + '-1280.webp 1280w, /covers/' + s[8] + '-1920.webp 1920w', w: 1280, h: 850, alt: s[9] }; }
+  function layPic(y) { return { src: y[12][0], set: y[12][0] + ' 640w, ' + y[12][1] + ' 1280w' + (y[12][3] ? ', ' + y[12][3] + ' 2560w' : ''), w: 1280, h: 720, alt: y[12][2], wide: 1 }; }
+  function stdSpec(s, extra) {
+    var o = { building_type: 'Garage', size: s[0] + 'x' + s[1] + 'x' + s[2] };
+    var c = { key: 's' + s[0] + 'x' + s[1], pic: coverPic(s), pill: 'Your size', label: s[3], name: s[0] + '×' + s[1] + '×' + s[2], meta: [Number(s[0] * s[1]).toLocaleString('en-US') + ' sq ft', s[4]],
+      prices: [['Building only', s[5]], ['Building + slab', s[6]]], quote: { o: o, name: s[0] + '×' + s[1] + '×' + s[2] + ' garage', txt: 'Price this building' }, more: { href: '/steel-buildings/' + s[7] + '/', txt: 'See the specs', sr: 'of the ' + s[0] + ' by ' + s[1] } };
+    for (var k in extra) c[k] = extra[k];
+    return c;
+  }
+  /* What was typed, when the card is for something else: the live tall-wall lines and the live "Need a different size?" lines */
+  function typed(w, l, h) { return '<b>' + w + '×' + l + (h ? '×' + h : '') + '</b>'; }
+  function answer(d, v, force) {
+    var p = parseSize(String(v).trim()); if (!p || p.w === undefined || !sane(p)) return null;
+    var w = p.w, l = p.l, hs = {}; d.s.forEach(function (s) { hs[s[2]] = 1; }); d.y.forEach(function (y) { hs[y[2]] = 1; });
+    var real = !p.h || !!hs[p.h];
+    var wall = function (h0) { if (!p.h || p.h === h0) return ''; return 'You typed ' + typed(w, l, p.h) + '. ' + (real ? 'Prices shown are for ' + h0 + '′ walls. Your quote will be for ' + p.h + '′.' : 'We don’t list ' + p.h + '′ walls, so these prices are for ' + h0 + '′ walls.'); };
+    var qh = function (h0) { return p.h && real ? p.h : h0; };
+    var s = !force && d.s.filter(function (x) { return x[0] === w && x[1] === l; })[0];
+    if (s) { var c = stdSpec(s, { head: wall(s[2]) }); c.quote.o.size = w + 'x' + l + 'x' + qh(s[2]); c.quote.name = w + '×' + l + '×' + qh(s[2]) + ' garage'; c.std = s;
+      c.say = plain(w + 'x' + l + 'x' + s[2]) + ', ' + s[3] + ': building only ' + s[5] + ' plus tax; building plus slab ' + s[6] + ' plus tax.' + (c.head ? ' ' + c.head.replace(/<[^>]+>/g, '') : ''); return c; }
+    var ys = force ? d.y.filter(function (y) { return y[11] === force; }) : laysAt(d, w, l, p.h);
+    if (ys.length) {
+      var y = ys[0], full = fullOf(y), nm = String(y[3]), m = nm.match(new RegExp('(?:^|\\D)' + w + '×' + l + '×(\\d+)')), h0 = m ? +m[1] : y[2];
+      var o = { building_type: y[10].building_type, size: (m ? w + 'x' + l + 'x' + qh(h0) : y[10].size), layout: y[11] };
+      var pics = d.s.map(function (x) { return { a: x, pic: coverPic(x) }; }).concat(d.y.filter(function (x) { return x[12]; }).map(function (x) { return { a: x, pic: layPic(x) }; }));
+      var near = y[12] ? null : closest(pics.map(function (x) { var a = x.a.slice(0, 2); a.pic = x.pic; return a; }), w, l);
+      var c2 = { key: 'y' + y[11], pic: y[12] ? layPic(y) : near.pic, cap: y[12] ? '' : 'Picture shows our ' + Math.min(near[0], near[1]) + '×' + Math.max(near[0], near[1]) + ', the closest size we have pictured.',
+        pill: 'Your size', label: y[4], name: m ? w + '×' + l + '×' + h0 : full, meta: y[8] === 'c' ? [y[5]] : [Number(w * l).toLocaleString('en-US') + ' sq ft', y[5]],
+        prices: y[6].map(function (q) { return [q[0] && q[0] !== 'From' ? q[0] : (y[8] === 'c' ? 'Carport only' : 'Building only') + (q[0] === 'From' ? ', from' : ''), q[1]]; }), slab: !!y[6].length, unpriced: !y[6].length,
+        head: force ? '' : wall(h0), quote: { o: o, name: o.size.replace(/x/g, '×') + (y[8] === 'c' ? ' carport' : y[8] === 'b' ? ' barn' : ' · ' + y[4]), txt: 'Price this ' + KW[y[8]] }, more: { href: y[7], txt: KSEE[y[8]], sr: '' } };
+      if (!force && ys.length > 1) { var other = ys[1]; c2.also = { href: other[7], txt: (other[8] === 'c' ? 'Also at this size: a carport' : 'Also at this size: ' + other[4].charAt(0).toLowerCase() + other[4].slice(1)) }; }
+      c2.say = plain(c2.name.replace(/×/g, 'x')) + ', ' + y[4] + ': ' + (y[6].length ? c2.prices.map(function (q) { return q[0].toLowerCase() + ' ' + q[1] + ' plus tax'; }).join('; ') + '.' : 'priced on your written quote.') + (c2.cap ? ' ' + c2.cap : '');
+      return c2;
+    }
+    if (!plausible(d, p)) return { bad: true, w: w, l: l, h: p.h };
+    var n = closest(d.s, w, l), tw = w + '×' + l + (p.h && real ? '×' + p.h : '');
+    var c3 = stdSpec(n, { key: 'n' + w + 'x' + l, pill: 'Closest standard size',
+      head: typed(w, l, p.h) + ' is not one of our ' + d.s.length + ' standard sizes. ' + d.t.askH + ' ' + d.t.askP,
+      alt: { o: { building_type: 'Garage', size: w + 'x' + l + (p.h && real ? 'x' + p.h : '') }, name: tw + ' garage', txt: d.t.askB } });
+    c3.near = n; c3.say = plain(w + 'x' + l) + ' is not one of our standard sizes. The closest is ' + plain(n[0] + 'x' + n[1] + 'x' + n[2]) + ': building only ' + n[5] + ' plus tax; building plus slab ' + n[6] + ' plus tax.';
+    return c3;
+  }
+  /* Round 16: a size being typed ("30x", "30x5", "40 by 4"): the sizes that start that way, standard sizes first, each with its
+     picture. Null when the text is not the start of a size or nothing starts that way. */
+  function sizeHint(d, v) {
+    var q = String(v).toLowerCase().replace(/[′'’‘"”“″]/g, ' ').replace(/[×*]/g, 'x').replace(/(\d)\s*by\s*/g, '$1x').replace(/\s+/g, '');
+    if (!/^\d{1,3}(x\d{0,3}(x\d{0,2})?)?$/.test(q)) return null;
+    var pre = q.split('x').slice(0, 2).join('x'), std = {}, items = [];
+    d.s.forEach(function (s) { std[s[0] + 'x' + s[1]] = 1; items.push({ k: s[0] + 'x' + s[1], k2: s[1] + 'x' + s[0], a: s[0] * s[1], std: 1, row: stdRow(s) }); });
+    d.y.forEach(function (y) { var w = Math.min(y[0], y[1]), l = Math.max(y[0], y[1]); if (!y[12] || std[w + 'x' + l]) return; items.push({ k: y[0] + 'x' + y[1], k2: y[1] + 'x' + y[0], a: w * l, std: 0, row: layRow(y) }); });
+    /* the sizes whose first side is what was typed come first ("30x" lists 30x30 before 24x30) */
+    items.forEach(function (x) { x.o = x.k.indexOf(pre) === 0 ? 0 : 1; });
+    var hits = items.filter(function (x) { return x.k.indexOf(pre) === 0 || x.k2.indexOf(pre) === 0; }).sort(function (a, b) { return (a.o - b.o) || (b.std - a.std) || (a.a - b.a); });
+    if (!hits.length) return null;
+    return { msg: '', html: group(hits.length === 1 ? 'Size' : 'Sizes', hits.map(function (x) { return x.row; })), foot: '' };
+  }
   function mkPanel(id) {
     var el = $('[data-hv-panel="' + id + '"]'); if (!el) return null;
-    /* Round 11: every page shows a standard size as its card beside the search, and marks the same card in the product rail
-       (wherever the rail is on the page; it scrolls sideways only, the page does not move). */
+    /* Round 11: every page shows a standard size as its card beside the search, and marks the same card in the product rail */
     var def = el.getAttribute('data-hv-default') || '';
     var tr = $('[data-hv-rail-track]'), other = $('[data-st="other"]', el);
-    /* What each card says before anything is typed, so clearing the field puts every card back exactly as it was */
     var orig = $$('[data-hv-quote]', el).map(function (b) { return [b, b.getAttribute('data-hv-quote'), b.getAttribute('data-hv-pick'), b.innerHTML]; });
-    /* Round 14: the page carries only the example's card. The card for another standard size is made from it the first time
-       that size is asked for, with that size's words, figures and links from the panel's list (the data the cards print). */
-    var rows = {}; try { JSON.parse(el.getAttribute('data-hv-sizes') || '[]').forEach(function (r) { rows[r[0]] = r; }); } catch (e) {}
-    var tpl = $('[data-st]:not([data-st="other"])', el);
-    function art(k) {
-      var a = $('[data-st="' + k + '"]', el); if (a || !rows[k] || !tpl) return a;
-      var r = rows[k], wl = k.split('x'), name = wl[0] + '×' + wl[1] + '×' + r[1], o = JSON.stringify({ building_type: 'Garage', size: k + 'x' + r[1] });
-      a = tpl.cloneNode(true); a.setAttribute('data-st', k); a.hidden = true; a.classList.remove('hv-enter');
-      var img = $('img', a); img.alt = r[11]; img.srcset = '/covers/' + r[8] + '-480.webp 480w, ' + r[9] + ' 640w, ' + r[10] + ' 960w, /covers/' + r[8] + '-1280.webp 1280w'; img.src = r[9];
-      var ks = $$('.hv-res__k>span', a); ks[ks.length - 1].textContent = r[3];
-      $('.hv-res__sz', a).textContent = name;
-      var me = $$('.hv-res__meta>span', a); me[0].textContent = r[4] + ' sq ft'; me[1].textContent = r[5];
-      var bs = $$('.hv-res__pr b', a); wb(bs[0], r[6]); wb(bs[1], r[7]);
-      var hn = $('[data-hv-hnote]', a); hn.textContent = ''; hn.hidden = true;
-      var q = $('[data-hv-quote]', a); q.setAttribute('data-hv-quote', o); q.setAttribute('data-hv-pick', name + ' garage'); orig.push([q, o, name + ' garage', q.innerHTML]);
-      var mo = $('.hv-res__more', a); mo.href = '/steel-buildings/' + r[2] + '/'; $('.sr', mo).textContent = 'of the ' + wl[0] + ' by ' + wl[1];
-      el.insertBefore(a, other); return a;
+    var tpl = $('[data-st]:not([data-st="other"])', el), dyn = null;
+    /* The one card every answer is drawn in: a copy of the example's markup, filled for each answer */
+    function card() {
+      if (dyn) return dyn;
+      dyn = tpl.cloneNode(true); dyn.setAttribute('data-st', 'dyn'); dyn.hidden = true; dyn.classList.remove('hv-enter');
+      var act = $('.hv-res__act', dyn), alt = document.createElement('button'); alt.type = 'button'; alt.className = 'hv-res__alt'; alt.hidden = true; act.appendChild(alt);
+      var also = document.createElement('a'); also.className = 'hv-res__more hv-res__also'; also.hidden = true; act.appendChild(also);
+      el.insertBefore(dyn, other); return dyn;
     }
+    function fill(c) {
+      var a = card(), img = $('img', a), ph = c.pic;
+      a.classList.toggle('hv-res__s--w', !!ph.wide);
+      img.removeAttribute('srcset'); img.src = ph.src; img.width = ph.w; img.height = ph.h; img.srcset = ph.set; img.alt = ph.alt || '';
+      var cap = $('.hv-res__cap', a); cap.textContent = c.cap || ''; cap.hidden = !c.cap;
+      var hn = $('[data-hv-hnote]', a); hn.innerHTML = c.head || ''; hn.hidden = !c.head;
+      $('.hv-res__you', a).textContent = c.pill; $('.hv-res__lb', a).textContent = c.label;
+      $('.hv-res__sz', a).textContent = c.name;
+      var me = $('.hv-res__meta', a); me.hidden = !c.meta; if (c.meta) { var ms = $$('span', me); ms[0].textContent = c.meta[0]; ms[1].textContent = c.meta[1] || ''; ms[1].hidden = !c.meta[1]; }
+      var dl = $('.hv-res__pr', a); dl.hidden = !c.prices.length; dl.classList.toggle('hv-res__pr--1', c.prices.length === 1); dl.innerHTML = '';
+      c.prices.forEach(function (q) { var dv = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = q[0];
+        dd.innerHTML = '<span class="hv-res__v"><b class="n"></b> <span class="hv-res__tx">+ tax</span></span>'; wb($('b', dd), q[1]); dv.appendChild(dt); dv.appendChild(dd); dl.appendChild(dv); });
+      var sl = $('.hv-res__sl', a); sl.textContent = c.unpriced ? 'Priced on your written quote.' : c.slab ? IDXT.slab : ''; sl.hidden = !(c.unpriced || c.slab);
+      var q = $('.hv-res__act > [data-hv-quote]', a); q.setAttribute('data-hv-quote', JSON.stringify(c.quote.o)); q.setAttribute('data-hv-pick', c.quote.name); q.innerHTML = esc(c.quote.txt) + ' ' + ARROW;
+      var al = $('.hv-res__alt', a); al.hidden = !c.alt; if (c.alt) { al.setAttribute('data-hv-quote', JSON.stringify(c.alt.o)); al.setAttribute('data-hv-pick', c.alt.name); al.innerHTML = esc(c.alt.txt) + ' ' + ARROW; } else al.removeAttribute('data-hv-quote');
+      var mo = $('.hv-res__more:not(.hv-res__also)', a); mo.href = c.more.href; mo.innerHTML = esc(c.more.txt) + (c.more.sr ? ' <span class="sr">' + esc(c.more.sr) + '</span>' : '') + ARROW;
+      var ao = $('.hv-res__also', a); ao.hidden = !c.also; if (c.also) { ao.href = c.also.href; ao.innerHTML = esc(c.also.txt) + ARROW; }
+      return a;
+    }
+    var IDXT = {};
     function show(k) { $$('[data-st]', el).forEach(function (x) { x.hidden = x.getAttribute('data-st') !== k; }); el.setAttribute('data-hv-state', k || 'empty'); }
-    /* The rail's own card for the size found: it slides to the rail's start, lifts and takes the orange ring, in the same frame
-       as the answer card's entrance. Clearing the field takes the mark off and slides the rail back to its first card. */
-    /* Round 14, page 3 on phones: the strip over the rail is the answer and the rail's own card is its picture, so before
-       anything is typed the example's card in the rail already carries the ring, exactly as after typing it. */
-    var mini = el.classList.contains('hv-res--mini'), phone = window.matchMedia ? matchMedia('(max-width:767px)') : { matches: false };
+    var phone = window.matchMedia ? matchMedia('(max-width:767px)') : { matches: false };
     function cardFor(k) { return k && tr ? $$('[data-quote-size]', tr).map(function (b) { return b.getAttribute('data-quote-size').indexOf(k + 'x') === 0 ? b.closest('.card') : null; }).filter(Boolean)[0] : null; }
-    var railSeen = false;
-    /* Round 14b: where the rail must scroll to bring a card to its start, read in the same layout pass as the answer's own
-       measuring (size), before anything changes it again, so the ring costs no extra layout pass */
-    /* While the rail's section is off screen and not drawn (content-visibility), nothing in it is measured (that would draw it
-       there and then, a long task): the card takes its mark at once, and the rail moves to it, instantly, when the section is
-       drawn as it comes near the screen. */
-    var pend = null, zero = false;
+    /* The rail's own card for a standard size found takes the orange ring. On big screens the rail also brings it to its
+       start; on phones the rail stays where it is (the answer card above is that building, and no card before it is left
+       out of reach). While the rail is not drawn yet (content-visibility), it is moved when it is. */
+    var railSeen = false, pend = null, zero = false;
     function skipped() { return !!(tr && tr.checkVisibility && !tr.checkVisibility({ contentVisibilityAuto: true })); }
+    function railTo(c) { if (!tr || !c) return null; var pad = parseFloat(getComputedStyle(tr).scrollPaddingLeft) || 0; return tr.scrollLeft + c.getBoundingClientRect().left - tr.getBoundingClientRect().left - pad; }
     function unpend() { if ((!pend && !zero) || skipped()) return; if (!pend) { zero = false; tr.scrollTo({ left: 0 }); return; } zero = false; var c = pend; pend = null; requestAnimationFrame(function () { if (c.classList.contains('is-hv')) mark(c, true, railTo(c)); }); }
     if (tr) { document.addEventListener('contentvisibilityautostatechange', function (e) { if ((pend || zero) && !e.skipped && e.target.contains(tr)) unpend(); }, true);
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) unpend(); }, { rootMargin: '200px 0px' }).observe(tr); }
-    function railTo(c) { if (!tr || !c) return null; var pad = parseFloat(getComputedStyle(tr).scrollPaddingLeft) || 0; return tr.scrollLeft + c.getBoundingClientRect().left - tr.getBoundingClientRect().left - pad; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) { unpend(); setTimeout(function () { railSeen = true; }, 50); } }, { rootMargin: '200px 0px' }).observe(tr); else railSeen = true; }
     function mark(c, instant, to) {
       if (!tr) return;
-      if (c && to === false) { pend = c; $$('.is-hv', tr).forEach(function (x) { if (x !== c) x.classList.remove('is-hv'); }); c.classList.add('is-hv'); return; }
-      pend = null; if (c) zero = false;
-      if (c && to != null) { $$('.is-hv', tr).forEach(function (x) { if (x !== c) x.classList.remove('is-hv'); }); c.classList.add('is-hv'); var bh = instant || !railSeen ? 'auto' : BEH;
-        /* the rail moves two frames on, once the answer has been laid out by the browser's own frame (no forced layout here) */
-        requestAnimationFrame(function () { requestAnimationFrame(function () { if (c.classList.contains('is-hv')) tr.scrollTo({ left: to, behavior: bh }); }); }); return; }
-      if (!c && mini && phone.matches && def) c = cardFor(def);
-      var had = $$('.is-hv', tr);
-      had.forEach(function (x) { if (x !== c) x.classList.remove('is-hv'); });
-      var how = instant || !railSeen ? 'auto' : BEH;
-      if (!c) { if (had.length && skipped()) zero = true; else if (had.length && tr.scrollLeft > 0) tr.scrollTo({ left: 0, behavior: how }); return; }
-      c.classList.add('is-hv');
-      var pad = parseFloat(getComputedStyle(tr).scrollPaddingLeft) || 0, dx = c.getBoundingClientRect().left - tr.getBoundingClientRect().left - pad;
-      if (Math.abs(dx) > 1) tr.scrollBy({ left: dx, behavior: how });
+      $$('.is-hv', tr).forEach(function (x) { if (x !== c) x.classList.remove('is-hv'); });
+      if (c) c.classList.add('is-hv');
+      if (phone.matches) return;
+      if (c && to === false) { pend = c; return; }
+      pend = null; var how = instant || !railSeen ? 'auto' : BEH;
+      if (!c) { if (skipped()) zero = true; else if (tr.scrollLeft > 0) tr.scrollTo({ left: 0, behavior: how }); return; }
+      zero = false; if (to == null) return;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { if (c.classList.contains('is-hv')) tr.scrollTo({ left: to, behavior: how }); }); });
     }
-    if (tr && mini && 'IntersectionObserver' in window) { var mio = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; mio.disconnect(); if (!cur) mark(null, true); setTimeout(function () { railSeen = true; }, 50); }, { rootMargin: '400px 0px' }); mio.observe(tr); }
-    else railSeen = true;
     var cur = '', enterT = 0;
-    /* A size found: its card (or the box for another size) plays its entrance once per new size, not on every keystroke. The
-       class is its own (hv-enter), used for nothing else, and comes off when the entrance is over or the field is cleared. */
     function unenter() { clearTimeout(enterT); $$('.hv-enter', el).forEach(function (x) { x.classList.remove('hv-enter'); }); }
-    /* (the forced restart, a layout pass, only when this card is still in its last entrance) */
     function pop(a) { var again = a && a.classList.contains('hv-enter'); unenter(); if (RM || !a) return; if (again) void a.offsetWidth; a.classList.add('hv-enter'); enterT = setTimeout(unenter, 1100); }
     function reset() {
       cur = ''; hit(''); mark(null); unenter();
       orig.forEach(function (o) { o[0].setAttribute('data-hv-quote', o[1]); o[0].setAttribute('data-hv-pick', o[2]); o[0].innerHTML = o[3]; });
-      $$('[data-hv-hnote]', el).forEach(function (n) { n.textContent = ''; n.hidden = true; });
-      other.innerHTML = '';
       el.classList.toggle('is-ex', !!def); show(def || 'empty'); unfit(); stk($('[data-st]:not([hidden])', el));
     }
-    var mk = art;
-    /* Round 14c. A found size shows picture first; the page brings the top of its picture just under the header. If the card
-       (picture, size, both prices, button) is taller than the room between the header and the bottom bar, it is tightened one
-       step at a time, and the picture gives last: t1 tighter spacing, t2 the prices side by side and the facts on one line,
-       t3 a shorter button; round 15b: the picture never gives (it always spans the card). Decided as the card is
-       shown, so it never changes size afterwards. */
-    /* Round 14b: two prices side by side only while each fits its box; with large text (200%) they go one under the other */
+    /* Two prices side by side only while each fits its box; with large text (200%) they go one under the other */
     function over(a) { return $$('.hv-res__pr b', a).some(function (b) { var d = b.closest('.hv-res__pr > div'), r = b.getBoundingClientRect(), q = d && d.getBoundingClientRect(); return q && r.width && (r.right > q.right + 0.5 || r.left < q.left - 0.5); }); }
-    function stk(a) { if (!el.classList.contains('hv-res--stack') && a && a !== other && over(a)) el.classList.add('hv-res--stack'); }
+    function stk(a) { if (!el.classList.contains('hv-res--stack') && a && over(a)) el.classList.add('hv-res--stack'); }
+    /* A card taller than the room between the header and the bottom bar is tightened one step at a time; the picture never gives */
     var STEPS = ['hv-res--t1', 'hv-res--t2', 'hv-res--t3'];
     function unfit() { el.classList.remove('hv-res--t1', 'hv-res--t2', 'hv-res--t3', 'hv-res--t4', 'hv-res--stack'); el.style.removeProperty('--hv-phw'); }
-    function span(a) { var r = a.getBoundingClientRect(), b = $('.hv-res__act .btn', a); return (b ? b.getBoundingClientRect().bottom : r.bottom) - r.top; }
+    function spanOf(a) { var r = a.getBoundingClientRect(), b = $('.hv-res__act .btn', a); return (b ? b.getBoundingClientRect().bottom : r.bottom) - r.top; }
     function size(a) {
-      unfit(); if (!a || a === other) return;
+      unfit(); if (!a) return;
       var z = zone(), room = z.bot - z.top - 24;
-      stk(a); if (span(a) <= room) return;
-      for (var i = 0; i < STEPS.length; i++) { el.classList.add(STEPS[i]); if (i === 1) { el.classList.remove('hv-res--stack'); stk(a); } if (span(a) <= room) return; }
-      /* Round 15b: the picture never shrinks (it spans the card at its own shape); a card still too tall shows its picture,
-         size and prices, and its button sits just under the bar, one short scroll away */
+      stk(a); if (spanOf(a) <= room) return;
+      for (var i = 0; i < STEPS.length; i++) { el.classList.add(STEPS[i]); if (i === 1) { el.classList.remove('hv-res--stack'); stk(a); } if (spanOf(a) <= room) return; }
     }
     function stkNow() { if (!el.classList.contains('is-ex')) return; el.classList.remove('hv-res--stack'); stk($('[data-st]:not([hidden])', el)); }
     whenCss(stkNow); var stT = 0; window.addEventListener('resize', function () { clearTimeout(stT); stT = setTimeout(stkNow, 150); });
-    /* Then, once the answer has settled (a moment after the last key, at once after a tap), the page moves only as far as it
-       must so the card sits whole in that room with 12px to spare, keeping the search field in view too when both fit. A card
-       too tall even so shows from its top down to its first button. Measured where the card comes to rest, not where its entrance has it at that moment. Never while the on-screen keyboard is up (the page follows
-       when it closes); instantly under reduced motion. */
-    /* Round 14d: when the page scrolls the card under a resting pointer, its hover lift waits for the pointer to move, so the
-       card never flickers up and down under a pointer left on its edge */
     function still() { if (el.classList.contains('hv-nohov')) return; el.classList.add('hv-nohov');
       window.addEventListener('pointermove', function m() { el.classList.remove('hv-nohov'); window.removeEventListener('pointermove', m); }, { passive: true }); }
-    var fitT = 0, fitWait = null;
+    /* Once the answer has settled (a moment after the last key; at once after Enter, the button, a chip or a suggestion), the
+       page brings the card's top to 12px under the header, measured where the card rests. Never while the on-screen keyboard
+       is up (the page follows when it closes); instantly under reduced motion. The quiz is never touched. */
+    var fitT = 0, fitWait = null, fitN = 0;
     function fit(field, fast) {
-      clearTimeout(fitT); fitWait = null;
+      clearTimeout(fitT); fitWait = null; var me = ++fitN;
       fitT = setTimeout(function () {
-        var a = $('[data-st]:not([hidden])', el); if (!a || el.classList.contains('is-ex')) return;
+        var a = $('[data-st]:not([hidden])', el); if (!a || el.classList.contains('is-ex') || !a.getBoundingClientRect().height) return;
+        /* a reveal still sliding in would move the card after it is placed: finish it now */
+        for (var x = el; x; x = x.parentElement) if (x.classList.contains('rv') && x.style.transition !== 'none') { x.style.transition = 'none'; x.classList.add('in'); }
         var vv = window.visualViewport; if (vv && vv.height < innerHeight * 0.75) { fitWait = field; return; }
-        var z = zone(), room = z.bot - z.top - 28, r = a.getBoundingClientRect(), lift = 0;
-        /* measured where the card rests, not where its hover lift has it under a resting pointer */
-        try { lift = new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0; } catch (e) {}
-        var top = r.top - lift, bottom = r.bottom - lift;
-        if (a !== other) { var dy0 = top - z.top - 12; if (Math.abs(dy0) > 2) { still(); window.scrollBy({ top: dy0, behavior: BEH }); } return; }
-        if (r.height > room) { var key = $('.hv-res__ly li', a) || $('.hv-res__act', a) || $('.btn', a), y = 0, n = key; while (n && n !== a) { y += n.offsetTop; n = n.offsetParent; } if (key) bottom = n === a ? r.top + a.clientTop + y + key.offsetHeight : key.getBoundingClientRect().bottom; if (bottom - top > room) top = bottom - room; }
-        if (field) { var f = field.getBoundingClientRect(); if (f.height && bottom - Math.min(f.top, top) <= room) top = Math.min(f.top, top); }
-        var dy = top < z.top + 12 ? top - z.top - 14 : bottom > z.bot - 12 ? bottom - z.bot + 14 : 0;
-        if (Math.abs(dy) > 2) { still(); window.scrollBy({ top: dy, behavior: BEH }); }
-      }, fast ? 80 : 700);
+        var lift = 0; try { lift = new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0; } catch (e) {}
+        var z = zone(), dy = el.getBoundingClientRect().top - lift - z.top - 12;
+        if (Math.abs(dy) > 1) { still(); window.scrollBy({ top: dy, behavior: BEH });
+          /* a smooth scroll can be cut short (the header settling, a late picture): check once it has ended */
+          /* another scroll (the field lifting itself) may run at the same time: settle once every scroll has ended */
+          var t0 = Date.now(), t2, check = function () { if (me !== fitN) return stop(); var z2 = zone(), d2 = el.getBoundingClientRect().top - z2.top - 12; if (Math.abs(d2) > 1) window.scrollBy({ top: d2, behavior: 'auto' }); if (Date.now() - t0 > 1500) stop(); },
+            again = function () { clearTimeout(t2); t2 = setTimeout(check, 120); }, stop = function () { window.removeEventListener('scrollend', again); clearTimeout(t2); };
+          window.addEventListener('scrollend', again); setTimeout(again, 900); }
+      }, fast ? 40 : 700);
     }
     if (window.visualViewport) visualViewport.addEventListener('resize', function () { if (fitWait && visualViewport.height >= innerHeight * 0.75) fit(fitWait, true); });
-    function quoteBtn(o, name, txt, cls) { return '<button type="button" class="btn' + (cls ? ' ' + cls : '') + '" data-hv-quote="' + esc(JSON.stringify(o)) + '" data-hv-pick="' + esc(name) + '">' + txt + ' ' + ARROW + '</button>'; }
-    function run(d, v) {
-      var fo = other.contains(document.activeElement), r0 = run0(d, v);
-      if (fo && r0) { var a = $('[data-st]:not([hidden])', el), h = a && $('.hv-res__sz, .hv-res__h', a); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
-      return r0;
+    function run(d, v, force) {
+      IDXT = d.t || {};
+      var c = answer(d, v, force);
+      if (!c) return null;
+      if (c.bad) return c;
+      var was = cur; el.classList.remove('is-ex'); unfit(); cur = c.key;
+      var a = fill(c); show('dyn'); size(a); if (cur !== was) pop(a);
+      var s = c.std; hit(s ? s[0] + 'x' + s[1] : (c.near ? '' : ''));
+      var rc = s ? cardFor(s[0] + 'x' + s[1]) : null;
+      mark(rc, false, rc && skipped() ? false : railTo(rc));
+      var p = parseSize(v.trim()); urlSize(p && p.w ? p.w + 'x' + p.l + (p.h ? 'x' + p.h : '') : '');
+      return c;
     }
-    function run0(d, v) {
-      var p = parseSize(v.trim());
-      if (!p || p.w === undefined || !sane(p)) { reset(); return null; }
-      var hs = {}; d.s.forEach(function (s) { hs[s[2]] = 1; }); d.y.forEach(function (y) { hs[y[2]] = 1; });
-      var real = !p.h || !!hs[p.h], w = p.w, l = p.l;
-      var s = d.s.filter(function (x) { return x[0] === w && x[1] === l; })[0];
-      var rc = s && tr ? $$('[data-quote-size]', tr).map(function (b) { return b.getAttribute('data-quote-size') === s[0] + 'x' + s[1] + 'x' + s[2] ? b.closest('.card') : null; }).filter(Boolean)[0] : null;
-      if (s) {
-        var h = p.h && real ? p.h : s[2], o = { building_type: 'Garage', size: w + 'x' + l + 'x' + h }, name = w + '×' + l + '×' + h + ' garage';
-        var note = h !== s[2] ? 'Prices shown are for ' + s[2] + '′ walls. Your quote will be for ' + h + '′.' : (p.h && !real ? 'We don’t list ' + p.h + '′ walls, so these prices are for ' + s[2] + '′ walls.' : '');
-        var was = cur; reset(); el.classList.remove('is-ex'); cur = 's' + w + 'x' + l;
-        var art = mk(w + 'x' + l);
-        $$('[data-hv-quote]', art).forEach(function (b) { b.setAttribute('data-hv-quote', JSON.stringify(o)); b.setAttribute('data-hv-pick', name); });
-        var hn = $('[data-hv-hnote]', art); if (hn) { hn.textContent = note; hn.hidden = !note; }
-        show(w + 'x' + l); size(art); var rto = rc && skipped() ? false : railTo(rc); if (cur !== was) pop(art);
-        hit(w + 'x' + l); urlSize(w + 'x' + l + (p.h ? 'x' + p.h : ''));
-        if (tr) mark(rc, false, rto);
-        return { say: plain(w + 'x' + l + 'x' + s[2]) + ', ' + s[3] + ': building only ' + s[5] + ' plus tax; building plus slab ' + s[6] + ' plus tax.' + (note ? ' ' + note : ''), o: o, name: name };
-      }
-      var was2 = cur; reset(); el.classList.remove('is-ex'); cur = 'o' + w + 'x' + l;
-      var key = new RegExp('(?:^|\\D)' + w + '×' + l + '×');
-      var lays = d.y.filter(function (y) { return (y[0] === w && y[1] === l) || key.test(y[3]); }).sort(function (a, b) { return ((b[2] === p.h) - (a[2] === p.h)) || ((b[8] === 'g') - (a[8] === 'g')); }).slice(0, 3);
-      var near = d.s.slice().sort(function (a, b) { return Math.hypot(a[0] - w, a[1] - l) - Math.hypot(b[0] - w, b[1] - l); }).slice(0, 3);
-      var lo = function (y) { var m = y[3].match(new RegExp('(?:^|\\D)' + w + '×' + l + '×(\\d+)')); return { building_type: y[10].building_type, size: m ? w + 'x' + l + 'x' + m[1] : y[10].size, layout: y[11] }; };
-      var lname = function (y, o) { return o.size.replace(/x/g, '×') + (y[8] === 'c' ? ' carport' : y[8] === 'b' ? ' barn' : ' · ' + y[4]); };
-      var exact = { building_type: 'Garage', size: w + 'x' + l + (p.h && real ? 'x' + p.h : '') }, ename = exact.size.replace(/x/g, '×') + ' garage';
-      var html = '<p class="hv-res__h"><b class="n">' + sz(w, l, p.h) + '</b> is not one of our ' + d.s.length + ' standard sizes.</p>' +
-        (lays.length ? '<p class="hv-res__m">' + (lays.length === 1 ? 'It has a typical price as a layout:' : 'It has typical prices as a layout:') + '</p><ul class="hv-res__ly">' + lays.map(function (y) { var o = lo(y); return '<li><span class="hv-res__lt">' + xs(y[3]) + ' · ' + esc(y[4]) + '</span>' + priceRow(y[6], y[8]) + quoteBtn(o, lname(y, o), 'Price this ' + KIND[y[8]], 'btn--sm') + '</li>'; }).join('') + '</ul>'
-          : '<p class="hv-res__m">There is no listed price for it, but we price any size. Send it and a builder prices this exact size for you.</p>' + quoteBtn(exact, ename, 'Price ' + exact.size.replace(/x/g, '×'), 'hv-res__go')) +
-        '<p class="hv-res__nh">Closest standard sizes</p><p class="hv-res__near">' + near.map(function (n) { return '<button type="button" class="hv-chip" data-hv-fill="' + n[0] + 'x' + n[1] + '" data-hv-for="' + id + '">' + sz(n[0], n[1]) + '</button>'; }).join('') + '</p>';
-      other.innerHTML = html; show('other'); size(other); mark(null); if (cur !== was2) pop(other); urlSize(w + 'x' + l + (p.h ? 'x' + p.h : ''));
-      var go = lays.length ? lo(lays[0]) : exact;
-      return { say: plain(w + 'x' + l) + ' is not one of our standard sizes. ' + (lays.length ? lays.length + (lays.length === 1 ? ' layout has' : ' layouts have') + ' a typical price.' : 'There is no listed price for it.'), o: go, name: lays.length ? lname(lays[0], go) : ename };
-    }
+    /* While the suggestion list is open over the card, the card steps back */
+    function under(pop) { var a = $('[data-st]:not([hidden])', el), on = false; if (pop && !pop.hidden && a) { var p = pop.getBoundingClientRect(), r = el.getBoundingClientRect(); on = p.bottom > r.top && p.top < r.bottom && p.right > r.left && p.left < r.right; } el.classList.toggle('hv-res--under', on); }
     reset();
-    return { run: run, reset: reset, fit: fit, el: el };
+    return { run: run, reset: reset, fit: fit, el: el, under: under };
   }
 /*@r10end*/
   /* ---------- One search field (combobox + listbox) ---------- */
@@ -534,15 +579,21 @@
     var phL = inp.getAttribute('placeholder'), phS = inp.getAttribute('data-hv-short');
     if (phS && window.matchMedia) { var mq = matchMedia('(max-width:480px)'), ph = function () { inp.setAttribute('placeholder', mq.matches ? phS : phL); }; ph(); if (mq.addEventListener) mq.addEventListener('change', ph); }
     var api = { root: root, inp: inp, isOpen: function () { return open; } };
-/*@r10*/    var pan = mkPanel(id), how = 'type';
-    inp.addEventListener('input', function () { how = 'type'; });
+/*@r10*/    var pan = mkPanel(id), how = 'type', force = null, note = $('[data-hv-note]', root), noteT = null;
+    inp.addEventListener('input', function () { how = 'type'; force = null; });
+    /* Round 16: the short line under the field (a size we cannot place, or words that match nothing). It shows, and is read
+       out, only once typing has stopped for 600ms (at once after Enter or the button), never mid-word. */
+    function tell(html, now) { clearTimeout(noteT); if (!note) return; if (!html) { note.hidden = true; note.innerHTML = ''; return; }
+      var put = function () { note.innerHTML = html; note.hidden = false; live.textContent = note.textContent; };
+      if (now) put(); else { note.hidden = true; noteT = setTimeout(put, 650); } }
 /*@r10end*/    function setOpen(v) {
       var was = open;
       open = v; inp.setAttribute('aria-expanded', v ? 'true' : 'false');
       root.classList.toggle('is-open', v);
       if (v) fit();
       pop.hidden = !v;
-      if (!v) setAct(-1);
+/*@r10*/      if (pan) pan.under(v ? pop : null);
+/*@r10end*/      if (!v) setAct(-1);
       barState();
       /* Results always open in view: on a phone the field comes up under the header each time they open */
       if (v && !was) lift();
@@ -568,7 +619,7 @@
 /*@r10else*/      pop.style.setProperty('--hv-maxh', Math.max(220, Math.min(vh * 0.7, 640, vh - top - 16)) + 'px');
 /*@r10end*/
     }
-    function say(t) { clearTimeout(liveT); liveT = setTimeout(function () { live.textContent = t; }, 450); }
+    function say(t/*@r10*/, ms/*@r10end*/) { clearTimeout(liveT); liveT = setTimeout(function () { live.textContent = t; }, /*@r10*/ms == null ? 450 : ms/*@r10else*/450/*@r10end*/); }
     function paint(r) {
       clearTimeout(busyT); pop.removeAttribute('aria-busy');
       msg.innerHTML = r.msg; lb.innerHTML = r.html; lb.hidden = !r.html;
@@ -593,11 +644,23 @@
     function run(go) {
       var v = inp.value, me = ++seq;
       clr.hidden = !v;
-/*@r10*/      if (!v && pan) { pan.reset(); urlSize(''); }
+/*@r10*/      if (!v && pan) { pan.reset(); urlSize(''); tell(''); }
 /*@r10end*/      if (!v && hero) { setOpen(false); return; }
       clearTimeout(busyT);
 /*@r10*/      if (!IDX && how !== 'restore') busyT = setTimeout(function () { if (me !== seq) return; pop.setAttribute('aria-busy', 'true');/*@r10else*/      if (!IDX) busyT = setTimeout(function () { if (me !== seq) return; pop.setAttribute('aria-busy', 'true');/*@r10end*/ msg.innerHTML = '<p>Loading…</p>'; lb.innerHTML = ''; opts = []; ft.hidden = true; setOpen(true); }, 300);
-      load().then(function (d) { if (me !== seq || inp.value !== v) return; /*@r10*/var pr = pan && pan.run(d, v), h0 = how; how = 'type'; if (pr) { clearTimeout(busyT); setOpen(false); if (h0 !== 'restore') say(pr.say); if (go === true) handoff(pr.o, pr.name, inp); else if (h0 !== 'restore') pan.fit(root.querySelector('.hv-find__box'), h0 === 'fast'); return; } if (pan) urlSize(''); if (h0 === 'restore') return; paint(search(d, v)); setOpen(true); if (go === true && !typeGo(v, inp)) first(); })/*@r10else*/paint(search(d, v)); setOpen(true); if (go === true) first(); })/*@r10end*/
+      load().then(function (d) { if (me !== seq || inp.value !== v) return; /*@r10*/var h0 = how, fast = go === true || h0 === 'fast', quiet = h0 === 'restore' || h0 === 'focus'; how = 'type';
+        /* Round 16: Enter, the button, a pasted size, a chip and a suggestion all end the same way: the answer card, in place,
+           its top brought to 12px under the header. The quiz is never touched and focus stays where it was. */
+        var pr = pan && pan.run(d, v, force && force.v === v ? force.y : null);
+        if (pr && !pr.bad) { clearTimeout(busyT); tell(''); setOpen(false); if (!quiet) { say(pr.say, fast ? 60 : 450); pan.fit(root.querySelector('.hv-find__box'), fast); } return; }
+        if (!pan) { paint(search(d, v)); setOpen(true); if (go === true) first(); return; }
+        urlSize(''); if (h0 === 'restore') return;
+        var r = sizeHint(d, v);
+        var p0 = parseSize(v.trim());
+        if (!r && ((pr && pr.bad) || (p0 && p0.w !== undefined))) { clearTimeout(busyT); setOpen(false); say(''); tell('<b>“' + esc(v.trim()) + '”</b> is not a building size we list. Type the width and length in feet, like <b>30x40</b>.', go === true); return; }
+        if (!r) r = search(d, v);
+        if (r.none) { clearTimeout(busyT); setOpen(false); say(''); tell('Nothing matched <b>“' + esc(v.trim()) + '”</b>. Try a size like <b>30x40</b>, a town name, or a word like slab, warranty or carport.', go === true); return; }
+        tell(''); paint(r); setOpen(true); if (go === true) first(); })/*@r10else*/paint(search(d, v)); setOpen(true); if (go === true) first(); })/*@r10end*/
         .catch(function () {
           clearTimeout(busyT); if (me !== seq || inp.value !== v) return;
           pop.removeAttribute('aria-busy');
@@ -620,7 +683,7 @@
         window.addEventListener('scrollend', done);
       }
     }
-    inp.addEventListener('focus', function () { load().catch(function () {}); lift(); if (!open && inp.value) run(); else if (!open && !hero) run(); });
+    inp.addEventListener('focus', function () { load().catch(function () {}); lift(); if (!open && inp.value) /*@r10*/{ how = 'focus'; run(); }/*@r10else*/run();/*@r10end*/ else if (!open && !hero) run(); });
     /* A tap on a field that still has focus (after scrolling away, which closed the list) opens the results again, in view */
     inp.addEventListener('click', function () { if (!open && (inp.value || !hero)) run(); else lift(); });
     inp.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 60); });
@@ -645,7 +708,10 @@
     pop.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
     pop.addEventListener('mousemove', function (e) { var o = e.target.closest('[role=option]'); if (o && opts.indexOf(o) !== act) setAct(opts.indexOf(o)); });
     pop.addEventListener('click', function (e) {
-      var f = e.target.closest('[data-hv-fill]');
+/*@r10*/      /* a size in the list: it fills the field and its card shows in place */
+      var pk = e.target.closest('[data-hv-pickv]');
+      if (pk) { e.preventDefault(); var pv = pk.getAttribute('data-hv-pickv'); if (document.activeElement !== inp) inp.focus({ preventScroll: true }); inp.value = pv; clr.hidden = false; force = pk.hasAttribute('data-hv-y') ? { v: pv, y: pk.getAttribute('data-hv-y') } : null; how = 'fast'; setOpen(false); clearTimeout(timer); run(); return; }
+/*@r10end*/      var f = e.target.closest('[data-hv-fill]');
       if (f) { e.preventDefault(); inp.value = f.getAttribute('data-hv-fill'); inp.focus(); run(); }
     });
     document.addEventListener('pointerdown', function (e) { if (open && !root.contains(e.target)) setOpen(false); });
