@@ -118,7 +118,11 @@ function convert(file) {
     return `<script>window.SG_CONFIG=${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>`;
   });
   // external scripts become inline, in the same order
-  body = body.replace(/<script src="\/assets\/([a-z]+\.js)" defer><\/script>/g, (m, name) => `<script>\n${js(name)}\n</script>`);
+  // (the build adds "?v=<hash>" to script addresses; the paste carries the script itself, so the hash is dropped)
+  body = body.replace(/<script src="\/assets\/([a-z0-9-]+\.js)(?:\?v=[0-9a-f]+)?" defer><\/script>/g, (m, name) => `<script>\n${js(name)}\n</script>`);
+  // a script or stylesheet still pointing at /assets/ would be a dead file on GoHighLevel: stop instead of writing a broken page
+  const left = body.match(/<(?:script|link)[^>]+(?:src|href)="\/assets\/[^"]*"/);
+  if (left) throw new Error(`${path}: not packed into the paste file: ${left[0]}`);
   body = ghlLinks(absAssets(body));
 
   const slug = rel ? rel.replace(/\//g, '__') : 'home';
