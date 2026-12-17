@@ -497,23 +497,27 @@ b.setAttribute('aria-label', 'View ' + (i + 1) + ' of 3, ' + String(v[0]).toLowe
 var vt = document.createElement('p'); vt.className = 'hv-vw__t'; vt.setAttribute('aria-hidden', 'true'); vt.innerHTML = '<b class="n">1 / 3</b> <span></span>'; $('span', vt).textContent = set[0][0]; vw.appendChild(vt);
 }
 var wide = window.matchMedia ? matchMedia('(min-width:1024px)') : { matches: true };
+function headOf() { var sh = el.closest ? el.closest('section') : null; return sh ? $('.hv-st__hd', sh) : null; }
+function xPos(a) { var x = $('.hv-res__x', el), bd = a && $('.hv-res__bd', a); if (!x) return; if (wide.matches || el.hidden || !bd) { x.style.removeProperty('top'); return; } x.style.top = (dTop(bd) - dTop(el) + 10) + 'px'; }
 function spSize(a) {
 if (!a || !spot) return; var bd = $('.hv-res__bd', a), pc = $('.hv-res__pc', a), fx = $('.hv-res__fx', a), sd = $('.hv-res__side', a);
 a.style.removeProperty('--spw'); a.classList.remove('hv-res__s--short', 'hv-res__s--fxl'); bd.style.removeProperty('padding-block');
 if (fx && sd && fx.parentNode !== sd) sd.insertBefore(fx, sd.firstChild);
-if (!wide.matches || el.hidden || !pc) { el.classList.remove('hv-res--stack'); stk(a); return; }
-var img = $('.hv-res__ph img', a), W = a.clientWidth, rt = a.classList.contains('hv-res__s--w') ? 16 / 9 : 1280 / 850;
-var fb = $('[data-hv-finder="' + id + '"] .hv-find__box'), hd = $('.hdr'); room();
-var bud = innerHeight - (hd ? hd.offsetHeight : 0) - ($('.obar') ? BARH : 0) - 32 - 5 - (fb ? el.getBoundingClientRect().top - fb.getBoundingClientRect().top : 0);
-var mx = Math.min(W * 0.62, W - 400), mn = Math.min(W * 0.58, mx);
-var fit = function () { for (var i = 0; i < 3; i++) { var H = bd.offsetHeight, e = pc.offsetHeight - img.offsetHeight, w1 = Math.max(mn, (H - e) * rt); if (H <= bud) w1 = Math.max((H - e) * rt, Math.min(w1, (bud - e) * rt)); a.style.setProperty('--spw', Math.round(Math.min(mx, w1)) + 'px'); } };
-fit();
-if (fx && !fx.hidden && bd.offsetHeight - pc.offsetHeight > 40) { a.classList.add('hv-res__s--fxl'); pc.appendChild(fx); fit(); }
+if (!wide.matches || el.hidden || !pc) { el.classList.remove('hv-res--stack'); stk(a); xPos(a); return; }
+var W = a.clientWidth, hd = $('.hdr'), hx = headOf(), EX = 92, R = 16 / 9; room();
+var H0 = innerHeight - (hd ? hd.offsetHeight : 0) - ($('.obar') ? BARH : 0) - 5, b1 = H0 - 32 - (hx ? dTop(el) - dTop(hx) : 0), b2 = H0 - 28;
+var mx = Math.min(W * 0.58, W - 400), lo = W * 0.5, wf = function (b) { return Math.min((b - EX - 4) * R, (b - 70) * 1280 / 850); }, w1 = wf(b1);
+a.style.setProperty('--spw', Math.round(w1 >= lo ? Math.min(mx, w1) : Math.min(mx, Math.max(lo, wf(b2)))) + 'px');
+if (fx && !fx.hidden && bd.offsetHeight - pc.offsetHeight > 40) { a.classList.add('hv-res__s--fxl'); pc.appendChild(fx); }
 var gap = bd.offsetHeight - pc.offsetHeight; if (gap > 1) { var cs = getComputedStyle(bd), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom), cut = Math.min(gap, pt + pb - 32) / 2; if (cut > 0) bd.style.paddingBlock = (pt - cut) + 'px ' + (pb - cut) + 'px'; }
 if (bd.offsetHeight - pc.offsetHeight > 1) a.classList.add('hv-res__s--short');
-el.classList.remove('hv-res--stack'); stk(a);
+el.classList.remove('hv-res--stack'); stk(a); xPos(a);
 }
-if (spot) { var spT = 0; window.addEventListener('resize', function () { clearTimeout(spT); spT = setTimeout(function () { spSize($('[data-st="dyn"]', el)); }, 120); }); }
+if (spot) { var spT = 0; window.addEventListener('resize', function () { clearTimeout(spT); spT = setTimeout(function () { spSize($('[data-st="dyn"]', el)); }, 120); });
+var spSeen = false, spO = window.matchMedia ? matchMedia('(orientation:portrait)') : null;
+if (window.IntersectionObserver) new IntersectionObserver(function (es) { spSeen = es[es.length - 1].isIntersecting; }).observe(el);
+var spTurn = function () { var was = spSeen; setTimeout(function () { if (!was || el.hidden || el.classList.contains('is-ex')) return; var a = $('[data-st="dyn"]', el); el.classList.remove('hv-res--o2'); order2(a); spSize(a); el._spNew = true; fit(null, true); }, 260); };
+if (spO) { if (spO.addEventListener) spO.addEventListener('change', spTurn); else if (spO.addListener) spO.addListener(spTurn); } }
 function spView(a, i, focus) {
 var vw = a && $('.hv-res__vw', a), st = vw && !vw.hidden && vw._set; if (!st) return;
 st.i = i; var bs = $$('.hv-vw__b', vw); bs.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); }); if (focus) bs[i].focus();
@@ -536,9 +540,15 @@ if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5 || !vw || !vw._set) r
 function spNeed(a, lift) {
 var z = room(), hd = $('.hdr'), top = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0, bot = innerHeight - ($('.obar') ? BARH : 0), g = 16;
 var ph = $('.hv-res__ph', a) || a, r = el.getBoundingClientRect(), ct = r.top - lift, cb = r.bottom - lift + 5;
-if (!el._spNew && [ph, $('.hv-res__sz', a), $('.hv-res__pr > div', a), $('.hv-res__act > .btn', a)].every(function (x) { var q = x && x.getBoundingClientRect(); return q && q.height > 0 && q.top - lift >= top - 1 && q.bottom - lift <= bot + 1; })) return 0;
+var fb = $('[data-hv-finder="' + id + '"] .hv-find__box'), fr = fb && fb.getBoundingClientRect(), ft = fr ? fr.top : ct;
+var hx = headOf(), hr = hx && hx.getBoundingClientRect(), two = !phone.matches && fr && hr && hr.height > 0 && fr.top < hr.bottom - 4;
+var seen = function (x, must) { var q = x && !x.hidden && x.getBoundingClientRect(); if (!q || !q.height) return !must; return q.top - lift >= top - 1 && q.bottom - lift <= bot + 1; };
+if (!el._spNew && seen(ph, 1) && seen($('.hv-res__sz', a), 1) && seen($('.hv-res__pr > div', a), 1) && seen($('.hv-res__act > .btn', a), 1) && seen($('.hv-res__cap', a)) && seen($('.hv-res__vw', a))) return 0;
 if (phone.matches) return ph.getBoundingClientRect().top - lift - (top + 8);
-var fb = $('[data-hv-finder="' + id + '"] .hv-find__box'), ft = fb ? fb.getBoundingClientRect().top : ct;
+if (two) {
+if (cb - hr.top <= bot - top - 16) { g = Math.min(g, (bot - top - (cb - hr.top)) / 2); if (hr.top >= top + 8 && cb <= bot - 8) return 0; return hr.top - (top + g); }
+return ct - (z.top - 2);
+}
 if (cb - ft <= bot - top - 8) { g = Math.min(g, (bot - top - (cb - ft)) / 2); if (ft >= top + g && cb <= bot - g) return 0; return cb > bot - g ? cb - (bot - g) : ft - (top + g); }
 return ct - (z.top - 2);
 }

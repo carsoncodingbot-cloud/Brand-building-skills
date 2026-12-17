@@ -670,30 +670,40 @@
         b.setAttribute('aria-label', 'View ' + (i + 1) + ' of 3, ' + String(v[0]).toLowerCase()); b.innerHTML = '<img src="/layouts/' + m[1] + '-' + (i + 1) + '-640.webp" alt="" width="640" height="360" decoding="async">'; vw.appendChild(b); });
       var vt = document.createElement('p'); vt.className = 'hv-vw__t'; vt.setAttribute('aria-hidden', 'true'); vt.innerHTML = '<b class="n">1 / 3</b> <span></span>'; $('span', vt).textContent = set[0][0]; vw.appendChild(vt);
     }
-    /* From 1024px: the picture's column is as wide as makes the picture as tall as the words beside it (58 to 62% of the card at
-       most widths), so neither column leaves an empty band; where the words are taller still, the picture gets its foot rule */
+    /* Round 27 (judge 27): from 1024px the picture's column has ONE width per screen, the same for every answer, so the card
+       never re-flows from one size to the next. It is as wide as lets the whole section head (eyebrow, heading, field) and the
+       whole card share the screen; where that would take it under half the card, the card rests alone under the header instead
+       and the picture keeps its full width (58% of the card). Where the words are taller than the picture's column, the facts
+       go under the picture, and what is left is taken from the words' own top and bottom space. */
     var wide = window.matchMedia ? matchMedia('(min-width:1024px)') : { matches: true };
+    function headOf() { var sh = el.closest ? el.closest('section') : null; return sh ? $('.hv-st__hd', sh) : null; }
+    /* under 1024px the Close button rests at the top of the words, clear of the picture */
+    function xPos(a) { var x = $('.hv-res__x', el), bd = a && $('.hv-res__bd', a); if (!x) return; if (wide.matches || el.hidden || !bd) { x.style.removeProperty('top'); return; } x.style.top = (dTop(bd) - dTop(el) + 10) + 'px'; }
     function spSize(a) {
       if (!a || !spot) return; var bd = $('.hv-res__bd', a), pc = $('.hv-res__pc', a), fx = $('.hv-res__fx', a), sd = $('.hv-res__side', a);
       a.style.removeProperty('--spw'); a.classList.remove('hv-res__s--short', 'hv-res__s--fxl'); bd.style.removeProperty('padding-block');
       if (fx && sd && fx.parentNode !== sd) sd.insertBefore(fx, sd.firstChild);
-      if (!wide.matches || el.hidden || !pc) { el.classList.remove('hv-res--stack'); stk(a); return; }
-      var img = $('.hv-res__ph img', a), W = a.clientWidth, rt = a.classList.contains('hv-res__s--w') ? 16 / 9 : 1280 / 850;
-      /* the height the card may take so that the search field and the whole card share the screen (the field's distance to the
-         card's top is the same at any scroll position) */
-      var fb = $('[data-hv-finder="' + id + '"] .hv-find__box'), hd = $('.hdr'); room();
-      var bud = innerHeight - (hd ? hd.offsetHeight : 0) - ($('.obar') ? BARH : 0) - 32 - 5 - (fb ? el.getBoundingClientRect().top - fb.getBoundingClientRect().top : 0);
-      var mx = Math.min(W * 0.62, W - 400), mn = Math.min(W * 0.58, mx);
-      var fit = function () { for (var i = 0; i < 3; i++) { var H = bd.offsetHeight, e = pc.offsetHeight - img.offsetHeight, w1 = Math.max(mn, (H - e) * rt); if (H <= bud) w1 = Math.max((H - e) * rt, Math.min(w1, (bud - e) * rt)); a.style.setProperty('--spw', Math.round(Math.min(mx, w1)) + 'px'); } };
-      fit();
+      if (!wide.matches || el.hidden || !pc) { el.classList.remove('hv-res--stack'); stk(a); xPos(a); return; }
+      var W = a.clientWidth, hd = $('.hdr'), hx = headOf(), EX = 92, R = 16 / 9; room();
+      /* the room between the header and the bottom bar; b1: what the card may take with the whole section head above it,
+         b2: what it may take alone (EX: the strip of views under a 16:9 picture; 70: a caption or the facts under a 3:2 one) */
+      var H0 = innerHeight - (hd ? hd.offsetHeight : 0) - ($('.obar') ? BARH : 0) - 5, b1 = H0 - 32 - (hx ? dTop(el) - dTop(hx) : 0), b2 = H0 - 28;
+      var mx = Math.min(W * 0.58, W - 400), lo = W * 0.5, wf = function (b) { return Math.min((b - EX - 4) * R, (b - 70) * 1280 / 850); }, w1 = wf(b1);
+      a.style.setProperty('--spw', Math.round(w1 >= lo ? Math.min(mx, w1) : Math.min(mx, Math.max(lo, wf(b2)))) + 'px');
       /* words much taller than the picture's column: the facts go under the picture (and its views), so neither column is left with an empty band */
-      if (fx && !fx.hidden && bd.offsetHeight - pc.offsetHeight > 40) { a.classList.add('hv-res__s--fxl'); pc.appendChild(fx); fit(); }
+      if (fx && !fx.hidden && bd.offsetHeight - pc.offsetHeight > 40) { a.classList.add('hv-res__s--fxl'); pc.appendChild(fx); }
       /* what is left is taken from the words' own top and bottom space, then the picture gets its foot rule */
       var gap = bd.offsetHeight - pc.offsetHeight; if (gap > 1) { var cs = getComputedStyle(bd), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom), cut = Math.min(gap, pt + pb - 32) / 2; if (cut > 0) bd.style.paddingBlock = (pt - cut) + 'px ' + (pb - cut) + 'px'; }
       if (bd.offsetHeight - pc.offsetHeight > 1) a.classList.add('hv-res__s--short');
-      el.classList.remove('hv-res--stack'); stk(a);
+      el.classList.remove('hv-res--stack'); stk(a); xPos(a);
     }
-    if (spot) { var spT = 0; window.addEventListener('resize', function () { clearTimeout(spT); spT = setTimeout(function () { spSize($('[data-st="dyn"]', el)); }, 120); }); }
+    if (spot) { var spT = 0; window.addEventListener('resize', function () { clearTimeout(spT); spT = setTimeout(function () { spSize($('[data-st="dyn"]', el)); }, 120); });
+      /* Round 27: a phone or tablet turned on its side with the card on screen: the card is laid out for the new screen and
+         placed once more (never when the visitor had scrolled away from it) */
+      var spSeen = false, spO = window.matchMedia ? matchMedia('(orientation:portrait)') : null;
+      if (window.IntersectionObserver) new IntersectionObserver(function (es) { spSeen = es[es.length - 1].isIntersecting; }).observe(el);
+      var spTurn = function () { var was = spSeen; setTimeout(function () { if (!was || el.hidden || el.classList.contains('is-ex')) return; var a = $('[data-st="dyn"]', el); el.classList.remove('hv-res--o2'); order2(a); spSize(a); el._spNew = true; fit(null, true); }, 260); };
+      if (spO) { if (spO.addEventListener) spO.addEventListener('change', spTurn); else if (spO.addListener) spO.addListener(spTurn); } }
     /* another view: the same box (16:9), its picture swapped once the sharp one is decoded (its 640 file, already loaded as the
        thumbnail, stands in after 450ms) */
     function spView(a, i, focus) {
@@ -719,13 +729,23 @@
     /* Round 26a S5: where the page settles after a commit. Phones: the picture's top just under the header. From 768px: the
        search field and the whole card together, when they fit between the header and the bottom bar (the page moves only as
        far as needed); otherwise the card's top under the header. */
+    /* Round 27 (judge 27): where the search field stands BESIDE the heading (two columns), the page rests in one of two places
+       only, so the header never cuts the heading through the middle: the whole section head and the whole card on screen, or,
+       where they do not fit together, the card's top under the header. */
     function spNeed(a, lift) {
       var z = room(), hd = $('.hdr'), top = hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0, bot = innerHeight - ($('.obar') ? BARH : 0), g = 16;
       var ph = $('.hv-res__ph', a) || a, r = el.getBoundingClientRect(), ct = r.top - lift, cb = r.bottom - lift + 5;
-      /* a second answer swaps in where the first one stands: the page stays put while its picture, name, prices and button are in view */
-      if (!el._spNew && [ph, $('.hv-res__sz', a), $('.hv-res__pr > div', a), $('.hv-res__act > .btn', a)].every(function (x) { var q = x && x.getBoundingClientRect(); return q && q.height > 0 && q.top - lift >= top - 1 && q.bottom - lift <= bot + 1; })) return 0;
+      var fb = $('[data-hv-finder="' + id + '"] .hv-find__box'), fr = fb && fb.getBoundingClientRect(), ft = fr ? fr.top : ct;
+      var hx = headOf(), hr = hx && hx.getBoundingClientRect(), two = !phone.matches && fr && hr && hr.height > 0 && fr.top < hr.bottom - 4;
+      /* a second answer swaps in where the first one stands: the page stays put while its picture (with its caption and its
+         views), name, prices and button are in view (the visitor chose this place to search from); otherwise it is placed anew */
+      var seen = function (x, must) { var q = x && !x.hidden && x.getBoundingClientRect(); if (!q || !q.height) return !must; return q.top - lift >= top - 1 && q.bottom - lift <= bot + 1; };
+      if (!el._spNew && seen(ph, 1) && seen($('.hv-res__sz', a), 1) && seen($('.hv-res__pr > div', a), 1) && seen($('.hv-res__act > .btn', a), 1) && seen($('.hv-res__cap', a)) && seen($('.hv-res__vw', a))) return 0;
       if (phone.matches) return ph.getBoundingClientRect().top - lift - (top + 8);
-      var fb = $('[data-hv-finder="' + id + '"] .hv-find__box'), ft = fb ? fb.getBoundingClientRect().top : ct;
+      if (two) {
+        if (cb - hr.top <= bot - top - 16) { g = Math.min(g, (bot - top - (cb - hr.top)) / 2); if (hr.top >= top + 8 && cb <= bot - 8) return 0; return hr.top - (top + g); }
+        return ct - (z.top - 2);
+      }
       if (cb - ft <= bot - top - 8) { g = Math.min(g, (bot - top - (cb - ft)) / 2); if (ft >= top + g && cb <= bot - g) return 0; return cb > bot - g ? cb - (bot - g) : ft - (top + g); }
       return ct - (z.top - 2);
     }
