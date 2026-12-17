@@ -2158,7 +2158,7 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 .hv-res--spot .hv-vw__b[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 5px var(--orange)}
 .hv-res--spot .hv-vw__b:focus-visible{outline:3px solid var(--t1);outline-offset:6px}
 .hv-res--spot .hv-vw__t{min-width:0;margin-left:4px;color:var(--t3);font-size:13px;font-weight:600;line-height:1.3}
-.hv-res--spot .hv-vw__t b{display:block;color:var(--t1);font-weight:800}
+.hv-res--spot .hv-vw__t b{display:block;color:var(--t1);font-weight:800;white-space:nowrap}
 .hv-res--spot .hv-res__bd{display:flex;flex-direction:column;padding:20px 16px 22px}
 .hv-res--spot .hv-res__k{display:contents}
 .hv-res--spot .hv-res__you{order:0;align-self:flex-start;padding:4px 11px;border:0;border-radius:99px;background:var(--orange);color:var(--t1);font-size:11.5px;font-weight:800;letter-spacing:.1em;line-height:1.3;text-transform:uppercase}
@@ -2166,7 +2166,7 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 .hv-res--spot .hv-res__sq{white-space:nowrap}
 .hv-res--spot .hv-res__sq[hidden]{display:none}
 .hv-res--spot .hv-res__sq::before{content:"·";margin:0 8px}
-.hv-res--spot .hv-res__sz{order:1;margin-top:12px;font-size:clamp(28px,8.4vw,36px);font-weight:900;letter-spacing:-.035em;line-height:1}
+.hv-res--spot .hv-res__sz{order:1;margin-top:12px;font-size:clamp(26px,7.6vw,32px);font-weight:900;letter-spacing:-.035em;line-height:1}
 .hv-res--spot .hv-res__bd>.hv-res__hn{order:3;margin:10px 0 0;padding:0;border:0;background:none;color:var(--t2);font-size:14px;font-weight:600;line-height:1.45}
 .hv-res--spot .hv-res__hn b{color:var(--t1);font-weight:800}
 .hv-res--spot .hv-res__meta{display:none}
@@ -2225,13 +2225,14 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
   .hv-res--spot.hv-res--o2 .hv-res__act{margin-top:6px}
   .hv-res--spot.hv-res--o2 .hv-res__act .btn{min-height:46px}
   .hv-res--spot.hv-res--o2 .hv-res__cap{padding-top:6px;line-height:1.3}
+  .hv-res--spot .hv-res__vw.hv-res__vw{gap:6px}.hv-res--spot.hv-res--spot .hv-vw__b{width:70px}.hv-res--spot .hv-vw__t{margin-left:2px}
 }
 @media(max-width:767px){.hv-res--spot .hv-vw__t span{display:none}}
 @media(max-width:299px){.hv-res--spot .hv-res__sq{white-space:normal}.hv-res--spot .hv-res__vw{flex-wrap:wrap}.hv-res--spot .hv-res__sz.hv-res__sz{font-size:clamp(22px,12.5vw,34px)}.hv-res--spot .hv-res__s .hv-res__pr.hv-res__pr{grid-template-columns:minmax(0,1fr)}.hv-res--spot .hv-res__x{width:44px;height:44px;top:8px;right:8px}}
 @media(max-width:359px){.hv-res--spot .hv-res__bd{padding:16px 12px 18px}.hv-res--spot .hv-res__s .hv-res__pr.hv-res__pr>div{display:flex!important;padding:10px 10px 11px}.hv-res--spot .hv-res__pr dt{font-size:10px;letter-spacing:.04em}.hv-res--spot .hv-res__s .hv-res__pr .hv-res__oq .hv-res__v b{font-size:14px;letter-spacing:-.01em;white-space:nowrap}}
 @media(min-width:768px){
   .hv-res--spot .hv-res__act .btn{flex:0 1 auto;padding-inline:28px}
-  .hv-res--spot .hv-res__sz{font-size:clamp(44px,5.2vw,56px)}
+  .hv-res--spot .hv-res__sz{font-size:clamp(38px,4.9vw,44px)}
   .hv-res--spot .hv-res__s .hv-res__pr .hv-res__v b{font-size:clamp(30px,3.3vw,36px)}
   .hv-res--spot .hv-res__s .hv-res__pr .hv-res__oq .hv-res__v b{font-size:17px}
   .hv-res--spot .hv-res__s .hv-res__pr.hv-res__pr>div{padding:14px 18px 15px}
@@ -2264,11 +2265,12 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
   .hv-res--spot .hv-res__s--vw .hv-res__pc>.hv-res__fx{padding-top:0}
   .hv-res--spot .hv-res__s--cap:not(.hv-res__s--vw) .hv-res__pc>.hv-res__fx{padding-top:0}
   .hv-res--spot .hv-res__bd{min-width:0;align-self:center;padding:28px clamp(28px,2.6vw,40px) 30px calc(clamp(28px,2.6vw,40px) + 2px)}
-  .hv-res--spot .hv-res__sz{margin-top:14px;font-size:clamp(42px,3.7vw,54px)}
+  .hv-res--spot .hv-res__sz{margin-top:14px;font-size:clamp(38px,3.1vw,44px)}
   .hv-res--spot .hv-res__lb{margin-top:12px}
   .hv-res--spot .hv-res__pr{margin-top:20px}
-  .hv-res--spot .hv-res__s .hv-res__pr.hv-res__pr>div{padding:13px 16px 14px}
+  .hv-res--spot .hv-res__s .hv-res__pr.hv-res__pr>div{padding:13px 14px 14px}
   .hv-res--spot .hv-res__s .hv-res__pr .hv-res__v b{font-size:clamp(28px,2.4vw,34px)}
+  .hv-res--spot .hv-res__s .hv-res__pr .hv-res__oq .hv-res__v b{font-size:clamp(14.5px,1.45vw,17px);white-space:nowrap}
   .hv-res--spot .hv-res__fx{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
   .hv-res--spot .hv-res__fx li{font-size:14px}
   .hv-res--spot .hv-res__act{margin-top:22px;column-gap:22px}
