@@ -859,11 +859,12 @@ const liveAsk = (p) => { const m = p.buildingsSection().match(/<article class="c
 // from 641px, the stacked card on phones.
 const askRow = (p) => `<div class="cards cards--3 hv-askrow">${liveAsk(p)}</div>`;
 const CHEV = `<svg ${S} stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg>`;
+// Round 26c (judge 26): the list runs in the row's own order, smallest to largest by floor area (BY_AREA), as the cards above it do
 // Round 26 (owner, Dec 17: the list must show each building): the product card's own picture, small, inside the size link
 const ladPh = (s) => { need(existsSync(join(here, '..', 'public', `covers/${s.photo}-480.webp`)), s.photo);
   return `<img class="hv-lad__ph" src="/covers/${s.photo}-480.webp" width="480" height="319" alt="" loading="lazy" decoding="async">`; };
 const priceTable = () => `<div class="hv-lad hv-lad--c is-open" data-hv-lad><div class="hv-lad__h" aria-hidden="true"><span>Size</span><span>Building only</span><span>Building + slab</span><span></span></div>
-<ol>${BY_WL.map((s) => { const p = priceOf(s.slug);
+<ol>${BY_AREA.map((s) => { const p = priceOf(s.slug);
   return `<li class="hv-lad__r" data-hv-size="${s.w}x${s.l}"><a class="hv-lad__sz" href="/steel-buildings/${s.slug}/">${ladPh(s)}<b class="n">${XS(s.w, s.l, s.h)}</b><span><span>${esc(s.label)}</span> · <span class="n hv-nw">${num(s.w * s.l)} sq ft</span></span></a><span class="hv-lad__p hv-lad__p1"><small>Building only</small><span><b class="n">${p.only}</b><i>+ tax</i></span></span><span class="hv-lad__p hv-lad__p2"><small>Building + slab</small><span><b class="n">${p.slab}</b><i>+ tax</i></span></span><a class="hv-lad__go" href="#sg-quote" data-hv-quote="${qAttr({ building_type: 'Garage', size: `${s.w}x${s.l}x${s.h}` })}" data-hv-pick="${XS(s.w, s.l, s.h)} garage" aria-label="${BTN}: ${s.w} by ${s.l}"><span class="hv-lad__gt">${BTN}</span> ${ARROW}</a></li>`; }).join('')}</ol></div>`;
 // Round 17: the fold holds the table only; the small print under it is the live section's own, shown (liveNotes)
 const priceFold = () => `<details class="hv-pl" id="prices" data-hv-pl><summary class="hv-pl__btn"><span>All ${BY_AREA.length} prices in one list</span>${CHEV}</summary>
