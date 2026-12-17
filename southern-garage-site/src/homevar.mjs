@@ -645,7 +645,8 @@ const draftAssets = (slug, own) => (html) => {
   const used = new Set(['js', ...[...own.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/))]);
   // Round 23b P1 (Drafts 1 and 2; Draft 1's stylesheet waits for the price section): the first-paint rules also hold every rule
   // for the hero's own markup (the live hero, with the proof card in it), so nothing above the price section moves when the sheet arrives
-  if (slug !== 'home-3') { const i = html.indexOf('<section class="hero">'), j = html.indexOf('</section>', i); if (i < 0 || j < 0) throw new Error('draftAssets: hero not found');
+  // Round 24c: Draft 3 too (its proof card moved as the sheet arrived on screens tall enough to show it at load)
+  { const i = html.indexOf('<section class="hero">'), j = html.indexOf('</section>', i); if (i < 0 || j < 0) throw new Error('draftAssets: hero not found');
     for (const m of html.slice(i, j).matchAll(/class="([^"]+)"/g)) m[1].split(/\s+/).forEach((c) => used.add(c)); }
   const crit = critRules(HV_CSS[slug], used, slug !== 'home-3');
   if (HERO_15C.length < 200 || !CV[slug] || crit.length < 2000) throw new Error('draftAssets: no critical rules for ' + slug);
