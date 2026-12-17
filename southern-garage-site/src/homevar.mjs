@@ -642,7 +642,8 @@ const PRE_FOR = { 'home-1': (pre) => { const one = (t, a, b) => { if (t.split(a)
 const draftAssets = (slug, own) => (html) => {
   const hvUrl = `/assets/hv-${slug}.css?v=${hash(HV_CSS[slug])}`;
   if (html.split(SITE_LINK).length !== 2 || html.split(LIVE_TAIL).length !== 2 || html.split('</head>').length !== 2) throw new Error('draftAssets: page shell changed');
-  const used = new Set(['js', ...[...own.matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/))]);
+  // Round 26a: a <template> (Draft 3's spotlight) is not drawn at first paint, so its classes do not ask for first-paint rules
+  const used = new Set(['js', ...[...own.replace(/<template[\s>][\s\S]*?<\/template>/g, '').matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/))]);
   // Round 23b P1 (Drafts 1 and 2; Draft 1's stylesheet waits for the price section): the first-paint rules also hold every rule
   // for the hero's own markup (the live hero, with the proof card in it), so nothing above the price section moves when the sheet arrives
   // Round 24c: Draft 3 too (its proof card moved as the sheet arrived on screens tall enough to show it at load)
@@ -817,7 +818,7 @@ const pmNote = () => `<p class="note hv-pm__note">Typical prices, plus tax. The 
 // card; Draft 3: in the bar above the buildings); a list opens only for the start of a size or for words.
 const HINT_LIST = 'While you type, a list of matching sizes or pages can open: use the up and down arrow keys to move through it and Enter to open one.';
 const HINT12 = `Type a width and length in feet, like 30x40, and its price shows in the result card. ${HINT_LIST}`;
-const HINT3 = `Type a width and length in feet, like 30x40, and its price shows in the bar above the buildings. ${HINT_LIST}`;
+const HINT3 = `Type a width and length in feet, like 30x40, and press Enter: its picture and both prices open under the search. ${HINT_LIST}`;
 const PM_HEAD = '<div class="eyebrow">Your price</div><h2>See your price. <span class="o">Slab and all.</span></h2>';
 // 1 · Dark, full width. The search and what each price covers on the left; the example, large, on the right (under it on phones).
 // Round 16, 1 · "statement": dark; the words, the search and what each price covers on the left, the answer card on the right.
@@ -917,7 +918,17 @@ const story3 = (p) => { const n = BY_AREA.length, lv = liveSizesHead(p);
 <p class="hv-st__hint">Or type any size, like <span class="n hv-nw">28x36</span> or <span class="n hv-nw">30x50x14</span>. Need a carport? <a class="o" href="/steel-carports/">See our carports</a></p></div>
 <div class="hv-st__ask">${finder({ id: 'hv3', variant: 'hero', go: 'See my price', placeholder: 'Like 30x40', hint: HINT3 })}
 ${sizeStrip('hv3')}</div></div></div>
-<div class="hv-st__rail">${subHead(lv)}${ansBar('hv3')}${railBlock(p, { row: 'hv3' })}</div></div></section>`; };
+${spot3()}<div class="hv-st__rail">${subHead(lv)}${ansBar('hv3')}${railBlock(p, { row: 'hv3' })}</div></div></section>`; };
+// Round 26a S1-S3: the spotlight. A committed search on Draft 3 opens one answer card between the search and "Our buildings":
+// the result panel of Drafts 1 and 2 (resPanel, hv10.js mkPanel: same answers, same words) in its own skin (hv-res--spot).
+// It is a <template> (inert, so its picture never loads and it adds nothing to the first paint; without JavaScript there is no
+// spotlight) with one live line beside it, and the three views of every priced layout (their own files, labels and alt text).
+const VIEWS3 = () => JSON.stringify(Object.fromEntries(PRICED_LAYOUTS.filter((l) => l.views && l.views.length === 3 && l.views.every((v, i) => v.small === l.views[0].small.replace(/-1-640\.webp$/, `-${i + 1}-640.webp`) && existsSync(join(here, '..', 'public', v.small)) && existsSync(join(here, '..', 'public', v.src))))
+  .map((l) => [l.views[0].small.replace(/^\/layouts\/|-1-640\.webp$/g, ''), l.views.map((v) => [v.label, v.alt, existsSync(join(here, '..', 'public', v.big)) ? 1 : 0])])));
+const spot3 = () => { const pn = resPanel({ id: 'hv3', cls: 'hv-res--spot', sizes: '(max-width:767px) calc(100vw - 28px), (max-width:1023px) calc(100vw - 52px), 700px' });
+  const a = `<div class="hv-res is-ex hv-res--spot" data-hv-panel="hv3" data-hv-default="${EXAMPLE}"`; if (!pn.startsWith(a)) throw new Error('round 26a: result panel markup changed');
+  const t = pn.replace(a, `<div class="hv-res hv-res--spot" data-hv-panel="hv3" data-hv-default="" data-hv-views="${esc(VIEWS3())}" role="region" aria-label="Your building" hidden`), e = t.indexOf('>') + 1;
+  return `<div class="hv-spot"><p class="sr" aria-live="polite" data-hv-spsay></p><template data-hv-spot-tpl>${t.slice(0, e)}<button type="button" class="hv-res__x" data-hv-close aria-label="Close">${IC.close}</button>${t.slice(e)}</template></div>`; };
 // Round 20 B1: the live sizes head, complete and word for word (the eyebrow "Our buildings", the heading, its sentence), as a
 // compact sub-head right above the answer bar. The heading's line break is the live one; where the heading runs on one line
 // (wide screens) the break is not drawn and the space after it reads instead.
