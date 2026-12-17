@@ -487,7 +487,7 @@ if (sh && sh.length <= 2) { sh.forEach(function (h) { add(h, '', true); }); add(
 else if (dw.length) add(dw.map(function (t) { return '<span class="hv-fx__l">' + spX(t) + '</span>'; }).join('')); } }
 fx.hidden = !fx.children.length;
 spChip(c.std || null);
-var vw = $('.hv-res__vw', a), m = c.pic.wide && /^\/layouts\/(.+)-1-640\.webp$/.exec(c.pic.src), set = m && VIEWS[m[1]];
+var vw = $('.hv-res__vw', a), m = c.pic.wide && /^\/?layouts\/(.+)-1-640\.webp$/.exec(c.pic.src), set = m && VIEWS[m[1]];
 a.classList.toggle('hv-res__s--vw', !!set);
 if (!set) { if (vw) { vw.hidden = true; vw.innerHTML = ''; vw._set = null; } return; }
 if (!vw) { vw = document.createElement('div'); vw.className = 'hv-res__vw'; vw.setAttribute('role', 'group'); vw.setAttribute('aria-label', 'Views of this building'); cap.parentNode.insertBefore(vw, cap.nextSibling); }

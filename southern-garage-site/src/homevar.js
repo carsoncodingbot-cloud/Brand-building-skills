@@ -661,7 +661,7 @@
       fx.hidden = !fx.children.length;
       spChip(c.std || null);
       /* a layout's three views (its own three pictures), under the large one */
-      var vw = $('.hv-res__vw', a), m = c.pic.wide && /^\/layouts\/(.+)-1-640\.webp$/.exec(c.pic.src), set = m && VIEWS[m[1]];
+      var vw = $('.hv-res__vw', a), m = c.pic.wide && /^\/?layouts\/(.+)-1-640\.webp$/.exec(c.pic.src), set = m && VIEWS[m[1]];
       a.classList.toggle('hv-res__s--vw', !!set);
       if (!set) { if (vw) { vw.hidden = true; vw.innerHTML = ''; vw._set = null; } return; }
       if (!vw) { vw = document.createElement('div'); vw.className = 'hv-res__vw'; vw.setAttribute('role', 'group'); vw.setAttribute('aria-label', 'Views of this building'); cap.parentNode.insertBefore(vw, cap.nextSibling); }
