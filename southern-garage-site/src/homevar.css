@@ -2586,3 +2586,35 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
   .hv-pm--2 .hv-pm__copy>.hv-find.hv-find{margin-top:16px}
   .hv-pm--2.hv-pm--2.hv-pm--2 .hv-pm__out{margin-top:18px;padding-top:18px}
 }
+/*@r26s*/
+/* ==== Round 26 · all three drafts (owner, Dec 17: the price list "doesn't list the images of the product cards") ====
+   Each row opens with its building's picture, the product card's own: whole (the box has the picture's 3:2), never cropped,
+   inside the size link, so the picture, the name and the words under it are one target. */
+.hv-lad--c .hv-lad__sz{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:20px;row-gap:3px;align-content:center}
+.hv-lad--c .hv-lad__ph{grid-row:1/3;align-self:center;display:block;width:126px;height:auto;aspect-ratio:480/319;border:2px solid var(--t1);border-radius:12px;background:#EFEBE5}
+.hv-lad--c .hv-lad__sz>b{align-self:end}.hv-lad--c .hv-lad__sz>span{align-self:start}
+@media(min-width:861px){.hv-lad--c .hv-lad__r{padding:12px 0}.hv-lad--c .hv-lad__sz b{font-size:23px}}
+@media(min-width:1100px){.hv-lad--c .hv-lad__ph{width:144px}.hv-lad--c .hv-lad__sz{column-gap:24px}.hv-lad--c .hv-lad__sz b{font-size:25px}}
+/* Phones and tablets: the picture and the name on top; under them the two prices with the price button at the row's end.
+   The words under the name take a line each (what it is, then its floor area), so no line ends on a lone dot. */
+@media(max-width:860px){
+  .hv-lad--c .hv-lad__r{column-gap:12px;row-gap:12px;padding:16px 0}
+  .hv-lad--c .hv-lad__sz{flex:1 1 100%;column-gap:14px;row-gap:3px}
+  .hv-lad--c .hv-lad__ph{width:132px}
+  .hv-lad--c .hv-lad__sz>span{font-size:0;line-height:0}
+  .hv-lad--c .hv-lad__sz>span>span{display:block;font-size:12.5px;line-height:1.35}
+  .hv-lad--c .hv-lad__p{order:1;flex:1 1 0;min-width:0}
+  .hv-lad--c .hv-lad__go{order:2;align-self:end}
+}
+/* Tablets: one line a row, as on big screens (each price keeps its label over it) */
+@media(min-width:740px) and (max-width:860px){
+  .hv-lad--c .hv-lad__r{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content 48px;grid-template-areas:"sz p1 p2 go";column-gap:28px;align-items:center;padding:14px 0}
+  .hv-lad--c .hv-lad__go{align-self:center}
+}
+@media(max-width:480px){.hv-lad--c .hv-lad__ph{width:120px}}
+@media(max-width:380px){.hv-lad--c .hv-lad__ph{width:104px}.hv-lad--c .hv-lad__sz{column-gap:12px}}
+/* The narrowest phones: the price button stays beside the name, so each price keeps half the row */
+@media(max-width:340px){
+  .hv-lad--c .hv-lad__sz{flex:1 1 calc(100% - 60px);column-gap:10px}.hv-lad--c .hv-lad__ph{width:68px}.hv-lad--c .hv-lad__sz b{font-size:19px}.hv-lad--c .hv-lad__sz>span>span{font-size:12px}
+  .hv-lad--c .hv-lad__go{order:1;align-self:center}.hv-lad--c .hv-lad__p{order:2;flex:1 1 calc(50% - 6px)}
+}
