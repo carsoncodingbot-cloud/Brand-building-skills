@@ -1335,9 +1335,10 @@ a.hv-pf1__g:hover .hv-pf__go{text-decoration:none}
 @media(min-width:1101px){.hv-pr .hv-prail{grid-auto-columns:calc((min(100vw,var(--wrap) + 2 * var(--gut)) - 2 * var(--gut) - 48px) / 3);gap:24px}}
 
 
-/* ---- What we build: one picture box per tile, the same height across a row; the whole picture sits in it on a quiet mat ---- */
-#buildings .tile>.ph{position:relative;display:block;aspect-ratio:3/2;background:#EFEBE5}
-#buildings .tile>.ph img,#buildings .tile:hover>.ph img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain}
+/* ---- What we build (owner, Dec 17: no gaps around the picture): the picture fills its box edge to edge, in the live page's own
+   box (1.91:1) at the live page's own focus point; the card's rounded corners clip it. No zoom on hover. ---- */
+#buildings .tile>.ph{position:relative;display:block;aspect-ratio:1.91/1;background:#EFEBE5}
+#buildings .tile>.ph img,#buildings .tile:hover>.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fp,50% 50%)}
 @media(min-width:701px){#buildings .tile .ph{align-self:stretch}}
 /* ---- Section rhythm and surfaces (all three pages): every section its own 64px (phones) to 96px (desktop) top and bottom, no
    seams; surfaces alternate paper and white (the home-base strip is the top of the section under it). Set per page below. ---- */
