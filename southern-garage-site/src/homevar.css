@@ -2166,7 +2166,7 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 .hv-res--spot .hv-res__sq{white-space:nowrap}
 .hv-res--spot .hv-res__sq[hidden]{display:none}
 .hv-res--spot .hv-res__sq::before{content:"·";margin:0 8px}
-.hv-res--spot .hv-res__sz{order:1;margin-top:12px;font-size:clamp(26px,7.6vw,32px);font-weight:900;letter-spacing:-.035em;line-height:1}
+.hv-res--spot .hv-res__sz{order:1;margin-top:12px;font-size:clamp(21px,6.5vw,27px);font-weight:900;letter-spacing:-.035em;line-height:1}
 .hv-res--spot .hv-res__bd>.hv-res__hn{order:3;margin:10px 0 0;padding:0;border:0;background:none;color:var(--t2);font-size:14px;font-weight:600;line-height:1.45}
 .hv-res--spot .hv-res__hn b{color:var(--t1);font-weight:800}
 .hv-res--spot .hv-res__meta{display:none}
@@ -2232,7 +2232,7 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 @media(max-width:359px){.hv-res--spot .hv-res__bd{padding:16px 12px 18px}.hv-res--spot .hv-res__s .hv-res__pr.hv-res__pr>div{display:flex!important;padding:10px 10px 11px}.hv-res--spot .hv-res__pr dt{font-size:10px;letter-spacing:.04em}.hv-res--spot .hv-res__s .hv-res__pr .hv-res__oq .hv-res__v b{font-size:14px;letter-spacing:-.01em;white-space:nowrap}}
 @media(min-width:768px){
   .hv-res--spot .hv-res__act .btn{flex:0 1 auto;padding-inline:28px}
-  .hv-res--spot .hv-res__sz{font-size:clamp(38px,4.9vw,44px)}
+  .hv-res--spot .hv-res__sz{font-size:clamp(27px,3.5vw,32px)}
   .hv-res--spot .hv-res__s .hv-res__pr .hv-res__v b{font-size:clamp(30px,3.3vw,36px)}
   .hv-res--spot .hv-res__s .hv-res__pr .hv-res__oq .hv-res__v b{font-size:17px}
   .hv-res--spot .hv-res__s .hv-res__pr.hv-res__pr>div{padding:14px 18px 15px}
@@ -2265,11 +2265,11 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
   .hv-res--spot .hv-res__s--vw .hv-res__pc>.hv-res__fx{padding-top:0}
   .hv-res--spot .hv-res__s--cap:not(.hv-res__s--vw) .hv-res__pc>.hv-res__fx{padding-top:0}
   .hv-res--spot .hv-res__bd{min-width:0;align-self:center;padding:28px clamp(28px,2.6vw,40px) 30px calc(clamp(28px,2.6vw,40px) + 2px)}
-  .hv-res--spot .hv-res__sz{margin-top:14px;font-size:clamp(38px,3.1vw,44px)}
+  .hv-res--spot .hv-res__sz{margin-top:14px;font-size:clamp(28px,2.3vw,34px)}
   .hv-res--spot .hv-res__lb{margin-top:12px}
   .hv-res--spot .hv-res__pr{margin-top:20px}
   .hv-res--spot .hv-res__s .hv-res__pr.hv-res__pr>div{padding:13px 14px 14px}
-  .hv-res--spot .hv-res__s .hv-res__pr .hv-res__v b{font-size:clamp(28px,2.4vw,34px)}
+  .hv-res--spot .hv-res__s .hv-res__pr .hv-res__v b{font-size:clamp(30px,2.64vw,38px)}
   .hv-res--spot .hv-res__s .hv-res__pr .hv-res__oq .hv-res__v b{font-size:clamp(14.5px,1.45vw,17px);white-space:nowrap}
   .hv-res--spot .hv-res__fx{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
   .hv-res--spot .hv-res__fx li{font-size:14px}

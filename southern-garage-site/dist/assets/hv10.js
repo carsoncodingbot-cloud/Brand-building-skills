@@ -506,9 +506,10 @@ if (fx && sd && fx.parentNode !== sd) sd.insertBefore(fx, sd.firstChild);
 if (!wide.matches || el.hidden || !pc) { el.classList.remove('hv-res--stack'); stk(a); xPos(a); return; }
 var W = a.clientWidth, hd = $('.hdr'), hx = headOf(), EX = 92, R = 16 / 9; room();
 var H0 = innerHeight - (hd ? hd.offsetHeight : 0) - ($('.obar') ? BARH : 0) - 5, b1 = H0 - 32 - (hx ? dTop(el) - dTop(hx) : 0), b2 = H0 - 28;
-var mx = Math.min(W * 0.58, W - 400), lo = W * 0.5, wf = function (b) { return Math.min((b - EX - 4) * R, (b - 70) * 1280 / 850); }, w1 = wf(b1);
+var low = W < 1150 && fx && !fx.hidden, FX = low ? 64 : 0;
+var mx = Math.min(W * 0.58, W - 400), lo = W * 0.5, wf = function (b) { return Math.min((b - EX - FX - 4) * R, (b - (low ? 116 : 70)) * 1280 / 850); }, w1 = wf(b1);
 a.style.setProperty('--spw', Math.round(w1 >= lo ? Math.min(mx, w1) : Math.min(mx, Math.max(lo, wf(b2)))) + 'px');
-if (fx && !fx.hidden && bd.offsetHeight - pc.offsetHeight > 40) { a.classList.add('hv-res__s--fxl'); pc.appendChild(fx); }
+if (low) { a.classList.add('hv-res__s--fxl'); pc.appendChild(fx); }
 var gap = bd.offsetHeight - pc.offsetHeight; if (gap > 1) { var cs = getComputedStyle(bd), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom), cut = Math.min(gap, pt + pb - 32) / 2; if (cut > 0) bd.style.paddingBlock = (pt - cut) + 'px ' + (pb - cut) + 'px'; }
 if (bd.offsetHeight - pc.offsetHeight > 1) a.classList.add('hv-res__s--short');
 el.classList.remove('hv-res--stack'); stk(a); xPos(a);
@@ -542,8 +543,8 @@ var z = room(), hd = $('.hdr'), top = hd ? Math.max(0, hd.getBoundingClientRect(
 var ph = $('.hv-res__ph', a) || a, r = el.getBoundingClientRect(), ct = r.top - lift, cb = r.bottom - lift + 5;
 var fb = $('[data-hv-finder="' + id + '"] .hv-find__box'), fr = fb && fb.getBoundingClientRect(), ft = fr ? fr.top : ct;
 var hx = headOf(), hr = hx && hx.getBoundingClientRect(), two = !phone.matches && fr && hr && hr.height > 0 && fr.top < hr.bottom - 4;
-var seen = function (x, must) { var q = x && !x.hidden && x.getBoundingClientRect(); if (!q || !q.height) return !must; return q.top - lift >= top - 1 && q.bottom - lift <= bot + 1; };
-if (!el._spNew && seen(ph, 1) && seen($('.hv-res__sz', a), 1) && seen($('.hv-res__pr > div', a), 1) && seen($('.hv-res__act > .btn', a), 1) && seen($('.hv-res__cap', a)) && seen($('.hv-res__vw', a))) return 0;
+var seen = function (x, must, m) { var q = x && !x.hidden && x.getBoundingClientRect(); if (!q || !q.height) return !must; return q.top - lift >= top - 1 && q.bottom - lift <= bot + 1 - (m || 0); };
+if (!el._spNew && seen(ph, 1) && seen($('.hv-res__sz', a), 1) && seen($('.hv-res__pr > div', a), 1) && seen($('.hv-res__act > .btn', a), 1, 10) && seen($('.hv-res__cap', a)) && seen($('.hv-res__vw', a))) return 0;
 if (phone.matches) return ph.getBoundingClientRect().top - lift - (top + 8);
 if (two) {
 if (cb - hr.top <= bot - top - 16) { g = Math.min(g, (bot - top - (cb - hr.top)) / 2); if (hr.top >= top + 8 && cb <= bot - 8) return 0; return hr.top - (top + g); }
@@ -587,7 +588,9 @@ function over(a) { return $$('.hv-res__pr b', a).some(function (b) { var d = b.c
 function stk(a) { if (!el.classList.contains('hv-res--stack') && a && over(a)) el.classList.add('hv-res--stack'); }
 var STEPS = ['hv-res--t1', 'hv-res--t2', 'hv-res--t3'];
 function unfit() { el.classList.remove('hv-res--t1', 'hv-res--t2', 'hv-res--t3', 'hv-res--t4', 'hv-res--stack', 'hv-res--o2'); el.style.removeProperty('--hv-phw'); }
-function order2(a) { if (!a || !phone.matches) return; var ph = $('.hv-res__ph', a), q = $('.hv-res__act > .btn', a); if (!ph || !q) return;
+function order2(a) { if (!a) return;
+if (spot) { if (!phone.matches) { el.classList.remove('hv-res--o2'); return; } if (!el.classList.contains('hv-res--o2')) { el.classList.add('hv-res--o2'); stk(a); } return; }
+if (!phone.matches) return; var ph = $('.hv-res__ph', a), q = $('.hv-res__act > .btn', a); if (!ph || !q) return;
 var z = room(), need = function () { return dTop(q) + q.offsetHeight - dTop(ph); }, r = innerHeight - BARH - 8 - (z.top - 2);
 if (need() > r) { el.classList.add('hv-res--o2'); stk(a); } }
 function dTop(x) { var y = 0; while (x) { y += x.offsetTop; x = x.offsetParent; } return y; }
@@ -982,7 +985,7 @@ else if (inp.value) { e.preventDefault(); e.stopPropagation(); inp.value = ''; c
 else if (k === 'Tab') setOpen(false);
 else if (k === 'Home' || k === 'End') setAct(-1);
 });
-inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !inp.value && pan) pan.reset(); });
+inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !inp.value && pan) { if (pan.spot && pan.onClose) pan.onClose(); else pan.reset(); } });
 clr.addEventListener('click', function () { inp.value = ''; inp.focus(); run(); });
 root.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); if (inp.value) run(true); else { empty(); inp.focus({ preventScroll: true }); if (!(pan && pan.row)) lift(); } });
 pop.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });

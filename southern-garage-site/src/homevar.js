@@ -688,10 +688,12 @@
       /* the room between the header and the bottom bar; b1: what the card may take with the whole section head above it,
          b2: what it may take alone (EX: the strip of views under a 16:9 picture; 70: a caption or the facts under a 3:2 one) */
       var H0 = innerHeight - (hd ? hd.offsetHeight : 0) - ($('.obar') ? BARH : 0) - 5, b1 = H0 - 32 - (hx ? dTop(el) - dTop(hx) : 0), b2 = H0 - 28;
-      var mx = Math.min(W * 0.58, W - 400), lo = W * 0.5, wf = function (b) { return Math.min((b - EX - 4) * R, (b - 70) * 1280 / 850); }, w1 = wf(b1);
+      /* Round 28 (judge 28): the ticked facts have one place per screen, the same for every answer: under the picture where the
+         card is narrower than 1150px (the words' column is too narrow for them there), in the words' column from there up */
+      var low = W < 1150 && fx && !fx.hidden, FX = low ? 64 : 0;
+      var mx = Math.min(W * 0.58, W - 400), lo = W * 0.5, wf = function (b) { return Math.min((b - EX - FX - 4) * R, (b - (low ? 116 : 70)) * 1280 / 850); }, w1 = wf(b1);
       a.style.setProperty('--spw', Math.round(w1 >= lo ? Math.min(mx, w1) : Math.min(mx, Math.max(lo, wf(b2)))) + 'px');
-      /* words much taller than the picture's column: the facts go under the picture (and its views), so neither column is left with an empty band */
-      if (fx && !fx.hidden && bd.offsetHeight - pc.offsetHeight > 40) { a.classList.add('hv-res__s--fxl'); pc.appendChild(fx); }
+      if (low) { a.classList.add('hv-res__s--fxl'); pc.appendChild(fx); }
       /* what is left is taken from the words' own top and bottom space, then the picture gets its foot rule */
       var gap = bd.offsetHeight - pc.offsetHeight; if (gap > 1) { var cs = getComputedStyle(bd), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom), cut = Math.min(gap, pt + pb - 32) / 2; if (cut > 0) bd.style.paddingBlock = (pt - cut) + 'px ' + (pb - cut) + 'px'; }
       if (bd.offsetHeight - pc.offsetHeight > 1) a.classList.add('hv-res__s--short');
@@ -739,8 +741,8 @@
       var hx = headOf(), hr = hx && hx.getBoundingClientRect(), two = !phone.matches && fr && hr && hr.height > 0 && fr.top < hr.bottom - 4;
       /* a second answer swaps in where the first one stands: the page stays put while its picture (with its caption and its
          views), name, prices and button are in view (the visitor chose this place to search from); otherwise it is placed anew */
-      var seen = function (x, must) { var q = x && !x.hidden && x.getBoundingClientRect(); if (!q || !q.height) return !must; return q.top - lift >= top - 1 && q.bottom - lift <= bot + 1; };
-      if (!el._spNew && seen(ph, 1) && seen($('.hv-res__sz', a), 1) && seen($('.hv-res__pr > div', a), 1) && seen($('.hv-res__act > .btn', a), 1) && seen($('.hv-res__cap', a)) && seen($('.hv-res__vw', a))) return 0;
+      var seen = function (x, must, m) { var q = x && !x.hidden && x.getBoundingClientRect(); if (!q || !q.height) return !must; return q.top - lift >= top - 1 && q.bottom - lift <= bot + 1 - (m || 0); };
+      if (!el._spNew && seen(ph, 1) && seen($('.hv-res__sz', a), 1) && seen($('.hv-res__pr > div', a), 1) && seen($('.hv-res__act > .btn', a), 1, 10) && seen($('.hv-res__cap', a)) && seen($('.hv-res__vw', a))) return 0;
       if (phone.matches) return ph.getBoundingClientRect().top - lift - (top + 8);
       if (two) {
         if (cb - hr.top <= bot - top - 16) { g = Math.min(g, (bot - top - (cb - hr.top)) / 2); if (hr.top >= top + 8 && cb <= bot - 8) return 0; return hr.top - (top + g); }
@@ -793,7 +795,11 @@
     function unfit() { el.classList.remove('hv-res--t1', 'hv-res--t2', 'hv-res--t3', 'hv-res--t4', 'hv-res--stack', 'hv-res--o2'); el.style.removeProperty('--hv-phw'); }
     /* Round 25b B3: on a phone, when the picture's top to the orange button's foot is more than the room between the header and
        the bottom bar, the notice and the building's facts go under the buttons (hv-res--o2) */
-    function order2(a) { if (!a || !phone.matches) return; var ph = $('.hv-res__ph', a), q = $('.hv-res__act > .btn', a); if (!ph || !q) return;
+    /* Round 28 (judge 28): one order on phones for every answer and every phone: picture, tag and name, prices, button, then
+       the smaller lines (it used to change with how tall the answer was) */
+    function order2(a) { if (!a) return;
+      if (spot) { if (!phone.matches) { el.classList.remove('hv-res--o2'); return; } if (!el.classList.contains('hv-res--o2')) { el.classList.add('hv-res--o2'); stk(a); } return; }
+      if (!phone.matches) return; var ph = $('.hv-res__ph', a), q = $('.hv-res__act > .btn', a); if (!ph || !q) return;
       var z = room(), need = function () { return dTop(q) + q.offsetHeight - dTop(ph); }, r = innerHeight - BARH - 8 - (z.top - 2);
       if (need() > r) { el.classList.add('hv-res--o2'); stk(a); } }
     /* Round 17: what must be in view once the card has settled: from its label line (pill, size) down to the end of its
@@ -1339,7 +1345,7 @@
       else if (k === 'Tab') setOpen(false);
       else if (k === 'Home' || k === 'End') setAct(-1);
     });
-/*@r10*/    inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !inp.value && pan) pan.reset(); });
+/*@r10*/    inp.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !inp.value && pan) { if (pan.spot && pan.onClose) pan.onClose(); else pan.reset(); } });
 /*@r10end*/    clr.addEventListener('click', function () { inp.value = ''; inp.focus(); run(); });
     /* The form posts nowhere with JavaScript on: "See my price" opens the first result with a price, like Enter (without
        JavaScript it opens the sizes page); with nothing typed it brings the field into view */
