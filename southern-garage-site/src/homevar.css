@@ -2076,6 +2076,31 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 .hv-tmp__kk.hv-tmp__kk{aspect-ratio:auto;height:22px}
 @media(max-width:767px){.hv-tmp__kk.hv-tmp__kk{height:16px}}
 @media(min-width:1024px){.hv-st__tool.hv-st__tool.hv-st__tool{align-items:end}}
+/* round 24a */
+/* A1: at rest (no answer, no note) the bar is one slim row from 768px up: the words left, the arrows right, centred */
+@media(min-width:768px){
+  .hv-ab.hv-ab:not(.is-on):not(:has(.hv-find__note:not([hidden]))){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t n"}
+  .hv-ab:not(.is-on):not(:has(.hv-find__note:not([hidden]))) .hv-ab__go.hv-ab__go{display:none}
+  .hv-ab:not(.is-on):not(:has(.hv-find__note:not([hidden]))) .hv-ab__txt.hv-ab__txt{grid-column:1;grid-row:1;height:auto}
+}
+/* A5: a layout's card has no "Size n of 9" meter; from 768px up its sq-ft pill is followed by the card's dashed rule, run
+   level with the pill's middle (the rule under the row is not drawn twice), so the row reads as finished and stays level */
+@media(min-width:768px){
+  .hv-prail>.hv-tmp .card__rank.card__rank{width:0;min-width:0;overflow:hidden;margin-left:-12px}
+  .hv-prail>.hv-tmp .card__row::after{content:"";flex:1 1 auto;align-self:flex-end;margin-bottom:15px;border-top:2px dashed var(--line)}
+  .hv-prail>.hv-tmp .bcard__in{border-top-color:transparent}
+}
+/* S3: the open price list spans the section's content width from 768px up, its prices spread over the row */
+@media(min-width:768px){.hv-st .hv-pl__body{max-width:none}}
+@media(min-width:1100px){.hv-st .hv-lad--c .hv-lad__h,.hv-st .hv-lad--c .hv-lad__r{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) 44px;column-gap:40px}}
+/* A6: from 768px to 1280px the carports link never breaks, and the section's short paragraphs end in balanced lines */
+@media(min-width:768px) and (max-width:1280px){.hv-st__hint a{white-space:nowrap}.hv-st__hint,.hv-st__rl,.hv-st__hd .lead{text-wrap:balance}}
+/* A7: from 768 to 1023px the proof card is draft 1's (no review in it there; phones and 1024 up keep theirs) */
+@media(min-width:768px) and (max-width:1023px){.hv-pf--3 .hv-vo.hv-vo{display:none}}
+@media(min-width:992px) and (max-width:1023px){.hero:has(.hv-pf--3){--hv-pfh:172px}}
+/* A2: from 768px up the right-edge fade covers only a card the row's edge really cuts, over that card's visible part */
+@media(min-width:768px){.hv-pr .hv-prail.hv-prail.hv-fr:not(.hv-fc){-webkit-mask-image:none;mask-image:none}.hv-pr .hv-prail.hv-prail.hv-fr.hv-fc{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--hv-fw,48px)),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - var(--hv-fw,48px)),transparent)}}
+@media(min-width:768px) and (max-width:999px){.hv-ab.hv-ab:not(.is-on):not(:has(.hv-find__note:not([hidden]))){padding:9px 16px 9px 20px}}
 /*@r21e*/
 /* ==== Round 21e · Drafts 1 and 2: the price section is one panel inside the content grid, and the phone answer card is short
    enough that its picture, size, first price and orange button sit between the header and the bottom bar ==== */
@@ -2288,3 +2313,10 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
   .hv-pm--2 .hv-res .hv-res__s .hv-res__bd>.hv-res__act{grid-row:6}
   .hv-pm--2 .hv-res .hv-res__s .hv-res__bd>.hv-res__hn{grid-column:1/-1;grid-row:9;margin:28px 0 0}
 }
+/*@r24s*/
+/* Round 24 S1: from 768px up the card's action is the live card's to the pixel: the short-label span makes no box of its own */
+/* and the door line is the live card's own text (the phone copy, whose "walk-in" never breaks, shows below 768px only) */
+.hv-wl{display:none}.hv-wp{display:contents}
+@media(min-width:768px){.hv-prail>.card .hv-cw,.hv-wl{display:contents}.hv-wp{display:none}}
+/* Round 24 S4: a proof cell with one line ("17 states") sits centred like its two-line neighbours at every width */
+.hv-pf__l>.hv-pf__i>.hv-pf__c.hv-pf__c--txt.hv-pf__c--txt{justify-content:center}

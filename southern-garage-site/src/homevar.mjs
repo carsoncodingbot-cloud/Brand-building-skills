@@ -130,6 +130,9 @@ const doorLine = (l) => { const m = Object.fromEntries(l.spec);
   if (m['Leg height']) return `${m['Leg height']} legs, ${m['Covered area']} covered`;
   if (m['Center door']) return `${m['Center door']} center door, ${m['Side doors']} side doors`;
   return ''; };
+// Round 24 A3: a layout's whole door and window line for its temporary card: its own spec rows that name a door or a window,
+// word for word as its page prints them ("Side wall: Walk-in door"); a family's other priced size, its own words split at commas
+const dwRows = (l) => l.spec.filter(([k, v]) => !/^(Building|Floor area)$/.test(k) && /door|window/i.test(`${k} ${v}`)).map(([k, v]) => `${k}: ${v}`);
 const sizeName = (l) => (l.name.match(/^\d+×\d+×\d+(?: or \d+×\d+×\d+)?/) || [XS(l.w, l.l, l.h)])[0];
 const GROUP = Object.fromEntries(LAYOUT_GROUPS.map((g) => [g.id, g.nav]));
 const layHref = (l, carport) => (carport ? `/steel-carports/#${l.id}` : `/metal-garage-layouts/#${l.id}`);
@@ -177,10 +180,10 @@ export const searchIndex = (warranty) => JSON.stringify({
   // standard sizes: w, l, h, label, doors, building only, building + slab, slug
   s: BY_AREA.map((s) => { const p = priceOf(s.slug); need(existsSync(join(here, '..', 'public', 'covers', s.photo + '-1920.webp')), s.photo + '-1920'); return [s.w, s.l, s.h, s.label, s.doors, p.only, p.slab, s.slug, s.photo, PHOTOS[s.photo].alt]; }),
   // layouts, price lines, carports and the barn: w, l, h, size name, kicker, doors, [[label, price]], href, kind, words, quiz preset, id
-  y: [...PRICED_LAYOUTS.map((l) => { const k = KIND[l.group]; return [l.w, l.l, l.h, sizeName(l), l.kicker, doorLine(l), onePrice(l.prices), layHref(l), k, `${l.name} ${GROUP[l.group] || ''} ${k === 'g' ? 'garage' : k === 's' ? 'shop rv camper big door' : 'walk in building'} ${l.pitch}`, layQuote(l, k), l.id, layPic(l), GROUP[l.group] || 'Layout']; }),
-    ...ALSO.map((a) => [a.w, a.l, a.h, a.n, GROUP[a.group], a.d.replace(/^\((\d)\) black /, '($1) ').split(',')[0], [['', a.pr]], `/metal-garage-layouts/#${a.group}`, 's', `${a.d} shop rv camper big door`, layQuote(a, 's'), a.id, 0, GROUP[a.group]]),
-    ...CARPORTS.filter((c) => c.prices.length).map((c) => [c.w, c.l, c.h, XS(c.w, c.l, c.h), c.kicker, doorLine(c), onePrice(c.prices), layHref(c, true), 'c', `${c.name} carport carports cover open`, layQuote(c, 'c'), c.id, layPic(c), 'Carport']),
-    [BARN_LAYOUT.w, BARN_LAYOUT.l, BARN_LAYOUT.h, XS(BARN_LAYOUT.w, BARN_LAYOUT.l, BARN_LAYOUT.h), BARN_LAYOUT.kicker, doorLine(BARN_LAYOUT), BARN_LAYOUT.prices, '/steel-barns/#barn-design', 'b', `${BARN_LAYOUT.name} barn barns raised center`, layQuote(BARN_LAYOUT, 'b'), BARN_LAYOUT.id, layPic(BARN_LAYOUT), 'Barn']],
+  y: [...PRICED_LAYOUTS.map((l) => { const k = KIND[l.group]; return [l.w, l.l, l.h, sizeName(l), l.kicker, doorLine(l), onePrice(l.prices), layHref(l), k, `${l.name} ${GROUP[l.group] || ''} ${k === 'g' ? 'garage' : k === 's' ? 'shop rv camper big door' : 'walk in building'} ${l.pitch}`, layQuote(l, k), l.id, layPic(l), GROUP[l.group] || 'Layout', dwRows(l)]; }),
+    ...ALSO.map((a) => [a.w, a.l, a.h, a.n, GROUP[a.group], a.d.replace(/^\((\d)\) black /, '($1) ').split(',')[0], [['', a.pr]], `/metal-garage-layouts/#${a.group}`, 's', `${a.d} shop rv camper big door`, layQuote(a, 's'), a.id, 0, GROUP[a.group], a.d.split(/,\s+/)]),
+    ...CARPORTS.filter((c) => c.prices.length).map((c) => [c.w, c.l, c.h, XS(c.w, c.l, c.h), c.kicker, doorLine(c), onePrice(c.prices), layHref(c, true), 'c', `${c.name} carport carports cover open`, layQuote(c, 'c'), c.id, layPic(c), 'Carport', dwRows(c)]),
+    [BARN_LAYOUT.w, BARN_LAYOUT.l, BARN_LAYOUT.h, XS(BARN_LAYOUT.w, BARN_LAYOUT.l, BARN_LAYOUT.h), BARN_LAYOUT.kicker, doorLine(BARN_LAYOUT), BARN_LAYOUT.prices, '/steel-barns/#barn-design', 'b', `${BARN_LAYOUT.name} barn barns raised center`, layQuote(BARN_LAYOUT, 'b'), BARN_LAYOUT.id, layPic(BARN_LAYOUT), 'Barn', dwRows(BARN_LAYOUT)]],
   i: intents(warranty),
   // pages: group, title, line, href, words. t types · k pages · c towns · s states · b guides
   g: [...TYPES.map((t) => ['t', t.name, t.blurb, `/${t.slug}/`, `${t.short} ${t.lead}`]),
@@ -243,7 +246,7 @@ const productCard = (p, s, phone = false) => { const h = p.sizeCard(s, true), sm
   // Round 19 C2: "walk-in" never breaks at its hyphen (the door line, as the live card prints it)
   const wi = /<li><span>([^<]*?)(\+ )?walk-in<\/span><\/li>/;
   if (!wi.test(h)) throw new Error(`productCard: door line changed (${s.slug})`);
-  return h.replace(LIVE_SIZES, RAIL_SIZES).replace(act, ' aria-label="Price this building">Price this<span class="hv-cw"> building</span> <svg').replace(wi, '<li><span>$1<span class="hv-wi">$2<span class="hv-nw">walk-in</span></span></span></li>'); };
+  return h.replace(LIVE_SIZES, RAIL_SIZES).replace(act, ' aria-label="Price this building">Price this<span class="hv-cw"> building</span> <svg').replace(wi, '<li><span><span class="hv-wl">$1$2walk-in</span><span class="hv-wp">$1<span class="hv-wi">$2<span class="hv-nw">walk-in</span></span></span></span></li>'); };
 const ASK = `<article class="card card--ask${rv}"><div><h3>Need a different size?</h3><p>Every building is built to order. Tell us the width and length and we’ll price it.</p></div><a class="btn" href="#sg-quote">Price my size ${ARROW}</a><a class="card__more" href="#prices">All sizes &amp; prices ${ARROW}</a></article>`;
 // Round 9 pages: the same end card (same words, same two links), with a plan drawing (a footprint with its width and length
 // marked, decorative) where the other cards have their picture, so the card is filled from top to bottom like its neighbours.
@@ -858,7 +861,7 @@ const priceTable = () => `<div class="hv-lad hv-lad--c is-open" data-hv-lad><div
 <ol>${BY_WL.map((s) => { const p = priceOf(s.slug);
   return `<li class="hv-lad__r" data-hv-size="${s.w}x${s.l}"><a class="hv-lad__sz" href="/steel-buildings/${s.slug}/"><b class="n">${XS(s.w, s.l, s.h)}</b><span><span>${esc(s.label)}</span> · <span class="n hv-nw">${num(s.w * s.l)} sq ft</span></span></a><span class="hv-lad__p hv-lad__p1"><small>Building only</small><span><b class="n">${p.only}</b><i>+ tax</i></span></span><span class="hv-lad__p hv-lad__p2"><small>Building + slab</small><span><b class="n">${p.slab}</b><i>+ tax</i></span></span><a class="hv-lad__go" href="#sg-quote" data-hv-quote="${qAttr({ building_type: 'Garage', size: `${s.w}x${s.l}x${s.h}` })}" data-hv-pick="${XS(s.w, s.l, s.h)} garage" aria-label="${BTN}: ${s.w} by ${s.l}"><span class="hv-lad__gt">${BTN}</span> ${ARROW}</a></li>`; }).join('')}</ol></div>`;
 // Round 17: the fold holds the table only; the small print under it is the live section's own, shown (liveNotes)
-const priceFold = () => `<details class="hv-pl" id="prices" data-hv-pl><summary class="hv-pl__btn"><span>Show all ${BY_AREA.length} sizes</span>${CHEV}</summary>
+const priceFold = () => `<details class="hv-pl" id="prices" data-hv-pl><summary class="hv-pl__btn"><span>All ${BY_AREA.length} prices in one list</span>${CHEV}</summary>
 <div class="hv-pl__body">${priceTable()}</div></details>`;
 // Round 17: the live sizes section's two lines of small print, word for word and shown as on live (the price note, with its
 // effective date, and "Shown in Pewter Gray with a black roof and trim. The images are illustrations of each size."), taken
@@ -869,6 +872,10 @@ const liveNotes = (p) => { const m = p.buildingsSection().match(/<p class="note 
   const DOORS = 'Building only covers the size shown, its two garage doors, one walk-in door, delivery and install.';
   if (m[1].split(DOORS).length !== 2) throw new Error('round 23: live doors sentence not found once');
   m[1] = m[1].replace(DOORS, () => 'Building only covers the size shown, the doors on its card, delivery and install.');
+  // Round 24 S5: a search can put a layout picture of another colour in the row, so the drafts' line says which pictures
+  const SHOWN = 'Shown in Pewter Gray with a black roof and trim.';
+  if (m[2].split(SHOWN).length !== 2) throw new Error('round 24: live Pewter Gray sentence not found once');
+  m[2] = m[2].replace(SHOWN, () => 'Standard sizes are shown in Pewter Gray with a black roof and trim.');
   return `<div class="hv-pr__notes"><p class="note cards__price" id="prices-note">${m[1]}</p><p class="note">${m[2]}</p></div>`; };
 // Round 18 E5: in the live section's order and words: the cards, "Need a different size?", "Show all 9 sizes", the small print
 // (Draft 3 adds what each price covers, over the small print)
@@ -920,7 +927,7 @@ const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay'
   'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
   // Round 10: no "base" (it restyles the hero's Google chip and the closing band); r10base carries what these blocks need.
   // Round 11: none of the blocks that restyle a live section (map, slab), and no numbers or layouts block (those sections are gone).
-  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19', 'r20', 'r21', 'r21e', 'r21e1', 'r23b', 'r23b1'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b', 'r20', 'r21', 'r21e', 'r21e2', 'r23b', 'r23b2'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c', 'r20', 'r20c', 'r21', 'r21c'] };
+  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19', 'r20', 'r21', 'r21e', 'r21e1', 'r23b', 'r23b1', 'r24s'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b', 'r20', 'r21', 'r21e', 'r21e2', 'r23b', 'r23b2', 'r24s'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c', 'r20', 'r20c', 'r21', 'r21c', 'r24s'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).

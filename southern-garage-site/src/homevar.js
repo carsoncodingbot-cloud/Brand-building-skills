@@ -524,7 +524,7 @@
         pill: force ? 'Your size' : pill(h0), label: y[4], name: m ? w + '×' + l + '×' + h0 : full, meta: y[8] === 'c' ? [y[5]] : [Number(w * l).toLocaleString('en-US') + ' sq ft', y[5]],
         prices: y[6].map(function (q) { return [q[0] && q[0] !== 'From' ? q[0] : (y[8] === 'c' ? 'Carport only' : 'Building only') + (q[0] === 'From' ? ', from' : ''), q[1]]; }), slab: !!y[6].length, unpriced: !y[6].length,
         head: force ? '' : wall(h0), wn: force ? '' : wn(h0), quote: { o: o, name: o.size.replace(/x/g, '×') + (y[8] === 'c' ? ' carport' : y[8] === 'b' ? ' barn' : ' · ' + y[4]), txt: 'Price this ' + KW[y[8]] }, more: { href: y[7], txt: KSEE[y[8]], sr: '' } };
-      c2.grp = y[13]; c2.kind = y[8]; c2.you = !force && p.h && p.h !== h0 ? w + '×' + l + '×' + p.h : ''; c2.w = w; c2.l = l; c2.h = m ? h0 : y[2]; c2.door = y[5]; c2.stand = near;
+      c2.grp = y[13]; c2.kind = y[8]; c2.you = !force && p.h && p.h !== h0 ? w + '×' + l + '×' + p.h : ''; c2.w = w; c2.l = l; c2.h = m ? h0 : y[2]; c2.door = y[5]; c2.dw = y[14]; c2.stand = near;
       if (!force && ys.length > 1) { var other = ys[1]; c2.also = { href: other[7], txt: (other[8] === 'c' ? 'Also at this size: a carport' : 'Also at this size: ' + other[4].charAt(0).toLowerCase() + other[4].slice(1)) }; }
       c2.say = plain(c2.name.replace(/×/g, 'x')) + ', ' + y[4] + ': ' + (y[6].length ? c2.prices.map(function (q) { return q[0].toLowerCase() + ' ' + q[1] + ' plus tax'; }).join('; ') + '.' : 'priced on your written quote.') + (c2.cap ? ' ' + c2.cap : '');
       return c2;
@@ -822,7 +822,8 @@
       var ul = $('.bcard__in', a); ul.innerHTML = '';
       /* Round 20 C3: the neighbours' short form, one fact a line: the walls, then each part of the layout's door line as the
          index words it (split at its commas), with the sizes written 12′×12′ as on the standard cards. Nothing added. */
-      var facts = (c.kind === 'c' ? [] : [c.h + '′ walls']).concat(String(c.door || '').split(/,\s+/).filter(Boolean));
+      /* Round 24 A3: a layout's whole door and window line (its own spec rows, word for word), where it has one */
+      var facts = (c.kind === 'c' ? [] : [c.h + '′ walls']).concat(c.dw && c.dw.length ? c.dw : String(c.door || '').split(/,\s+/).filter(Boolean));
       facts.forEach(function (t) { var li = document.createElement('li'), sp = document.createElement('span');
         /* Round 22 F3: a line's last two words stay together, and so does a size (12′×12′), so no word sits alone on a line
            (lines with "walk-in" keep their own rule) */
@@ -871,7 +872,8 @@
       }
       line.innerHTML = '<span class="hv-st__t">' + h + '</span>';
       /* Round 22 F8: "12‑ft" with a non-breaking hyphen on screen, so it never splits; screen readers get the plain hyphen */
-      wnEl.innerHTML = c.wn ? '<span aria-hidden="true">' + esc(c.wn).replace(/(\d)-ft\b/g, '$1‑ft') + '</span><span class="sr">' + esc(c.wn) + '</span>' : ''; wnEl.hidden = !c.wn;
+      /* Round 24 A4: one copy of the line in the live region ("12-ft" kept whole by a no-wrap span, not a second, hidden copy) */
+      wnEl.innerHTML = c.wn ? esc(c.wn).replace(/(\d+-ft)\b/g, '<span class="hv-nw">$1</span>') : ''; wnEl.hidden = !c.wn;
       if (gob) { gob.setAttribute('data-hv-quote', JSON.stringify(o)); gob.setAttribute('data-hv-pick', pick); gob.innerHTML = '<span>' + lab + '</span> ' + ARROW;
         gob.setAttribute('aria-label', gob.textContent.trim() + (/^Price this/.test(lab) ? ', ' + String(c.name) : '')); gob.hidden = false; }
       slot.classList.add('is-on');
@@ -986,8 +988,11 @@
     if (pan) pan.onBusy = function (on) { root.classList.toggle('hv-busy', on); if (on) { root.setAttribute('aria-busy', 'true'); live.textContent = 'Loading the answer…'; } else root.removeAttribute('aria-busy'); };
     /* Round 16: the short line under the field (a size we cannot place, or words that match nothing). It shows, and is read
        out, only once typing has stopped for 600ms (at once after Enter or the button), never mid-word. */
-    function tell(html, now) { clearTimeout(noteT); if (!note) return; if (!html) { note.hidden = true; note.innerHTML = ''; return; }
-      var put = function () { note.innerHTML = html; note.hidden = false; live.textContent = note.textContent; };
+    /* Round 24 S2: the note is read out once, politely: no pending clear of the live line may wipe it, and it leaves the live
+       line when the note goes (so the next answer is the only thing there) */
+    var noteSaid = null;
+    function tell(html, now) { clearTimeout(noteT); if (!note) return; if (!html) { note.hidden = true; note.innerHTML = ''; if (noteSaid !== null && live.textContent === noteSaid) live.textContent = ''; noteSaid = null; return; }
+      var put = function () { note.innerHTML = html; note.hidden = false; clearTimeout(liveT); live.textContent = noteSaid = note.textContent; };
       if (now) put(); else { note.hidden = true; noteT = setTimeout(put, 650); } }
 /*@r10end*/    function setOpen(v) {
       var was = open;
@@ -1208,6 +1213,10 @@
       if (bar && pos && !raf) raf = requestAnimationFrame(prog);
 /*@r10*/      /* Round 21 B4: the edge fade shows only while the row can still go further right (none at its end) */
       tr.classList.toggle('hv-fr', tr.scrollLeft < max);
+      /* Round 24 A2: the card the row's right edge really cuts, if any (page 3 fades only that card, over its visible part) */
+      var eR = tr.getBoundingClientRect().right, cut = null;
+      for (var ci = 0; ci < tr.children.length && !cut; ci++) { var cq = tr.children[ci].getBoundingClientRect(); if (cq.width && cq.left < eR - 1 && cq.right > eR + 1) cut = cq; }
+      tr.classList.toggle('hv-fc', !!cut); if (cut) tr.style.setProperty('--hv-fw', Math.min(48, Math.round(eR - cut.left)) + 'px');
 /*@r10end*/    }
 /*@r10*/    /* Round 12: an arrow moves exactly one card: to the start of the next card that is not yet at the rail's left edge (or the
        one before it). The rail's end padding is set so that, scrolled to the end, a whole card starts at that edge (no sliver of
@@ -1235,7 +1244,7 @@
     // Measured only when the rail comes near the screen, so the page's first seconds have no layout reads from it
     var started = false;
     function start() { if (started) return; started = true;
-      edge(); tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', function () { edge(); upd(); }); upd();
+      edge(); tr.addEventListener('scroll', upd, { passive: true }); if (window.MutationObserver) new MutationObserver(function () { upd(); }).observe(tr, { childList: true }); window.addEventListener('resize', function () { edge(); upd(); }); upd();
       if (window.ResizeObserver) { var ro = new ResizeObserver(function () { edge(); upd(); }); ro.observe(tr, { box: 'border-box' }); if (tr.firstElementChild) ro.observe(tr.firstElementChild, { box: 'border-box' }); } }
     if ('IntersectionObserver' in window) { var rio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { rio.disconnect(); start(); } }, { rootMargin: '800px 0px' }); rio.observe(tr); } else start();
     bs.forEach(function (b) { b.addEventListener('focus', start); });
