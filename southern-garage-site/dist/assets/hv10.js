@@ -383,7 +383,7 @@ return c2;
 if (!plausible(d, p)) return { bad: true, w: w, l: l, h: p.h };
 var n = closest(d.s, w, l), tw = w + '×' + l + (p.h && real ? '×' + p.h : '');
 var c3 = stdSpec(n, { key: 'n' + w + 'x' + l, pill: 'Closest standard size',
-head: typed(w, l, p.h) + ' is not one of our ' + d.s.length + ' standard sizes. ' + d.t.askH + ' ' + d.t.askP,
+head: typed(w, l, p.h) + ' is not one of our ' + d.s.length + ' standard sizes. ' + d.t.askP.replace('built to order. Tell us', 'built to order, so tell us'),
 alt: { o: { building_type: 'Garage', size: w + 'x' + l + (p.h && real ? 'x' + p.h : '') }, name: tw + ' garage', txt: d.t.askB } });
 c3.near = n; c3.say = plain(w + 'x' + l) + ' is not one of our standard sizes. The closest is ' + plain(n[0] + 'x' + n[1] + 'x' + n[2]) + ': building only ' + n[5] + ' plus tax; building plus slab ' + n[6] + ' plus tax.';
 return c3;
@@ -467,7 +467,10 @@ el.classList.toggle('is-ex', !!def); show(def || 'empty'); unfit(); stk($('[data
 function over(a) { return $$('.hv-res__pr b', a).some(function (b) { var d = b.closest('.hv-res__pr > div'), r = b.getBoundingClientRect(), q = d && d.getBoundingClientRect(); return q && r.width && (r.right > q.right + 0.5 || r.left < q.left - 0.5); }); }
 function stk(a) { if (!el.classList.contains('hv-res--stack') && a && over(a)) el.classList.add('hv-res--stack'); }
 var STEPS = ['hv-res--t1', 'hv-res--t2', 'hv-res--t3'];
-function unfit() { el.classList.remove('hv-res--t1', 'hv-res--t2', 'hv-res--t3', 'hv-res--t4', 'hv-res--stack'); el.style.removeProperty('--hv-phw'); }
+function unfit() { el.classList.remove('hv-res--t1', 'hv-res--t2', 'hv-res--t3', 'hv-res--t4', 'hv-res--stack', 'hv-res--o2'); el.style.removeProperty('--hv-phw'); }
+function order2(a) { if (!a || !phone.matches) return; var ph = $('.hv-res__ph', a), q = $('.hv-res__act > .btn', a); if (!ph || !q) return;
+var z = room(), need = function () { return dTop(q) + q.offsetHeight - dTop(ph); }, r = innerHeight - BARH - 8 - (z.top - 2);
+if (need() > r) { el.classList.add('hv-res--o2'); stk(a); } }
 function dTop(x) { var y = 0; while (x) { y += x.offsetTop; x = x.offsetParent; } return y; }
 function keyOf(a, r) { var k = $('.hv-res__k', a) || a, b = $('.hv-res__act', a) || a, q = $('.hv-res__act > .btn', a), o = a.getBoundingClientRect().top - dTop(a),
 t = dTop(k) + o, bot = dTop(b) + b.offsetHeight + o;
@@ -528,7 +531,7 @@ if (!c) { cancel(); return null; }
 if (c.bad) { cancel(); return c; }
 picReady(c.pic, function (stand) {
 var was = cur; el.classList.remove('is-ex'); unfit(); cur = c.key;
-var a = fill(c, stand); show('dyn'); size(a); if (cur !== was) pop(a);
+var a = fill(c, stand); show('dyn'); size(a); order2(a); if (cur !== was) pop(a);
 var s = c.std; hit(s ? s[0] + 'x' + s[1] : '');
 var rc = s ? cardFor(s[0] + 'x' + s[1]) : null;
 mark(rc, false, rc && skipped() ? false : railTo(rc));
@@ -776,7 +779,7 @@ return true;
 }
 function noMatch(v) { var t = String(v).trim(); if (t.length > 24) t = t.slice(0, 23) + '…'; return 'Nothing matched <b>“' + esc(t) + '”</b>. Try a size like <b>30x40</b>' + (pan && pan.row ? '.' : ', a town name, or a word like slab, warranty or carport.'); }
 var EMPTYQ = 'Type the width and length in feet, like <b>30x40</b>.';
-function empty() { if (!pan) return; pan.reset(); urlSize(''); tell(pan.row ? EMPTYQ : '', true); if (pan.noteFit) pan.noteFit(); }
+function empty() { if (!pan) return; pan.reset(); urlSize(''); tell(EMPTYQ, true); if (pan.noteFit) pan.noteFit(); }
 function run(go) {
 var v = inp.value, me = ++seq;
 clr.hidden = !v;

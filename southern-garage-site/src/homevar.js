@@ -532,7 +532,7 @@
     if (!plausible(d, p)) return { bad: true, w: w, l: l, h: p.h };
     var n = closest(d.s, w, l), tw = w + '×' + l + (p.h && real ? '×' + p.h : '');
     var c3 = stdSpec(n, { key: 'n' + w + 'x' + l, pill: 'Closest standard size',
-      head: typed(w, l, p.h) + ' is not one of our ' + d.s.length + ' standard sizes. ' + d.t.askH + ' ' + d.t.askP,
+      head: typed(w, l, p.h) + ' is not one of our ' + d.s.length + ' standard sizes. ' + d.t.askP.replace('built to order. Tell us', 'built to order, so tell us'),
       alt: { o: { building_type: 'Garage', size: w + 'x' + l + (p.h && real ? 'x' + p.h : '') }, name: tw + ' garage', txt: d.t.askB } });
     c3.near = n; c3.say = plain(w + 'x' + l) + ' is not one of our standard sizes. The closest is ' + plain(n[0] + 'x' + n[1] + 'x' + n[2]) + ': building only ' + n[5] + ' plus tax; building plus slab ' + n[6] + ' plus tax.';
     return c3;
@@ -631,7 +631,12 @@
     function stk(a) { if (!el.classList.contains('hv-res--stack') && a && over(a)) el.classList.add('hv-res--stack'); }
     /* A card taller than the room between the header and the bottom bar is tightened one step at a time; the picture never gives */
     var STEPS = ['hv-res--t1', 'hv-res--t2', 'hv-res--t3'];
-    function unfit() { el.classList.remove('hv-res--t1', 'hv-res--t2', 'hv-res--t3', 'hv-res--t4', 'hv-res--stack'); el.style.removeProperty('--hv-phw'); }
+    function unfit() { el.classList.remove('hv-res--t1', 'hv-res--t2', 'hv-res--t3', 'hv-res--t4', 'hv-res--stack', 'hv-res--o2'); el.style.removeProperty('--hv-phw'); }
+    /* Round 25b B3: on a phone, when the picture's top to the orange button's foot is more than the room between the header and
+       the bottom bar, the notice and the building's facts go under the buttons (hv-res--o2) */
+    function order2(a) { if (!a || !phone.matches) return; var ph = $('.hv-res__ph', a), q = $('.hv-res__act > .btn', a); if (!ph || !q) return;
+      var z = room(), need = function () { return dTop(q) + q.offsetHeight - dTop(ph); }, r = innerHeight - BARH - 8 - (z.top - 2);
+      if (need() > r) { el.classList.add('hv-res--o2'); stk(a); } }
     /* Round 17: what must be in view once the card has settled: from its label line (pill, size) down to the end of its
        button row (the button and its links). The head note sits under that row. On the shortest screens, where that is more
        than the room, the key part ends at the button itself (its links follow under it). */
@@ -719,7 +724,7 @@
       if (c.bad) { cancel(); return c; }
       picReady(c.pic, function (stand) {
         var was = cur; el.classList.remove('is-ex'); unfit(); cur = c.key;
-        var a = fill(c, stand); show('dyn'); size(a); if (cur !== was) pop(a);
+        var a = fill(c, stand); show('dyn'); size(a); order2(a); if (cur !== was) pop(a);
         var s = c.std; hit(s ? s[0] + 'x' + s[1] : '');
         var rc = s ? cardFor(s[0] + 'x' + s[1]) : null;
         mark(rc, false, rc && skipped() ? false : railTo(rc));
@@ -1057,7 +1062,7 @@
     function noMatch(v) { var t = String(v).trim(); if (t.length > 24) t = t.slice(0, 23) + '…'; return 'Nothing matched <b>“' + esc(t) + '”</b>. Try a size like <b>30x40</b>' + (pan && pan.row ? '.' : ', a town name, or a word like slab, warranty or carport.'); }
     /* Round 19 A1: Enter or the button with nothing typed says what to type (in the answer bar on page 3) */
     var EMPTYQ = 'Type the width and length in feet, like <b>30x40</b>.';
-    function empty() { if (!pan) return; pan.reset(); urlSize(''); tell(pan.row ? EMPTYQ : '', true); if (pan.noteFit) pan.noteFit(); }
+    function empty() { if (!pan) return; pan.reset(); urlSize(''); tell(EMPTYQ, true); if (pan.noteFit) pan.noteFit(); }
 /*@r10end*/    function run(go) {
       var v = inp.value, me = ++seq;
       clr.hidden = !v;
