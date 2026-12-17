@@ -418,7 +418,7 @@ a.classList.toggle('hv-res__s--w', !!ph.wide);
 img.removeAttribute('srcset'); img.width = ph.w; img.height = ph.h; img.alt = ph.alt || '';
 if (stand) img.src = stand; else { img.src = ph.src; img.srcset = ph.set; }
 var cap = $('.hv-res__cap', a); cap.textContent = c.cap || ''; cap.hidden = !c.cap;
-var hn = $('[data-hv-hnote]', a); hn.innerHTML = c.head || ''; hn.hidden = !c.head;
+var hn = $('[data-hv-hnote]', a); hn.innerHTML = (c.head || '').replace(/\b(\d+-ft)\b/g, '<span class="hv-nw">$1</span>'); hn.hidden = !c.head;
 $('.hv-res__you', a).textContent = c.pill; $('.hv-res__lb', a).textContent = c.label;
 $('.hv-res__sz', a).textContent = c.name;
 var me = $('.hv-res__meta', a); me.hidden = !c.meta; if (c.meta) { var ms = $$('span', me); ms[0].textContent = c.meta[0]; ms[1].textContent = c.meta[1] || ''; ms[1].hidden = !c.meta[1]; }
@@ -426,7 +426,8 @@ var dl = $('.hv-res__pr', a); dl.hidden = !c.prices.length; dl.classList.toggle(
 c.prices.forEach(function (q) { var dv = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = q[0];
 dd.innerHTML = '<span class="hv-res__v"><b class="n"></b> <span class="hv-res__tx">+ tax</span></span>'; wb($('b', dd), q[1]); dv.appendChild(dt); dv.appendChild(dd); dl.appendChild(dv); });
 var sl = $('.hv-res__sl', a); sl.textContent = c.unpriced ? 'Priced on your written quote.' : c.slab ? IDXT.slab : ''; sl.hidden = !(c.unpriced || c.slab);
-var q1 = c.alt ? { o: c.alt.o, name: c.alt.name, html: '<span>Price my <span class="hv-nw">' + esc(c.alt.name.replace(/ garage$/, '')) + '</span></span>' } : { o: c.quote.o, name: c.quote.name, html: esc(c.quote.txt) },
+var qs = String(c.quote.o.size || '').replace(/x/g, '×'), mine = !c.alt && c.you && qs && qs !== c.name;
+var q1 = c.alt ? { o: c.alt.o, name: c.alt.name, html: '<span>Price my <span class="hv-nw">' + esc(c.alt.name.replace(/ garage$/, '')) + '</span></span>' } : mine ? { o: c.quote.o, name: c.quote.name, html: '<span>Price my <span class="hv-nw">' + esc(qs) + '</span></span>' } : { o: c.quote.o, name: c.quote.name, html: esc(c.quote.txt) },
 q2 = c.alt ? { o: c.quote.o, name: c.quote.name, html: esc(c.quote.txt) } : null;
 var q = $('.hv-res__act > [data-hv-quote]', a); q.setAttribute('data-hv-quote', JSON.stringify(q1.o)); q.setAttribute('data-hv-pick', q1.name); q.innerHTML = q1.html + ' ' + ARROW;
 var al = $('.hv-res__alt', a); al.hidden = !q2; if (q2) { al.setAttribute('data-hv-quote', JSON.stringify(q2.o)); al.setAttribute('data-hv-pick', q2.name); al.innerHTML = q2.html + ' ' + ARROW; } else al.removeAttribute('data-hv-quote');
