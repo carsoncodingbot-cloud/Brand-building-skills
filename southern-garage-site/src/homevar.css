@@ -2102,6 +2102,32 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 /* A2: from 768px up the right-edge fade covers only a card the row's edge really cuts, over that card's visible part */
 @media(min-width:768px){.hv-pr .hv-prail.hv-prail.hv-fr:not(.hv-fc){-webkit-mask-image:none;mask-image:none}.hv-pr .hv-prail.hv-prail.hv-fr.hv-fc{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--hv-fw,48px)),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - var(--hv-fw,48px)),transparent)}}
 @media(min-width:768px) and (max-width:999px){.hv-ab.hv-ab:not(.is-on):not(:has(.hv-find__note:not([hidden]))){padding:9px 16px 9px 20px}}
+/* round 25a */
+/* A1: a made card's price label ("Building only, from") wraps inside its box on phones rather than running past it */
+@media(max-width:767px){.hv-prail>.hv-tmp .cprice dt{white-space:normal}}
+/* A3: on the compact phone card a made card's door lines are the short form (hv10.js); the full lines stay for screen readers
+   there, and from 768px up they are the lines shown */
+@media(min-width:768px){.hv-prail>.hv-tmp li.hv-ts{display:none}}
+@media(max-width:767px){.hv-prail>.hv-tmp li.hv-tf{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
+/* A2: the small print under the row is one block: both lines share one measure and one left edge at every width */
+#sizes.hv-st .hv-pr__notes>.note.note{max-width:57em;margin-left:0;text-wrap:pretty}
+/* A8 (768px up): a made card's sq-ft row is the pill alone, at the left, with the same dashed rule under the row as its
+   neighbours (the round 24 rule run beside the pill is gone); the row keeps the neighbours' height */
+@media(min-width:768px){
+  .hv-prail>.hv-tmp .card__row::after{content:none}
+  .hv-prail>.hv-tmp .bcard__in.bcard__in{border-top-color:var(--line)}
+}
+/* A9 (phones): once the row has moved, no sliver of the card before the first whole one shows at the screen's left edge
+   (the 4px of it left of the 12px gutter are masked; the marked card's orange ring, 3px out, stays whole) */
+@media(max-width:767px){#sizes.hv-st .hv-prail.hv-prail.hv-prail{-webkit-mask-image:linear-gradient(90deg,transparent 6px,#000 6px);mask-image:linear-gradient(90deg,transparent 6px,#000 6px)}}
+/* A7 (narrower than 320px, e.g. a 390px phone with text at 200%): the bar's button takes its own full-width row under the
+   answer and wraps its words, the arrows sit under it; the answer is shown whole */
+@media(max-width:319px){
+  #sizes.hv-st .hv-ab.hv-ab.is-on{grid-template-columns:minmax(0,1fr) 44px 44px;grid-template-rows:auto auto 44px 16px;grid-template-areas:"t t t" "g g g" ". p x" "r r r"}
+  #sizes.hv-st .hv-ab.hv-ab.is-on:has(.hv-ab__wn:not([hidden])){grid-template-rows:auto auto auto 44px;grid-template-areas:"t t t" "w w w" "g g g" ". p x"}
+  #sizes.hv-st .hv-ab.is-on .hv-ab__go.hv-ab__go{height:auto;min-height:44px;padding:8px 10px;white-space:normal;line-height:1.25;text-align:center}
+  #sizes.hv-st .hv-ab.is-on .hv-ab__txt>p.hv-st__say.hv-st__say{max-height:none}
+}
 /*@r21e*/
 /* ==== Round 21e · Drafts 1 and 2: the price section is one panel inside the content grid, and the phone answer card is short
    enough that its picture, size, first price and orange button sit between the header and the bottom bar ==== */

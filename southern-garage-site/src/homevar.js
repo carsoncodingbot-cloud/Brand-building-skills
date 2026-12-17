@@ -762,6 +762,9 @@
     var api = { row: true, note: note, el: slot, onBusy: null, quiet: false, under: function () {} };
     var sel = null, tmp = null, picN = 0, pend = null, alt = null, IDXT = {};
     var tab = document.createElement('span'); tab.className = 'hv-sel__tab'; tab.setAttribute('aria-hidden', 'true');
+    /* Round 25a A6: an unlisted size's answer holds the one lead that fits the screen (swapped in place if the screen changes) */
+    var narrow = window.matchMedia ? matchMedia('(max-width:767px)') : { matches: false }, nearLd = null;
+    if (narrow.addEventListener) narrow.addEventListener('change', function () { var ld = nearLd && $('.hv-say__l, .hv-say__s', line); if (ld) ld.outerHTML = narrow.matches ? nearLd.s : nearLd.l; });
     function cards() { return $$(':scope > .card', tr); }
     function sizeOf(c) { var b = $('[data-quote-size]', c); return b ? b.getAttribute('data-quote-size') : ''; }
     function cardFor(k) { return cards().filter(function (c) { return !c.hasAttribute('data-hv-tmp') && sizeOf(c).indexOf(k + 'x') === 0; })[0] || null; }
@@ -797,6 +800,30 @@
     function dropTmp() { if (tmp) { if (tmp === sel) unmark(); tmp.remove(); tmp = null; } }
     /* A card for a priced size that has no card of its own: a rail card's markup, its words, figures, picture and links
        replaced by the answer's (every one from the search index, as the answer card used them) */
+    /* Round 25a A3: a layout's door lines in the standard cards' short form. Each part of each line is a roll-up door group
+       ("(3) 12′ × 12′"), walk-in door(s), window(s), "none" for roll-up doors, or words that only describe (a wall, "9-lite",
+       a width); anything else and the full lines are kept. Roll-up groups stay as listed; walk-ins and windows are summed. */
+    function shortDoors(ls) {
+      var ru = [], wi = 0, wn = 0, no = false, bad = false, cnt = function (s) { var m = /\((\d+)\)/.exec(s); return m ? +m[1] : /^\s*two\b/i.test(s) ? 2 : 1; };
+      ls.forEach(function (t) { var m = /^([^:()]*):\s*(.*)$/.exec(String(t)), lab = m ? m[1] : '', body = m ? m[2] : String(t);
+        body.split(/,\s+|\s+\+\s+/).forEach(function (sg, i) { var cx = sg + (i === 0 ? ' ' + lab : ''), r = /\((\d+)\)\s*(?:black\s+)?(\d+′)\s*×\s*(\d+′)/.exec(sg);
+          if (/^\s*none\s*$/i.test(sg)) { if (/roll-up/i.test(cx)) no = true; else bad = true; }
+          else if (r) ru.push('(' + r[1] + ') ' + r[2] + '×' + r[3]);
+          else if (/walk-in/i.test(cx)) wi += cnt(sg);
+          else if (/window/i.test(cx)) wn += cnt(sg);
+          else if (/door|roll-up|lite\b.*door|opening/i.test(sg)) bad = true; }); });
+      if (bad || (!ru.length && !wi && !wn)) return null;
+      var tok = ru.map(function (s) { return { t: s, r: 1 }; });
+      if (wi) tok.push({ t: wi > 1 ? '(' + wi + ') walk-ins' : 'walk-in' });
+      if (wn) tok.push({ t: wn > 1 ? '(' + wn + ') windows' : 'window' });
+      var fm = function (s) { return esc(s).replace(/(\S*)×(\S*)/g, function (m0, a, b) { return a + X + b; }); }, out = [], cur = null;
+      /* one roll-up group and one walk-in read as the standard cards do: "(2) 10′×10′ + walk-in" */
+      if (ru.length === 1 && tok.length === 2 && tok[1].t === 'walk-in') return ['<span class="hv-nw">' + fm(tok[0].t) + '</span> <span class="hv-wi">+ <span class="hv-nw">walk-in</span></span>'];
+      tok.forEach(function (k) { if (cur && cur.r === !!k.r && (cur.t + ' + ' + k.t).length <= 21) { cur.t += ' + ' + k.t; cur.h += ' <span class="hv-wi">+ <span class="hv-nw">' + fm(k.t) + '</span></span>'; }
+        else { var t0 = k.r ? k.t : k.t.charAt(0).toUpperCase() + k.t.slice(1); cur = { t: t0, r: !!k.r, h: '<span class="hv-nw">' + fm(t0) + '</span>' }; out.push(cur); } });
+      if (no) out.push({ h: 'No roll-up doors' });
+      return out.map(function (x) { return x.h; });
+    }
     function build(c) {
       var base = cards().filter(function (x) { return !x.hasAttribute('data-hv-tmp'); })[0], a = base.cloneNode(true), ph = c.pic;
       a.classList.add('hv-tmp', 'in'); a.removeAttribute('aria-current'); a.classList.remove('hv-sel'); a.setAttribute('data-hv-tmp', c.key); a.setAttribute('data-hv-wl', c.w + 'x' + c.l);
@@ -837,6 +864,12 @@
            (lines with "walk-in" keep their own rule) */
         var t2 = String(t).replace(/\s*×\s*/g, '×'), k = /walk-in/.test(t2) ? -1 : t2.lastIndexOf(' ', t2.lastIndexOf(' ') - 1), fm = function (s) { return esc(s).replace(/(\S*)×(\S*)/g, function (m, a, b) { return '<span class="hv-nw">' + a + X + b + '</span>'; }).replace(/(\+ )?walk-in/g, '<span class="hv-wi">$1<span class="hv-nw">walk-in</span></span>'); };
         sp.innerHTML = k > 0 ? fm(t2.slice(0, k)) + ' <span class="hv-nw">' + fm(t2.slice(k + 1)) + '</span>' : fm(t2); if (/^\d+′ walls$/.test(t)) sp.className = 'n'; li.appendChild(sp); ul.appendChild(li); });
+      /* Round 25a A3: on the compact phone card the door lines are the standard cards' own short form ("(2) 10′×10′ + walk-in"),
+         read from the same lines (every roll-up door, walk-in door and window they list, counted as they count them); the full
+         lines stay for 768px up and for screen readers */
+      var shf = c.kind === 'c' ? null : shortDoors(facts.slice(1));
+      if (shf) { $$('li', ul).slice(1).forEach(function (li) { li.className = 'hv-tf'; });
+        shf.forEach(function (h) { var li = document.createElement('li'); li.className = 'hv-ts'; li.setAttribute('aria-hidden', 'true'); li.innerHTML = '<span>' + h + '</span>'; ul.appendChild(li); }); }
       /* Round 20 C5: on the narrow phone card the button says the short form ("The layout"), its full words kept for screen
          readers, so the label never runs to the button's edge */
       var sp = $('.card__btn', a); sp.href = c.more.href; var shortT = c.more.txt.replace(/^See t/, 'T');
@@ -861,14 +894,16 @@
     /* The answer: the size, then the card's own prices as the card prints them, then "plus tax". The bar's button prices exactly what was asked: the marked card's size,
        the wall height typed, or (a size we do not list) the size typed. */
     function say(c, card) {
-      var name = '<b class="n">' + xs(c.name) + '</b>', h = '', o, pick, lab;
+      var name = '<b class="n">' + xs(c.name) + '</b>', h = '', o, pick, lab; nearLd = null;
       var ps = $$('.cprice > div:not(.hv-tmp__q)', card).filter(function () { return !$('.cprice', card).hidden; }), n = ps.length; ps = ps.map(function (d, i) { var lb = $('dt', d).textContent, v = $('dd', d).textContent;
           lb = /^Building \+ slab$/i.test(lb) ? 'with our slab' : lb.charAt(0).toLowerCase() + lb.slice(1);
           /* Round 20 B2: under 360px the first price drops its label (the card under the bar labels both) */
           return /, from$/.test(lb) ? 'from <b class="n">' + esc(v) + '</b> ' + esc(lb.replace(/, from$/, '')) : '<b class="n">' + esc(v) + '</b>' + (i === 0 && n > 1 ? '<span class="hv-ab__pl1"> ' + esc(lb) + '</span>' : ' ' + esc(lb)); });
       if (c.near) { var tw = c.alt.name.replace(/ garage$/, '');
         /* Round 22 F6: the closest standard size's own prices, read from its card as the card prints them, after its name */
-        h = '<span class="hv-say__l">We build <b class="n">' + xs(tw) + '</b> to order. Closest standard size: </span><span class="hv-say__s">Closest to <b class="n">' + xs(tw) + '</b>: </span>' + name + (ps.length ? ' · ' + ps.join(' · ') + ' · plus tax' : '') + '.';
+        /* Round 25a A6: one lead in the line (the phone's short one under 768px), so the answer is said once */
+        nearLd = { l: '<span class="hv-say__l">We build <b class="n">' + xs(tw) + '</b> to order. Closest standard size: </span>', s: '<span class="hv-say__s">Closest to <b class="n">' + xs(tw) + '</b>: </span>' };
+        h = (narrow.matches ? nearLd.s : nearLd.l) + name + (ps.length ? ' · ' + ps.join(' · ') + ' · plus tax' : '') + '.';
         o = c.alt.o; pick = c.alt.name; lab = 'Price my <span class="hv-nw">' + xs(tw) + '</span>';
       } else {
         o = c.quote.o; pick = c.quote.name;
@@ -876,7 +911,8 @@
            says which walls are priced ("12-ft walls priced") */
         var qs = String(o.size || '').replace(/x/g, '×'), mine = c.you && qs && qs !== c.name;
         h = name + (ps.length ? ' · ' + ps.join(' · ') + ' · plus tax' : ' · Priced on your written quote.');
-        lab = mine ? 'Price my <span class="hv-nw">' + xs(qs) + '</span>' : c.kind === 'c' ? 'Price this carport' : 'Price this building';
+        /* Round 25a A5: a layout (carport, barn) answer's button says what the card's own link says ("Price this layout") */
+        lab = mine ? 'Price my <span class="hv-nw">' + xs(qs) + '</span>' : c.std ? 'Price this building' : esc(c.quote.txt);
       }
       line.innerHTML = '<span class="hv-st__t">' + h + '</span>';
       /* Round 22 F8: "12‑ft" with a non-breaking hyphen on screen, so it never splits; screen readers get the plain hyphen */
@@ -1193,14 +1229,15 @@
     /* Rails with a count also show where you are: a thin bar and "1–3 of 9" (the cards at least 60% in view) */
     var n = +tr.getAttribute('data-hv-count') || 0, bar = n && $('[data-hv-prog-bar]', sec), pos = n && $('[data-hv-prog]', sec),/*@r10*/ poss = $$('[data-hv-prog]', sec),/*@r10end*/ raf = 0;
 /*@r10*/    /* Round 18 D3: the size strip's chip of the card at the rail's left edge is shown as in view */
-    var strip = $('[data-hv-strip]', sec), inV = null;/*@r10end*/
+    var strip = $('[data-hv-strip]', sec), inV = null, whole = tr.hasAttribute('data-hv-row');/*@r10end*/
     function gap() { return parseFloat(getComputedStyle(tr).columnGap) || 0; }
     function prog() {
       raf = 0;
       var sw = tr.scrollWidth, cw = tr.clientWidth, r = tr.getBoundingClientRect(), a = 0, z = 0;
 /*@r10*/      /* Round 14b: everything is read before the bar is moved, so a scrolling frame costs no extra layout pass */
       var sl = tr.scrollLeft, cs = $$(':scope > .card', tr); n = cs.length;
-      cs.forEach(function (c, i) { var b = c.getBoundingClientRect(), vis = Math.min(b.right, r.right) - Math.max(b.left, r.left); if (vis >= b.width * .6) { if (!a) a = i + 1; z = i + 1; } });
+      /* Round 25a A4: page 3's row counts only the cards wholly in view (the arrows move by that many, so none is counted twice) */
+      cs.forEach(function (c, i) { var b = c.getBoundingClientRect(), vis = Math.min(b.right, r.right) - Math.max(b.left, r.left); if (whole ? b.left >= r.left - 1 && b.right <= r.right + 1 : vis >= b.width * .6) { if (!a) a = i + 1; z = i + 1; } });
       bar.style.width = Math.min(100, cw / sw * 100) + '%'; bar.style.left = (sl / sw * 100) + '%';
 /*@r10else*/      bar.style.width = Math.min(100, cw / sw * 100) + '%'; bar.style.left = (tr.scrollLeft / sw * 100) + '%';
       [].slice.call(tr.children, 0, n).forEach(function (c, i) { var b = c.getBoundingClientRect(), vis = Math.min(b.right, r.right) - Math.max(b.left, r.left); if (vis >= b.width * .6) { if (!a) a = i + 1; z = i + 1; } });
