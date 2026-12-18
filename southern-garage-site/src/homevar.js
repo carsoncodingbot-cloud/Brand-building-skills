@@ -676,6 +676,8 @@
        and the picture keeps its full width (58% of the card). Where the words are taller than the picture's column, the facts
        go under the picture, and what is left is taken from the words' own top and bottom space. */
     var wide = window.matchMedia ? matchMedia('(min-width:1024px)') : { matches: true };
+    /* Round 29: a phone turned sideways: picture left, words right (see the stylesheet) */
+    var lsq = window.matchMedia ? matchMedia('(orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:1023px)') : { matches: false };
     function headOf() { var sh = el.closest ? el.closest('section') : null; return sh ? $('.hv-st__hd', sh) : null; }
     /* under 1024px the Close button rests at the top of the words, clear of the picture */
     function xPos(a) { var x = $('.hv-res__x', el), bd = a && $('.hv-res__bd', a); if (!x) return; if (wide.matches || el.hidden || !bd) { x.style.removeProperty('top'); return; } x.style.top = (dTop(bd) - dTop(el) + 10) + 'px'; }
@@ -683,6 +685,16 @@
       if (!a || !spot) return; var bd = $('.hv-res__bd', a), pc = $('.hv-res__pc', a), fx = $('.hv-res__fx', a), sd = $('.hv-res__side', a);
       a.style.removeProperty('--spw'); a.classList.remove('hv-res__s--short', 'hv-res__s--fxl'); bd.style.removeProperty('padding-block');
       if (fx && sd && fx.parentNode !== sd) sd.insertBefore(fx, sd.firstChild);
+      a.style.removeProperty('--lsw');
+      if (lsq.matches && !el.hidden && pc) {
+        /* the picture's column: as wide as lets the whole picture and its views (or caption) stand between the header and the bar */
+        var lw = a.clientWidth, lh = $('.hdr'), lv = $('.hv-res__vw', a), lc = $('.hv-res__cap', a), ph0 = $('.hv-res__ph img', a); room();
+        var lroom = innerHeight - (lh ? lh.offsetHeight : 0) - ($('.obar') ? BARH : 0) - 34, under = lv && !lv.hidden ? lv.offsetHeight : lc && !lc.hidden && lc.offsetHeight ? lc.offsetHeight : 0;
+        var lr = a.classList.contains('hv-res__s--w') ? 16 / 9 : 1280 / 850;
+        var lset = function () { under = lv && !lv.hidden ? lv.offsetHeight : lc && !lc.hidden && lc.offsetHeight ? lc.offsetHeight : 0; a.style.setProperty('--lsw', Math.round(Math.max(lw * 0.3, Math.min(lw * 0.5, (lroom - under - 2) * lr))) + 'px'); };
+        lset(); lset();
+        el.classList.remove('hv-res--stack'); stk(a); xPos(a); return;
+      }
       if (!wide.matches || el.hidden || !pc) { el.classList.remove('hv-res--stack'); stk(a); xPos(a); return; }
       var W = a.clientWidth, hd = $('.hdr'), hx = headOf(), EX = 92, R = 16 / 9; room();
       /* the room between the header and the bottom bar; b1: what the card may take with the whole section head above it,

@@ -2277,6 +2277,36 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
   .hv-res--spot .hv-res__act .btn{padding-inline:24px}
   .hv-res--spot .hv-res__x{top:14px;right:14px}
 }
+/* Round 29 (judge 28): a phone turned sideways (short landscape screens). The answer card is two columns: the whole picture
+   with its views on the left, sized by the script to the room between the header and the bottom bar; the size, both prices
+   and the orange button on the right, all on the first screen. The smaller lines follow under the button. */
+@media(orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:1023px){
+  .hv-res--spot .hv-res__s.hv-res__s{--lsw:44%;display:grid;grid-template-columns:var(--lsw) minmax(0,1fr);align-items:start}
+  .hv-res--spot .hv-res__s::before{content:"";position:absolute;top:0;bottom:0;left:var(--lsw);z-index:1;width:2px;background:var(--t1)}
+  .hv-res--spot .hv-res__pc{min-width:0}
+  .hv-res--spot .hv-res__cap.hv-res__cap{padding:8px 12px 10px;font-size:12px;line-height:1.3}
+  .hv-res--spot .hv-res__vw.hv-res__vw{gap:6px;padding:8px 12px 10px}
+  .hv-res--spot.hv-res--spot .hv-vw__b{width:58px;border-radius:12px}
+  .hv-res--spot .hv-vw__t{margin-left:2px;font-size:12px}.hv-res--spot .hv-vw__t span{display:none}
+  .hv-res--spot .hv-res__s--vw .hv-res__cap{display:none}
+  .hv-res--spot.hv-res--spot .hv-res__bd{display:flex;flex-direction:column;min-width:0;padding:10px 16px 14px 18px}
+  .hv-res--spot.hv-res--spot .hv-res__bd>*{grid-column:auto;grid-row:auto}
+  .hv-res--spot.hv-res--spot .hv-res__bd>.hv-res__side{display:contents}
+  .hv-res--spot.hv-res--spot .hv-res__you{order:0;padding:2px 9px;font-size:10.5px}
+  .hv-res--spot.hv-res--spot .hv-res__sz{order:1;margin-top:6px;padding-right:52px;font-size:clamp(20px,2.9vw,24px)}
+  .hv-res--spot.hv-res--spot .hv-res__pr{order:2;gap:8px;margin-top:8px}
+  .hv-res--spot.hv-res--spot .hv-res__s .hv-res__pr.hv-res__pr>div{padding:7px 10px 8px;gap:3px}
+  .hv-res--spot.hv-res--spot .hv-res__pr dt{font-size:10px;letter-spacing:.04em;white-space:nowrap}
+  .hv-res--spot.hv-res--spot .hv-res__s .hv-res__pr .hv-res__v b{font-size:clamp(22px,3.3vw,27px)}
+  .hv-res--spot.hv-res--spot .hv-res__s .hv-res__pr .hv-res__oq .hv-res__v b{font-size:13.5px;letter-spacing:-.01em;white-space:nowrap}
+  .hv-res--spot.hv-res--spot .hv-res__act{order:3;margin-top:8px}
+  .hv-res--spot.hv-res--spot .hv-res__act .btn{flex:1 1 100%;min-height:46px;padding-block:8px}
+  .hv-res--spot.hv-res--spot .hv-res__lb{order:4;margin-top:12px}
+  .hv-res--spot.hv-res--spot .hv-res__bd>.hv-res__hn{order:5}
+  .hv-res--spot.hv-res--spot .hv-res__tl{order:6}.hv-res--spot.hv-res--spot .hv-res__sl{order:7}
+  .hv-res--spot.hv-res--spot .hv-res__fx{order:8;display:grid;gap:6px;margin-top:10px}
+  .hv-res--spot .hv-res__x.hv-res__x{top:8px!important;right:8px}
+}
 /*@r21e*/
 /* ==== Round 21e · Drafts 1 and 2: the price section is one panel inside the content grid, and the phone answer card is short
    enough that its picture, size, first price and orange button sit between the header and the bottom bar ==== */
