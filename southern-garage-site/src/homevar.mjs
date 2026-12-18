@@ -26,7 +26,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { SITE, PHOTOS, TYPES, SIZES, STATES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, CARPORTS, POSTS, BARN_LAYOUT, FAQ_CORE } from './data.mjs';
+import { SITE, PHOTOS, TYPES, SIZES, STATES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, CARPORTS, POSTS, BARN_LAYOUT, FAQ_CORE, stdViews } from './data.mjs';
 import { esc, num, ARROW, quizCard, priceOf, PRICE_DATE, page } from './lib.mjs';
 import { PLACES, heroSpots, shot, padRatio } from './local.mjs';
 import { RATING, REVIEWS } from './proof.mjs';
@@ -925,7 +925,9 @@ ${spot3()}<div class="hv-st__rail">${subHead(lv)}${ansBar('hv3')}${railBlock(p, 
 // It is a <template> (inert, so its picture never loads and it adds nothing to the first paint; without JavaScript there is no
 // spotlight) with one live line beside it, and the three views of every priced layout (their own files, labels and alt text).
 const VIEWS3 = () => JSON.stringify(Object.fromEntries(PRICED_LAYOUTS.filter((l) => l.views && l.views.length === 3 && l.views.every((v, i) => v.small === l.views[0].small.replace(/-1-640\.webp$/, `-${i + 1}-640.webp`) && existsSync(join(here, '..', 'public', v.small)) && existsSync(join(here, '..', 'public', v.src))))
-  .map((l) => [l.views[0].small.replace(/^\/layouts\/|-1-640\.webp$/g, ''), l.views.map((v) => [v.label, v.alt, existsSync(join(here, '..', 'public', v.big)) ? 1 : 0])])));
+  .map((l) => [l.views[0].small.replace(/^\/layouts\/|-1-640\.webp$/g, ''), l.views.map((v) => [v.label, v.alt, existsSync(join(here, '..', 'public', v.big)) ? 1 : 0])])
+  // the standard sizes' three views (their cover and two more corners), keyed 'c:' + the cover's name
+  .concat(SIZES.map((z) => [z, stdViews(z)]).filter(([, vs]) => vs).map(([z, vs]) => [`c:${z.photo}`, vs.map((v) => [v.label, v.alt, 1])]))));
 const spot3 = () => { const pn = resPanel({ id: 'hv3', cls: 'hv-res--spot', sizes: '(max-width:767px) calc(100vw - 28px), (max-width:1023px) calc(100vw - 52px), 700px' });
   const a = `<div class="hv-res is-ex hv-res--spot" data-hv-panel="hv3" data-hv-default="${EXAMPLE}"`; if (!pn.startsWith(a)) throw new Error('round 26a: result panel markup changed');
   const t = pn.replace(a, `<div class="hv-res hv-res--spot" data-hv-panel="hv3" data-hv-default="" data-hv-views="${esc(VIEWS3())}" role="region" aria-label="Your building" hidden`), e = t.indexOf('>') + 1;

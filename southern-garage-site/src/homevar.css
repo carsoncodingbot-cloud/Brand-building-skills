@@ -2154,6 +2154,7 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 .hv-res--spot .hv-res__vw[hidden]{display:none}
 .hv-res--spot .hv-vw__b{flex:none;width:76px;padding:0;border:2px solid var(--t1);border-radius:12px;overflow:hidden;background:#F6F4F1;cursor:pointer;transition:box-shadow .15s}
 .hv-res--spot .hv-vw__b img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.hv-res--spot .hv-vw__b--c img{aspect-ratio:1280/850}
 .hv-res--spot .hv-vw__b:hover{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--t1)}
 .hv-res--spot .hv-vw__b[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 5px var(--orange)}
 .hv-res--spot .hv-vw__b:focus-visible{outline:3px solid var(--t1);outline-offset:6px}
@@ -2226,6 +2227,8 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
   .hv-res--spot.hv-res--o2 .hv-res__act .btn{min-height:46px}
   .hv-res--spot.hv-res--o2 .hv-res__cap{padding-top:6px;line-height:1.3}
   .hv-res--spot .hv-res__vw.hv-res__vw{gap:6px}.hv-res--spot.hv-res--spot .hv-vw__b{width:70px}.hv-res--spot .hv-vw__t{margin-left:2px}
+  /* a standard size's 3:2 thumbnails are taller than a layout's: a little narrower here, so the button still clears the bar */
+  .hv-res--spot.hv-res--spot .hv-vw__b--c{width:56px}
 }
 @media(max-width:767px){.hv-res--spot .hv-vw__t span{display:none}}
 @media(max-width:299px){.hv-res--spot .hv-res__sq{white-space:normal}.hv-res--spot .hv-res__vw{flex-wrap:wrap}.hv-res--spot .hv-res__sz.hv-res__sz{font-size:clamp(22px,12.5vw,34px)}.hv-res--spot .hv-res__s .hv-res__pr.hv-res__pr{grid-template-columns:minmax(0,1fr)}.hv-res--spot .hv-res__x{width:44px;height:44px;top:8px;right:8px}}

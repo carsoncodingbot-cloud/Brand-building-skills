@@ -347,7 +347,7 @@ export const NAV_TYPES = TYPES;
 
 // Colour chart for the phone designer on the home page. Generated from real captures of the owner's 3D designer
 // (see README, "3D designer captures"). Do not hand-edit: the layer files in public/designer/c must match.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 export const DESIGNER = JSON.parse(readFileSync(new URL('./designer.json', import.meta.url), 'utf8'));
 
 // ---------- Layouts (pictures in public/layouts/) ----------
@@ -563,3 +563,21 @@ export const BARN_LAYOUT = { id: 'raised-center-barn-44x41', size: '', w: 44, l:
   views: [LV('raised-center-barn-1', 'Front and right side', 'a raised-center steel barn 44 feet wide seen from its front right corner: the front, with a walk-in door and a 10 by 10 roll-up door in the taller center section and a 6 by 7 roll-up door in each side lean-to, and the plain outer wall of the right lean-to'),
       LV('raised-center-barn-2', 'Front and left side', 'a raised-center steel barn 44 feet wide seen from its front left corner: the front, with a walk-in door and a 10 by 10 roll-up door in the taller center section and a 6 by 7 roll-up door in each side lean-to, and the plain outer wall of the left lean-to'),
       LV('raised-center-barn-3', 'Back and right side', 'a raised-center steel barn 44 feet wide seen from its back right corner: the plain back wall under the stepped roof line, and the plain outer wall of the right lean-to')] };
+
+// ---------- Three views of every standard size (owner, Dec 18 2026: "three photos of different complete angles") ----------
+// View 1 is the size's own cover picture. Views 2 and 3 are public/covers/<key>-v2|v3-640|1280|1920.webp: the same building
+// on the same property and day, seen from two more corners. A size gets its views only when all six files are in place, so
+// no page ever points at a missing picture. Like every cover, they are illustrations, not photos of a customer's job.
+const SV_LABELS = { s40x60: ['Front and left side', 'Front and right side', 'Back and left side'] };
+const svFile = (key, i, w) => `/covers/${key}${i ? `-v${i + 1}` : ''}-${w}.webp`;
+export const stdViews = (s) => {
+  const key = s.photo, ph = PHOTOS[key];
+  if (!ph || ![1, 2].every((i) => [640, 1280, 1920].every((w) => existsSync(new URL(`../public${svFile(key, i, w)}`, import.meta.url))))) return null;
+  const labels = SV_LABELS[key] || ['Front and right side', 'Front and left side', 'Back and right side'];
+  const what = `${s.w} by ${s.l} steel building in Pewter Gray with a black roof, seen from its`;
+  const mid = key === 's40x60';   // the 40x60's walk-in door is on the front, between the two roll-up doors; its side walls are plain
+  const alts = [ph.alt,
+    `${what} ${mid ? 'front right' : 'front left'} corner: the front wall with two white roll-up doors${mid ? ' and a walk-in door between them' : ''}, and the plain ${mid ? 'right' : 'left'} side wall`,
+    `${what} ${mid ? 'back left' : 'back right'} corner: the plain back wall, and the ${mid ? 'plain left side wall' : 'right side wall with the walk-in door at its far end'}`];
+  return labels.map((label, i) => ({ label, alt: alts[i], small: svFile(key, i, 640), src: svFile(key, i, 1280), big: svFile(key, i, 1920) }));
+};

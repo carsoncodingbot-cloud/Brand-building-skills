@@ -661,13 +661,13 @@
       fx.hidden = !fx.children.length;
       spChip(c.std || null);
       /* a layout's three views (its own three pictures), under the large one */
-      var vw = $('.hv-res__vw', a), m = c.pic.wide && /^\/?layouts\/(.+)-1-640\.webp$/.exec(c.pic.src), set = m && VIEWS[m[1]];
+      var vw = $('.hv-res__vw', a), m = c.pic.wide && /^\/?layouts\/(.+)-1-640\.webp$/.exec(c.pic.src), cm = !c.pic.wide && /^\/?covers\/(s[0-9x]+)-640\.webp$/.exec(c.pic.src), set = m ? VIEWS[m[1]] : cm && VIEWS['c:' + cm[1]], base = (m || cm || [])[1];
       a.classList.toggle('hv-res__s--vw', !!set);
       if (!set) { if (vw) { vw.hidden = true; vw.innerHTML = ''; vw._set = null; } return; }
       if (!vw) { vw = document.createElement('div'); vw.className = 'hv-res__vw'; vw.setAttribute('role', 'group'); vw.setAttribute('aria-label', 'Views of this building'); cap.parentNode.insertBefore(vw, cap.nextSibling); }
-      vw.hidden = false; vw.innerHTML = ''; vw._set = { base: m[1], v: set, i: 0 }; vwN++;
+      vw.hidden = false; vw.innerHTML = ''; vw._set = { base: base, cov: !m, v: set, i: 0 }; vwN++;
       set.forEach(function (v, i) { var b = document.createElement('button'); b.type = 'button'; b.className = 'hv-vw__b'; b.setAttribute('data-hv-view', i + 1); b.setAttribute('aria-pressed', i ? 'false' : 'true');
-        b.setAttribute('aria-label', 'View ' + (i + 1) + ' of 3, ' + String(v[0]).toLowerCase()); b.innerHTML = '<img src="/layouts/' + m[1] + '-' + (i + 1) + '-640.webp" alt="" width="640" height="360" decoding="async">'; vw.appendChild(b); });
+        b.setAttribute('aria-label', 'View ' + (i + 1) + ' of 3, ' + String(v[0]).toLowerCase()); if (!m) b.className += ' hv-vw__b--c'; b.innerHTML = '<img src="' + vU(vw._set, i, 640) + '" alt="" width="640" height="' + (m ? 360 : 425) + '" decoding="async">'; vw.appendChild(b); });
       var vt = document.createElement('p'); vt.className = 'hv-vw__t'; vt.setAttribute('aria-hidden', 'true'); vt.innerHTML = '<b class="n">1 / 3</b> <span></span>'; $('span', vt).textContent = set[0][0]; vw.appendChild(vt);
     }
     /* Round 27 (judge 27): from 1024px the picture's column has ONE width per screen, the same for every answer, so the card
@@ -720,13 +720,15 @@
       if (spO) { if (spO.addEventListener) spO.addEventListener('change', spTurn); else if (spO.addListener) spO.addListener(spTurn); } }
     /* another view: the same box (16:9), its picture swapped once the sharp one is decoded (its 640 file, already loaded as the
        thumbnail, stands in after 450ms) */
+    /* one view's file: a layout's own three pictures, or a standard size's cover and its two more corners */
+    function vU(st, i, w) { return st.cov ? '/covers/' + st.base + (i ? '-v' + (i + 1) : '') + '-' + w + '.webp' : '/layouts/' + st.base + '-' + (i + 1) + '-' + w + '.webp'; }
     function spView(a, i, focus) {
       var vw = a && $('.hv-res__vw', a), st = vw && !vw.hidden && vw._set; if (!st) return;
       st.i = i; var bs = $$('.hv-vw__b', vw); bs.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); }); if (focus) bs[i].focus();
       var vt = $('.hv-vw__t', vw); $('b', vt).textContent = (i + 1) + ' / 3'; $('span', vt).textContent = st.v[i][0];
-      var img = $('.hv-res__ph img', a), b0 = '/layouts/' + st.base + '-' + (i + 1), sset = b0 + '-640.webp 640w, ' + b0 + '-1280.webp 1280w' + (st.v[i][2] ? ', ' + b0 + '-2560.webp 2560w' : ''), n = ++vwN, done = false;
-      var swap = function (ss) { if (n !== vwN) return; img.removeAttribute('srcset'); if (ss) { img.sizes = SIZES; img.srcset = ss; } img.src = b0 + '-640.webp'; img.alt = st.v[i][1]; };
-      var im = new Image(); im.sizes = SIZES; im.srcset = sset; im.src = b0 + '-640.webp';
+      var img = $('.hv-res__ph img', a), u6 = vU(st, i, 640), big = st.cov ? 1920 : 2560, sset = u6 + ' 640w, ' + vU(st, i, 1280) + ' 1280w' + (st.v[i][2] ? ', ' + vU(st, i, big) + ' ' + big + 'w' : ''), n = ++vwN, done = false;
+      var swap = function (ss) { if (n !== vwN) return; img.removeAttribute('srcset'); if (ss) { img.sizes = SIZES; img.srcset = ss; } img.src = u6; img.alt = st.v[i][1]; };
+      var im = new Image(); im.sizes = SIZES; im.srcset = sset; im.src = u6;
       var t = setTimeout(function () { if (!done) swap(null); }, 450);
       decoded(im).then(function () { done = true; clearTimeout(t); swap(sset); }, function () { done = true; clearTimeout(t); swap(null); });
     }
