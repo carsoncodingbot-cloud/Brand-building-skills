@@ -40,10 +40,6 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /blog/ill-12-foot-door-pickup-1280.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-/blog/ill-insulated-interior-1280.webp
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
-/blog/ill-insulated-interior-640.webp
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /blog/ill-navy-galvalume-1280.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /blog/ill-open-lean-to-tan-1280.webp
