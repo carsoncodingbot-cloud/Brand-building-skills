@@ -48,14 +48,16 @@ function pickerSection(defaultSlug = '30x50') {
 // Top-selling buildings: a stacked grid (no side-scrolling). Phones show the first four and a "show all" button.
 // ---------- Bundles ----------
 // Sticker icons: solid, chunky, two-tone. Drawn for this site.
+// Line icons for the six things on a bundle invoice (owner, Dec 19 2026: picked "C, new line icons" for the One invoice card).
+// One hand-drawn set on a 24 px grid: ink outline, one orange part each (class "o"). The building has a real low gable roof.
+const BI_S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
 const BI = {
-  slab: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 19l13-6 13 6-13 6z" fill="currentColor"/><path d="M3 19v4l13 6 13-6v-4l-13 6z" fill="currentColor" opacity=".45"/><path d="M9 12l7-3.2 7 3.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/></svg>',
-  steel: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 5h20v5h-7v12h7v5H6v-5h7V10H6z" fill="currentColor"/></svg>',
-  doors: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v21h-4V11H9v16H5z" fill="currentColor"/><path d="M11 14h10v3H11zm0 5h10v3H11zm0 5h10v3H11z" fill="currentColor" opacity=".45"/></svg>',
-  plans: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h13l6 6v18H7z" fill="currentColor" opacity=".45"/><path d="M20 4v6h6z" fill="currentColor"/><path d="M11 15h10M11 19h10M11 23h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
-  truck: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h17v13H2z" fill="currentColor"/><path d="M19 12h6l5 5v4H19z" fill="currentColor" opacity=".45"/><circle cx="9" cy="23" r="3.4" fill="currentColor" stroke="var(--bg,#FA5F1E)" stroke-width="2.6"/><circle cx="24" cy="23" r="3.4" fill="currentColor" stroke="var(--bg,#FA5F1E)" stroke-width="2.6"/></svg>',
-  cube: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 6v14l-11 6-11-6V9z" fill="currentColor" opacity=".45"/><path d="M16 15l11-6v14l-11 6z" fill="currentColor"/><path d="M16 15L5 9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
-  lock: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 14V10a6 6 0 0112 0v4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity=".45"/><rect x="6" y="13" width="20" height="15" rx="3.5" fill="currentColor"/><circle cx="16" cy="20.5" r="2.4" fill="var(--bg,#FA5F1E)"/></svg>',
+  slab: `<svg ${BI_S}><path class="o" d="M2.8 11.6L12 7.4l9.2 4.2-9.2 4.2z"/><path d="M2.8 11.6L12 7.4l9.2 4.2-9.2 4.2z"/><path d="M2.8 11.6V15l9.2 4.2 9.2-4.2v-3.4M12 15.8v3.4"/></svg>`,
+  steel: `<svg ${BI_S}><path class="o" d="M8.4 12.8h7.2v7.6H8.4z"/><path d="M1.8 10.3L12 6.2l10.2 4.1"/><path d="M3.8 9.7v10.7h16.4V9.7"/><path d="M8.4 20.4v-7.6h7.2v7.6M8.4 16.2h7.2"/></svg>`,
+  doors: `<svg ${BI_S}><path class="o" d="M3.4 4.4h8.2v16H3.4z"/><path d="M3.4 20.4v-16h8.2v16"/><path d="M9.2 12.6v.1"/><rect x="14.6" y="6.6" width="6.6" height="7.4" rx=".6"/><path d="M14.6 10.3h6.6M17.9 6.6V14M1.8 20.4h20.4"/></svg>`,
+  truck: `<svg ${BI_S}><path class="o" d="M2.2 6.8h11.6v9H2.2z"/><path d="M2.2 15.8v-9h11.6v9"/><path d="M13.8 10h4l3.9 3.6v2.2h-7.9"/><circle cx="7" cy="17.2" r="2.1" fill="#fff"/><circle cx="17.6" cy="17.2" r="2.1" fill="#fff"/></svg>`,
+  cube: `<svg ${BI_S}><path class="o" d="M12 3.2l7.6 4.3v9L12 20.8l-7.6-4.3v-9z"/><path d="M12 3.2l7.6 4.3v9L12 20.8l-7.6-4.3v-9z"/><path d="M4.6 7.6L12 12l7.4-4.4M12 12v8.6"/></svg>`,
+  lock: `<svg ${BI_S}><rect class="o" x="4.5" y="10.5" width="15" height="10" rx="2.2"/><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 018 0v2.5M12 14.4v2.2"/></svg>`,
 };
 const bName = (b) => `${b.w}×${b.l}×${b.h}`;
 const bundleCard = (b) => `<article class="bcard${rv}"><a class="bcard__ph" href="/bundles/${b.slug}/" aria-label="The ${b.w} by ${b.l} bundle">${photo(b.photo, { sizes: '(max-width:700px) 100vw, (max-width:1100px) 50vw, 600px' })}<span class="bcard__tag">${b.kicker}</span></a>
@@ -204,7 +206,7 @@ const threeD = () => {
 <div class="bld" role="img" aria-label="3D rendering of a 30 by 40 foot steel garage. Its colors change as you pick them."><img class="bld__base" src="/designer/c/start.webp" width="${DESIGNER.w}" height="${DESIGNER.h}" alt="" loading="lazy" decoding="async">${startLayers}</div></div>
 <div class="d3__tag d3__tag--r"><small>Try a combo</small><div class="combos">${combos}</div></div></div>
 <p class="d3__cap">Tap a color. Every view is a real capture from our 3D building designer. Screen colors vary from painted steel.</p>
-<ol class="d3__steps${rv}"><li><b>Size &amp; style</b><span>Width, length, wall height and roof.</span></li><li><b>Walls, doors &amp; windows</b><span>Place every opening where you want it.</span></li><li><b>Colors</b><span>Roof, walls and trim.</span></li><li><b>Request a quote</b><span>Your design comes straight to our team.</span></li></ol>
+<ol class="d3__steps${rv}"><li><span class="d3__n n">1</span><div><b>Size &amp; style</b><span>Width, length, wall height and roof.</span></div></li><li><span class="d3__n n">2</span><div><b>Walls, doors &amp; windows</b><span>Place every opening where you want it.</span></div></li><li><span class="d3__n n">3</span><div><b>Colors</b><span>Roof, walls and trim.</span></div></li><li><span class="d3__n n">4</span><div><b>Request a quote</b><span>Your design comes straight to our team.</span></div></li></ol>
 <div class="phero__cta"><a class="btn btn--lg" href="${SITE.designToolUrl}" rel="noopener" target="_blank">Open the 3D designer ${ARROW}</a><a class="btn btn--ghost btn--lg" href="/#sg-quote">Just get my price</a></div></div></section>`;
 };
 /*END_D3*/
@@ -329,12 +331,14 @@ function interiorHero({ trail, h1, lead, quiz = false, aside = '', cta = '', chi
 }
 
 // Bundles landing hero, right-hand side: one invoice card. The building (never covered), the six lines, the number.
-const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+// Lower half (owner, Dec 19 2026: "completely redo the icons ... cleaner, more premium"; he picked version C): the six things
+// in white tiles with the BI line icons, two columns, then one line saying the same six are on all four sizes.
 const bundleHeroSizes = () => `<nav class="bh__sz" aria-label="Bundle sizes"><span>Four sizes</span>${BUNDLES.map((b) => `<a class="n" href="/bundles/${b.slug}/" aria-label="The ${b.w} by ${b.l} bundle">${b.w}×${b.l}</a>`).join('')}</nav>`;
 const bundleHeroAside = () => { const b = BUNDLES[2];
   return `<aside class="inv${rv}" aria-label="What is on one bundle invoice"><div class="inv__hd"><small>Shown: the <span class="n">${b.w}×${b.l}×${b.h}</span> bundle</small><b>One invoice <span class="inv__tag">6 in 1</span></b></div>
 <div class="inv__ph">${photo(b.photo, { eager: true, sizes: '(max-width:1000px) 100vw, 46vw' })}</div>
-<ul class="inv__ls">${BUNDLE_STACK.map(([k, h]) => `<li><span class="inv__ic">${BI[k]}</span><b>${h}</b><i class="inv__ok" aria-hidden="true">${CHECK}</i></li>`).join('')}<li class="inv__sum"><span class="inv__ic inv__ic--k n" aria-hidden="true"><span>×4</span></span><b>On all four sizes</b></li></ul>
+<ul class="inv__ls">${BUNDLE_STACK.map(([k, h]) => `<li><span class="inv__ic">${BI[k]}</span><b>${h}</b></li>`).join('')}</ul>
+<p class="inv__all">The same six on all four sizes</p>
 <a class="inv__tot" href="#bundles" aria-label="Your number, sent in writing for your ZIP. See the four bundles."><span>Your number</span><b>Sent in writing for your ZIP</b><i aria-hidden="true">${ARROW}</i></a></aside>`; };
 
 // ================= PAGES =================
