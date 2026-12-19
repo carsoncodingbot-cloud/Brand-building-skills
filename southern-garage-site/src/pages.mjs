@@ -871,8 +871,11 @@ trustPages({ pages, quoteCheck, rcard, GLOGO, STAR }).forEach(add);
 // ---- Six drafts of the "Six things. One invoice." section for the owner to pick from (noindex, not linked) ---- (src/stackvar.mjs)
 import { stackVariations } from './stackvar.mjs';
 stackVariations().forEach(add);
+import { sizeVariations } from './sizesvar.mjs';
 import { newSizePages, newSizeHref, newSizeRows, NEW_SIZE_NOTE } from './newsizes.mjs';
 newSizePages({ interiorHero, heroLayShot, layFig, faqSection, reviewsSection, sizeCard, priceFoot, WARRANTY }).forEach(add);
+// Three drafts of the Sizes & Prices page, built from the home page's product card (preview only, not linked, not indexed).
+sizeVariations({ interiorHero, sizeCard, threeD, insideNumber, quoteCheck, faqSection, priceFoot, SP_FAQ, BY_AREA, LAY_DATE }).forEach(add);
 
 // ---- Blog ----
 add({ path: '/blog/', ld: [crumbLD([['Home', '/'], ['Blog', '/blog/']])], title: 'Steel Building Guides & Advice | Southern Garage Co.', desc: 'Plain-English guides on steel garage costs, gauge, slabs, permits and sizing, from the crew that builds them.',
