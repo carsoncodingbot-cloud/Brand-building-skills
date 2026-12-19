@@ -212,7 +212,8 @@ function quizFirstScreen(html, cfg) {
 // ---------- Page shell ----------
 export function page({ path, title, desc, body, ld = [], noindex = false, quiz = false, ogImage = null, bodyClass = '', preset = null, states = {}, popup = true, bundle = null, bar = null }) {
   const url = abs(path);
-  const robots = noindex ? '<meta name="robots" content="noindex,follow">' : '';
+  // Indexable pages allow the large picture preview in search results; without this tag Google may show only a small thumbnail.
+  const robots = noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">';
   const ldFull = ld.some((o) => o['@id'] === abs('/#business')) ? ld : [...ld, localBusinessLD()];
   const ldAll = ldFull.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const cfg = { webhook: SITE.ghlWebhook, metaPixel: SITE.metaPixel, gtm: SITE.gtm, phone: SITE.phone, phoneHref: SITE.phoneHref, preset, states, popup: SITE.popup, ...(bundle ? { bundle: bundle.pick ? { pick: bundle.pick } : { label: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, size: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, type: 'Garage' } } : {}), ...(SITE.offer && SITE.offer.on ? { offer: SITE.offer } : {}), ...(SITE.xmas ? { xmas: SITE.xmas } : {}) };

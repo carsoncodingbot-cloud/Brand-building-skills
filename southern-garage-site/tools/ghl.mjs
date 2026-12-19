@@ -103,7 +103,14 @@ function convert(file) {
   // GoHighLevel pages carry no canonical tag of their own. The page's own address (one form, no trailing slash) is taken
   // from the build and added to <head> when the page loads, unless a canonical is already there. Hidden pages get none.
   const canonical = noindex ? '' : pick(/<link rel="canonical" href="([^"]*)"/, head);
-  const canonJS = canonical ? `<script>(function(){try{var d=document,h=d.head;if(h&&!h.querySelector('link[rel="canonical"]')){var l=d.createElement('link');l.rel='canonical';l.href=${JSON.stringify(canonical)};h.appendChild(l);}}catch(e){}})();</script>` : '';
+  // The same goes for the robots tag: GoHighLevel's page head has none. A page that is hidden in the build gets "noindex" here as a
+  // second lock (the first is the page's own "hide from search" setting in GoHighLevel); every other page allows the large
+  // picture preview in search results. Neither is added when the page head already carries a robots tag.
+  const robotsWant = noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large';
+  const canonJS = `<script>(function(){try{var d=document,h=d.head;if(!h)return;${canonical ? `if(!h.querySelector('link[rel="canonical"]')){var l=d.createElement('link');l.rel='canonical';l.href=${JSON.stringify(canonical)};h.appendChild(l);}` : ''}if(!h.querySelector('meta[name="robots"]')){var m=d.createElement('meta');m.name='robots';m.content=${JSON.stringify(robotsWant)};h.appendChild(m);}}catch(e){}})();</script>`;
+  // The picture shown when the page is shared (Facebook, iMessage, Slack). Those services do not run scripts, so it cannot be
+  // added from inside the paste: it goes in the page's own settings in GoHighLevel, from the "Social image" column of pages.csv.
+  const social = absAssets(`"${pick(/<meta property="og:image" content="([^"]*)"/, head)}"`).slice(1, -1);
   const ld = (head.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || []).map(absAssets);
   const bodyOpen = html.match(/<body([^>]*)>/);
   const bodyClass = pick(/class="([^"]*)"/, bodyOpen[1]).trim();
@@ -136,7 +143,7 @@ function convert(file) {
     ...ld,
     `</div>`,
   ].join('\n');
-  return { path, slug, title, desc, noindex, canonical, block };
+  return { path, slug, title, desc, noindex, canonical, social, block };
 }
 
 rmSync(OUT, { recursive: true, force: true });
@@ -151,8 +158,12 @@ for (const f of pages()) {
 const depth = (p) => (p.path === '/' ? 0 : p.path.split('/').length - 1);
 rows.sort((a, b) => depth(a) - depth(b) || a.path.localeCompare(b.path));
 const q = (s) => `"${String(s).replace(/"/g, '""')}"`;
-writeFileSync(join(OUT, 'pages.csv'), ['GHL page path,Paste file,SEO title,SEO description,Hide from search,Canonical',
-  ...rows.map((p) => [p.path, `pages/${p.slug}.txt`, p.title, p.desc, p.noindex ? 'yes' : 'no', p.canonical].map(q).join(','))].join('\n') + '\n');
+writeFileSync(join(OUT, 'pages.csv'), ['GHL page path,Paste file,SEO title,SEO description,Hide from search,Canonical,Social image',
+  ...rows.map((p) => [p.path, `pages/${p.slug}.txt`, p.title, p.desc, p.noindex ? 'yes' : 'no', p.canonical, p.social].map(q).join(','))].join('\n') + '\n');
+// For GoHighLevel's own search settings: the robots.txt text, and the full list of addresses that belong in the sitemap
+// (hidden pages left out). GoHighLevel writes its own robots.txt and sitemap.xml, so these two files are the text to match.
+writeFileSync(join(OUT, 'robots.txt'), readFileSync(join(DIST, 'robots.txt'), 'utf8'));
+writeFileSync(join(OUT, 'sitemap-addresses.txt'), rows.filter((p) => !p.noindex && p.path !== '/404.html').map((p) => p.canonical).join('\n') + '\n');
 // Old addresses that must forward (301) to their new page, for GoHighLevel's Settings > URL Redirects. An old path that
 // keeps its address on the new site (for example /about) needs no redirect and is left out.
 const noSlash = (u) => (u.length > 1 && u.endsWith('/') ? u.slice(0, -1) : u);
@@ -165,8 +176,12 @@ What is in this folder
               content and behaviour (JavaScript) are all inside it. One paste per page.
   pages.csv   the list: which file goes on which page path, with the SEO title and
               description to type into that page's settings, whether it is hidden
-              from search, and its canonical address (already inside the paste file).
+              from search, its canonical address (already inside the paste file) and
+              the picture to set as the page's social sharing image.
   redirects.csv   old page addresses and the new page each one forwards to (301).
+  robots.txt  the text for the site's robots.txt setting in GoHighLevel.
+  sitemap-addresses.txt   every address that belongs in the sitemap. Hidden pages
+              and old addresses that now forward are not in it.
 
 Put a page live (do the home page first: pages/home.txt)
   1. In GoHighLevel open your website and add a NEW blank page. Give it a test
@@ -176,6 +191,8 @@ Put a page live (do the home page first: pages/home.txt)
      page: the paste has its own.
   3. Open the .txt file, select all, copy. Open the element's code editor, paste, save.
   4. Page settings > SEO: copy the title and description for that page from pages.csv.
+     If the settings offer a canonical address and a social sharing image, fill them
+     from the same row. A row marked "Hide from search: yes" must be hidden there too.
   5. Save, publish, open the test address on your phone and your computer.
      Send yourself one test quote and check it lands in GoHighLevel.
   6. Happy with it? Change the page path to the real one from pages.csv

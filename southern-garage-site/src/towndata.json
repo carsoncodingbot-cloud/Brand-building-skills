@@ -45,14 +45,14 @@
     "topic": "homeowner_permit",
     "claim": "Property owners may act as their own contractor if they give direct, onsite supervision of all work not done by licensed contractors.",
     "quote": "Owners of property when acting as their own contractor and providing direct, onsite supervision themselves of all work not performed by licensed contractors",
-    "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.103.html",
+    "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.103.html",
     "source_name": "Florida Statutes 489.103"
    },
    {
     "topic": "contractor_license",
     "claim": "Acting as a contractor in Florida without being registered or certified is prohibited.",
     "quote": "Engage in the business or act in the capacity of a contractor or advertise himself or herself or a business organization as available to engage in the business or act in the capacity of a contractor without being duly registered or certified",
-    "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.127.html",
+    "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0489/Sections/0489.127.html",
     "source_name": "Florida Statutes 489.127"
    },
    {
@@ -66,21 +66,21 @@
     "topic": "farm_exemption",
     "claim": "Nonresidential farm buildings on farms are excluded from the Florida Building Code.",
     "quote": "(c) Nonresidential farm buildings on farms. (d) Temporary buildings or sheds used exclusively for construction purposes.",
-    "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.73.html",
+    "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.73.html",
     "source_name": "Florida Statutes 553.73(10)"
    },
    {
     "topic": "state_code",
     "claim": "The Florida Building Code applies statewide; updates take effect for use statewide without local adoption.",
     "quote": "is deemed adopted for use statewide without adoptions by local government.",
-    "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.73.html",
+    "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.73.html",
     "source_name": "Florida Statutes 553.73"
    },
    {
     "topic": "state_code",
     "claim": "The state adopts an updated Florida Building Code every 3 years.",
     "quote": "The commission shall adopt an updated Florida Building Code every 3 years through review of the most current updates of the International Building Code",
-    "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.73.html",
+    "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0553/Sections/0553.73.html",
     "source_name": "Florida Statutes 553.73"
    }
   ],
@@ -7950,7 +7950,7 @@
    "address": "392 N Main St, Crossville, TN 38555",
    "url": "https://crossvilletn.gov/department/codes-enforcement/"
   },
-  "portal": "http://www.mygovernmentonline.org/",
+  "portal": "https://www.mygovernmentonline.org/",
   "facts": [
    {
     "topic": "permit_exempt",
@@ -12461,42 +12461,42 @@
     "topic": "placement",
     "claim": "Slidell's development code does not allow carports, garages or accessory buildings in front yards.",
     "quote": "Carports, garages, and accessory buildings are not allowed in front yards.",
-    "url": "http://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
+    "url": "https://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
     "source_name": "City of Slidell Unified Development Code (updated Aug. 25, 2026)"
    },
    {
     "topic": "setback",
     "claim": "Under Slidell's development code, accessory buildings need a minimum 5 foot side yard setback and a minimum 5 foot rear yard setback.",
     "quote": "B. Side yards. Minimum setback of 5 feet. Accessory buildings shall not encroach into servitudes or easements. C. Rear yards. Minimum setback of 5 feet.",
-    "url": "http://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
+    "url": "https://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
     "source_name": "City of Slidell Unified Development Code (updated Aug. 25, 2026)"
    },
    {
     "topic": "max_height",
     "claim": "Under Slidell's development code, an accessory building may not exceed 16 feet in height or cover more than 25 percent of the rear yard.",
     "quote": "An accessory building shall not exceed 16 feet in height and shall not occupy more than 25 percent of the rear yard.",
-    "url": "http://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
+    "url": "https://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
     "source_name": "City of Slidell Unified Development Code (updated Aug. 25, 2026)"
    },
    {
     "topic": "plans_required",
     "claim": "Slidell requires a plat of survey showing all existing buildings on the lot with the building permit application for an accessory building.",
     "quote": "A copy of a plat of survey showing all existing buildings on the lot or parcel of land where the accessory building is to be located shall be submitted with the required building permit application.",
-    "url": "http://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
+    "url": "https://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
     "source_name": "City of Slidell Unified Development Code (updated Aug. 25, 2026)"
    },
    {
     "topic": "permit_exempt",
     "claim": "Slidell requires building permits for all accessory buildings, but charges no permit fee for a detached accessory building under 100 square feet unless it will have plumbing or electricity.",
     "quote": "a permit fee shall not be charged for a detached accessory building having less than 100 square feet of area unless such structure will have plumbing or electricity",
-    "url": "http://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
+    "url": "https://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
     "source_name": "City of Slidell Unified Development Code (updated Aug. 25, 2026)"
    },
    {
     "topic": "fee",
     "claim": "Slidell's permit fee for residential new construction, accessory structures or additions is $0.30 per square foot of building area under beam, with a $50.00 minimum.",
     "quote": "Residential New $0.30 per square foot of building area of project under beam; Minimum Construction, Accessory $50.00 Structure, or Addition",
-    "url": "http://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
+    "url": "https://myslidell.com/wp-content/uploads/2026/09/Unified-Development-Code-Updated-25AUG26.pdf",
     "source_name": "City of Slidell Unified Development Code (updated Aug. 25, 2026)"
    },
    {
@@ -13421,49 +13421,49 @@
     "topic": "placement",
     "claim": "Under the joint zoning rules for Bardstown and Nelson County, accessory buildings may not sit in any required front yard setback.",
     "quote": "Accessory structures shall not be located within any required front yard setback.",
-    "url": "http://www.ncpz.com/pdf/Zoning-Regulations-2026.pdf",
+    "url": "https://ncpz.com/pdf/Zoning-Regulations-2026.pdf",
     "source_name": "Zoning Regulations for Bardstown, Bloomfield, Fairfield, New Haven, and Nelson County, 2026, Section 9.4"
    },
    {
     "topic": "max_height",
     "claim": "Under the joint zoning rules, an accessory building may not be taller than the main building and must be smaller in scale.",
     "quote": "Accessory structures shall not exceed the height of the principal structure and shall be subordinate in scale to the principal structure.",
-    "url": "http://www.ncpz.com/pdf/Zoning-Regulations-2026.pdf",
+    "url": "https://ncpz.com/pdf/Zoning-Regulations-2026.pdf",
     "source_name": "Zoning Regulations for Bardstown, Bloomfield, Fairfield, New Haven, and Nelson County, 2026, Section 9.4"
    },
    {
     "topic": "other",
     "claim": "Per the commission's 2015 accessory structure checklist, a notarized Affidavit for Personal Use is needed when the structure is over 1,152 square feet.",
     "quote": "Notarized Affidavit for Personal Use, if structure is over 1,152 square feet",
-    "url": "http://www.ncpz.com/pdf/Accessory%20Structures%20&%20Additions.pdf",
+    "url": "https://ncpz.com/pdf/Accessory%20Structures%20&%20Additions.pdf",
     "source_name": "Joint City-County Planning Commission of Nelson County, Accessory Structures Zoning Compliance Permit Checklist (revised 9-8-2015)"
    },
    {
     "topic": "fee",
     "claim": "Under the joint zoning rules, zoning compliance permit fees are waived for qualified agricultural structures.",
     "quote": "Zoning compliance permit fees shall be waived for qualified agricultural structures",
-    "url": "http://www.ncpz.com/pdf/Zoning-Regulations-2026.pdf",
+    "url": "https://ncpz.com/pdf/Zoning-Regulations-2026.pdf",
     "source_name": "Zoning Regulations for Bardstown, Bloomfield, Fairfield, New Haven, and Nelson County, 2026, Article 3"
    },
    {
     "topic": "permit_required",
     "claim": "The Joint City-County Planning Commission of Nelson County requires a zoning compliance permit to build, add to, move or place any building or structure.",
     "quote": "A zoning compliance permit is required for any construction, alteration, addition to, demolition, and placement of buildings and structures",
-    "url": "http://www.ncpz.com/zoning",
+    "url": "https://ncpz.com/zoning",
     "source_name": "Joint City-County Planning Commission of Nelson County, Zoning Compliance Permits page"
    },
    {
     "topic": "setback",
     "claim": "Under the joint zoning rules, accessory buildings need at least 5 feet of rear and side setback, or 6 feet along a platted alley.",
     "quote": "The minimum rear and side yard setbacks shall be five (5) feet. If an accessory structure is located along a platted alley, the minimum rear and side yard setback along a platted alley shall be six (6) feet.",
-    "url": "http://www.ncpz.com/pdf/Zoning-Regulations-2026.pdf",
+    "url": "https://ncpz.com/pdf/Zoning-Regulations-2026.pdf",
     "source_name": "Zoning Regulations for Bardstown, Bloomfield, Fairfield, New Haven, and Nelson County, 2026, Section 9.4"
    },
    {
     "topic": "plans_required",
     "claim": "Per the commission's 2015 checklist, the accessory building permit needs a site plan drawn to scale showing lot size and the location and size of all buildings.",
     "quote": "Site plan, drawn to scale and showing the following information: lot/tract dimensions, location and dimensions of all proposed and existing buildings and structures",
-    "url": "http://www.ncpz.com/pdf/Accessory%20Structures%20&%20Additions.pdf",
+    "url": "https://ncpz.com/pdf/Accessory%20Structures%20&%20Additions.pdf",
     "source_name": "Joint City-County Planning Commission of Nelson County, Accessory Structures Zoning Compliance Permit Checklist (revised 9-8-2015)"
    }
   ]
@@ -14849,7 +14849,7 @@
    "name": "Wood County Building Inspection",
    "phone": "419-354-9190",
    "address": "One Courthouse Square, Bowling Green, OH 43402",
-   "url": "http://wcbinspect.co.wood.oh.us/588/Residential-Info"
+   "url": "https://wcbinspect.co.wood.oh.us/588/Residential-Info"
   },
   "portal": "https://permits.bgohio.gov",
   "facts": [
@@ -14892,14 +14892,14 @@
     "topic": "permit_exempt",
     "claim": "Where Wood County Building Inspection issues permits, its code says no permit is needed for a one-story residential accessory building of 200 square feet or less.",
     "quote": "No permit is required for a residential accessory building one story in height and 200 sq. ft. or less.",
-    "url": "http://wcbinspect.co.wood.oh.us/DocumentCenter/View/2435/Administrative-Code-PDF",
+    "url": "https://wcbinspect.co.wood.oh.us/DocumentCenter/View/2435/Administrative-Code-PDF",
     "source_name": "Wood County Building Inspection, Administrative Code"
    },
    {
     "topic": "fee",
     "claim": "Where Wood County Building Inspection issues permits, residential building permit fees are a $75 base fee plus 20 cents per square foot of gross floor area, counting garages.",
     "quote": "Residential fees based on gross floor area including garage and basement, but not including crawl areas. Fee Type Fee Base Fee $75 Fee Per Square Foot 20 cents",
-    "url": "http://wcbinspect.co.wood.oh.us/587/Permit-Fees",
+    "url": "https://wcbinspect.co.wood.oh.us/587/Permit-Fees",
     "source_name": "Wood County Building Inspection, Permit Fees"
    }
   ]

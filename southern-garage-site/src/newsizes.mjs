@@ -121,7 +121,7 @@ ${wallsOf(l).length ? `<div class="eyebrow" style="margin-top:34px">Wall by wall
     path: n.path, quiz: true, preset: { size: `${lay.w}x${lay.l}x${lay.h}` }, ogImage: lay.views[0].src,
     ld: [crumbLD(trail), faqLD(faq), ...n.lays.map(productLD).filter(Boolean)],
     title: `${plain} Metal ${noun[0].toUpperCase() + noun.slice(1)}: Price & Specs | Southern Garage Co.`,
-    desc: `${plain}x${lay.h} metal ${noun} ${openShort}: ${price1 ? `typically ${price1} plus tax for the building, delivered and installed` : 'priced on your written quote'}. ${areaRow(lay)}. Slab quoted as a separate line.`,
+    desc: `${plain}x${lay.h} metal ${noun} ${openShort}: ${price1 ? `typically ${price1} plus tax for the building, delivered and installed` : 'priced on your written quote'}. ${areaRow(lay)}. Slab quoted separately.`,
     body: `${interiorHero({ trail, h1: `${name} steel ${noun}`, lead, quiz: true })}
 ${n.lays.map((l) => gallery(l) + priceBlock(l) + spec(l)).join('')}${reviewsSection()}${compare}
 ${faqSection(faq, true, `${name}: your questions.`)}${ctaBand()}`,
