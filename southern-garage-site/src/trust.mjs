@@ -98,7 +98,7 @@ ${band}${script}`;
 const TO_SIZES = 'on our <a href="/sizes-and-prices/">sizes and prices page</a>';
 const GROUPS = [
   ['price', 'Price and financing', [
-    ['/sizes-and-prices/', 'How much does a steel building cost?', { fix: [['in the table on this page', TO_SIZES]] }],
+    ['/sizes-and-prices/', 'How much does a steel building cost?', { fix: [['is on this page', `is ${TO_SIZES}`]] }],
     ['/sizes-and-prices/', 'What do the two prices include?'],
     ['/sizes-and-prices/', 'Are these sale prices?', { q: 'Are the prices on this site sale prices?' }],
     ['#quote-check', 'How long is the price good?'],
