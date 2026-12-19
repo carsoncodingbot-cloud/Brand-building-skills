@@ -867,8 +867,9 @@ const priceTable = () => `<div class="hv-lad hv-lad--c is-open" data-hv-lad><div
 <ol>${BY_AREA.map((s) => { const p = priceOf(s.slug);
   return `<li class="hv-lad__r" data-hv-size="${s.w}x${s.l}"><a class="hv-lad__sz" href="/steel-buildings/${s.slug}/">${ladPh(s)}<b class="n">${XS(s.w, s.l, s.h)}</b><span><span>${esc(s.label)}</span> · <span class="n hv-nw">${num(s.w * s.l)} sq ft</span></span></a><span class="hv-lad__p hv-lad__p1"><small>Building only</small><span><b class="n">${p.only}</b><i>+ tax</i></span></span><span class="hv-lad__p hv-lad__p2"><small>Building + slab</small><span><b class="n">${p.slab}</b><i>+ tax</i></span></span><a class="hv-lad__go" href="#sg-quote" data-hv-quote="${qAttr({ building_type: 'Garage', size: `${s.w}x${s.l}x${s.h}` })}" data-hv-pick="${XS(s.w, s.l, s.h)} garage" aria-label="${BTN}: ${s.w} by ${s.l}"><span class="hv-lad__gt">${BTN}</span> ${ARROW}</a></li>`; }).join('')}</ol></div>`;
 // Round 17: the fold holds the table only; the small print under it is the live section's own, shown (liveNotes)
-const priceFold = () => `<details class="hv-pl" id="prices" data-hv-pl><summary class="hv-pl__btn"><span>All ${BY_AREA.length} prices in one list</span>${CHEV}</summary>
-<div class="hv-pl__body">${priceTable()}</div></details>`;
+// Dec 19 2026 (owner: "we have way way more than 9 sizes"): the fold says it is the standard sizes, and links to every building
+const priceFold = (p) => `<details class="hv-pl" id="prices" data-hv-pl><summary class="hv-pl__btn"><span>The ${BY_AREA.length} standard sizes in one list</span>${CHEV}</summary>
+<div class="hv-pl__body">${priceTable()}<p class="hv-pl__all"><a class="lnk" href="/sizes-and-prices/">See all ${p.ALL_N} buildings and prices ${ARROW}</a></p></div></details>`;
 // Round 17: the live sizes section's two lines of small print, word for word and shown as on live (the price note, with its
 // effective date, and "Shown in Pewter Gray with a black roof and trim. The images are illustrations of each size."), taken
 // from pages.mjs buildingsSection at build time. The build stops if either is gone.
@@ -888,7 +889,7 @@ const liveNotes = (p) => { const m = p.buildingsSection().match(/<p class="note 
 const railBlock = (p, { kicker = '', row = '', sub = '' } = {}) => { const n = BY_AREA.length;
   return `${kicker}<div class="cards hv-prail" data-hv-rail-track data-hv-count="${n}"${row ? ` data-hv-row="${row}"` : ''} role="region" aria-label="Our ${n} standard buildings, scroll sideways for more">${BY_AREA.map((s) => productCard(p, s, true)).join('')}</div>
 ${askRow(p)}
-<div class="hv-pr__row">${priceFold()}</div>
+<div class="hv-pr__row">${priceFold(p)}</div>
 ${liveNotes(p)}`; };
 // Round 16: the live sizes section's own heading and lead, word for word (pages.mjs buildingsSection)
 const liveSizesHead = (p) => { const m = p.buildingsSection().match(/<div class="eyebrow">Our buildings<\/div><h2>([^]*?)<\/h2><\/div><p class="lead">([^<]*)<\/p>/); if (!m) throw new Error('round 16: live sizes heading not found'); return { h: m[1], lead: m[2] }; };
@@ -915,8 +916,8 @@ const ansBar = (id) => {
 // Round 19 A4: heading and lead on the left, the search, its hint and the nine sizes on the right (one column on phones); then
 // the answer bar and the row; under the row the live sizes heading and lead (word for word) open "What each price covers".
 const story3 = (p) => { const n = BY_AREA.length, lv = liveSizesHead(p);
-  return `<section class="sec hv-st hv-pr" id="sizes" data-hv-r10><div class="wrap"><div class="hv-st__top"><div class="hv-st__tool"><div class="hv-st__hd">${PM_HEAD}<p class="lead">Type a size, or pick one of our ${n} buildings below. Each shows its price on its own and with our slab.</p>
-<p class="hv-st__hint">Or type any size, like <span class="n hv-nw">28x36</span> or <span class="n hv-nw">30x50x14</span>. Need a carport? <a class="o" href="/steel-carports/">See our carports</a></p></div>
+  return `<section class="sec hv-st hv-pr" id="sizes" data-hv-r10><div class="wrap"><div class="hv-st__top"><div class="hv-st__tool"><div class="hv-st__hd">${PM_HEAD}<p class="lead">Type a size, or pick one of our ${n} standard sizes below. Each shows its price on its own and with our slab.</p>
+<p class="hv-st__hint">Or type any size, like <span class="n hv-nw">28x36</span> or <span class="n hv-nw">30x50x14</span>. Carports, lean-tos, RV covers and barns: <a class="o" href="/sizes-and-prices/">see all <span class="n">${p.ALL_N}</span> buildings</a></p></div>
 <div class="hv-st__ask">${finder({ id: 'hv3', variant: 'hero', go: 'See my price', placeholder: 'Like 30x40', hint: HINT3 })}
 ${sizeStrip('hv3')}</div></div></div>
 ${spot3()}<div class="hv-st__rail">${subHead(lv)}${ansBar('hv3')}${railBlock(p, { row: 'hv3' })}</div></div></section>`; };

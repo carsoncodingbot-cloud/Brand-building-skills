@@ -7,6 +7,7 @@ import { SITE, SIZES, LAYOUTS, LAYOUT_GROUPS, CARPORTS, BARN_LAYOUT, LAYOUT_PRIC
 import { esc, num, abs, ARROW, priceOf } from './lib.mjs';
 
 const rv = ' rv';
+const LAY_DATE = new Date(`${LAYOUT_PRICE.effective}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const STD = new Set(SIZES.map((s) => `${s.w}x${s.l}`));
 const dollars = (p) => +String(p).replace(/[^\d.]/g, '');
 const sizeName = (l) => (l.name.match(/^\d+×\d+×\d+/) || [`${l.w}×${l.l}×${l.h}`])[0];
@@ -78,7 +79,7 @@ const items = (p) => {
   return out.sort((a, b) => a.sort - b.sort || (dollars(a.cells[0][1]) || 9e9) - (dollars(b.cells[0][1]) || 9e9)); };
 
 
-const FOOT = (p) => `<div class="sz-foot">${p.priceFoot('note')}<p class="note">Layout and carport prices are for the building or carport only, delivered and installed, plus tax. The concrete slab is a separate line on your written quote. Layout and carport prices effective ${p.LAY_DATE}. The pictures are illustrations made from our 3D drawings, not photos of a customer’s job. Standard sizes are shown in Pewter Gray with a black roof and trim.</p></div>`;
+const FOOT = (p) => `<div class="sz-foot">${p.priceFoot('note')}<p class="note">Layout and carport prices are for the building or carport only, delivered and installed, plus tax. The concrete slab is a separate line on your written quote. Layout and carport prices effective ${LAY_DATE}. The pictures are illustrations made from our 3D drawings, not photos of a customer’s job. Standard sizes are shown in Pewter Gray with a black roof and trim.</p></div>`;
 const ASK = `<aside class="sz-ask${rv}"><div><h3>Need a different size?</h3><p>Every building is built to order. Tell us the width and length and we’ll price it.</p></div><a class="btn" href="#sg-quote">Price my size ${ARROW}</a></aside>`;
 const finder = (id) => `<form class="sz-find" role="search" data-sz-find onsubmit="return false"><label class="sr" for="${id}">Type a size, like 30x40</label><svg ${S}><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="${id}" type="search" inputmode="search" autocomplete="off" placeholder="Type a size, like 30x40" data-sz-q><button type="button" class="sz-find__x" data-sz-clr aria-label="Clear" hidden><svg ${S}><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>`;
 const count = (its, k) => its.filter((x) => has(x, k)).length;
@@ -229,7 +230,7 @@ const layLD = (it) => { const l = it.lay, what = it.noun === 'carport' ? 'Carpor
 
 // A building-type page links straight to its own kind here: [kind, the link's words].
 export const KIND_LINK = { 'steel-garages': ['garage', 'Garage prices'], 'steel-workshops': ['shop', 'Workshop prices'], 'steel-barns': ['barn', 'Barn prices'], 'steel-carports': ['carport', 'Carport prices'], 'rv-covers': ['rv', 'RV cover prices'], 'commercial-steel-buildings': ['com', 'Commercial prices'] };
-// p: { BY_AREA, priceFoot, LAY_DATE, productLD } from pages.mjs
+// p: { BY_AREA, priceFoot, productLD } from pages.mjs
 export const sizeShowcase = (p) => { const its = items(p), priced = its.filter((x) => x.std || x.lay.prices.length);
   // every stored price, to say where the list starts and ends (nothing is computed: the two ends are printed as stored)
   const all = priced.flatMap((x) => (x.std ? [[x.cells[0][1], x.name, ''], [x.cells[1][1], x.name, ' with its concrete slab']] : x.lay.prices.map(([, pz]) => [pz, x.name, ''])));
