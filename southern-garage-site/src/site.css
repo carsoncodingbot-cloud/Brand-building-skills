@@ -143,6 +143,9 @@ a:hover>.ph img,.tile:hover .ph img{transform:scale(1.05)}
   .pscene img{--fade:linear-gradient(180deg,transparent 4%,#000 42%),linear-gradient(270deg,transparent 0,#000 130px);display:block;width:100%;height:auto;margin-top:-18%;-webkit-mask-image:var(--fade);-webkit-mask-composite:source-in;mask-image:var(--fade);mask-composite:intersect}
   .pscene .ptag{position:absolute;left:max(var(--gut),calc((100vw - var(--wrap))/2));bottom:calc(4% + 24px)}
   @media(min-width:1680px){.pscene{align-self:flex-end;width:1040px;max-width:none;margin-left:0}.pscene img{--fade:linear-gradient(180deg,transparent 4%,#000 42%),linear-gradient(270deg,transparent 0,#000 130px),linear-gradient(90deg,transparent 0,#000 150px)}.pscene .ptag{left:236px}}
+  /* a drawn design is centred in its picture, so its scene stops at the quiz card instead of sliding under it: the whole building stays in view */
+  .pscene--w{margin-right:-20px}.pscene--w img{--fade:linear-gradient(180deg,transparent 4%,#000 40%),linear-gradient(270deg,transparent 0,#000 44px)}
+  @media(min-width:1680px){.pscene--w{width:auto;align-self:stretch;margin-left:-150px}.pscene--w img{--fade:linear-gradient(180deg,transparent 4%,#000 40%),linear-gradient(270deg,transparent 0,#000 44px),linear-gradient(90deg,transparent 0,#000 150px)}.pscene--w .ptag{left:150px}}
   /* 2: the whole photo in a frame under the headline */
   .pframe{position:relative;margin-top:34px;border:2px solid var(--t1);border-radius:20px;box-shadow:0 5px 0 var(--t1);overflow:hidden;background:#fff}
   .pframe img{display:block;width:100%;height:auto}
@@ -1279,6 +1282,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 /* a standard size's three views on its size page: the same switcher, with 3:2 pictures, resting in the spec column */
 .lay__media.lay__media--sv{position:static;margin-top:22px}.lay__media--sv .lay__sw--v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .lay__media--sv .lay__sw--v .lay__v{flex-direction:column;align-items:stretch;gap:6px;min-height:0;padding:5px 5px 9px;text-align:center;font-size:12.5px}.lay__media--sv .lay__sw--v .lay__v img{width:100%;height:auto;aspect-ratio:1280/850}
+.lay__media--w .lay__sw--v .lay__v img{aspect-ratio:16/9}
 .lay__sw .lay__v{padding:5px 16px 5px 5px;border-radius:14px}
 .lay__sw .lay__v img{display:block;flex:none;width:80px;height:45px;border-radius:9px;background:var(--surface2)}
 .lay__pr{margin-top:22px;padding:18px 20px 16px;border:2px solid var(--t1);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--t1)}

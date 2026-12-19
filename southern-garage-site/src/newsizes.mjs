@@ -10,7 +10,8 @@
 //   - Lines the site already says of every building: delivery and install in the price, permits and stamped drawings extra
 //     (PRICE_INFO.extras), the 6-month price lock, the typical delivery window, the warranty line, colors picked from the chart.
 //   - Floor area is the spec's own figure. The only arithmetic is floor area differences against the standard sizes.
-// Reuses the site's own classes only (sec, kv, prc, lay__fig, lay__pr, cards, checks); site.css is not touched.
+// Same page design as the nine standard size pages: hero with the building picture, price cards, spec sheet with the
+// tap-through pictures (heroLayShot and layFig from pages.mjs). Reuses the site's own classes only; site.css is not touched.
 import { SITE, SIZES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, LAYOUT_PRICE } from './data.mjs';
 import { esc, num, abs, ARROW, crumbLD, faqLD, ctaBand } from './lib.mjs';
 
@@ -58,7 +59,7 @@ export const newSizeHref = (lay) => { const n = lay && BY_ID.get(lay.id); return
 export const newSizeList = () => (NEW.length ? `<div class="lay__pr${rv}" style="margin-top:28px"><p class="lay__prh">More buildings with a typical price, building only</p><ul>${NEW.flatMap((n) => n.lays.flatMap((lay) => lay.prices.map(([k, p]) => `<li><span class="lay__lbl"><a href="${n.path}" class="o"><b class="n">${dims(lay)}</b></a> ${k ? `${k}. ` : ''}${openRows(lay).map(([a, b]) => `${a}: ${b}`).join(' · ')}</span><span class="lay__amt"><b class="n">${p}</b> <small>+ tax</small></span></li>`))).join('')}</ul><p class="lay__prn">${LAYOUT_PRICE.short} ${NOT_QUOTE} Effective ${LAY_DATE}. These sizes have one typical price each, for the building only.</p></div>` : '');
 
 // ---------- The pages ----------
-export const newSizePages = ({ interiorHero, faqSection, reviewsSection, sizeCard, priceFoot, WARRANTY }) => NEW.map((n) => {
+export const newSizePages = ({ interiorHero, heroLayShot, layFig, faqSection, reviewsSection, sizeCard, priceFoot, WARRANTY }) => NEW.map((n) => {
   const lay = n.lays[0], noun = nounOf(lay), name = `${n.w}×${n.l}`, plain = `${n.w}x${n.l}`, grp = LAYOUT_GROUPS.find((g) => g.id === lay.group);
   const trail = [['Home', '/'], ['Steel buildings', '/steel-buildings/'], [name, n.path]];
   const near = nearest(n), others = NEW.filter((x) => x !== n);
@@ -66,27 +67,20 @@ export const newSizePages = ({ interiorHero, faqSection, reviewsSection, sizeCar
   const walls = wallsOf(lay), wallSay = walls.map(([w, d]) => `${w.toLowerCase()}: ${low(d)}`).join('; ');
   const price1 = lay.prices.length === 1 ? lay.prices[0][1] : '';
 
-  // Pictures: every view, whole, at its own shape (lay__fig: width 100%, height auto). Each one says it is an illustration.
-  const fig = (l, v) => `<figure class="lay__fig${rv}"><a href="${v.big}" target="_blank" rel="noopener" aria-label="Open the ${esc(v.label.toLowerCase())} view full size"><img src="${v.src}" srcset="${v.small} 640w, ${v.src} 1280w, ${v.big} 2560w" sizes="${l.views.length > 2 ? '(max-width:640px) 100vw, (max-width:1100px) 50vw, 400px' : '(max-width:1100px) 100vw, 600px'}" width="1280" height="720" alt="${esc(v.alt)}" loading="lazy" decoding="async"></a><figcaption><b>Illustration</b>, ${esc(v.label.toLowerCase())}: ${esc(v.alt.replace(/^Illustration: /, '').replace(/^an? /, 'the '))}.</figcaption></figure>`;
-  const gallery = (l) => `<section class="sec sec--paper" id="pictures"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">${l.views.length > 1 ? `${l.views.length} views` : 'The picture'}</div><h2>The ${nw(name)}, ${l.views.length > 1 ? `from ${l.views.length === 2 ? 'two' : l.views.length === 3 ? 'three' : num(l.views.length)} corners` : 'as drawn'}.</h2></div><p class="lead">${l.views.length > 1 ? `Seen from ${l.views.map((v) => `the ${v.label.toLowerCase()}`).join(l.views.length > 2 ? ', ' : ' and ').replace(/, (the [^,]+)$/, ' and $1')}` : `Seen from the ${l.views[0].label.toLowerCase()}`}. These are all the views we have drawn of the ${dims(l)}.</p></div>
-<div class="${l.views.length > 2 ? 'cards cards--3' : l.views.length === 2 ? 'split' : ''}"${l.views.length === 1 ? ' style="max-width:760px"' : ''}>${l.views.map((v) => fig(l, v)).join('')}</div>
-<p class="note">Illustrations made from our 3D drawing of this ${noun}, not a photo of a customer’s job. Shown: ${l.shown}. Tap one to open it full size.</p></div></section>`;
-
   // Price: the building-only price as stored. The slab has no number for this size, so it says where it goes.
-  const priceBlock = (l) => `<section class="sec prc" id="price"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">The price</div><h2>What the ${nw(name)} costs.</h2></div><p class="lead">${PRICE_INFO.line}</p></div>
+  const priceBlock = (l) => `<section class="sec sec--paper prc" id="price"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">The price</div><h2>What the ${nw(name)} costs.</h2></div><p class="lead">${PRICE_INFO.line}</p></div>
 <div class="prc__grid${rv}">${l.prices.length ? l.prices.map(([k, p]) => `<div class="prc__card"><span class="twn__lab">${k || 'Building only'}</span><b class="prc__n n">${p}<small>plus tax</small></b><ul class="bcard__in"><li><span class="n">${feet(l)} steel ${noun}</span></li>${openRows(l).map(([a, b]) => `<li><span>${a}: ${b}</span></li>`).join('')}<li><span>Delivery and install</span></li></ul></div>`).join('') : `<div class="prc__card"><span class="twn__lab">Building only</span><p class="lead">On your written quote.</p></div>`}
 <div class="prc__card"><span class="twn__lab">Concrete slab</span><p class="lead" style="color:var(--t1)">A separate line on your written quote. We pour the concrete too: ask for the slab with your ${nw(name)} and it goes on the same invoice as the steel, the doors, delivery and install.</p><p style="margin-bottom:12px"><a class="lnk" style="min-height:44px" href="/concrete-slabs/">How we pour the slab ${ARROW}</a></p></div></div>
-<div class="prc__foot${rv}"><p class="twn__src">${LAYOUT_PRICE.short} ${NOT_QUOTE} Effective ${LAY_DATE}.</p><div class="phero__cta">${quoteBtn(l)}<a class="btn btn--ghost" href="/financing/">Financing with Hearth</a></div></div></div></section>`;
+<div class="prc__foot${rv}"><p class="twn__src">${LAYOUT_PRICE.short} ${PRICE_INFO.extras} ${NOT_QUOTE} Effective ${LAY_DATE}.</p><div class="phero__cta">${quoteBtn(l)}<a class="btn btn--ghost" href="/financing/">Financing with Hearth</a></div></div></div></section>`;
 
-  // Spec sheet, what is in the price and what is not.
+  // Spec sheet, laid out like the nine standard size pages (Dec 19 2026, owner: "where is the photo ... why can't I tap through
+  // the photos like other building pages ... the spec sheet is confusing and cluttered"): the pictures on the left on the same
+  // tap-through switcher, ONE list of facts on the right. What the price covers is on the price cards above; it is not repeated here.
   const kvs = (rows) => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd${/\d/.test(v) ? ' class="n"' : ''}>${v}</dd></div>`).join('')}</dl>`;
-  const spec = (l) => `<section class="sec sec--paper" id="spec"><div class="wrap split split--top"><div class="${rv.trim()}"><div class="eyebrow">Spec sheet</div><h2 class="n">${feet(l)}</h2><p class="lead" style="margin-top:18px">${l.kicker}. ${areaRow(l).replace(/^([\d,]+) sq ft/, '$1 square feet of floor').replace(', no posts', ' with no posts in it')}.</p>
-${kvs([...l.spec, ['Wall height', `${l.h}′`], ['Colors as drawn', l.shown[0].toUpperCase() + l.shown.slice(1)]])}
-${wallsOf(l).length ? `<div class="eyebrow" style="margin-top:34px">Wall by wall, as drawn</div>${kvs(wallsOf(l))}${wallsOf(l).length < 4 ? '<p class="note">Only the walls our pictures show are listed.</p>' : ''}` : ''}
-<div class="phero__cta" style="margin-top:26px">${quoteBtn(l)}<a class="btn btn--ghost" href="/metal-garage-layouts/#${l.id}">See every layout</a></div></div>
-<div class="${rv.trim()}"><div class="eyebrow">In the price</div><ul class="checks" style="margin-top:14px"><li><span><b>The ${noun}</b>, ${feet(l)}${noPosts(l) ? ', with no posts inside' : ''}.</span></li>${openRows(l).map(([a, b]) => `<li><span><b>${a}:</b> ${b}.</span></li>`).join('')}<li><span><b>Delivery and install</b> by our crew.</span></li></ul>
-<div class="eyebrow" style="margin-top:34px">Not in the price</div>${kvs([['Concrete slab', 'Separate line on your quote'], ['Permits', 'Extra'], ['Engineer-stamped drawings', 'Typically $300 to $500'], ['Drawings for your exact site', 'Quoted per job'], ['Sales tax', 'Added to the price']])}
-<div class="eyebrow" style="margin-top:34px">With every order</div><ul class="checks" style="margin-top:14px"><li><span>Your written quote is locked for ${SITE.priceLockMonths} months.</span></li><li><span>${DELIVERY}</span></li><li><span>${WARRANTY[0].toUpperCase() + WARRANTY.slice(1)}.</span></li><li><span>Walls, roof, trim and doors are each picked from our color chart, and your choice is written on your quote.</span></li></ul></div></div></section>`;
+  const spec = (l) => `<section class="sec" id="spec"><div class="wrap split split--top"><div class="${rv.trim()}"><div class="eyebrow">Spec sheet</div><h2 class="n">${feet(l)}</h2><p class="lead" style="margin-top:18px">${l.kicker}. ${areaRow(l).replace(/^([\d,]+) sq ft/, '$1 sq ft of floor').replace(', no posts', ' with no posts in it')}.</p>${layFig({ ...l, noun }).replace('class="lay__media"', 'class="lay__media lay__media--sv lay__media--w"')}
+<div class="phero__cta">${quoteBtn(l)}<a class="btn btn--ghost" href="/metal-garage-layouts/#${l.id}">See every layout</a></div></div><div class="${rv.trim()}">
+${kvs([...l.spec.filter(([k]) => k !== 'Building'), ['Wall height', `${l.h}′`], ['Colors as drawn', l.shown[0].toUpperCase() + l.shown.slice(1)], ['Concrete slab', 'Separate line on your quote'], ['Price lock', `${SITE.priceLockMonths} months, in writing`], ['Typical delivery', `${SITE.deliveryWeeks} weeks`]])}
+<p class="note" style="margin-top:14px">${WARRANTY[0].toUpperCase() + WARRANTY.slice(1)}. Walls, roof, trim and doors are each picked from our color chart, and your choice is written on your quote.</p></div></div></section>`;
 
   // Where it sits: the layouts page, the nearest standard sizes by floor area, and the other extra sizes.
   const compare = `<section class="sec sec--dark2" id="compare"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">Compare</div><h2>The nearest standard sizes.</h2></div><p class="lead">The ${name} has ${areaRow(lay).replace(/, no posts$/, '')} of floor. ${near.map((s) => `The ${s.w}×${s.l} has ${areaCmp(n, s)}`).join('. ')}. Each one is priced building only and with the concrete slab.</p></div>
@@ -122,8 +116,8 @@ ${wallsOf(l).length ? `<div class="eyebrow" style="margin-top:34px">Wall by wall
     ld: [crumbLD(trail), faqLD(faq), ...n.lays.map(productLD).filter(Boolean)],
     title: `${plain} Metal ${noun[0].toUpperCase() + noun.slice(1)}: Price & Specs | Southern Garage Co.`,
     desc: `${plain}x${lay.h} metal ${noun} ${openShort}: ${price1 ? `typically ${price1} plus tax for the building, delivered and installed` : 'priced on your written quote'}. ${areaRow(lay)}. Slab quoted separately.`,
-    body: `${interiorHero({ trail, h1: `${name} steel ${noun}`, lead, quiz: true })}
-${n.lays.map((l) => gallery(l) + priceBlock(l) + spec(l)).join('')}${reviewsSection()}${compare}
+    body: `${interiorHero({ trail, h1: `${name} steel ${noun}`, lead, quiz: true, figure: heroLayShot(lay.views[0], feet(lay), `Steel ${noun} · ${areaRow(lay).replace(/, no posts$/, '')}`, '#spec', 'See the specs') })}
+${n.lays.map((l) => priceBlock(l) + spec(l)).join('')}${reviewsSection()}${compare}
 ${faqSection(faq, true, `${name}: your questions.`)}${ctaBand()}`,
   };
 });

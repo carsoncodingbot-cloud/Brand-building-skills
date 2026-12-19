@@ -837,7 +837,7 @@ trustPages({ pages, quoteCheck, rcard, GLOGO, STAR }).forEach(add);
 import { stackVariations } from './stackvar.mjs';
 stackVariations().forEach(add);
 import { newSizePages, newSizeHref, newSizeList } from './newsizes.mjs';
-newSizePages({ interiorHero, faqSection, reviewsSection, sizeCard, priceFoot, WARRANTY }).forEach(add);
+newSizePages({ interiorHero, heroLayShot, layFig, faqSection, reviewsSection, sizeCard, priceFoot, WARRANTY }).forEach(add);
 
 // ---- Blog ----
 add({ path: '/blog/', ld: [crumbLD([['Home', '/'], ['Blog', '/blog/']])], title: 'Steel Building Guides & Advice | Southern Garage Co.', desc: 'Plain-English guides on steel garage costs, gauge, slabs, permits and sizing, from the crew that builds them.',
