@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "verify": "node tools/verify.mjs",
+    "cf": "node build.mjs && node tools/verify.mjs && node tools/cf.mjs",
     "preview": "node build.mjs && cd dist && python3 -m http.server 4173"
   }
 }

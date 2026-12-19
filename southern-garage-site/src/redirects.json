@@ -1,0 +1,82 @@
+[
+ {
+  "from": "/home-page",
+  "to": "/"
+ },
+ {
+  "from": "/30x35-steel-garages",
+  "to": "/steel-buildings/30x35"
+ },
+ {
+  "from": "/30x40-steel-garage-overview",
+  "to": "/steel-buildings/30x40"
+ },
+ {
+  "from": "/30x50-steel-garages",
+  "to": "/steel-buildings/30x50"
+ },
+ {
+  "from": "/30x50-steel-building",
+  "to": "/steel-buildings/30x50"
+ },
+ {
+  "from": "/30x50-steel-garages-overview-867577",
+  "to": "/steel-buildings/30x50"
+ },
+ {
+  "from": "/30x60-steel-garage-overview",
+  "to": "/steel-buildings/30x60"
+ },
+ {
+  "from": "/30x60-14-steel-garage-overview",
+  "to": "/steel-buildings/30x60"
+ },
+ {
+  "from": "/30x100-steel-garage-overview-",
+  "to": "/steel-buildings/30x100"
+ },
+ {
+  "from": "/40x60-steel-garages",
+  "to": "/steel-buildings/40x60"
+ },
+ {
+  "from": "/30x30-steel-garages",
+  "to": "/bundles/30x30"
+ },
+ {
+  "from": "/30x20-raised-center-barn",
+  "to": "/steel-barns"
+ },
+ {
+  "from": "/alabama",
+  "to": "/steel-buildings/alabama"
+ },
+ {
+  "from": "/alabama-803069",
+  "to": "/steel-buildings/alabama"
+ },
+ {
+  "from": "/texas",
+  "to": "/steel-buildings/texas"
+ },
+ {
+  "from": "/louisiana",
+  "to": "/steel-buildings/louisiana"
+ },
+ {
+  "from": "/kansas",
+  "to": "/steel-buildings/kansas"
+ },
+ {
+  "from": "/arkansas",
+  "to": "/steel-buildings/arkansas"
+ },
+ {
+  "from": "/location1",
+  "to": "/service-areas"
+ },
+ {
+  "from": "/dealerprogram",
+  "to": "/dealer-program"
+ }
+]
