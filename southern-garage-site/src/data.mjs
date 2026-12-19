@@ -71,7 +71,7 @@ export const PHOTOS = {
   barn:        P('6a2a23f961b1ee5d8875bb05.png', 'barn', [1200, 628], '50% 55%', 'Red steel barn with two roll-up doors', { ar: '1200/628' }),
   carport:     P('6a2b36489bdda92b22da3e1f.webp', 'carport', [400, 209], '50% 55%', 'Steel carport covering two vehicles', { lowres: true, ar: '400/209' }),
   // Commercial layouts: four pictures of one 40 by 60 footprint, each drawn to exact scale first (40 ft gable, real door sizes and positions).
-  commercial:  C('c40x60x16-charcoal', '50% 46%', 'Charcoal 40 by 60 commercial steel building with 16-foot walls, a black roof, one 14-foot white roll-up door and a walk-in door, on a gravel pad after rain with wooded ridges behind'),
+  commercial:  C('c40x60x16-stone', '50% 50%', 'Light Stone 40 by 60 commercial steel building with 16-foot walls, a black roof and trim, one 14-foot white roll-up door and a walk-in door, on a pale gravel yard in bright sun with green grass and a line of pines behind'),
   comPewter:   C('c40x60-pewter', '50% 50%', 'Pewter Gray 40 by 60 commercial steel building with 14-foot walls, a black roof, a walk-in door, a window and one 12-foot white roll-up door, on a gravel yard beside a peanut field under a blue sky with tall white clouds'),
   comLeanto:   C('c40x60-leanto', '50% 50%', 'White 40 by 60 commercial steel building with a black roof, two 12-foot white roll-up doors, a walk-in door and an open lean-to on bright galvanized steel legs down the full left side, beside a pecan orchard under a blue sky'),
   comRed:      C('c40x60-red', '50% 50%', 'Barn Red 40 by 60 commercial steel building with a black roof, one 12-foot roll-up door on the front and two more on the long side wall, on a gravel lot beside a green winter wheat field with bare pecan trees behind'),
@@ -134,7 +134,7 @@ export const TYPES = [
     h1: 'Commercial Steel Buildings', lead: 'Steel buildings 32 feet wide and up for shops, warehouses, equipment storage and light industrial use.',
     why: ['Wider clear spans and taller walls.', 'Heavier-gauge framing options for commercial loads.', 'Engineer-stamped drawings available, with site-specific drawings quoted per job.'],
     sizes: ['40x60'], og: '/covers/og-commercial.jpg',
-    shown: ['40×60×16', 'Charcoal, black roof and trim', '14′×14′ roll-up door and a walk-in door'],
+    shown: ['40×60×16', 'Light Stone, black roof and trim', '14′×14′ roll-up door and a walk-in door'],
     layouts: [
       { photo: 'comPewter', tag: 'Door and window', size: '40×60×14', color: 'Pewter Gray, black roof and trim', list: ['12′×12′ roll-up door', 'Walk-in door', '30″×36″ window'] },
       { photo: 'comLeanto', tag: 'Full-length lean-to', size: '40×60×14', color: 'White, black roof and trim', list: ['(2) 12′×12′ roll-up doors', 'Walk-in door', '12′×60′ lean-to, galvanized legs'] },
