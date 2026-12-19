@@ -833,6 +833,9 @@ welcomePages({ GLOGO, STAR, cardPrice, priceFoot, bundleFoot, reviewsSection, fi
 homeVariations({ HOME_META, homeHero, whatWeBuild, buildsSection, postsTeaser, GLOGO, STAR, WARRANTY, reviewsSection, financeCalc, coverageMap, localBar, slabSection, stackSection, buildingsSection, sizeCard, threeD, faqSection, ctaBand }).forEach(add);
 import { trustPages } from './trust.mjs';
 trustPages({ pages, quoteCheck, rcard, GLOGO, STAR }).forEach(add);
+// ---- Six drafts of the "Six things. One invoice." section for the owner to pick from (noindex, not linked) ---- (src/stackvar.mjs)
+import { stackVariations } from './stackvar.mjs';
+stackVariations().forEach(add);
 import { newSizePages, newSizeHref, newSizeList } from './newsizes.mjs';
 newSizePages({ interiorHero, faqSection, reviewsSection, sizeCard, priceFoot, WARRANTY }).forEach(add);
 

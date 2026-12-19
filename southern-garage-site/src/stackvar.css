@@ -1,0 +1,89 @@
+/* Six drafts of "Six things. One invoice." (/preview/what-you-get/). sv- classes only. Montserrat, orange the only accent.
+   Light throughout: no black tiles. Tokens come from site.css. */
+.sv-top{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,44px)}
+.sv-top h1{font-size:clamp(30px,4.2vw,50px)}
+.sv-top .lead{margin-top:16px}
+.sv-nav{margin-top:26px}
+.sv-nav ol{display:flex;flex-wrap:wrap;gap:8px}
+.sv-nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--t1);font-size:13.5px;font-weight:700}
+.sv-nav a:hover{border-color:var(--t1)}
+.sv-nav b,.sv-tag b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#14100C;font-size:13px;font-weight:900}
+.sv-sec{padding:clamp(44px,6vw,84px) 0 clamp(52px,7vw,96px);border-top:1px solid var(--line);scroll-margin-top:var(--hdr)}
+.sv-sec--alt{background:var(--paper2)}
+.sv-tag{display:inline-flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--t1);font-size:13px;font-weight:800;letter-spacing:.02em}
+.sv-why{margin:10px 0 clamp(26px,3.5vw,40px);max-width:62ch;font-size:14.5px;color:var(--t3)}
+.sv-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.sv-copy .lead{margin-top:18px}
+.sv-copy--top{max-width:640px;margin-bottom:clamp(26px,3.4vw,40px)}
+.sv-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.sv-tx b{display:block;color:var(--t1);font-size:17px;font-weight:900;line-height:1.25;letter-spacing:-.01em}
+.sv-tx p{margin-top:3px;color:var(--t3);font-size:14.5px;line-height:1.5}
+@media(max-width:900px){.sv-split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.sv-cta .btn{width:100%}}
+
+/* 1: the layout of the live section, with a soft orange tile and a two-tone icon in place of the black tile */
+.sv-a{display:grid;gap:12px}
+.sv-a li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:15px 18px;border:2px solid var(--t1);border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--t1)}
+.sv-a__ic{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#FFF1EA;color:var(--orange)}
+.sv-a__ic svg{width:32px;height:32px}
+.sv-a__n{color:var(--line2);font-size:13px;font-weight:900}
+@media(max-width:640px){.sv-a li{grid-template-columns:48px minmax(0,1fr);gap:14px;padding:14px}.sv-a__ic{width:48px;height:48px;border-radius:14px}.sv-a__ic svg{width:28px;height:28px}.sv-a__n{display:none}}
+
+/* 2: the invoice. White paper with a torn lower edge; the soft shadow follows the edge. */
+.sv-c{filter:drop-shadow(0 1px 0 var(--line2)) drop-shadow(0 18px 28px rgba(20,16,12,.10))}
+.sv-c__pp{padding:22px clamp(18px,2.4vw,28px) 34px;border-radius:14px 14px 0 0;background:#fff;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/18px 100%}
+.sv-c__hd{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--t1);color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.sv-c__hd span:last-child{color:var(--t3);letter-spacing:.06em}
+.sv-c__ls li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;padding:15px 0;border-bottom:1px dashed var(--line2)}
+.sv-c__n{padding-top:2px;color:var(--mute);font-size:13px;font-weight:800}
+.sv-c__ok{display:inline-flex;align-items:center;gap:6px;padding-top:2px;color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.sv-c__ok svg{width:16px;height:16px;color:var(--orange)}
+.sv-c__tot{display:flex;justify-content:space-between;gap:16px;padding-top:16px;color:var(--t3);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.sv-c__tot span{display:flex;align-items:baseline;gap:10px}
+.sv-c__tot b{color:var(--t1);font-size:34px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.sv-c__tot span:last-child b{color:var(--orange)}
+@media(max-width:420px){.sv-c__ok{font-size:0;gap:0}.sv-c__ok svg{width:20px;height:20px}}
+
+/* 3: picture and checklist in one card. The frame keeps the picture's own shape, so the building is never cut. */
+.sv-e{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
+.sv-e__ph{overflow:hidden;border:1px solid var(--line2);border-radius:20px;background:var(--surface2)}
+.sv-e__ls{display:grid;align-content:center}
+.sv-e__ls li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.sv-e__ls li:first-child{border-top:0}
+.sv-e__ok{display:grid;place-items:center;width:26px;height:26px;margin-top:1px;border-radius:50%;background:var(--orange);color:#14100C}
+.sv-e__ok svg{width:15px;height:15px}
+.sv-e .sv-tx b{font-size:16px}
+.sv-e .sv-tx p{font-size:14px}
+.sv-e__note{max-width:70ch}
+@media(max-width:900px){.sv-e{grid-template-columns:minmax(0,1fr)}}
+
+/* 4: tiles. Three across, two on tablets and phones, one on very narrow phones. */
+.sv-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sv-b li{display:grid;align-content:start;gap:14px;padding:22px;border:1px solid var(--line2);border-radius:18px;background:#fff}
+.sv-b__ic{color:var(--orange)}
+.sv-b__ic svg{width:44px;height:44px}
+@media(max-width:1000px){.sv-b{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.sv-b{gap:10px}.sv-b li{gap:10px;padding:16px 14px}.sv-b__ic svg{width:36px;height:36px}.sv-b .sv-tx b{font-size:15.5px}.sv-b .sv-tx p{font-size:13px;line-height:1.45}}
+@media(max-width:359px){.sv-b{grid-template-columns:minmax(0,1fr)}}
+
+/* 5: big numerals, no icons */
+.sv-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,44px) clamp(24px,3.4vw,48px)}
+.sv-d li{padding-top:18px;border-top:2px solid var(--t1)}
+.sv-d__n{display:block;margin-bottom:10px;color:var(--orange);font-size:52px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.sv-d .sv-tx b{font-size:19px}
+@media(max-width:1000px){.sv-d{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.sv-d{grid-template-columns:minmax(0,1fr);gap:0}.sv-d li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line2)}.sv-d li:first-child{border-top:2px solid var(--t1)}.sv-d li:last-child{border-bottom:2px solid var(--t1)}.sv-d__n{margin:0;font-size:40px}.sv-d .sv-tx b{font-size:17px}}
+
+/* 6: one clean card */
+.sv-f{overflow:hidden;border:1px solid var(--line2);border-radius:20px;background:#fff}
+.sv-f li{display:grid;grid-template-columns:30px minmax(0,1fr) 22px;gap:16px;align-items:center;padding:17px clamp(16px,2.2vw,24px);border-top:1px solid var(--line)}
+.sv-f li:first-child{border-top:0}
+.sv-f__ic{color:var(--t1)}
+.sv-f__ic svg{width:30px;height:30px}
+.sv-f__ok{color:var(--orange)}
+.sv-f__ok svg{width:22px;height:22px}
+.sv-f__ft{display:flex;align-items:center;gap:12px;padding:15px clamp(16px,2.2vw,24px);border-top:1px solid var(--line2);background:var(--paper2);color:var(--t2);font-size:15px;font-weight:600}
+.sv-f__ft svg{flex:none;width:24px;height:24px;color:var(--orange)}
+.sv-f__ft b{color:var(--t1);font-weight:900}
+@media(max-width:640px){.sv-f li{gap:14px;padding:15px 16px}}
+.sv-nw{white-space:nowrap}
