@@ -27,7 +27,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { SITE, PHOTOS, TYPES, SIZES, STATES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, CARPORTS, POSTS, BARN_LAYOUT, FAQ_CORE, BUNDLE_STACK, stdViews } from './data.mjs';
-import { esc, num, ARROW, quizCard, priceOf, PRICE_DATE, page } from './lib.mjs';
+import { esc, num, ARROW, quizCard, priceOf, PRICE_DATE, page, photo } from './lib.mjs';
 import { PLACES, heroSpots, shot, padRatio } from './local.mjs';
 import { RATING, REVIEWS } from './proof.mjs';
 import { MAP } from './usmap.mjs';
@@ -982,16 +982,18 @@ const NEXT_Q = { eyebrow: 'Next step', h: 'Found your size?<br>Get your exact pr
 const BAND_BTN = ['#sg-quote', 'See what my building costs'];
 // "Six things. One invoice." (pages.mjs), with its button pointing at the quiz on this page.
 const stack = (p) => { const h = p.stackSection(); if (h.split('href="/#sg-quote"').length !== 2 || !h.startsWith('<section class="sec stk">')) throw new Error('stack: section markup changed'); return h.replace('href="/#sg-quote"', 'href="#sg-quote"').replace('<section class="sec stk">', '<section class="sec stk hv-stk">'); };
-// Draft 3 (owner, Dec 19: "love the very first one ... without the icons on the right side"): the same section with the six
-// items as a numbered path in the order they happen (design, price, slab, building, doors, crew), in two parts, with no icons.
+// Draft 3 (owner, Dec 19: "Option b is my winner"): the same section with the six items as a numbered path in the order they
+// happen (design, price, slab, building, doors, crew), in two parts, with no icons, beside the 30x40 building picture.
 // The heading, lead and buttons are the live section's; the six titles and sentences are BUNDLE_STACK's, word for word.
 const PATH_ORDER = ['cube', 'lock', 'slab', 'steel', 'doors', 'truck'];
-const pathStack = (p) => { const h = stack(p), a = h.indexOf('<div><ol class="stack">'), z = '</ol></div></div></section>';
-  if (a < 0 || !h.endsWith(z) || BUNDLE_STACK.length !== 6) throw new Error('pathStack: section markup changed');
+const pathStack = (p) => { const h = stack(p), a = h.indexOf('<div><ol class="stack">'), z = '</ol></div></div></section>', open = '<section class="sec stk hv-stk"><div class="wrap split split--top"><div class="rv">';
+  if (a < 0 || !h.endsWith(z) || !h.startsWith(open) || BUNDLE_STACK.length !== 6) throw new Error('pathStack: section markup changed');
   const its = PATH_ORDER.map((k) => BUNDLE_STACK.find(([x]) => x === k)); if (its.some((x) => !x)) throw new Error('pathStack: item missing');
+  const pic = photo('s30x40', { sizes: '(max-width:900px) calc(100vw - 36px), 700px' }); if (!pic) throw new Error('pathStack: picture missing');
   const nw = (t) => t.replace(/(\d+-(?:gauge|month)|\d+″ × \d+″)/g, '<span class="hv-pth__nw">$1</span>');
   const li = ([, t, d], i) => `<li><span class="hv-pth__n n">${i + 1}</span><div><b>${nw(t)}</b><p>${nw(d)}</p></div></li>`;
-  return `${h.slice(0, a).replace('<section class="sec stk hv-stk">', '<section class="sec stk hv-pth">')}<div class="hv-pth__b rv"><p class="hv-pth__lb">Before you order</p><ol>${its.slice(0, 2).map(li).join('')}</ol><p class="hv-pth__lb">The build</p><ol start="3">${its.slice(2).map((x, i) => li(x, i + 2)).join('')}</ol></div></div></section>`; };
+  return `<section class="sec stk hv-pth"><div class="wrap"><div class="hv-pth__hd rv">${h.slice(open.length, a)}<div class="hv-pth__g"><div class="hv-pth__ph rv">${pic}</div><div class="hv-pth__b rv"><p class="hv-pth__lb">Before you order</p><ol>${its.slice(0, 2).map(li).join('')}</ol><p class="hv-pth__lb">The build</p><ol start="3">${its.slice(2).map((x, i) => li(x, i + 2)).join('')}</ol></div></div>
+<p class="note hv-pth__note">The picture is an illustration made from our 3D drawings, not a photo of a customer’s job.</p></div></section>`; };
 // The financing section (pages.mjs). Its term note ("84 months from $20,100.") is the estimate's rule from SITE.fin (data.mjs:
 // "The estimate runs `short` months under `longAt` dollars and `long` months from there up"). Here that rule is written out in
 // full once, in a line that is true for every amount, and the note site.js rewrites as the amount changes is kept but hidden.
