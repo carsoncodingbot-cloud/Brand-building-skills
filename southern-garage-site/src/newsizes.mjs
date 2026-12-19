@@ -56,7 +56,10 @@ const areaCmp = (n, s) => { const d = s.w * s.l - n.w * n.l; return d === 0 ? 't
 // The page for a layout, if it has one (layouts page uses it for a text link).
 export const newSizeHref = (lay) => { const n = lay && BY_ID.get(lay.id); return n && LAYOUTS.includes(lay) ? n.path : ''; };
 // One compact block for /sizes-and-prices/: each extra building with its openings, its building-only price and its page.
-export const newSizeList = () => (NEW.length ? `<div class="lay__pr${rv}" style="margin-top:28px"><p class="lay__prh">More buildings with a typical price, building only</p><ul>${NEW.flatMap((n) => n.lays.flatMap((lay) => lay.prices.map(([k, p]) => `<li><span class="lay__lbl"><a href="${n.path}" class="o"><b class="n">${dims(lay)}</b></a> ${k ? `${k}. ` : ''}${openRows(lay).map(([a, b]) => `${a}: ${b}`).join(' · ')}</span><span class="lay__amt"><b class="n">${p}</b> <small>+ tax</small></span></li>`))).join('')}</ul><p class="lay__prn">${LAYOUT_PRICE.short} ${NOT_QUOTE} Effective ${LAY_DATE}. These sizes have one typical price each, for the building only.</p></div>` : '');
+// The rows for the picture price list on /sizes-and-prices/: each extra building with its first picture, what it is, its
+// building-only price exactly as stored, and its page. One row per stored price.
+export const newSizeRows = () => NEW.flatMap((n) => n.lays.flatMap((lay) => lay.prices.map(([k, p]) => ({ href: n.path, v: lay.views[0], name: dims(lay), sub: `${k ? `${k}. ` : ''}${lay.kicker}`, area: lay.w * lay.l, price: p }))));
+export const NEW_SIZE_NOTE = `${LAYOUT_PRICE.short} ${NOT_QUOTE} Effective ${LAY_DATE}.`;
 
 // ---------- The pages ----------
 export const newSizePages = ({ interiorHero, heroLayShot, layFig, faqSection, reviewsSection, sizeCard, priceFoot, WARRANTY }) => NEW.map((n) => {
