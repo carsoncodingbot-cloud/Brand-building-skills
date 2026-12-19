@@ -642,15 +642,28 @@ body{padding-bottom:46px}
 .bnd__alt{margin-top:38px;text-align:center;font-weight:700;color:var(--t3)}.bnd__alt .lnk{margin-left:6px}
 
 .split--top{align-items:start}
-.stk .split>div:first-child{position:sticky;top:calc(var(--hdr) + 28px)}
-.stack{display:grid;gap:12px}
-.stack__it{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:15px 18px;background:#fff;border:2px solid var(--t1);border-radius:18px;box-shadow:0 4px 0 var(--t1)}
-.stack__ic{--bg:var(--orange);display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--bg);color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
-.stack__it:nth-child(even) .stack__ic{--bg:var(--t1)}
-.stack__ic svg{width:30px;height:30px}
-.stack__it b{display:block;font-size:17px;font-weight:900;letter-spacing:-.01em;color:var(--t1)}
-.stack__it p{margin-top:2px;font-size:14px;line-height:1.45;color:var(--t3)}
-.stack__n{font-size:13px;font-weight:900;color:var(--line2)}
+/* "Six things. One invoice." as a numbered path in the order things happen, in two parts, light, with no icons and no black
+   tiles, beside a picture (owner, Dec 19 2026: "Option b is my winner"; rolled out to every page that has the section) */
+.pth__lb{display:flex;align-items:center;gap:12px;margin:0 0 6px;color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.pth__lb::after{content:"";flex:1;height:1px;background:var(--line2)}
+.pth ol+.pth__lb{margin-top:22px}
+.pth__b ol{margin:0;padding:0;list-style:none}
+.pth__b li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:center;padding:13px 0}
+.pth__b li::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:var(--line2)}
+.pth__b li:first-child::before{top:50%}
+.pth__b li:last-child::before{bottom:50%}
+.pth__n{position:relative;display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--t1);border-radius:50%;background:var(--orange);color:#14100C;font-size:16px;font-weight:900}
+.pth__b li b{display:block;color:var(--t1);font-size:17px;font-weight:900;line-height:1.25;letter-spacing:-.01em}
+.pth__b li p{margin-top:3px;color:var(--t3);font-size:14.5px;line-height:1.5}
+.pth__nw{white-space:nowrap}
+.pth__hd{max-width:640px;margin-bottom:clamp(26px,3.4vw,40px)}
+.pth__g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
+.pth__ph{overflow:hidden;border:2px solid var(--t1);border-radius:20px;background:var(--surface2);box-shadow:0 6px 0 var(--t1);margin-bottom:6px}
+.pth__md .shot--wide{margin-top:0}
+.pth__g--md{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pth__note{max-width:70ch}
+@media(max-width:900px){.pth__g,.pth__g--md{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.pth__b li{grid-template-columns:36px minmax(0,1fr);gap:14px}.pth__b li::before{left:17px}.pth__n{width:36px;height:36px;font-size:15px}}
 .slab__checks{margin-top:0;margin-bottom:22px}
 
 .bhero{background:radial-gradient(circle at 1px 1px,#E4DDD3 1px,transparent 1.4px) 0 0/24px 24px,var(--ink2);border-bottom:1px solid var(--line);padding:clamp(26px,3.2vw,44px) 0 clamp(48px,6vw,80px)}
@@ -672,7 +685,7 @@ body{padding-bottom:46px}
 .bhero__media .ph{border:2px solid var(--t1);border-radius:26px;box-shadow:0 8px 0 var(--t1);overflow:hidden}
 @media(max-width:1100px){.bcards,.bcards--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.bhero__grid{grid-template-columns:1fr}.bhero__media{position:static;order:-1}.bhero__media .ph{border-radius:20px;box-shadow:0 5px 0 var(--t1)}.bhero__copy{text-align:center}.bhero__copy .lead{margin-inline:auto}.bhero__facts{justify-content:center}.bhero__copy .sgq{text-align:left}.bhero__media .note{display:none}.bhero .crumbs{display:none}.bhero__k{margin-top:0}.stk .split>div:first-child{position:static}}
-@media(max-width:640px){.bcards,.bcards--3{grid-template-columns:1fr}.bcard h3{font-size:36px}.stack__it{grid-template-columns:48px minmax(0,1fr);gap:13px;padding:13px 14px}.stack__ic{width:48px;height:48px;border-radius:14px}.stack__ic svg{width:26px;height:26px}.stack__n{display:none}.stack__it b{font-size:16px}.stack__it p{font-size:13.5px}.bhero__facts li{padding:8px 13px}.bhero__facts b{font-size:19px}.lbar__say{flex:1 1 100%;min-width:0}}
+@media(max-width:640px){.bcards,.bcards--3{grid-template-columns:1fr}.bcard h3{font-size:36px}.bhero__facts li{padding:8px 13px}.bhero__facts b{font-size:19px}.lbar__say{flex:1 1 100%;min-width:0}}
 /* brand seal on the hero photo: turns slowly, sits still for anyone who asks for less motion */
 .seal{position:absolute;right:max(var(--gut),calc((100vw - var(--wrap))/2));bottom:64px;z-index:2;display:grid;place-items:center;width:132px;height:132px;border-radius:50%;background:var(--orange);border:2px solid var(--t1);box-shadow:0 5px 0 var(--t1);transform:rotate(-8deg);pointer-events:none}
 .seal svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);animation:sealspin 28s linear infinite}

@@ -2802,24 +2802,3 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
   .hv-lad--c .hv-lad__go{width:44px;height:44px}
   .hv-lad--c .hv-lad__p b{font-size:16px}.hv-lad--c .hv-lad__p i{margin-left:2px;font-size:10px}.hv-lad--c .hv-lad__p small{font-size:9.5px;letter-spacing:.04em;white-space:nowrap}
 }
-/*@r28p*/
-/* ==== Round 28 · Draft 3 (owner, Dec 19): "Six things. One invoice." as a numbered path in the order things happen, in two
-   parts, light, with no icons and no black tiles, beside the building picture ("Option b is my winner") ==== */
-.hv-pth__lb{display:flex;align-items:center;gap:12px;margin:0 0 6px;color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.hv-pth__lb::after{content:"";flex:1;height:1px;background:var(--line2)}
-.hv-pth ol+.hv-pth__lb{margin-top:22px}
-.hv-pth__b li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:center;padding:13px 0}
-.hv-pth__b li::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:var(--line2)}
-.hv-pth__b li:first-child::before{top:50%}
-.hv-pth__b li:last-child::before{bottom:50%}
-.hv-pth__n{position:relative;display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--t1);border-radius:50%;background:var(--orange);color:#14100C;font-size:16px;font-weight:900}
-.hv-pth__b li b{display:block;color:var(--t1);font-size:17px;font-weight:900;line-height:1.25;letter-spacing:-.01em}
-.hv-pth__b li p{margin-top:3px;color:var(--t3);font-size:14.5px;line-height:1.5}
-.hv-pth__nw{white-space:nowrap}
-/* The heading on top, then the building picture (whole, in its own frame) beside the path; one column on phones and tablets */
-.hv-pth__hd{max-width:640px;margin-bottom:clamp(26px,3.4vw,40px)}
-.hv-pth__g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
-.hv-pth__ph{overflow:hidden;border:2px solid var(--t1);border-radius:20px;background:var(--surface2);box-shadow:0 6px 0 var(--t1);margin-bottom:6px}
-.hv-pth__note{max-width:70ch}
-@media(max-width:900px){.hv-pth__g{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.hv-pth__b li{grid-template-columns:36px minmax(0,1fr);gap:14px}.hv-pth__b li::before{left:17px}.hv-pth__n{width:36px;height:36px;font-size:15px}}

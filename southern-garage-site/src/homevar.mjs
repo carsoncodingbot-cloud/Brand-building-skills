@@ -945,7 +945,7 @@ const PAGE_CSS = { 'home-a': ['find', 'xh', 'q', 'pr', 'lad', 'sp', 'num', 'lay'
   'hero-photo': ['find', 'hp', 'q', 'pr', 'lad', 'sp', 'num', 'lay', 'stk', 'slab', 'rv', 'map', 'team', 'fq', 'a', 'h9'],
   // Round 10: no "base" (it restyles the hero's Google chip and the closing band); r10base carries what these blocks need.
   // Round 11: none of the blocks that restyle a live section (map, slab), and no numbers or layouts block (those sections are gone).
-  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19', 'r20', 'r21', 'r21e', 'r21e1', 'r23b', 'r23b1', 'r24s', 'r24b', 'r24b1', 'r25b', 'r25b1', 'r26s'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b', 'r20', 'r21', 'r21e', 'r21e2', 'r23b', 'r23b2', 'r24s', 'r24b', 'r24b2', 'r25b', 'r25b2', 'r26s'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c', 'r20', 'r20c', 'r21', 'r21c', 'r24s', 'r26s', 'r28p'] };
+  'home-1': ['find', 'pr', 'lad', 'inc', 'r10', 'v1', 'r15', 'r15p', 'r16', 'r16a', 'r17', 'r17a', 'r18d', 'r19', 'r20', 'r21', 'r21e', 'r21e1', 'r23b', 'r23b1', 'r24s', 'r24b', 'r24b1', 'r25b', 'r25b1', 'r26s'], 'home-2': ['find', 'pr', 'lad', 'r10', 'v2', 'r15', 'r15p', 'r16', 'r16b', 'r17', 'r17b', 'r18d', 'r19', 'r19b', 'r20', 'r21', 'r21e', 'r21e2', 'r23b', 'r23b2', 'r24s', 'r24b', 'r24b2', 'r25b', 'r25b2', 'r26s'], 'home-3': ['find', 'pr', 'lad', 'inc', 'r10', 'v3', 'r15', 'r15p', 'r16', 'r16c', 'r17', 'r17c', 'r18c', 'r18d', 'r19', 'r19c', 'r20', 'r20c', 'r21', 'r21c', 'r24s', 'r26s'] };
 // The FAQ section (pages.mjs) is two columns: a short heading beside a long list. On A and E the office card (call, text,
 // directions) goes under the heading, so the left column is not a short block over a tall empty space; on C, which already has
 // the office card in its team section, the heading sits above the list instead (hv-faq--stack).
@@ -981,19 +981,10 @@ const HV_CSS = {};
 const NEXT_Q = { eyebrow: 'Next step', h: 'Found your size?<br>Get your exact price.', lead: `A few taps, your ZIP and your contact. About 30 seconds. A builder sends your whole number, locked for ${SITE.priceLockMonths} months.`, paper: true, lean: true };
 const BAND_BTN = ['#sg-quote', 'See what my building costs'];
 // "Six things. One invoice." (pages.mjs), with its button pointing at the quiz on this page.
-const stack = (p) => { const h = p.stackSection(); if (h.split('href="/#sg-quote"').length !== 2 || !h.startsWith('<section class="sec stk">')) throw new Error('stack: section markup changed'); return h.replace('href="/#sg-quote"', 'href="#sg-quote"').replace('<section class="sec stk">', '<section class="sec stk hv-stk">'); };
-// Draft 3 (owner, Dec 19: "Option b is my winner"): the same section with the six items as a numbered path in the order they
-// happen (design, price, slab, building, doors, crew), in two parts, with no icons, beside the 30x40 building picture.
-// The heading, lead and buttons are the live section's; the six titles and sentences are BUNDLE_STACK's, word for word.
-const PATH_ORDER = ['cube', 'lock', 'slab', 'steel', 'doors', 'truck'];
-const pathStack = (p) => { const h = stack(p), a = h.indexOf('<div><ol class="stack">'), z = '</ol></div></div></section>', open = '<section class="sec stk hv-stk"><div class="wrap split split--top"><div class="rv">';
-  if (a < 0 || !h.endsWith(z) || !h.startsWith(open) || BUNDLE_STACK.length !== 6) throw new Error('pathStack: section markup changed');
-  const its = PATH_ORDER.map((k) => BUNDLE_STACK.find(([x]) => x === k)); if (its.some((x) => !x)) throw new Error('pathStack: item missing');
-  const pic = photo('s30x40drive', { sizes: '(max-width:900px) calc(100vw - 36px), 700px' }); if (!pic) throw new Error('pathStack: picture missing');
-  const nw = (t) => t.replace(/(\d+-(?:gauge|month)|\d+″ × \d+″)/g, '<span class="hv-pth__nw">$1</span>');
-  const li = ([, t, d], i) => `<li><span class="hv-pth__n n">${i + 1}</span><div><b>${nw(t)}</b><p>${nw(d)}</p></div></li>`;
-  return `<section class="sec stk hv-pth"><div class="wrap"><div class="hv-pth__hd rv">${h.slice(open.length, a)}<div class="hv-pth__g"><div class="hv-pth__ph rv">${pic}</div><div class="hv-pth__b rv"><p class="hv-pth__lb">Before you order</p><ol>${its.slice(0, 2).map(li).join('')}</ol><p class="hv-pth__lb">The build</p><ol start="3">${its.slice(2).map((x, i) => li(x, i + 2)).join('')}</ol></div></div>
-<p class="note hv-pth__note">The picture is an illustration made from our 3D drawings, not a photo of a customer’s job.</p></div></section>`; };
+const stack = (p) => { const h = p.stackSection(); if (h.split('href="/#sg-quote"').length !== 2 || !h.startsWith('<section class="sec stk pth">')) throw new Error('stack: section markup changed'); return h.replace('href="/#sg-quote"', 'href="#sg-quote"'); };
+// Owner, Dec 19: "Option b is my winner" (the numbered path beside the building picture), then "we have to change every other
+// section that has that": the path is now the site's own section (pathSection in pages.mjs), so all three drafts carry it.
+const pathStack = stack;
 // The financing section (pages.mjs). Its term note ("84 months from $20,100.") is the estimate's rule from SITE.fin (data.mjs:
 // "The estimate runs `short` months under `longAt` dollars and `long` months from there up"). Here that rule is written out in
 // full once, in a line that is true for every amount, and the note site.js rewrites as the amount changes is kept but hidden.
