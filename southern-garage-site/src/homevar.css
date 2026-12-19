@@ -2819,7 +2819,7 @@ html:not(.js) .hv-pr .hv-rail__nav.hv-rail__nav,html:not(.js) .hv-st__strip{disp
 /* The heading on top, then the building picture (whole, in its own frame) beside the path; one column on phones and tablets */
 .hv-pth__hd{max-width:640px;margin-bottom:clamp(26px,3.4vw,40px)}
 .hv-pth__g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
-.hv-pth__ph{overflow:hidden;border:1px solid var(--line2);border-radius:20px;background:var(--surface2)}
+.hv-pth__ph{overflow:hidden;border:2px solid var(--t1);border-radius:20px;background:var(--surface2);box-shadow:0 6px 0 var(--t1);margin-bottom:6px}
 .hv-pth__note{max-width:70ch}
 @media(max-width:900px){.hv-pth__g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.hv-pth__b li{grid-template-columns:36px minmax(0,1fr);gap:14px}.hv-pth__b li::before{left:17px}.hv-pth__n{width:36px;height:36px;font-size:15px}}

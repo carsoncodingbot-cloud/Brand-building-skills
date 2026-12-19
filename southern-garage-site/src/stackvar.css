@@ -47,6 +47,7 @@
 /* 3: picture and checklist in one card. The frame keeps the picture's own shape, so the building is never cut. */
 .sv-e{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
 .sv-e__ph{overflow:hidden;border:1px solid var(--line2);border-radius:20px;background:var(--surface2)}
+.sv-e__ph--win{border:2px solid var(--t1);box-shadow:0 6px 0 var(--t1);margin-bottom:6px}
 .sv-e__ls{display:grid;align-content:center}
 .sv-e__ls li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
 .sv-e__ls li:first-child{border-top:0}

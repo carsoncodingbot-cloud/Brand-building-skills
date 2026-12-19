@@ -48,10 +48,10 @@ const OPTIONS = [
     () => `${copy('sv-copy--top')}<ol class="sv-d">${ITEMS.map((it) => `<li><span class="sv-d__n n" aria-hidden="true">${it.n}</span>${text(it)}</li>`).join('')}</ol>`],
   ['One clean card', 'One white card, six quiet rows with line icons, and the invoice line at the bottom.',
     () => `<div class="sv-split">${copy()}<div class="sv-f"><ul>${ITEMS.map((it) => `<li><span class="sv-f__ic">${LINE[it.k]}</span>${text(it)}<span class="sv-f__ok">${CHECK}</span></li>`).join('')}</ul><p class="sv-f__ft">${RECEIPT}<span>All six on <b>one invoice</b>.</span></p></div></div>`],
-  ['The order it happens', 'Your pick: a numbered path in two parts, with no icons. This is the one now on home page Draft 3.',
+  ['The order it happens', 'A numbered path in two parts, with no icons, and no picture.',
     () => `<div class="sv-split">${copy()}${path()}</div>`],
-  ['The order it happens, with the picture', 'The same numbered path beside the building picture from option 3.',
-    () => `${copy('sv-copy--top')}<div class="sv-e">` + `<div class="sv-e__ph">${photo('s30x40', { sizes: '(max-width:900px) 100vw, 600px' })}</div>${path()}</div>
+  ['The order it happens, with the picture', 'Your winner: the numbered path beside the building picture, now with a concrete driveway leading up to the doors. This is the one on home page Draft 3.',
+    () => `${copy('sv-copy--top')}<div class="sv-e">` + `<div class="sv-e__ph sv-e__ph--win">${photo('s30x40drive', { sizes: '(max-width:900px) 100vw, 600px' })}</div>${path()}</div>
 <p class="note sv-e__note">The picture is an illustration made from our 3D drawings, not a photo of a customer’s job.</p>`],
 ];
 

@@ -989,7 +989,7 @@ const PATH_ORDER = ['cube', 'lock', 'slab', 'steel', 'doors', 'truck'];
 const pathStack = (p) => { const h = stack(p), a = h.indexOf('<div><ol class="stack">'), z = '</ol></div></div></section>', open = '<section class="sec stk hv-stk"><div class="wrap split split--top"><div class="rv">';
   if (a < 0 || !h.endsWith(z) || !h.startsWith(open) || BUNDLE_STACK.length !== 6) throw new Error('pathStack: section markup changed');
   const its = PATH_ORDER.map((k) => BUNDLE_STACK.find(([x]) => x === k)); if (its.some((x) => !x)) throw new Error('pathStack: item missing');
-  const pic = photo('s30x40', { sizes: '(max-width:900px) calc(100vw - 36px), 700px' }); if (!pic) throw new Error('pathStack: picture missing');
+  const pic = photo('s30x40drive', { sizes: '(max-width:900px) calc(100vw - 36px), 700px' }); if (!pic) throw new Error('pathStack: picture missing');
   const nw = (t) => t.replace(/(\d+-(?:gauge|month)|\d+″ × \d+″)/g, '<span class="hv-pth__nw">$1</span>');
   const li = ([, t, d], i) => `<li><span class="hv-pth__n n">${i + 1}</span><div><b>${nw(t)}</b><p>${nw(d)}</p></div></li>`;
   return `<section class="sec stk hv-pth"><div class="wrap"><div class="hv-pth__hd rv">${h.slice(open.length, a)}<div class="hv-pth__g"><div class="hv-pth__ph rv">${pic}</div><div class="hv-pth__b rv"><p class="hv-pth__lb">Before you order</p><ol>${its.slice(0, 2).map(li).join('')}</ol><p class="hv-pth__lb">The build</p><ol start="3">${its.slice(2).map((x, i) => li(x, i + 2)).join('')}</ol></div></div>
