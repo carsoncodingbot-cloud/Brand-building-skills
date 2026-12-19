@@ -1,4 +1,4 @@
-// Seven drafts of the "Six things. One invoice." section for the owner to choose from: /preview/what-you-get/.
+// Eight drafts of the "Six things. One invoice." section for the owner to choose from: /preview/what-you-get/.
 // Noindex, not linked from the site, not in the sitemap. The live section (stackSection in pages.mjs) is not touched.
 // Every draft shows the same six items with the same words (BUNDLE_STACK in data.mjs) and the same heading, lead and
 // buttons as the live section; only the design changes. Styles live in src/stackvar.css (sv- classes only) and are
@@ -30,6 +30,8 @@ const copy = (cls = '') => `<div class="sv-copy ${cls}"><div class="eyebrow">Wha
 const nw = (t) => t.replace(/(\d+-(?:gauge|month)|\d+″ × \d+″)/g, '<span class="sv-nw">$1</span>');
 const text = (it) => `<div class="sv-tx"><b>${nw(it.h)}</b><p>${nw(it.d)}</p></div>`;
 
+const step = (it) => `<li><span class="sv-g__n n">${+it.n}</span>${text(it)}</li>`;
+const path = () => `<div class="sv-g"><p class="sv-g__lb">Before you order</p><ol>${ITEMS.slice(0, 2).map(step).join('')}</ol><p class="sv-g__lb">The build</p><ol start="3">${ITEMS.slice(2).map(step).join('')}</ol></div>`;
 const OPTIONS = [
   ['Same layout, better icons', 'The layout you have now, with drawn-to-a-grid icons on a soft orange tile in place of the black ones.',
     () => `<div class="sv-split">${copy()}<ol class="sv-a">${ITEMS.map((it) => `<li><span class="sv-a__ic">${DUO[it.k]}</span>${text(it)}<span class="sv-a__n n">${it.n}</span></li>`).join('')}</ol></div>`],
@@ -46,14 +48,16 @@ const OPTIONS = [
     () => `${copy('sv-copy--top')}<ol class="sv-d">${ITEMS.map((it) => `<li><span class="sv-d__n n" aria-hidden="true">${it.n}</span>${text(it)}</li>`).join('')}</ol>`],
   ['One clean card', 'One white card, six quiet rows with line icons, and the invoice line at the bottom.',
     () => `<div class="sv-split">${copy()}<div class="sv-f"><ul>${ITEMS.map((it) => `<li><span class="sv-f__ic">${LINE[it.k]}</span>${text(it)}<span class="sv-f__ok">${CHECK}</span></li>`).join('')}</ul><p class="sv-f__ft">${RECEIPT}<span>All six on <b>one invoice</b>.</span></p></div></div>`],
-  ['The order it happens', 'A numbered path in two parts: what you get before you order, then the build itself.',
-    () => { const step = (it) => `<li><span class="sv-g__n n">${+it.n}</span>${text(it)}<span class="sv-g__ic">${DUO[it.k]}</span></li>`;
-      return `<div class="sv-split">${copy()}<div class="sv-g"><p class="sv-g__lb">Before you order</p><ol>${ITEMS.slice(0, 2).map(step).join('')}</ol><p class="sv-g__lb">The build</p><ol start="3">${ITEMS.slice(2).map(step).join('')}</ol></div></div>`; }],
+  ['The order it happens', 'Your pick: a numbered path in two parts, with no icons. This is the one now on home page Draft 3.',
+    () => `<div class="sv-split">${copy()}${path()}</div>`],
+  ['The order it happens, with the picture', 'The same numbered path beside the building picture from option 3.',
+    () => `${copy('sv-copy--top')}<div class="sv-e">` + `<div class="sv-e__ph">${photo('s30x40', { sizes: '(max-width:900px) 100vw, 600px' })}</div>${path()}</div>
+<p class="note sv-e__note">The picture is an illustration made from our 3D drawings, not a photo of a customer’s job.</p>`],
 ];
 
 export const stackVariations = () => {
   const nav = `<nav class="sv-nav" aria-label="Options"><ol>${OPTIONS.map(([name], i) => `<li><a href="#option-${i + 1}"><b class="n">${i + 1}</b>${name}</a></li>`).join('')}</ol></nav>`;
-  const body = `${style}<section class="sv-top"><div class="wrap"><div class="eyebrow">Draft for the owner</div><h1>Seven ways to show what you get.</h1><p class="lead">The same six items and the same words in every option, now in the order they happen: design, price, slab, building, doors, crew. Only the design changes. Nothing on the live site has been changed.</p>${nav}</div></section>
+  const body = `${style}<section class="sv-top"><div class="wrap"><div class="eyebrow">Draft for the owner</div><h1>Eight ways to show what you get.</h1><p class="lead">The same six items and the same words in every option, now in the order they happen: design, price, slab, building, doors, crew. Only the design changes. Nothing on the live site has been changed.</p>${nav}</div></section>
 ${OPTIONS.map(([name, why, html], i) => `<section class="sv-sec${i % 2 ? ' sv-sec--alt' : ''}" id="option-${i + 1}" aria-label="Option ${i + 1}: ${name}"><div class="wrap"><p class="sv-tag"><b class="n">${i + 1}</b><span>Option ${i + 1}: ${name}</span></p><p class="sv-why">${why}</p>${html()}</div></section>`).join('\n')}`;
-  return [{ path: '/preview/what-you-get/', quiz: false, noindex: true, ld: [], title: 'What you get: seven section drafts (preview) | Southern Garage Co.', desc: 'Preview of seven designs for one section of the Southern Garage Co. home page. Not linked from the site.', body }];
+  return [{ path: '/preview/what-you-get/', quiz: false, noindex: true, ld: [], title: 'What you get: eight section drafts (preview) | Southern Garage Co.', desc: 'Preview of eight designs for one section of the Southern Garage Co. home page. Not linked from the site.', body }];
 };
