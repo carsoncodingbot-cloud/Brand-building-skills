@@ -1,4 +1,4 @@
-/* Six drafts of "Six things. One invoice." (/preview/what-you-get/). sv- classes only. Montserrat, orange the only accent.
+/* Seven drafts of "Six things. One invoice." (/preview/what-you-get/). sv- classes only. Montserrat, orange the only accent.
    Light throughout: no black tiles. Tokens come from site.css. */
 .sv-top{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,44px)}
 .sv-top h1{font-size:clamp(30px,4.2vw,50px)}
@@ -86,4 +86,17 @@
 .sv-f__ft svg{flex:none;width:24px;height:24px;color:var(--orange)}
 .sv-f__ft b{color:var(--t1);font-weight:900}
 @media(max-width:640px){.sv-f li{gap:14px;padding:15px 16px}}
+/* 7: the order it happens. A numbered rail in two parts. */
+.sv-g__lb{display:flex;align-items:center;gap:12px;margin:0 0 6px;color:var(--t1);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.sv-g__lb::after{content:"";flex:1;height:1px;background:var(--line2)}
+.sv-g ol + .sv-g__lb{margin-top:22px}
+.sv-g li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) 34px;gap:16px;align-items:center;padding:13px 0}
+.sv-g li::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:var(--line2)}
+.sv-g li:first-child::before{top:50%}
+.sv-g li:last-child::before{bottom:50%}
+.sv-g li:only-child::before{display:none}
+.sv-g__n{position:relative;display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--t1);border-radius:50%;background:var(--orange);color:#14100C;font-size:16px;font-weight:900}
+.sv-g__ic{color:var(--orange)}
+.sv-g__ic svg{width:34px;height:34px}
+@media(max-width:640px){.sv-g li{grid-template-columns:36px minmax(0,1fr) 30px;gap:14px}.sv-g li::before{left:17px}.sv-g__n{width:36px;height:36px;font-size:15px}.sv-g__ic svg{width:30px;height:30px}}
 .sv-nw{white-space:nowrap}
