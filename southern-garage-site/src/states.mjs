@@ -180,8 +180,8 @@ export const STATE_INFO = {
     conds: [
       ['Wind', 'Gulf Coast windstorm rules', 'In the coastal counties, getting windstorm insurance usually depends on the building being certified to the state windstorm code. If you are near the coast, tell us up front so the building is quoted for it.'],
       ['Hail', 'North Texas and the Panhandle', 'Hail is a fact of life from Dallas–Fort Worth to Amarillo. Heavier 26-gauge panels are the upgrade to ask about if hail worries you.'],
-      ['Ground', 'Expansive clay', 'The black clay running from Dallas down through Austin and San Antonio, and the gumbo around Houston, swells when wet and shrinks when dry. Pad prep and drainage decide whether a slab stays flat.'],
-      ['Heat', 'Full Texas sun', 'A metal building in full Texas sun gets hot. Insulation and a lighter roof color both make a real difference inside.'],
+      ['Ground', 'Expansive clay', 'The black clay running from Dallas down through Austin and San Antonio, and the gumbo around Houston, swells when wet and shrinks when dry. Pad prep and drainage decide whether a slab stays flat. Tell us about drainage on your lot when you ask for your number.'],
+      ['Heat', 'Full Texas sun', 'A metal building in full Texas sun gets hot. Insulation and a lighter roof color both make a real difference inside. Ask about insulation if you plan to work inside in summer.'],
     ],
     code: 'Texas cities issue building permits inside their limits. Out in the county, rules are usually lighter, but subdivision restrictions, floodplain rules and septic setbacks still apply. Check with your city or county before you order.',
     metros: ['Dallas', 'Fort Worth', 'Houston', 'San Antonio', 'Austin', 'Tyler', 'Longview', 'Texarkana', 'Waco', 'Beaumont', 'Lubbock', 'Amarillo', 'Abilene', 'Corpus Christi'],
