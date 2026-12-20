@@ -176,7 +176,7 @@ export const STATE_INFO = {
   texas: {
     blurb: 'Coastal windstorm rules, North Texas hail and clay that moves.',
     lead: 'Steel garages, shops and barns delivered and installed in Texas, with the slab and the building on one invoice from one crew.',
-    intro: 'Texas is several building climates in one state. The Gulf Coast, the Blackland clay and the hail belt each change what your building has to be engineered for.',
+    intro: 'Texas is several building climates in one state. The Gulf Coast, the Blackland clay and the hail belt each change what your building has to be engineered for. We ask for your ZIP first so your building is priced for where it goes.',
     conds: [
       ['Wind', 'Gulf Coast windstorm rules', 'In the coastal counties, getting windstorm insurance usually depends on the building being certified to the state windstorm code. If you are near the coast, tell us up front so the building is quoted for it.'],
       ['Hail', 'North Texas and the Panhandle', 'Hail is a fact of life from Dallas–Fort Worth to Amarillo. Heavier 26-gauge panels are the upgrade to ask about if hail worries you.'],
