@@ -343,13 +343,14 @@ function interiorHero({ trail, h1, lead, quiz = false, aside = '', cta = '', chi
 // Bundles landing hero, right-hand side: one invoice card. The building (never covered), the six lines, the number.
 // Lower half (owner, Dec 19 2026: "completely redo the icons ... cleaner, more premium"; he picked version C): the six things
 // in white tiles with the BI line icons, two columns, then one line saying the same six are on all four sizes.
+// Black bar (owner, Dec 20 2026: "B is great"): the shown size's own bundle price from PRICES, never derived.
 const bundleHeroSizes = () => `<nav class="bh__sz" aria-label="Bundle sizes"><span>Four sizes</span>${BUNDLES.map((b) => `<a class="n" href="/bundles/${b.slug}/" aria-label="The ${b.w} by ${b.l} bundle">${b.w}×${b.l}</a>`).join('')}</nav>`;
 const bundleHeroAside = () => { const b = BUNDLES[2];
   return `<aside class="inv${rv}" aria-label="What is on one bundle invoice"><div class="inv__hd"><small>Shown: the <span class="n">${b.w}×${b.l}×${b.h}</span> bundle</small><b>One invoice <span class="inv__tag">6 in 1</span></b></div>
 <div class="inv__ph">${photo(b.photo, { eager: true, sizes: '(max-width:1000px) 100vw, 46vw' })}</div>
 <ul class="inv__ls">${BUNDLE_STACK.map(([k, h]) => `<li><span class="inv__ic">${BI[k]}</span><b>${noSplit(h)}</b></li>`).join('')}</ul>
 <p class="inv__all">The same six on all four sizes</p>
-<a class="inv__tot" href="#bundles" aria-label="Your number, sent in writing for your ZIP. See the four bundles."><span>Your number</span><b>Sent in writing for your ZIP</b><i aria-hidden="true">${ARROW}</i></a></aside>`; };
+${PRICES[b.slug] ? `<a class="inv__tot" href="#bundles" aria-label="Typical ${b.w} by ${b.l} by ${b.h} bundle price, ${usd(PRICES[b.slug].slab)} plus tax. See the four bundles."><span>Typical bundle price</span><b><span class="n">${usd(PRICES[b.slug].slab)}</span> <em>plus tax</em></b><i aria-hidden="true">${ARROW}</i></a>` : `<a class="inv__tot" href="#bundles" aria-label="Your number, sent in writing for your ZIP. See the four bundles."><span>Your number</span><b>Sent in writing for your ZIP</b><i aria-hidden="true">${ARROW}</i></a>`}</aside>`; };
 
 // ================= PAGES =================
 export const pages = [];
