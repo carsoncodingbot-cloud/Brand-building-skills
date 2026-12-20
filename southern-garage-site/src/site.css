@@ -361,7 +361,7 @@ a:hover>.ph img,.tile:hover .ph img{transform:scale(1.05)}
 .np--v>li::after,.np--v>li:last-child::after{display:none}.np--v>li:first-child::before{top:34px}.np--v>li:last-child::before{bottom:auto;height:35px}
 .np--v .np__n{width:40px;height:40px;font-size:16px}.np--v>li>div{margin:0;padding-top:9px}.np--v b{font-size:18px}
 /* Contact: the two blocks end on one line on a desktop; the card comes first on a phone or tablet. */
-.ct__call{margin-top:12px;font-size:15.5px;font-weight:700;color:var(--t2)}.ct__call a{color:var(--t1);font-weight:900;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
+.ct__call{margin-top:12px;font-size:15.5px;font-weight:700;color:var(--t2)}.ct__call a{color:var(--t1);font-weight:900;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap;display:inline-block;padding:12px 0;margin:-12px 0}
 @media(min-width:1101px){.split.ct{align-items:stretch}.ct__reach{display:flex;flex-direction:column}.ct__reach .kv{flex:1;display:grid;grid-auto-rows:1fr}.ct__reach .kv div{align-items:center}.ct__next .panel{height:100%}}
 @media(max-width:1100px){.ct__next{order:-1}}.np--v p{margin-top:3px;font-size:16px}
 .panel .np--v{margin-top:6px}
@@ -956,14 +956,14 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .ups__in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(16px,2.4vw,32px);margin:0;padding:0;list-style:none}
 .ups__in li{display:flex;align-items:center;gap:14px;min-width:0}
 .ups__pr{margin-top:14px;font-size:17px;font-weight:700;line-height:1.5;color:var(--t2)}.ups__pr b{color:var(--t1);font-weight:900;white-space:nowrap}.ups__pr span{white-space:nowrap}.ups__pr i{font-style:normal}
-@media(max-width:520px){.ups__pr span{display:block}.ups__pr i{display:none}}.ups__pr small{display:block;font-size:13px;font-weight:600;color:var(--t3)}
+@media(max-width:520px){.ups__pr span{display:block}.ups__pr i{display:none}}.ups__pr small{display:block;font-size:13px;font-weight:600;color:var(--t3)}.ups__nt{margin-top:12px;font-size:14px;font-weight:600;line-height:1.5;color:var(--t3);text-wrap:balance}
 .ups__lb{grid-column:1/-1;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)}
 @media(min-width:901px){.ups__in{padding:24px 26px;border:2px solid #14100c;border-radius:18px;background:var(--paper2)}}
 @media(min-width:901px){.ups__card{grid-template-columns:minmax(0,1fr) auto}.ups__in{grid-template-columns:minmax(0,1fr);gap:12px;min-width:330px}}
 .ups__ic{flex:none;display:grid;place-items:center;width:48px;height:48px;margin-bottom:3px;border:2px solid var(--t1);border-radius:13px;background:#fff;color:var(--t1);box-shadow:0 3px 0 var(--t1)}
 .ups__ic svg{width:32px;height:32px;stroke-width:1.6}.ups__ic svg .o{fill:var(--orange);stroke:none}
 .ups__in b{font-size:16px;font-weight:900;letter-spacing:-.01em;line-height:1.2;color:var(--t1);text-wrap:balance}
-@media(max-width:900px){.ups__card{grid-template-columns:minmax(0,1fr);row-gap:0}.ups__copy{display:contents}.ups__in{order:1;margin-top:24px}.ups__pr{order:2;margin-top:22px}.ups__copy .phero__cta{order:3;margin-top:18px}}
+@media(max-width:900px){.ups__card{grid-template-columns:minmax(0,1fr);row-gap:0}.ups__copy{display:contents}.ups__in{order:1;margin-top:24px}.ups__pr{order:2;margin-top:22px}.ups__copy .phero__cta{order:3;margin-top:18px}.ups__nt{order:4}}
 @media(max-width:350px){.ups__card{padding:22px 16px}.ups__card .btn{padding-left:10px;padding-right:10px;font-size:13px;gap:6px}}
 @media(max-width:520px){.ups__in{grid-template-columns:minmax(0,1fr);gap:12px}.ups__card{border-radius:20px}}
 /* ---------- Bundles landing hero: the invoice card ---------- */
