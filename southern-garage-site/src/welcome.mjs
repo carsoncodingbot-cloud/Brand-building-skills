@@ -54,9 +54,9 @@ const gchip = (GLOGO, STAR) => `<a class="gchip" href="${SITE.mapUrl}" rel="noop
 const STEPS = [
   // Owner fact, Dec 20 2026: every new lead is messaged within minutes. The call with a person follows.
   ['You hear from us within minutes', `Then we call, and you talk to a person who knows steel buildings. Not a call center. Rather not wait? <a href="${SITE.phoneHref}">Call ${SITE.phone}</a>.`],
-  ['One number, in writing', `Your building, priced for where it goes and locked for ${SITE.priceLockMonths} months.`],
+  ['One number, in writing', `Your building, priced for where it goes and locked for ${SITE.priceLockMonths} months. Want the concrete too? Our crew pours it, on the same invoice as the steel.`],
   ['You decide', 'Confirm your order when you are ready. No pressure.'],
-  ['We pour the slab and put it up', `Want the concrete too? Our crew pours it, on the same invoice as the steel. Then the building is delivered to your land and installed by our own crew. We do this in ${STATES.length} states.`],
+  ['We pour the slab and put it up', `If the slab is on your invoice, our crew pours it first. Then the building is delivered to your land and installed by our own crew. We do this in ${STATES.length} states.`],
 ];
 const nextBand = () => `<section class="wl-next"><div class="wrap"><div class="eyebrow">Next</div><h2>What happens from here.</h2>
 <ol class="np wl-next__np${rv}">${STEPS.map(([b, p], i) => `<li><span class="np__n n">${i + 1}</span><div><h3>${b}</h3><p>${p}</p></div></li>`).join('')}</ol></div></section>`;
