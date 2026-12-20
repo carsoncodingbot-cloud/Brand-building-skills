@@ -52,7 +52,8 @@ const tick = (t = 'Request received') => `<div class="wl-top"><p class="wl-tick"
 const text = (label = 'Text us', attrs = '', cls = 'btn btn--ghost btn--lg') => `<a class="${cls}" href="${SITE.smsHref}" data-wl-sms${attrs}>${label}</a>`;
 const gchip = (GLOGO, STAR) => `<a class="gchip" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Google rating ${RATING.value}, ${RATING.count} Google reviews">${GLOGO}<b class="n">${RATING.value}</b> <span class="stars">${STAR.repeat(5)}</span> <small>${RATING.count} Google reviews</small></a>`;
 const STEPS = [
-  ['We call you', `You talk to a person who knows steel buildings. Not a call center. Rather not wait? <a href="${SITE.phoneHref}">Call ${SITE.phone}</a>.`],
+  // Owner fact, Dec 20 2026: every new lead is messaged within minutes. The call with a person follows.
+  ['You hear from us within minutes', `Then we call, and you talk to a person who knows steel buildings. Not a call center. Rather not wait? <a href="${SITE.phoneHref}">Call ${SITE.phone}</a>.`],
   ['One number, in writing', `Your building, priced for where it goes and locked for ${SITE.priceLockMonths} months.`],
   ['We pour the slab', 'Want the concrete too? Our crew pours it, on the same invoice as the steel.'],
   ['We put it up', `Delivered to your land and installed by our own crew. We do this in ${STATES.length} states.`],

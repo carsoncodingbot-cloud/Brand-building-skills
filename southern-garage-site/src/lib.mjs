@@ -173,7 +173,7 @@ export const popupMarkup = () => `<div class="pop" id="sg-pop" role="dialog" ari
 <div class="pop__err" role="alert"></div><button class="btn btn--lg pop__cta" type="submit"><span class="pop__ctal">Send my price</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 <p class="pop__terms" hidden></p>
 <p class="pop__fine">By submitting, you agree we may call or text you about your quote. Consent is not a condition of purchase.</p></div>
-<div class="pop__done" hidden><h3>You’re all set.</h3><p>We’ve got your info and we’ll reach out shortly with your exact pricing. Talk soon.</p><a class="btn" href="${SITE.phoneHref}">Need it faster? Call ${SITE.phone}</a></div></div></div></div>`;
+<div class="pop__done" hidden><h3>You’re all set.</h3><p>We’ve got your info. You’ll hear from us within minutes, and your exact pricing follows. Talk soon.</p><a class="btn" href="${SITE.phoneHref}">Need it faster? Call ${SITE.phone}</a></div></div></div></div>`;
 
 // ---------- Offer bar: thin black strip pinned to the bottom of every page, with a moving line of the things we put in writing ----------
 // On quiz pages it carries the ids the funnel script expects (it hides the bar while the quiz itself is on screen).

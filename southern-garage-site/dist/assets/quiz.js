@@ -230,7 +230,7 @@ body.innerHTML =
 '<div class="qpane qdone">'+
 '<div class="ok">'+ic.check+'</div>'+
 '<h3>You\u2019re all set, '+(answers.name.split(' ')[0]||'')+'!</h3>'+
-'<p>A building specialist will call or text you with your price in writing, locked for 6 months.</p>'+
+'<p>You\u2019ll hear from us within minutes. A building specialist will call or text you with your price in writing, locked for 6 months.</p>'+ /* owner fact, Dec 20 2026: every new lead is messaged within minutes */
 '<a href="'+SG_PHONE_HREF+'">Need it faster? Call '+SG_PHONE+'</a>'+
 '</div>';
 try{ if(window.SG_TRACK) SG_TRACK.lead(BUNDLE ? 'bundle' : 'quiz', tid.event_id); else if(window.fbq) fbq('track','Lead'); }catch(e){}

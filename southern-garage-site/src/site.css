@@ -359,7 +359,7 @@ a:hover>.ph img,.tile:hover .ph img{transform:scale(1.05)}
 .np.np--v{grid-template-columns:minmax(0,1fr);max-width:none}.np--v>li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start;padding:14px 0}
 .np--v>li::before,.np--v>li:last-child::before{display:block;left:19px;right:auto;top:-1px;bottom:-1px;width:2px;height:auto;border-radius:0;background:var(--orange)}
 .np--v>li::after,.np--v>li:last-child::after{display:none}.np--v>li:first-child::before{top:34px}.np--v>li:last-child::before{bottom:auto;height:35px}
-.np--v .np__n{width:40px;height:40px;font-size:16px}.np--v>li>div{margin:0;padding-top:9px}.np--v b{font-size:18px}
+.np--v .np__n{width:40px;height:40px;font-size:16px}.np--v b{text-wrap:balance}.np--v>li>div{margin:0;padding-top:9px}.np--v b{font-size:18px}
 /* Contact: the two blocks end on one line on a desktop; the card comes first on a phone or tablet. */
 .ct__call{margin-top:12px;font-size:15.5px;font-weight:700;color:var(--t2)}.ct__call a{color:var(--t1);font-weight:900;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap;display:inline-block;padding:12px 0;margin:-12px 0}
 @media(min-width:1101px){.split.ct{align-items:stretch}.ct__reach{display:flex;flex-direction:column}.ct__reach .kv{flex:1;display:grid;grid-auto-rows:1fr}.ct__reach .kv div{align-items:center}.ct__next .panel{height:100%}}
