@@ -53,12 +53,12 @@ const text = (label = 'Text us', attrs = '', cls = 'btn btn--ghost btn--lg') => 
 const gchip = (GLOGO, STAR) => `<a class="gchip" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Google rating ${RATING.value}, ${RATING.count} Google reviews">${GLOGO}<b class="n">${RATING.value}</b> <span class="stars">${STAR.repeat(5)}</span> <small>${RATING.count} Google reviews</small></a>`;
 const STEPS = [
   ['We call you', `You talk to a person who knows steel buildings. Not a call center. Rather not wait? <a href="${SITE.phoneHref}">Call ${SITE.phone}</a>.`],
-  ['One number, in writing', `Your building, priced for where it goes and locked for ${SITE.priceLockMonths} months.`],
+  ['One number, in writing', `Your building, priced for where it goes and locked for ${SITE.priceLockMonths} months.`],
   ['We pour the slab', 'Want the concrete too? Our crew pours it, on the same invoice as the steel.'],
   ['We put it up', `Delivered to your land and installed by our own crew. We do this in ${STATES.length} states.`],
 ];
 const nextBand = () => `<section class="wl-next"><div class="wrap"><div class="eyebrow">Next</div><h2>What happens from here.</h2>
-<ol class="np wl-next__np${rv}">${STEPS.map(([b, p], i) => `<li><span class="np__n n">${i + 1}</span><div><b>${b}</b><p>${p}</p></div></li>`).join('')}</ol></div></section>`;
+<ol class="np wl-next__np${rv}">${STEPS.map(([b, p], i) => `<li><span class="np__n n">${i + 1}</span><div><h3>${b}</h3><p>${p}</p></div></li>`).join('')}</ol></div></section>`;
 
 // The reach band sits right under the hero: family owned, and big enough to build where the visitor lives.
 // Each state opens that state on the map further down (welcome.js); without JavaScript it simply jumps to the map.

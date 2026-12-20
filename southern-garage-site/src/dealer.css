@@ -209,7 +209,8 @@ a.dlr-stats__g:hover span{color:#fff}
   .dlr-bot li{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0}.dlr-bot li.dlr-bot__h{display:none}
 }
 @media(max-width:700px){
-  .dlr-ags,.dlr-get,.dlr-shots,  .dlr-ag{min-height:0}
+  .dlr-ags,.dlr-get,.dlr-shots,.dlr-glove{grid-template-columns:minmax(0,1fr)}
+  .dlr-ag{min-height:0}
   .dlr-hero h1{font-size:clamp(38px,11.4vw,56px)}
   .dlr-card{max-width:none}
   .dlr-card .qrow3{grid-template-columns:1fr}

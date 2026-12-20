@@ -169,7 +169,8 @@ const CSS = `<style>
 @media(max-width:900px){.sz-top{grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:26px}}
 @media(max-width:767px){
   .sz-kh{margin-bottom:14px;padding-bottom:10px}.sz-kh__i p{font-size:13.5px}
-  .sz-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sz-chip{justify-content:space-between;padding:0 12px 0 15px;font-size:13px}.sz-chip[data-sz-f=all]{grid-column:1/-1;justify-content:center}
+  .sz-chips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.sz-chip{justify-content:space-between;padding:0 12px 0 15px;font-size:13px}.sz-chip[data-sz-f=all]{grid-column:1/-1;justify-content:center}
+  @media(max-width:380px){.sz-chip{padding:5px 10px 5px 13px;white-space:normal;line-height:1.15;text-align:left}}
   .sz-also{padding:16px 16px 18px}.sz-also li{grid-template-columns:minmax(0,1fr)}.sz-also li .btn{width:100%}
   .sz-ask{grid-template-columns:minmax(0,1fr);padding:22px 20px}.sz-ask .btn{width:100%;min-width:0}
   .sz-st{border-radius:18px;box-shadow:0 5px 0 var(--t1)}.sz-st__views{gap:6px;padding:8px 8px 0}.sz-st__cap{padding:9px 12px 10px;font-size:11.5px}.sz-st__v span{font-size:9px;padding:10px 5px 4px;letter-spacing:.02em}
