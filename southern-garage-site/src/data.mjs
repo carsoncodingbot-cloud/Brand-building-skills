@@ -81,7 +81,7 @@ export const PHOTOS = {
   s30x35:      C('s30x35', '50% 58%', '30 by 35 steel garage in Pewter Gray with a black roof, two white roll-up doors on the front and a walk-in door, on a home lot beside a hay field with round bales'),
   s30x40:      C('s30x40', '50% 58%', '30 by 40 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, on a home lot in front of hardwoods in fall color'),
   s30x40drive: C('s30x40-drive', '50% 58%', '30 by 40 steel garage in Pewter Gray with a black roof and two white roll-up doors, with a concrete driveway leading up to the doors, on a mown green lot in front of hardwoods'),
-  s30x50:      C('s30x50', '50% 58%', '30 by 50 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, on a home lot beside a brick ranch house, with a pasture fence and spring trees behind'),
+  s30x50:      C('s30x50', '50% 58%', '30 by 50 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, with a concrete driveway up to the doors, on a home lot beside a brick ranch house, with a pasture fence and spring trees behind'),
   s30x60:      C('s30x60', '50% 60%', '30 by 60 steel workshop in Pewter Gray with 14-foot walls and two white roll-up doors, on a hilltop above blue foothills'),
   s30x60x14:   C('s30x60x14', '50% 58%', '30 by 60 steel workshop in Pewter Gray with 14-foot walls, two white roll-up doors and a walk-in door, on a home lot beside a field of ripe wheat'),
   s30x70x14:   C('s30x70x14', '50% 58%', '30 by 70 steel building in Pewter Gray with 14-foot walls, a black roof and two white roll-up doors on the front, on a home place with oaks and pines behind'),

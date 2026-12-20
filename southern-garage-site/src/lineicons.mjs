@@ -29,3 +29,7 @@ export const LI = {
   person: s('<path class="o" d="M7.2 8.6a4.8 4.8 0 019.6 0z"/><path d="M7.2 8.6a4.8 4.8 0 019.6 0M5.6 8.6h12.8M8.4 8.6v1.2a3.6 3.6 0 007.2 0V8.6M4.4 20.8a7.6 7.6 0 0115.2 0"/>'),
   stamp: s('<path d="M19.6 11.6V3H4.4v18h7.4"/><path d="M7.8 10.4L12 7.4l4.2 3M9 9.8v3.8h6V9.8M7.6 17.2h2.6"/><circle class="o" cx="17" cy="17.4" r="3.7"/><circle cx="17" cy="17.4" r="3.7"/><path d="M15.5 17.5l1.1 1.1 2-2.2" style="stroke-width:1.4"/>'),
 };
+// Optical centring (Dec 20): these glyphs sat 1 px or more off the middle of the tile. Measured with tools in the scratchpad; one vertical nudge each, nothing redrawn.
+const NUDGE = { moisture: 0.95, seismic: -1.1, flood: -1.2 };
+for (const [k, dy] of Object.entries(NUDGE)) LI[k] = LI[k].replace(/^(<svg [^>]*>)([\s\S]*)<\/svg>$/, `$1<g transform="translate(0 ${dy})">$2</g></svg>`);
+
