@@ -357,12 +357,18 @@ export const DESIGNER = JSON.parse(readFileSync(new URL('./designer.json', impor
 // Each price is published exactly as he wrote it: building only, plus tax. Nothing here is derived, rounded or recomputed.
 // The pictures are illustrations made from his 3D drawings, not photos of a customer's job.
 const LV = (name, label, alt) => ({ src: `/layouts/${name}-1280.webp`, small: `/layouts/${name}-640.webp`, big: `/layouts/${name}-2560.webp`, label, alt: `Illustration: ${alt}` });
-export const LAYOUT_PRICE = { effective: '2026-12-13', short: 'Typical price for the building, delivered and installed. Plus tax. The concrete slab is a separate line on your written quote.' };
+export const LAYOUT_PRICE = { effective: '2026-12-13', short: 'Typical price for the building, delivered and installed. Plus tax. The concrete slab is a separate line on your written quote.',
+  // A layout the owner priced both ways (first on Dec 20 2026) carries `slab`: his price for the building with its concrete slab,
+  // printed exactly as he wrote it, never derived from the building price. Such a layout also carries `eff`, the date he gave it.
+  shortSlab: 'Typical prices, delivered and installed. Plus tax. The second price includes the concrete slab.',
+  slabRule: 'Where a building shows a price with its slab, that price includes the concrete slab. On the others the slab is a separate line on your written quote.' };
+export const layEff = (l) => (l && l.eff) || LAYOUT_PRICE.effective;
+const longDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+export const layDate = (l) => longDate(layEff(l));
 export const LAYOUT_GROUPS = [
   { id: 'three-door', nav: 'Three doors', name: 'Three roll-up doors on the long wall', lead: 'Three vehicles, three doors. The doors go on the long side wall, with a walk-in door and a window on the same wall.' },
   { id: 'lean-to', nav: 'Lean-tos', name: 'Garages with a lean-to', lead: 'A lean-to down the long side, open on galvanized steel legs or closed in as a second room.' },
-  { id: 'big-door', nav: 'RV & big doors', name: 'Camper bays and big-door shops', lead: '14-foot walls and 12-foot doors for campers, tall trailers and equipment.',
-    also: [['40×80×14', '(3) black 12′ × 12′ roll-up doors, (2) black 9-lite walk-in doors, (10) black 24″ × 36″ windows', '$39,799']] },
+  { id: 'big-door', nav: 'RV & big doors', name: 'Camper bays and big-door shops', lead: '14-foot walls and 12-foot doors for campers, tall trailers and equipment.' },
   { id: 'one-door', nav: 'One door', name: 'One roll-up door', lead: 'A single roll-up door and a walk-in door on a smaller building.' },
   { id: 'two-door', nav: 'Two doors', name: 'Two roll-up doors on the front', lead: 'Two doors side by side on the front wall and a walk-in door on the side.' },
   { id: 'insulated', nav: 'Insulated', name: 'Two-door garages, insulated', lead: 'The two-door garage with insulation put on by our crew while the building goes up.' },
@@ -398,6 +404,15 @@ export const LAYOUTS = [
     views: [LV('garage-40x60x14-three-12x12-doors-1', 'Front and right side', 'a 40 by 60 steel garage with 14-foot walls seen from its front right corner: the plain front gable wall, and the right side wall with a walk-in door, a window and three 12 by 12 roll-up doors'),
       LV('garage-40x60x14-three-12x12-doors-2', 'Back and right side', 'a 40 by 60 steel garage with 14-foot walls seen from its back right corner: the plain back gable wall, and the right side wall with a walk-in door, a window and three 12 by 12 roll-up doors'),
       LV('garage-40x60x14-three-12x12-doors-3', 'Back and left side', 'a 40 by 60 steel garage with 14-foot walls seen from its back left corner: the plain back gable wall, and the plain left side wall')] },
+  // Owner, Dec 20 2026 (his six 3D renders + message): "40x80x14 (3) 12x12 Black Garage Doors, (1) Black 9 Lite Walk-In Door,
+  // (4) Black 30x36 Windows. $43,899 + Tax with concrete bundle $63,999 + Tax". It replaces the picture-less 40x80x14 line of Dec 13.
+  { id: 'three-door-40x80', group: 'three-door', size: '', w: 40, l: 80, h: 14, kicker: '80 feet long, three 12-foot doors', name: '40×80×14 with three 12×12 doors',
+    pitch: 'An 80-foot shop with three black 12-foot roll-up doors on the long side wall, a 9-lite walk-in door and four windows. 3,200 square feet with no posts.',
+    spec: [['Building', '40′ × 80′ × 14′'], ['Floor area', '3,200 sq ft, no posts'], ['Roll-up doors', '(3) black 12′ × 12′ on the 80′ side wall'], ['Walk-in door', '(1) black 9-lite, on the same wall'], ['Windows', '(4) black 30″ × 36″']],
+    prices: [['', '$43,899']], slab: '$63,999', eff: '2026-12-20', shown: 'gray vertical panels, black roof, trim, doors and windows',
+    views: [LV('shop-40x80x14-three-12x12-doors-1', 'Front and left side', 'a 40 by 80 steel shop with 14-foot walls seen from its front left corner: the plain front gable wall, and the left side wall with a 9-lite walk-in door, two windows and three 12 by 12 roll-up doors'),
+      LV('shop-40x80x14-three-12x12-doors-2', 'Back and left side', 'a 40 by 80 steel shop with 14-foot walls seen from its back left corner: the back gable wall with two windows, and the left side wall with a 9-lite walk-in door, two windows and three 12 by 12 roll-up doors'),
+      LV('shop-40x80x14-three-12x12-doors-3', 'Back and right side', 'a 40 by 80 steel shop with 14-foot walls seen from its back right corner: the back gable wall with two windows, and the plain right side wall')] },
   { id: 'lean-to-30x40', group: 'lean-to', size: '30x40', w: 30, l: 40, h: 12, kicker: 'Garage with an open lean-to', name: '30×40×12 with a 12×40 open lean-to',
     pitch: 'Two 10-foot roll-up doors on the front and a 12-foot-wide open lean-to down the full 40-foot side. The walk-in door opens under the lean-to roof.',
     spec: [['Building', '30′ × 40′ × 12′'], ['Lean-to', '12′ × 40′, open'], ['Covered by the lean-to', '480 sq ft'], ['Roll-up doors', '(2) 10′ × 10′ on the front'], ['Lean-to legs', 'Galvanized tubular steel']],

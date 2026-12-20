@@ -6,13 +6,14 @@
 // What these pages say, and where it comes from (no new claims):
 //   - Size, wall height, doors, windows, colors as drawn, the price string and its date: that layout's own entry in LAYOUTS
 //     and LAYOUT_PRICE. Prices are printed exactly as stored, always with "+ tax" / "plus tax" and the effective date.
-//   - No with-slab price exists for these sizes, so the slab is "a separate line on your written quote" (LAYOUT_PRICE.short).
+//   - A layout with the owner's own with-slab price (`slab` in data.mjs) prints it as a second price card. Where none exists,
+//     the slab is "a separate line on your written quote" (LAYOUT_PRICE.short).
 //   - Lines the site already says of every building: delivery and install in the price, permits and stamped drawings extra
 //     (PRICE_INFO.extras), the 6-month price lock, the typical delivery window, the warranty line, colors picked from the chart.
 //   - Floor area is the spec's own figure. The only arithmetic is floor area differences against the standard sizes.
 // Same page design as the nine standard size pages: hero with the building picture, price cards, spec sheet with the
 // tap-through pictures (heroLayShot and layFig from pages.mjs). Reuses the site's own classes only; site.css is not touched.
-import { SITE, SIZES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, LAYOUT_PRICE } from './data.mjs';
+import { SITE, SIZES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, LAYOUT_PRICE, layDate } from './data.mjs';
 import { esc, num, abs, ARROW, crumbLD, faqLD, ctaBand } from './lib.mjs';
 
 const rv = ' rv';
@@ -59,7 +60,7 @@ export const newSizeHref = (lay) => { const n = lay && BY_ID.get(lay.id); return
 // The rows for the picture price list on /sizes-and-prices/: each extra building with its first picture, what it is, its
 // building-only price exactly as stored, and its page. One row per stored price.
 export const newSizeRows = () => NEW.flatMap((n) => n.lays.flatMap((lay) => lay.prices.map(([k, p]) => ({ href: n.path, v: lay.views[0], name: dims(lay), sub: `${k ? `${k}. ` : ''}${lay.kicker}`, area: lay.w * lay.l, price: p }))));
-export const NEW_SIZE_NOTE = `${LAYOUT_PRICE.short} ${NOT_QUOTE} Effective ${LAY_DATE}.`;
+export const NEW_SIZE_NOTE = `${LAYOUT_PRICE.short} ${NOT_QUOTE} Effective ${LAY_DATE}.`; // not used by any page since the Dec 19 sizes page
 
 // ---------- The pages ----------
 export const newSizePages = ({ interiorHero, heroLayShot, layFig, faqSection, reviewsSection, sizeCard, priceFoot, WARRANTY }) => NEW.map((n) => {
@@ -73,8 +74,8 @@ export const newSizePages = ({ interiorHero, heroLayShot, layFig, faqSection, re
   // Price: the building-only price as stored. The slab has no number for this size, so it says where it goes.
   const priceBlock = (l) => `<section class="sec sec--paper prc" id="price"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">The price</div><h2>What the ${nw(name)} costs.</h2></div><p class="lead">${PRICE_INFO.line}</p></div>
 <div class="prc__grid${rv}">${l.prices.length ? l.prices.map(([k, p]) => `<div class="prc__card"><span class="twn__lab">${k || 'Building only'}</span><b class="prc__n n">${p}<small>plus tax</small></b><ul class="bcard__in"><li><span class="n">${feet(l)} steel ${noun}</span></li>${openRows(l).map(([a, b]) => `<li><span>${a}: ${b}</span></li>`).join('')}<li><span>Delivery and install</span></li></ul></div>`).join('') : `<div class="prc__card"><span class="twn__lab">Building only</span><p class="lead">On your written quote.</p></div>`}
-<div class="prc__card"><span class="twn__lab">Concrete slab</span><p class="lead" style="color:var(--t1)">A separate line on your written quote. We pour the concrete too: ask for the slab with your ${nw(name)} and it goes on the same invoice as the steel, the doors, delivery and install.</p><p style="margin-bottom:12px"><a class="lnk" style="min-height:44px" href="/concrete-slabs/">How we pour the slab ${ARROW}</a></p></div></div>
-<div class="prc__foot${rv}"><p class="twn__src">${LAYOUT_PRICE.short} ${PRICE_INFO.extras} ${NOT_QUOTE} Effective ${LAY_DATE}.</p><div class="phero__cta">${quoteBtn(l)}<a class="btn btn--ghost" href="/financing/">Financing with Hearth</a></div></div></div></section>`;
+${l.slab ? `<div class="prc__card"><span class="twn__lab">Building + concrete slab</span><b class="prc__n n">${l.slab}<small>plus tax</small></b><ul class="bcard__in"><li><span class="n">${feet(l)} steel ${noun}</span></li>${openRows(l).map(([a, b]) => `<li><span>${a}: ${b}</span></li>`).join('')}<li><span>Concrete slab</span></li><li><span>Delivery and install</span></li></ul><p style="margin-bottom:12px"><a class="lnk" style="min-height:44px" href="/concrete-slabs/">How we pour the slab ${ARROW}</a></p></div>` : `<div class="prc__card"><span class="twn__lab">Concrete slab</span><p class="lead" style="color:var(--t1)">A separate line on your written quote. We pour the concrete too: ask for the slab with your ${nw(name)} and it goes on the same invoice as the steel, the doors, delivery and install.</p><p style="margin-bottom:12px"><a class="lnk" style="min-height:44px" href="/concrete-slabs/">How we pour the slab ${ARROW}</a></p></div>`}</div>
+<div class="prc__foot${rv}"><p class="twn__src">${l.slab ? LAYOUT_PRICE.shortSlab : LAYOUT_PRICE.short} ${PRICE_INFO.extras} ${NOT_QUOTE} Effective ${layDate(l)}.</p><div class="phero__cta">${quoteBtn(l)}<a class="btn btn--ghost" href="/financing/">Financing with Hearth</a></div></div></div></section>`;
 
   // Spec sheet, laid out like the nine standard size pages (Dec 19 2026, owner: "where is the photo ... why can't I tap through
   // the photos like other building pages ... the spec sheet is confusing and cluttered"): the pictures on the left on the same
@@ -82,7 +83,7 @@ export const newSizePages = ({ interiorHero, heroLayShot, layFig, faqSection, re
   const kvs = (rows) => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd${/\d/.test(v) ? ' class="n"' : ''}>${v}</dd></div>`).join('')}</dl>`;
   const spec = (l) => `<section class="sec" id="spec"><div class="wrap split split--top"><div class="${rv.trim()}"><div class="eyebrow">Spec sheet</div><h2 class="n">${feet(l)}</h2><p class="lead" style="margin-top:18px">${l.kicker}. ${areaRow(l).replace(/^([\d,]+) sq ft/, '$1 sq ft of floor').replace(', no posts', ' with no posts in it')}.</p>${layFig({ ...l, noun }).replace('class="lay__media"', 'class="lay__media lay__media--sv lay__media--w"')}
 <div class="phero__cta">${quoteBtn(l)}<a class="btn btn--ghost" href="/metal-garage-layouts/#${l.id}">See every layout</a></div></div><div class="${rv.trim()}">
-${kvs([...l.spec.filter(([k]) => k !== 'Building'), ['Wall height', `${l.h}′`], ['Colors as drawn', l.shown[0].toUpperCase() + l.shown.slice(1)], ['Concrete slab', 'Separate line on your quote'], ['Price lock', `${SITE.priceLockMonths} months, in writing`], ['Typical delivery', `${SITE.deliveryWeeks} weeks`]])}
+${kvs([...l.spec.filter(([k]) => k !== 'Building'), ['Wall height', `${l.h}′`], ['Colors as drawn', l.shown[0].toUpperCase() + l.shown.slice(1)], ['Concrete slab', l.slab ? `${l.slab} plus tax with the building` : 'Separate line on your quote'], ['Price lock', `${SITE.priceLockMonths} months, in writing`], ['Typical delivery', `${SITE.deliveryWeeks} weeks`]])}
 <p class="note" style="margin-top:14px">${WARRANTY[0].toUpperCase() + WARRANTY.slice(1)}. Walls, roof, trim and doors are each picked from our color chart, and your choice is written on your quote.</p></div></div></section>`;
 
   // Where it sits: the layouts page, the nearest standard sizes by floor area, and the other extra sizes.
@@ -95,30 +96,30 @@ ${kvs([...l.spec.filter(([k]) => k !== 'Building'), ['Wall height', `${l.h}′`]
   const nearTxt = near.map((s) => `the ${s.w}×${s.l} (${num(s.w * s.l)} sq ft)`);
   const faq = [
     ...n.lays.map((l) => [`How much does a ${plain} metal ${noun} cost?`, l.prices.length
-      ? `The ${dims(l)} on this page (${openSay(l)}) is typically ${l.prices.map(([k, p]) => `${p} plus tax${k ? ` ${k.toLowerCase()}` : ''}`).join(', or ')} for the building, delivered and installed, effective ${LAY_DATE}. Typical price, not a quote; the slab is a separate line.`
+      ? `The ${dims(l)} on this page (${openSay(l)}) is typically ${l.prices.map(([k, p]) => `${p} plus tax${k ? ` ${k.toLowerCase()}` : ''}`).join(', or ')} for the building, delivered and installed, effective ${layDate(l)}. ${l.slab ? `With its concrete slab it is typically ${l.slab} plus tax. Typical prices, not a quote.` : 'Typical price, not a quote; the slab is a separate line.'}`
       : `It is priced on your written quote. Tell us where it goes and we will price it for you.`]),
-    [`Is a concrete slab in the ${plain} price?`, `No. The ${dims(lay)} price is for the building, delivered and installed, plus tax. The slab is a separate line on your written quote, and our crew can pour it.`],
+    [`Is a concrete slab in the ${plain} price?`, lay.slab ? `There are two prices. ${price1} plus tax is the ${dims(lay)} building, delivered and installed. ${lay.slab} plus tax is the same building with its concrete slab, poured by our crew.` : `No. The ${dims(lay)} price is for the building, delivered and installed, plus tax. The slab is a separate line on your written quote, and our crew can pour it.`],
     [`What doors and windows does this ${plain} ${noun} have?`, `As drawn: ${openSay(lay)}.${walls.length ? ` Wall by wall, the pictures show the ${wallSay}.` : ''} More doors, taller doors and different placements are quoted on the same sheet.`],
     ...(sib ? [[`What is the difference between the ${name} and the ${sib.w}×${sib.l}?`, (() => { const o = sib.lays[0], same = JSON.stringify(openRows(o)) === JSON.stringify(openRows(lay));
-      return `The ${sib.w}×${sib.l}×${o.h} has ${num(sib.w * sib.l)} square feet of floor against ${num(n.w * n.l)} here${o.h === lay.h ? `, with the same ${lay.h}-foot walls` : `, with ${o.h}-foot walls instead of ${lay.h}-foot`}. ${same ? 'Its doors and windows are the same as drawn here.' : `As drawn, it has ${openSay(o)}.`}${o.prices.length === 1 && price1 ? ` Typical prices for the building: ${price1} plus tax for the ${name}, ${o.prices[0][1]} plus tax for the ${sib.w}×${sib.l}, both effective ${LAY_DATE}.` : ''}`; })()]] : []),
+      return `The ${sib.w}×${sib.l}×${o.h} has ${num(sib.w * sib.l)} square feet of floor against ${num(n.w * n.l)} here${o.h === lay.h ? `, with the same ${lay.h}-foot walls` : `, with ${o.h}-foot walls instead of ${lay.h}-foot`}. ${same ? 'Its doors and windows are the same as drawn here.' : `As drawn, it has ${openSay(o)}.`}${o.prices.length === 1 && price1 ? ` Typical prices for the building: ${price1} plus tax for the ${name}, ${o.prices[0][1]} plus tax for the ${sib.w}×${sib.l}, ${layDate(lay) === layDate(o) ? `both effective ${layDate(lay)}` : `effective ${layDate(lay)} and ${layDate(o)}`}.` : ''}`; })()]] : []),
     [`How big is a ${plain} ${noun} inside?`, `${n.w} feet wide and ${n.l} feet long, with ${lay.h}-foot walls: ${areaRow(lay).replace(/^([\d,]+) sq ft/, '$1 square feet of floor').replace(', no posts', ', with no posts')}.`],
     [`How does the ${name} compare with your standard sizes?`, `It has ${num(n.w * n.l)} square feet of floor. The nearest of our ${SIZES.length} standard sizes are ${nearTxt.slice(0, -1).join(', ')} and ${nearTxt[nearTxt.length - 1]}. Each has a typical price building only and with the concrete slab.`],
     [`Are delivery, install, permits and plans in the ${plain} price?`, `Delivery and install are in the price. ${PRICE_INFO.extras}`],
     [`Can I change the colors on the ${name}?`, `Yes. The pictures show ${lay.shown}; yours are picked from our color chart and written on your quote.`],
   ];
 
-  // Structured data: one Product per layout, one Offer per stored price (building only, plus tax). No slab offer: none was given.
+  // Structured data: one Product per layout, one Offer per stored price (building only, plus tax), and a with-slab Offer only where the owner gave that price.
   const productLD = (l) => (l.prices.length ? { '@context': 'https://schema.org', '@type': 'Product', '@id': `${abs(n.path)}#product${n.lays.length > 1 ? `-${l.id}` : ''}`, name: `${l.w}x${l.l}x${l.h} steel ${noun}`, description: `${l.pitch} ${PRICE_INFO.line}`, image: abs(l.views[0].src), url: abs(n.path), category: 'Steel buildings', brand: { '@type': 'Brand', name: SITE.name },
     additionalProperty: [['Width', l.w], ['Length', l.l], ['Wall height', l.h]].map(([nm, value]) => ({ '@type': 'PropertyValue', name: nm, value, unitCode: 'FOT' })),
-    offers: l.prices.map(([k, p]) => ({ '@type': 'Offer', name: k || 'Building only', description: `${l.w} ft × ${l.l} ft × ${l.h} ft steel ${noun}, ${openSay(l).replace(/′/g, ' ft').replace(/″/g, ' in')}, delivered and installed. Plus tax. The concrete slab, permits and engineered plans are extra. Typical price, not a quote.`, price: amount(p), priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: amount(p), priceCurrency: 'USD', valueAddedTaxIncluded: false }, validFrom: LAYOUT_PRICE.effective, availability: 'https://schema.org/MadeToOrder', url: `${abs(n.path)}#price`, seller: { '@id': abs('/#business') } })) } : null);
+    offers: l.prices.map(([k, p]) => ({ '@type': 'Offer', name: k || 'Building only', description: `${l.w} ft × ${l.l} ft × ${l.h} ft steel ${noun}, ${openSay(l).replace(/′/g, ' ft').replace(/″/g, ' in')}, delivered and installed. Plus tax. The concrete slab, permits and engineered plans are extra. Typical price, not a quote.`, price: amount(p), priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: amount(p), priceCurrency: 'USD', valueAddedTaxIncluded: false }, validFrom: l.eff || LAYOUT_PRICE.effective, availability: 'https://schema.org/MadeToOrder', url: `${abs(n.path)}#price`, seller: { '@id': abs('/#business') } })).concat(l.slab ? [{ '@type': 'Offer', name: 'Building + concrete slab', description: `${l.w} ft × ${l.l} ft × ${l.h} ft steel ${noun} with its concrete slab, delivered and installed. Plus tax. Permits and engineered plans are extra. Typical price, not a quote.`, price: amount(l.slab), priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: amount(l.slab), priceCurrency: 'USD', valueAddedTaxIncluded: false }, validFrom: l.eff || LAYOUT_PRICE.effective, availability: 'https://schema.org/MadeToOrder', url: `${abs(n.path)}#price`, seller: { '@id': abs('/#business') } }] : []) } : null);
 
-  const lead = `${lay.pitch} ${price1 ? `Typically <b class="n">${price1}</b> plus tax for the building, delivered and installed.` : lay.prices.length ? `${lay.prices.length} typical prices for the building, each plus tax, are listed below.` : ''}`;
+  const lead = `${lay.pitch} ${price1 ? `Typically <b class="n">${price1}</b> plus tax for the building, delivered and installed${lay.slab ? `, or <b class="n">${lay.slab}</b> plus tax with its concrete slab` : ''}.` : lay.prices.length ? `${lay.prices.length} typical prices for the building, each plus tax, are listed below.` : ''}`;
   const openShort = lay.name.replace(/^[\d×]+ /, '').replace(/×/g, 'x');
   return {
     path: n.path, quiz: true, preset: { size: `${lay.w}x${lay.l}x${lay.h}` }, ogImage: lay.views[0].src,
     ld: [crumbLD(trail), faqLD(faq), ...n.lays.map(productLD).filter(Boolean)],
     title: `${plain} Metal ${noun[0].toUpperCase() + noun.slice(1)}: Price & Specs | Southern Garage Co.`,
-    desc: `${plain}x${lay.h} metal ${noun} ${openShort}: ${price1 ? `typically ${price1} plus tax for the building, delivered and installed` : 'priced on your written quote'}. ${areaRow(lay)}. Slab quoted separately.`,
+    desc: `${plain}x${lay.h} metal ${noun} ${openShort}: ${price1 ? `typically ${price1} plus tax for the building, delivered and installed` : 'priced on your written quote'}. ${areaRow(lay)}. ${lay.slab ? `With slab ${lay.slab} plus tax.` : 'Slab quoted separately.'}`,
     body: `${interiorHero({ trail, h1: `${name} steel ${noun}`, lead, quiz: true, figure: heroLayShot(lay.views[0], feet(lay), `Steel ${noun} · ${areaRow(lay).replace(/, no posts$/, '')}`, '#spec', 'See the specs') })}
 ${n.lays.map((l) => priceBlock(l) + spec(l)).join('')}${reviewsSection()}${compare}
 ${faqSection(faq, true, `${name}: your questions.`)}${ctaBand()}`,

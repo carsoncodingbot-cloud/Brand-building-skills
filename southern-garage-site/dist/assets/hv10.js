@@ -373,7 +373,7 @@ var pics = d.s.map(function (x) { return { a: x, pic: coverPic(x) }; }).concat(d
 var near = y[12] ? null : closest(pics.map(function (x) { var a = x.a.slice(0, 2); a.pic = x.pic; a.h = x.a[2]; return a; }), w, l);
 var c2 = { key: 'y' + y[11], pic: y[12] ? layPic(y) : near.pic, cap: y[12] ? '' : 'Picture shows our ' + Math.min(near[0], near[1]) + '×' + Math.max(near[0], near[1]) + ', the closest size we have pictured.',
 pill: force ? 'Your size' : pill(h0), label: y[4], name: m ? w + '×' + l + '×' + h0 : full, meta: y[8] === 'c' ? [y[5]] : [Number(w * l).toLocaleString('en-US') + ' sq ft', y[5]],
-prices: y[6].map(function (q) { return [q[0] && q[0] !== 'From' ? q[0] : (y[8] === 'c' ? 'Carport only' : 'Building only') + (q[0] === 'From' ? ', from' : ''), q[1]]; }), slab: !!y[6].length, unpriced: !y[6].length,
+prices: y[6].map(function (q) { return [q[0] && q[0] !== 'From' ? q[0] : (y[8] === 'c' ? 'Carport only' : 'Building only') + (q[0] === 'From' ? ', from' : ''), q[1]]; }), slab: !!y[6].length && !y[6].some(function (q) { return /\+ slab$/.test(q[0]); }), unpriced: !y[6].length,
 head: force ? '' : wall(h0), wn: force ? '' : wn(h0), quote: { o: o, name: o.size.replace(/x/g, '×') + (y[8] === 'c' ? ' carport' : y[8] === 'b' ? ' barn' : ' · ' + y[4]), txt: 'Price this ' + KW[y[8]] }, more: { href: y[7], txt: KSEE[y[8]], sr: '' } };
 c2.grp = y[13]; c2.kind = y[8]; c2.you = !force && p.h && p.h !== h0 ? w + '×' + l + '×' + p.h : ''; c2.w = w; c2.l = l; c2.h = m ? h0 : y[2]; c2.door = y[5]; c2.dw = y[14]; c2.stand = near;
 if (!force && ys.length > 1) { var other = ys[1]; c2.also = { href: other[7], txt: (other[8] === 'c' ? 'Also at this size: a carport' : 'Also at this size: ' + other[4].charAt(0).toLowerCase() + other[4].slice(1)) }; }

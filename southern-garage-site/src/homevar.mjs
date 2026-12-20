@@ -26,7 +26,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { SITE, PHOTOS, TYPES, SIZES, STATES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, CARPORTS, POSTS, BARN_LAYOUT, FAQ_CORE, BUNDLE_STACK, stdViews } from './data.mjs';
+import { SITE, PHOTOS, TYPES, SIZES, STATES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, LAYOUT_PRICE, CARPORTS, POSTS, BARN_LAYOUT, FAQ_CORE, BUNDLE_STACK, stdViews } from './data.mjs';
 import { esc, num, ARROW, quizCard, priceOf, PRICE_DATE, page, photo } from './lib.mjs';
 import { PLACES, heroSpots, shot, padRatio } from './local.mjs';
 import { RATING, REVIEWS } from './proof.mjs';
@@ -180,7 +180,7 @@ export const searchIndex = (warranty) => JSON.stringify({
   // standard sizes: w, l, h, label, doors, building only, building + slab, slug
   s: BY_AREA.map((s) => { const p = priceOf(s.slug); need(existsSync(join(here, '..', 'public', 'covers', s.photo + '-1920.webp')), s.photo + '-1920'); return [s.w, s.l, s.h, s.label, s.doors, p.only, p.slab, s.slug, s.photo, PHOTOS[s.photo].alt]; }),
   // layouts, price lines, carports and the barn: w, l, h, size name, kicker, doors, [[label, price]], href, kind, words, quiz preset, id
-  y: [...PRICED_LAYOUTS.map((l) => { const k = KIND[l.group]; return [l.w, l.l, l.h, sizeName(l), l.kicker, doorLine(l), onePrice(l.prices), layHref(l), k, `${l.name} ${GROUP[l.group] || ''} ${k === 'g' ? 'garage' : k === 's' ? 'shop rv camper big door' : 'walk in building'} ${l.pitch}`, layQuote(l, k), l.id, layPic(l), GROUP[l.group] || 'Layout', dwRows(l)]; }),
+  y: [...PRICED_LAYOUTS.map((l) => { const k = KIND[l.group]; return [l.w, l.l, l.h, sizeName(l), l.kicker, doorLine(l), l.slab ? [['Building only', l.prices[0][1]], ['Building + slab', l.slab]] : onePrice(l.prices), layHref(l), k, `${l.name} ${GROUP[l.group] || ''} ${k === 'g' ? 'garage' : k === 's' ? 'shop rv camper big door' : 'walk in building'} ${l.pitch}`, layQuote(l, k), l.id, layPic(l), GROUP[l.group] || 'Layout', dwRows(l)]; }),
     ...ALSO.map((a) => [a.w, a.l, a.h, a.n, GROUP[a.group], a.d.replace(/^\((\d)\) black /, '($1) ').split(',')[0], [['', a.pr]], `/metal-garage-layouts/#${a.group}`, 's', `${a.d} shop rv camper big door`, layQuote(a, 's'), a.id, 0, GROUP[a.group], a.d.split(/,\s+/)]),
     ...CARPORTS.filter((c) => c.prices.length).map((c) => [c.w, c.l, c.h, XS(c.w, c.l, c.h), c.kicker, doorLine(c), onePrice(c.prices), layHref(c, true), 'c', `${c.name} carport carports cover open`, layQuote(c, 'c'), c.id, layPic(c), 'Carport', dwRows(c)]),
     [BARN_LAYOUT.w, BARN_LAYOUT.l, BARN_LAYOUT.h, XS(BARN_LAYOUT.w, BARN_LAYOUT.l, BARN_LAYOUT.h), BARN_LAYOUT.kicker, doorLine(BARN_LAYOUT), BARN_LAYOUT.prices, '/steel-barns/#barn-design', 'b', `${BARN_LAYOUT.name} barn barns raised center`, layQuote(BARN_LAYOUT, 'b'), BARN_LAYOUT.id, layPic(BARN_LAYOUT), 'Barn', dwRows(BARN_LAYOUT)]],
@@ -212,12 +212,12 @@ const proofRow = (p, cls = '') => `<ul class="hv-proof${cls ? ` ${cls}` : ''}" a
 // ---------- Priced layout card (rail and grid) ----------
 // A layout with several prices shows the lowest as "from" and links to all of them, so every card in the rail is the same height.
 const layCard = (l, carport = false, eager = false) => { const v = l.views[0], sn = sizeName(l), k = carport ? 'c' : KIND[l.group], many = l.prices.length > 1;
-  const rows = many ? onePrice(l.prices) : l.prices;
+  const rows = l.slab ? [['Building only', l.prices[0][1]], ['Building + slab', l.slab]] : many ? onePrice(l.prices) : l.prices;
   return `<article class="hv-lc" data-hv-g="${carport ? 'carport' : l.group}"><a class="hv-lc__ph" href="${layHref(l, carport)}" tabindex="-1" aria-hidden="true"><img src="${v.small}" srcset="${v.small} 640w, ${v.src} 1280w" sizes="(max-width:700px) 86vw, (max-width:1100px) 46vw, 380px" width="640" height="360" alt="" ${eager ? '' : 'loading="lazy" '}decoding="async">${ILL()}</a>
 <div class="hv-lc__bd"><p class="hv-lc__k">${carport ? 'Carport' : esc(GROUP[l.group] || 'Layout')}<span>${esc(l.kicker)}</span></p><h3 class="hv-lc__sz n${sn.length > 9 ? ' hv-lc__sz--2' : ''}"><a href="${layHref(l, carport)}">${sn}<span class="sr">: ${esc(l.name)}</span></a></h3><p class="hv-lc__dr">${doorLine(l)}</p>
 <div class="hv-lc__price"><ul class="hv-lc__pr">${rows.map(([lb, p]) => `<li><span>${lb || (carport ? 'Carport only' : 'Building only')}</span><b class="n">${p}</b><i>+ tax</i></li>`).join('')}</ul>
 <div class="hv-lc__act"><a class="btn btn--sm" href="#sg-quote" data-hv-quote="${qAttr({ ...layQuote(l, k), layout: l.id })}" data-hv-pick="${esc(carport ? `${sn} carport` : `${sn} · ${GROUP[l.group] || 'Layout'}`)}" aria-label="${BTN}: ${esc(sn)} ${carport ? 'carport' : 'layout'}">${BTN} ${ARROW}</a><a class="hv-lc__more" href="${layHref(l, carport)}">${many ? `See all ${l.prices.length} options` : carport ? 'See the carport' : 'See the layout'}</a></div></div></div></article>`; };
-const layFoot = () => `<p class="note hv-lay__foot">${PRICE_LINE} Layout and carport prices are for the building only, delivered and installed, plus tax. The concrete slab is a separate line on your written quote. The pictures are illustrations made from our 3D drawings, not photos of a customer’s job.</p>`;
+const layFoot = () => `<p class="note hv-lay__foot">${PRICE_LINE} Layout and carport prices are for the building, delivered and installed, plus tax. ${LAYOUT_PRICE.slabRule} The pictures are illustrations made from our 3D drawings, not photos of a customer’s job.</p>`;
 
 // One of each kind, side by side, swipeable. The arrows only appear where they help.
 const RAIL = ['three-door-30x50', 'lean-to-30x40', 'camper-bay-30x50', 'three-door-40x60', 'one-door-26x30', 'two-door-24x40', 'insulated-30x50', 'walk-in-30x30'];

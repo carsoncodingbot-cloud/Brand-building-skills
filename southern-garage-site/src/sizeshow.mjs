@@ -3,7 +3,7 @@
 // what is on it. Nothing is computed: prices are printed exactly as stored, a layout with several stored prices lists each
 // one, and a building with no with-slab price says "On your quote" (LAYOUT_PRICE.short: the slab is a separate line on the
 // written quote).
-import { SITE, SIZES, LAYOUTS, LAYOUT_GROUPS, CARPORTS, BARN_LAYOUT, LAYOUT_PRICE, PRICE_INFO, stdViews } from './data.mjs';
+import { SITE, SIZES, LAYOUTS, LAYOUT_GROUPS, CARPORTS, BARN_LAYOUT, LAYOUT_PRICE, layDate, PRICE_INFO, stdViews } from './data.mjs';
 import { esc, num, abs, ARROW, priceOf } from './lib.mjs';
 
 const rv = ' rv';
@@ -26,7 +26,7 @@ const KINDS = [['garage', 'Garages', 'Metal garage prices', 'One, two and three 
   ['rv', 'RV & boat covers', 'RV carport and boat cover prices', 'Tall legs and 12-foot doors for campers, motorhomes, boats and trailers. Open or enclosed.', '/rv-covers/'],
   ['barn', 'Barns', 'Steel barn prices', 'Our raised-center barn, and the two sizes most often built as barns.', '/steel-barns/']];
 const STD_KINDS = { '24x30': 'garage', '30x30': 'garage', '30x35': 'garage', '30x40': 'garage', '30x50': 'garage shop', '30x60': 'shop barn', '30x70': 'garage shop', '30x100': 'shop', '40x60': 'shop com barn' };
-const LAY_KINDS = { 'three-door-30x50': 'garage', 'three-door-30x60': 'shop', 'three-door-30x70': 'shop', 'three-door-40x60': 'com', 'lean-to-30x40': 'garage', 'lean-to-30x50': 'garage rv', 'enclosed-lean-to-30x50': 'garage', 'lean-to-40x60': 'com',
+const LAY_KINDS = { 'three-door-30x50': 'garage', 'three-door-30x60': 'shop', 'three-door-30x70': 'shop', 'three-door-40x60': 'com', 'three-door-40x80': 'com', 'lean-to-30x40': 'garage', 'lean-to-30x50': 'garage rv', 'enclosed-lean-to-30x50': 'garage', 'lean-to-40x60': 'com',
   'camper-bay-30x50': 'rv', 'shop-40x60-end-side': 'com', 'shop-40x40': 'com rv', 'shop-40x50': 'com rv', 'one-door-26x30': 'garage', 'one-door-28x35': 'garage', 'one-door-20x20': 'garage', 'one-door-20x30': 'garage', 'two-door-24x40': 'garage',
   'insulated-30x50': 'garage', 'walk-in-30x30': 'shop', 'walk-in-30x40': 'shop', 'walk-in-30x50': 'shop',
   'carport-24x40': 'carport', 'carport-30x40': 'carport', 'carport-30x50': 'carport', 'carport-30x50x16-double-legs': 'carport rv', 'carport-30x50x16-ladder-legs': 'carport rv', 'raised-center-barn-44x41': 'barn' };
@@ -54,7 +54,7 @@ const items = (p) => {
   const out = [];
   for (const s of p.BY_AREA) { const pr = priceOf(s.slug), href = `/steel-buildings/${s.slug}/`, vs = stdViews(s);
     if (!STD_KINDS[s.slug]) throw new Error(`sizesvar: no kind for ${s.slug}`);
-    out.push({ std: s, id: `s-${s.slug}`, kind: STD_KINDS[s.slug], key: `${s.w}x${s.l}x${s.h} ${s.w}x${s.l} ${s.label}`.toLowerCase(), name: `${s.w}×${s.l}×${s.h}`, tag: s.label, href, area: `${num(s.w * s.l)} sq ft`, sort: s.w * s.l,
+    out.push({ std: s, id: `s-${s.slug}`, kind: STD_KINDS[s.slug], key: `${s.w}x${s.l}x${s.h} ${s.w}x${s.l} ${s.label}`.toLowerCase(), name: `${s.w}×${s.l}×${s.h}`, tag: s.label, href, area: `${num(s.w * s.l)} sq ft`, sort: s.w * 1e6 + s.l * 1e3 + s.h,
       cells: [['Building only', pr.only], ['Building + slab', pr.slab]], tax: 'Typical installed price, plus tax', facts: [`${s.w}′ clear span`, `${s.h}′ walls`, s.doors], quote: `${s.w}x${s.l}x${s.h}`,
       views: vs || [{ small: `/covers/${s.photo}-640.webp`, src: `/covers/${s.photo}-1280.webp`, label: 'Front', alt: '' }], ar: '1280/850', wh: [1280, 850], thumb: `/covers/${s.photo}-480.webp`,
       shown: 'Pewter Gray walls, black roof and trim, white doors', blurb: s.use }); }
@@ -62,30 +62,33 @@ const items = (p) => {
     const lo = many ? l.prices.reduce((a, b) => (dollars(b[1]) < dollars(a[1]) ? b : a)) : l.prices[0];
     const href = noun === 'carport' ? `/steel-carports/#${l.id}` : noun === 'barn' ? '/steel-barns/#barn-design' : STD.has(`${l.w}x${l.l}`) ? `/metal-garage-layouts/#${l.id}` : `/steel-buildings/${l.w}x${l.l}/`;
     const what = noun === 'carport' ? 'Carport' : 'Building';
-    const cells = none ? [['Drawn for your site', 'Priced on your written quote', 1]] : many ? [['From', lo[1]], ['Options', `${l.prices.length} with prices`, 1]] : [[`${what} only`, lo[1]], [`${what} + slab`, 'On your quote', 1]];
+    const cells = none ? [['Drawn for your site', 'Priced on your written quote', 1]] : many ? [['From', lo[1]], ['Options', `${l.prices.length} with prices`, 1]] : [[`${what} only`, lo[1]], l.slab ? [`${what} + slab`, l.slab] : [`${what} + slab`, 'On your quote', 1]];
     const m = Object.fromEntries(l.spec), posts = /no posts/.test(m['Floor area'] || '');
     // three lines a card, each from this building's own spec rows (carports: "every one is a clear span", the carport page's words)
     const facts = (noun === 'carport' ? [`${l.w}′ clear span`, `${l.h}′ legs`, m.Legs.split(',')[0]]
       : noun === 'barn' ? [`${m.Center} center`, `${m['Side lean-tos'].split(',').slice(0, 2).join(',')} lean-tos`, `${m['Center door']} in the center`]
       : posts ? [`${l.w}′ wide, no posts`, `${l.h}′ walls`, doorLine(l)] : [`${l.h}′ walls`, doorLine(l), extraLine(l)]).filter(Boolean);
     const area = noun === 'barn' ? `${l.w}′ × ${l.l}′` : `${num(l.w * l.l)} sq ft`;
-    const o = { id: `l-${l.id}`, kind, key: `${l.w}x${l.l}x${l.h} ${l.w}x${l.l} ${l.name} ${l.kicker} ${noun}`.toLowerCase().replace(/×/g, 'x'), name: sn, tag: l.kicker, href, area, sort: l.w * l.l,
+    const o = { id: `l-${l.id}`, kind, key: `${l.w}x${l.l}x${l.h} ${l.w}x${l.l} ${l.name} ${l.kicker} ${noun}`.toLowerCase().replace(/×/g, 'x'), name: sn, tag: l.kicker, href, area, sort: l.w * 1e6 + l.l * 1e3 + l.h,
       cells, tax: none ? 'Yours is drawn for your site' : 'Typical installed price, plus tax', facts, quote: `${l.w}x${l.l}x${l.h}`, views: l.views, ar: '16/9', wh: [1280, 720], thumb: l.views[0].small, blurb: l.pitch, full: l.name, shown: l.shown, prices: many ? l.prices : null, lay: l, noun };
     out.push(o); };
   for (const l of LAYOUTS) lay(l, 'building');
   for (const c of CARPORTS) lay(c, 'carport');
   lay(BARN_LAYOUT, 'barn');
-  // smallest floor first, then the lower price; a building with no price last among its size
+  // Owner, Dec 20 2026: in order by WIDTH, not by floor area. Narrowest first; within a width the shortest first, then the
+  // lower wall, then the lower price; a building with no price last among its size
   return out.sort((a, b) => a.sort - b.sort || (dollars(a.cells[0][1]) || 9e9) - (dollars(b.cells[0][1]) || 9e9)); };
 
 
-const FOOT = (p) => `<div class="sz-foot">${p.priceFoot('note')}<p class="note">Layout and carport prices are for the building or carport only, delivered and installed, plus tax. The concrete slab is a separate line on your written quote. Layout and carport prices effective ${LAY_DATE}. The pictures are illustrations made from our 3D drawings, not photos of a customer’s job. Standard sizes are shown in Pewter Gray with a black roof and trim.</p></div>`;
+const LAY_LATER = (() => { const by = new Map(); for (const l of LAYOUTS) if (l.eff && l.eff !== LAYOUT_PRICE.effective) { const d = layDate(l); by.set(d, [...(by.get(d) || []), `${l.w}×${l.l}×${l.h}`]); }
+  return [...by].map(([d, ns]) => `; the ${ns.length > 1 ? `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}` : ns[0]} effective ${d}`).join(''); })();
+const FOOT = (p) => `<div class="sz-foot">${p.priceFoot('note')}<p class="note">Layout and carport prices are for the building or carport, delivered and installed, plus tax. ${LAYOUT_PRICE.slabRule} Layout and carport prices effective ${LAY_DATE}${LAY_LATER}. The pictures are illustrations made from our 3D drawings, not photos of a customer’s job. Standard sizes are shown in Pewter Gray with a black roof and trim.</p></div>`;
 const ASK = `<aside class="sz-ask${rv}"><div><h3>Need a different size?</h3><p>Every building is built to order. Tell us the width and length and we’ll price it.</p></div><a class="btn" href="#sg-quote">Price my size ${ARROW}</a></aside>`;
 const finder = (id) => `<form class="sz-find" role="search" data-sz-find onsubmit="return false"><label class="sr" for="${id}">Type a size, like 30x40</label><svg ${S}><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="${id}" type="search" inputmode="search" autocomplete="off" placeholder="Type a size, like 30x40" data-sz-q><button type="button" class="sz-find__x" data-sz-clr aria-label="Clear" hidden><svg ${S}><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>`;
 const count = (its, k) => its.filter((x) => has(x, k)).length;
 const chips = (its) => `<div class="sz-chips" role="group" aria-label="Kinds of building">${KINDS.map(([k, n]) => `<button type="button" class="sz-chip" data-sz-f="${k}" aria-pressed="false">${n} <b class="n">${count(its, k)}</b></button>`).join('')}<button type="button" class="sz-chip is-on" data-sz-f="all" aria-pressed="true">All <b class="n">${its.length}</b></button></div>`;
 // one heading per kind, in the page's own HTML (the script shows the one that is tapped; without it they all read as a list)
-const kindHeads = (its) => `<div class="sz-kh" data-sz-kh><div class="sz-kh__i" data-sz-h="all"><h3>All ${its.length} buildings, smallest to largest</h3><p>Tap a kind above to narrow it down.</p></div>${KINDS.map(([k, , h, l, href]) => `<div class="sz-kh__i" data-sz-h="${k}"><h3>${h}</h3><p>${l} <a class="o" href="${href}">About our ${k === 'rv' ? 'RV and boat covers' : k === 'com' ? 'commercial buildings' : `${KINDS.find((x) => x[0] === k)[1].toLowerCase()}`} ${ARROW}</a></p></div>`).join('')}</div>`;
+const kindHeads = (its) => `<div class="sz-kh" data-sz-kh><div class="sz-kh__i" data-sz-h="all"><h3>All ${its.length} buildings, narrowest to widest</h3><p>Tap a kind above to narrow it down.</p></div>${KINDS.map(([k, , h, l, href]) => `<div class="sz-kh__i" data-sz-h="${k}"><h3>${h}</h3><p>${l} <a class="o" href="${href}">About our ${k === 'rv' ? 'RV and boat covers' : k === 'com' ? 'commercial buildings' : `${KINDS.find((x) => x[0] === k)[1].toLowerCase()}`} ${ARROW}</a></p></div>`).join('')}</div>`;
 // Sizes that have a stored price but no picture yet (LAYOUT_GROUPS[].also): one plain line each, never a made-up picture.
 const ALSO_KIND = { 'big-door': 'com' };
 const ALSO = LAYOUT_GROUPS.flatMap((g) => (g.also || []).map(([n, d, pr]) => { if (!ALSO_KIND[g.id]) throw new Error(`sizeshow: no kind for the extra sizes in ${g.id}`); return { n, d, pr, k: ALSO_KIND[g.id], q: n.replace(/×/g, 'x') }; }));
@@ -227,14 +230,14 @@ $$('.sz').forEach(function(sec){
 const layLD = (it) => { const l = it.lay, what = it.noun === 'carport' ? 'Carport only' : 'Building only';
   return { '@type': 'Product', name: l.name.replace(/×/g, 'x'), description: `${l.pitch} ${PRICE_INFO.line}`, image: abs(l.views[0].src), url: abs(it.href), category: it.noun === 'carport' ? 'Steel carports' : 'Steel buildings', brand: { '@type': 'Brand', name: SITE.name },
     additionalProperty: [['Width', l.w], ['Length', l.l], [it.noun === 'carport' ? 'Leg height' : 'Wall height', l.h]].map(([name, value]) => ({ '@type': 'PropertyValue', name, value, unitCode: 'FOT' })),
-    offers: l.prices.map(([k, pz]) => ({ '@type': 'Offer', name: k || what, description: `${l.name.replace(/×/g, 'x')}${k ? `, ${k.toLowerCase()}` : ''}, delivered and installed. Plus tax. The concrete slab, permits and engineered plans are extra. Typical price, not a quote.`, price: dollars(pz), priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: dollars(pz), priceCurrency: 'USD', valueAddedTaxIncluded: false }, validFrom: LAYOUT_PRICE.effective, availability: 'https://schema.org/MadeToOrder', url: abs(it.href), seller: { '@id': abs('/#business') } })) }; };
+    offers: l.prices.map(([k, pz]) => ({ '@type': 'Offer', name: k || what, description: `${l.name.replace(/×/g, 'x')}${k ? `, ${k.toLowerCase()}` : ''}, delivered and installed. Plus tax. The concrete slab, permits and engineered plans are extra. Typical price, not a quote.`, price: dollars(pz), priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: dollars(pz), priceCurrency: 'USD', valueAddedTaxIncluded: false }, validFrom: l.eff || LAYOUT_PRICE.effective, availability: 'https://schema.org/MadeToOrder', url: abs(it.href), seller: { '@id': abs('/#business') } })).concat(l.slab ? [{ '@type': 'Offer', name: 'Building + concrete slab', description: `${l.name.replace(/×/g, 'x')} with its concrete slab, delivered and installed. Plus tax. Permits and engineered plans are extra. Typical price, not a quote.`, price: dollars(l.slab), priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: dollars(l.slab), priceCurrency: 'USD', valueAddedTaxIncluded: false }, validFrom: l.eff || LAYOUT_PRICE.effective, availability: 'https://schema.org/MadeToOrder', url: abs(it.href), seller: { '@id': abs('/#business') } }] : []) }; };
 
 // A building-type page links straight to its own kind here: [kind, the link's words].
 export const KIND_LINK = { 'steel-garages': ['garage', 'Garage prices'], 'steel-workshops': ['shop', 'Workshop prices'], 'steel-barns': ['barn', 'Barn prices'], 'steel-carports': ['carport', 'Carport prices'], 'rv-covers': ['rv', 'RV cover prices'], 'commercial-steel-buildings': ['com', 'Commercial prices'] };
 // p: { BY_AREA, priceFoot, productLD } from pages.mjs
 export const sizeShowcase = (p) => { const its = items(p), priced = its.filter((x) => x.std || x.lay.prices.length);
   // every stored price, to say where the list starts and ends (nothing is computed: the two ends are printed as stored)
-  const all = priced.flatMap((x) => (x.std ? [[x.cells[0][1], x.name, ''], [x.cells[1][1], x.name, ' with its concrete slab']] : x.lay.prices.map(([, pz]) => [pz, x.name, ''])));
+  const all = priced.flatMap((x) => (x.std ? [[x.cells[0][1], x.name, ''], [x.cells[1][1], x.name, ' with its concrete slab']] : [...x.lay.prices.map(([, pz]) => [pz, x.name, '']), ...(x.lay.slab ? [[x.lay.slab, x.name, ' with its concrete slab']] : [])]));
   const lo = all.reduce((a, b) => (dollars(b[0]) < dollars(a[0]) ? b : a)), hi = all.reduce((a, b) => (dollars(b[0]) > dollars(a[0]) ? b : a));
   const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Steel buildings and carports with typical prices', url: abs('/sizes-and-prices/'), numberOfItems: priced.length,
     itemListElement: priced.map((x, i) => { let item; if (x.std) { const { '@context': _c, ...prod } = p.productLD(x.std); item = prod; } else item = layLD(x); return { '@type': 'ListItem', position: i + 1, item }; }) };
