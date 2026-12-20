@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { SITE, LOGO, LOGO_ASPECT, LOGO_LIGHT, LOGO_LIGHT_ASPECT, PHOTOS, TYPES, SIZES, STATES, STATES_INDEXABLE, REGIONS, PRICES, PRICE_INFO, CARPORTS, BARN_LAYOUT } from './data.mjs';
+import { RATING, REVIEWS } from './proof.mjs';
 
 // Long lists (town chips, town tables) open short and grow on a tap: five more, or all of them.
 // Every item stays in the HTML as a normal link. The extra ones are hidden only while JavaScript is running, so nothing is lost without it.
@@ -124,6 +125,14 @@ export const crumbLD = (trail) => ({ '@context': 'https://schema.org', '@type': 
 export const faqLD = (items) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 export const faqBlock = (items) => `<div class="faq">${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
 
+// The Google "G" (its real four colours, the owner's one exception to orange-only) and the review star. pages.mjs imports both.
+export const GLOGO = '<svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+export const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.95 5.98 6.6.96-4.78 4.65 1.13 6.57L12 17.02 6.1 20.13l1.13-6.57L2.45 8.94l6.6-.96L12 2z"/></svg>';
+// Proof beside the ask (owner's pick "E", Dec 20 2026): the Google rating and one of his real reviews above the contact fields.
+// No price here (owner: "I don't like that at all where it shows the price"). The review is looked up by its own words, never retyped.
+const QPROOF_REVIEW = REVIEWS.find((r) => r.text.startsWith('Quote over the phone matched the final invoice to the dollar.'));
+if (!QPROOF_REVIEW) throw new Error('quizCard: the real review quoted beside the contact step is missing from proof.mjs');
+const QPROOF = `<div class="qproof"><div class="qproof__g" role="img" aria-label="Rated ${RATING.value} on Google from ${RATING.count} reviews">${GLOGO.replace(' role="img" aria-label="Google"', ' aria-hidden="true"')}<div aria-hidden="true"><b><span class="n">${RATING.value}</span><span class="stars">${STAR.repeat(5)}</span></b><small>${RATING.count} Google reviews</small></div></div><p>“${QPROOF_REVIEW.text.match(/^[^.]+\./)[0]}”</p></div>`;
 // The quiz card: markup only; logic is /assets/quiz.js (ported from the live site, behavior unchanged).
 // The quote funnel card. `bundle` (one of BUNDLES) switches it to the three-step bundle funnel.
 // The track, the meter and the stamps are filled in by /assets/quiz.js; the hidden bar is the progress value other scripts read.
@@ -131,7 +140,7 @@ export const faqBlock = (items) => `<div class="faq">${items.map(([q, a]) => `<d
 export const quizCard = (bundle = null) => `<div class="sgq${bundle ? ' sgq--bundle' : ''}" id="sg-quote"><div class="qcard">
 <div class="qhead"><div><h2>${bundle ? (bundle.pick ? 'Get Your Slab + Building Price' : `Get the <span class="nw">${bundle.w}×${bundle.l}</span> bundle price`) : 'See What Your Building Costs'}</h2><p class="qsub">${bundle && !bundle.pick ? 'Three quick steps' : 'About 30 seconds'} · a builder sends your price in writing · locked ${SITE.priceLockMonths} months</p></div><span class="qmeter" id="sgq-meter" aria-hidden="true"></span></div>
 <div class="qprog" hidden><i id="sgq-bar"></i></div><ol class="qtrack" id="sgq-track" aria-hidden="true"></ol>
-<div class="qbody" id="sgq-body"></div>${bundle && !bundle.pick ? '' : `<template id="sgq-types"><div class="qopts qopts--pick" data-key="building_type">${[['Residential', 's24x30'], ['Commercial', 's40x60']].map(([w, k]) => `<button type="button" class="qopt qopt--pick" data-v="${w} Garage"><span class="qpick__ph"><img src="${PHOTOS[k].small}" srcset="${PHOTOS[k].small} 640w, ${PHOTOS[k].src} 1280w" sizes="(max-width:640px) 46vw, 260px" width="640" height="425" alt="${w === 'Commercial' ? 'Commercial steel building' : 'Residential steel garage'}" decoding="async"><i class="qpick__go" aria-hidden="true">${ARROW}</i></span><span class="qpick__t"><b>${w}</b> Garage${bundle ? ' + slab' : ''}</span></button>`).join('')}</div></template>`}
+<div class="qbody" id="sgq-body"></div><template id="sgq-proof">${QPROOF}</template>${bundle && !bundle.pick ? '' : `<template id="sgq-types"><div class="qopts qopts--pick" data-key="building_type">${[['Residential', 's24x30'], ['Commercial', 's40x60']].map(([w, k]) => `<button type="button" class="qopt qopt--pick" data-v="${w} Garage"><span class="qpick__ph"><img src="${PHOTOS[k].small}" srcset="${PHOTOS[k].small} 640w, ${PHOTOS[k].src} 1280w" sizes="(max-width:640px) 46vw, 260px" width="640" height="425" alt="${w === 'Commercial' ? 'Commercial steel building' : 'Residential steel garage'}" decoding="async"><i class="qpick__go" aria-hidden="true">${ARROW}</i></span><span class="qpick__t"><b>${w}</b> Garage${bundle ? ' + slab' : ''}</span></button>`).join('')}</div></template>`}
 <div class="qwin"><b>In your number</b><ol class="qstamps" id="sgq-stamps" aria-label="What your written quote covers"></ol></div>
 <div class="qfoot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Your info is secure &amp; never shared.</div></div></div>`;
 

@@ -36,6 +36,7 @@
 @keyframes sgfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sgq .qstep-label{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
 .sgq .qq{margin:5px 0 13px;font-size:19px;line-height:1.25;font-weight:800;letter-spacing:-.01em;color:var(--t1)}
+.sgq .qproof{margin:0 0 14px;padding:12px 14px;border-radius:13px;background:var(--surface2)}.sgq .qproof__g{display:flex;align-items:center;gap:11px}.sgq .qproof .g{width:32px;height:32px;flex:none}.sgq .qproof b{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:900;line-height:1.2;color:var(--t1)}.sgq .qproof .stars{display:inline-flex;gap:1px;color:var(--orange)}.sgq .qproof .stars svg{width:14px;height:14px;fill:currentColor}.sgq .qproof small{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--mute)}.sgq .qproof p{margin:9px 0 0;font-size:13.5px;font-weight:600;line-height:1.45;color:var(--t2);text-wrap:balance}
 .sgq .qhint{display:block;margin-top:3px;font-size:13px;font-weight:600;letter-spacing:0;color:var(--mute)}
 .sgq .qback{align-self:flex-start;min-height:44px;margin:-8px 0 0;padding:6px 0;background:none;border:0;font:700 12.5px/1 Montserrat,sans-serif;color:var(--mute);cursor:pointer}
 .sgq .qback:hover{color:var(--t1)}

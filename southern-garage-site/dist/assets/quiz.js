@@ -80,7 +80,8 @@ return '<div class="qq">Where is it going?'+hint('Price and delivery change by a
 '<button type="button" class="qnext" id="sgq-next">Continue '+ic.arrow+'</button>';
 }};
 var S_YOU = { name:'Price', stamp:'6-month price lock', kind:'contact', html:function(){
-return '<div class="qq">Where should we send your number?</div>'+
+var pf = document.getElementById('sgq-proof'); /* Google rating + one real review, written by the build (lib.mjs) */
+return '<div class="qq">Where should we send your number?</div>'+(pf ? pf.innerHTML : '')+
 '<div class="qfield"><label for="sgq-name">Full name</label>'+
 '<input id="sgq-name" autocomplete="name" placeholder="First and last name" value="'+answers.name+'"></div>'+
 '<div class="qrow"><div class="qfield"><label for="sgq-phone">Phone</label>'+

@@ -8,7 +8,7 @@ import { homeVariations } from './homevar.mjs';
 import { STATE_INFO, CITY_INFO } from './states.mjs';
 import { LI } from './lineicons.mjs';
 const XG = '<abbr class="x">×</abbr>';   // for strings that script writes into the page; static HTML is wrapped by sharpX
-import { esc, vf, todo, abs, num, ARROW, moreList, photo, planSVG, page, breadcrumbs, crumbLD, faqLD, faqBlock, quizCard, ctaBand, priceOf, anyPrices, usd, PRICE_DATE, localBusinessLD } from './lib.mjs';
+import { esc, vf, todo, abs, num, ARROW, moreList, photo, planSVG, page, breadcrumbs, crumbLD, faqLD, faqBlock, quizCard, GLOGO, STAR, ctaBand, priceOf, anyPrices, usd, PRICE_DATE, localBusinessLD } from './lib.mjs';
 
 import { padRatio, PLACES, placesIn, HQ, list, coverageMap, heroSpots, localBar, slabSection, phoneSequence, shot, padSrc } from './local.mjs';
 const DELIVERY = `Typical delivery is ${SITE.deliveryWeeks} weeks.`;
@@ -181,7 +181,6 @@ const areasSection = () => `<section class="sec" id="areas"><div class="wrap are
 <div class="regions ${rv.trim()}">${REGIONS.map(([n, slugs]) => `<div class="region"><h3>${n}</h3>${slugs.map((sl) => { const s = stateBySlug(sl); return `<a class="st" data-state="${s.ab}" href="/service-areas/#${s.slug}"><span>${s.name}</span>${ARROW}</a>`; }).join('')}</div>`).join('')}</div></div></section>`;
 
 // 3D designer showcase: a phone running the designer, centred, with the steps underneath
-const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.95 5.98 6.6.96-4.78 4.65 1.13 6.57L12 17.02 6.1 20.13l1.13-6.57L2.45 8.94l6.6-.96L12 2z"/></svg>';
 const LAUREL = (() => { let s = ''; const cx = 64, cy = 50, R = 46; for (let k = 0; k < 9; k++) { const deg = 118 + k * 15.5, a = (deg * Math.PI) / 180, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), x2 = cx + (R - 10) * Math.cos(a + 0.1), y2 = cy + (R - 10) * Math.sin(a + 0.1); s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="8.6" ry="3.3" transform="rotate(${(deg + 50).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" rx="6.4" ry="2.6" transform="rotate(${(deg + 130).toFixed(0)} ${x2.toFixed(1)} ${y2.toFixed(1)})"/>`; } return `<svg viewBox="0 0 54 100" aria-hidden="true">${s}</svg>`; })();
 /*D3*/
 // The phone runs a working colour chart: every swatch swaps in a real capture from our 3D designer (public/designer/c).
@@ -283,7 +282,6 @@ const quoteCheck = () => `<section class="sec sec--paper" id="quote-check"><div 
 
 const firstSentence = (s) => { const m = s.match(/^.*?[.?!](?=\s|$)/); const o = (m ? m[0] : s); return o.length > 110 ? o.slice(0, 107).replace(/\s+\S*$/, '') + '…' : o; };
 const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const GLOGO = '<svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const AV = ['#1A73E8', '#D93025', '#188038', '#E37400', '#8430CE', '#00838F'];
 const rcard = (r, i) => `<figure class="rcard"><figcaption><i aria-hidden="true" style="background:${AV[i % AV.length]}">${esc(r.name[0])}</i><b>${esc(r.name)}</b>${GLOGO}</figcaption><span class="stars" role="img" aria-label="${r.rating} out of 5 stars">${STAR.repeat(r.rating)}<span class="stars__off">${STAR.repeat(5 - r.rating)}</span></span><blockquote>${esc(r.text)}</blockquote></figure>`;
 const reviewsSection = () => { const cols = [0, 1, 2].map((c) => REVIEWS.map((r, i) => [r, i]).filter(([, i]) => i % 3 === c).map(([r, i]) => rcard(r, i)).join(''));
