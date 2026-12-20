@@ -27,7 +27,7 @@ const KINDS = [['garage', 'Garages', 'Metal garage prices', 'One, two and three 
   ['barn', 'Barns', 'Steel barn prices', 'Our raised-center barn, and the two sizes most often built as barns.', '/steel-barns/']];
 const STD_KINDS = { '24x30': 'garage', '30x30': 'garage', '30x35': 'garage', '30x40': 'garage', '30x50': 'garage shop', '30x60': 'shop barn', '30x70': 'garage shop', '30x100': 'shop', '40x60': 'shop com barn' };
 const LAY_KINDS = { 'three-door-30x50': 'garage', 'three-door-30x60': 'shop', 'three-door-30x70': 'shop', 'three-door-40x60': 'com', 'three-door-40x80': 'com', 'lean-to-30x40': 'garage', 'lean-to-30x50': 'garage rv', 'enclosed-lean-to-30x50': 'garage', 'lean-to-40x60': 'com',
-  'camper-bay-30x50': 'rv', 'shop-40x60-end-side': 'com', 'shop-40x40': 'com rv', 'shop-40x50': 'com rv', 'one-door-26x30': 'garage', 'one-door-28x35': 'garage', 'one-door-20x20': 'garage', 'one-door-20x30': 'garage', 'two-door-24x40': 'garage',
+  'camper-bay-30x50': 'rv', 'shop-40x60-end-side': 'com', 'shop-40x40': 'com rv', 'shop-40x50': 'com rv', 'one-door-26x30': 'garage', 'one-door-28x35': 'garage', 'one-door-20x20': 'garage', 'one-door-20x30': 'garage', 'two-door-24x40': 'garage', 'two-door-25x30': 'garage', 'two-door-25x35': 'garage', 'two-door-26x30': 'garage',
   'insulated-30x50': 'garage', 'walk-in-30x30': 'shop', 'walk-in-30x40': 'shop', 'walk-in-30x50': 'shop',
   'carport-24x40': 'carport', 'carport-30x40': 'carport', 'carport-30x50': 'carport', 'carport-30x50x16-double-legs': 'carport rv', 'carport-30x50x16-ladder-legs': 'carport rv', 'raised-center-barn-44x41': 'barn' };
 const has = (it, k) => it.kind.split(' ').includes(k);
@@ -60,7 +60,7 @@ const items = (p) => {
       shown: 'Pewter Gray walls, black roof and trim, white doors', blurb: s.use }); }
   const lay = (l, noun) => { const kind = LAY_KINDS[l.id]; if (!kind) throw new Error(`sizesvar: no kind for ${l.id}`); const many = l.prices.length > 1, none = !l.prices.length, sn = sizeName(l);
     const lo = many ? l.prices.reduce((a, b) => (dollars(b[1]) < dollars(a[1]) ? b : a)) : l.prices[0];
-    const href = noun === 'carport' ? `/steel-carports/#${l.id}` : noun === 'barn' ? '/steel-barns/#barn-design' : STD.has(`${l.w}x${l.l}`) ? `/metal-garage-layouts/#${l.id}` : `/steel-buildings/${l.w}x${l.l}/`;
+    const href = noun === 'carport' ? `/steel-carports/#${l.id}` : noun === 'barn' ? '/steel-barns/#barn-design' : STD.has(`${l.w}x${l.l}`) ? `/metal-garage-layouts/#${l.id}` : `/steel-buildings/${l.w}x${l.l}/${LAYOUTS.find((x) => x.w === l.w && x.l === l.l && (x.views || []).length) === l ? '' : `#price-${l.id}`}`;
     const what = noun === 'carport' ? 'Carport' : 'Building';
     const cells = none ? [['Drawn for your site', 'Priced on your written quote', 1]] : many ? [['From', lo[1]], ['Options', `${l.prices.length} with prices`, 1]] : [[`${what} only`, lo[1]], l.slab ? [`${what} + slab`, l.slab] : [`${what} + slab`, 'On your quote', 1]];
     const m = Object.fromEntries(l.spec), posts = /no posts/.test(m['Floor area'] || '');
