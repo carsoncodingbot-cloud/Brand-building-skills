@@ -81,7 +81,7 @@ export const PHOTOS = {
   s30x35:      C('s30x35', '50% 58%', '30 by 35 steel garage in Pewter Gray with a black roof, two white roll-up doors on the front and a walk-in door, on a home lot beside a hay field with round bales'),
   s30x40:      C('s30x40', '50% 58%', '30 by 40 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, on a home lot in front of hardwoods in fall color'),
   s30x40drive: C('s30x40-drive', '50% 58%', '30 by 40 steel garage in Pewter Gray with a black roof and two white roll-up doors, with a concrete driveway leading up to the doors, on a mown green lot in front of hardwoods'),
-  s30x50:      C('s30x50', '50% 58%', '30 by 50 steel garage in Pewter Gray with a black roof, two white roll-up doors and a walk-in door, with a concrete driveway up to the doors, on a home lot beside a brick ranch house, with a pasture fence and spring trees behind'),
+  s30x50:      C('s30x50', '50% 58%', '30 by 50 steel garage in Pewter Gray with a black roof, seen from out front: two white roll-up doors, a walk-in door on the right side, and a level concrete driveway the full width of the building, on a home lot beside a brick ranch house, with a pasture fence and spring trees behind'),
   s30x60:      C('s30x60', '50% 60%', '30 by 60 steel workshop in Pewter Gray with 14-foot walls and two white roll-up doors, on a hilltop above blue foothills'),
   s30x60x14:   C('s30x60x14', '50% 58%', '30 by 60 steel workshop in Pewter Gray with 14-foot walls, two white roll-up doors and a walk-in door, on a home lot beside a field of ripe wheat'),
   s30x70x14:   C('s30x70x14', '50% 58%', '30 by 70 steel building in Pewter Gray with 14-foot walls, a black roof and two white roll-up doors on the front, on a home place with oaks and pines behind'),
@@ -570,7 +570,8 @@ export const BARN_LAYOUT = { id: 'raised-center-barn-44x41', size: '', w: 44, l:
 // View 1 is the size's own cover picture. Views 2 and 3 are public/covers/<key>-v2|v3-640|1280|1920.webp: the same building
 // on the same property and day, seen from two more corners. A size gets its views only when all six files are in place, so
 // no page ever points at a missing picture. Like every cover, they are illustrations, not photos of a customer's job.
-const SV_LABELS = { s40x60: ['Front and left side', 'Front and right side', 'Back and left side'] };
+const SV_LABELS = { s40x60: ['Front and left side', 'Front and right side', 'Back and left side'],
+  s30x50: ['Front and driveway', 'Front and left side', 'Back and right side'] };   // view 1 is taken from out front, beside the driveway
 const svFile = (key, i, w) => `/covers/${key}${i ? `-v${i + 1}` : ''}-${w}.webp`;
 export const stdViews = (s) => {
   const key = s.photo, ph = PHOTOS[key];
