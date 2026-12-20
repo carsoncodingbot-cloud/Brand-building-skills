@@ -88,7 +88,7 @@ const reviewsPage = (p) => {
 <div class="tr-empty tr-rnone" data-tr-rnone hidden><p><b>No review matches both of those filters.</b> Clear them to see all <span class="n">${REVIEWS.length}</span>.</p><button type="button" class="tr-clr" data-tr-reset>Clear filters</button></div>
 <div class="tr-how"><h2>Where these come from</h2><p>These are reviews customers left on our Google listing. This page shows <span class="n">${REVIEWS.length}</span> of them; <a href="${SITE.mapUrl}" rel="noopener" target="_blank">read every one on Google<span class="sr"> (opens in a new tab)</span></a>.</p></div></div></section>
 ${band}${script}`;
-  const font500 = '<link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>';
+  const font500 = ''; // the body weight is now preloaded on every page (lib.mjs)
   return { path: '/preview/reviews/', quiz: false, noindex: true, post: (html) => { if (!html.includes('</head>')) throw new Error('reviews: no </head>'); return html.replace('</head>', `${font500}\n</head>`); }, ld: [crumbLD(trail)], title: 'Reviews (preview) | Southern Garage Co.', desc: 'Preview of a reviews page for Southern Garage Co. Not linked from the site.', body };
 };
 
@@ -202,7 +202,7 @@ const faqPage = (p) => {
 <p class="note tr-fq__note">${PRICE_INFO.line} Every price is plus tax. Standard-size prices effective ${PRICE_DATE}.</p></div></section>
 ${band}${script}`;
   // The body weight is preloaded so the first phone screen does not reflow when the font arrives.
-  const font500 = '<link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>';
+  const font500 = ''; // the body weight is now preloaded on every page (lib.mjs)
   return { path: '/preview/faq/', quiz: false, noindex: true, post: (html) => { if (!html.includes('</head>')) throw new Error('faq: no </head>'); return html.replace('</head>', `${font500}\n</head>`); }, ld: [crumbLD(trail), faqLD(plain)], title: 'Questions, answered (preview) | Southern Garage Co.', desc: 'Preview of a questions page for Southern Garage Co. Not linked from the site.', body };
 };
 
