@@ -58,7 +58,7 @@ const STEPS = [
   ['We put it up', `Delivered to your land and installed by our own crew. We do this in ${STATES.length} states.`],
 ];
 const nextBand = () => `<section class="wl-next"><div class="wrap"><div class="eyebrow">Next</div><h2>What happens from here.</h2>
-<div class="wl-next__grid">${STEPS.map(([b, p], i) => `<div class="wl-next__it${rv}"><i>0${i + 1}</i><b>${b}</b><p>${p}</p></div>`).join('')}</div></div></section>`;
+<ol class="np wl-next__np${rv}">${STEPS.map(([b, p], i) => `<li><span class="np__n n">${i + 1}</span><div><b>${b}</b><p>${p}</p></div></li>`).join('')}</ol></div></section>`;
 
 // The reach band sits right under the hero: family owned, and big enough to build where the visitor lives.
 // Each state opens that state on the map further down (welcome.js); without JavaScript it simply jumps to the map.
