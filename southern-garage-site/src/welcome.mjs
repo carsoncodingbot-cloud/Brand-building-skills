@@ -53,7 +53,7 @@ const text = (label = 'Text us', attrs = '', cls = 'btn btn--ghost btn--lg') => 
 const gchip = (GLOGO, STAR) => `<a class="gchip" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Google rating ${RATING.value}, ${RATING.count} Google reviews">${GLOGO}<b class="n">${RATING.value}</b> <span class="stars">${STAR.repeat(5)}</span> <small>${RATING.count} Google reviews</small></a>`;
 const STEPS = [
   ['We call you', `You talk to a person who knows steel buildings. Not a call center. Rather not wait? <a href="${SITE.phoneHref}">Call ${SITE.phone}</a>.`],
-  ['You get one number, in writing', `Your building, priced for where it goes and locked for ${SITE.priceLockMonths} months.`],
+  ['One number, in writing', `Your building, priced for where it goes and locked for ${SITE.priceLockMonths} months.`],
   ['We pour the slab', 'Want the concrete too? Our crew pours it, on the same invoice as the steel.'],
   ['We put it up', `Delivered to your land and installed by our own crew. We do this in ${STATES.length} states.`],
 ];

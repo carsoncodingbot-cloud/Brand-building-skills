@@ -172,7 +172,8 @@ export const BUNDLES = [
 export const BUNDLE_STACK = [
   ['slab', 'Concrete slab', '4″ slab with an 8″ × 8″ turn-down footing, poured by our crew.'],
   ['steel', 'Steel building', '14-gauge American steel frame and 29-gauge panels, made to order.'],
-  ['doors', 'Doors and windows', 'The doors and windows listed for the size, placed where you want them.'],
+  // Accuracy (Dec 20 2026): the typical prices cover two garage doors and one walk-in door. Windows are added to the quote, so they are not named here.
+  ['doors', 'Garage and walk-in doors', 'Two garage doors and one walk-in door, placed where you want them.'],
   ['truck', 'Delivery and install', 'Brought to your property and put up by our own crew.'],
   ['cube', 'Free 3D design', 'Move the doors, pick the colors and see it before you order.'],
   ['lock', '6-month price lock', 'Your number in writing, good for 6 months.'],
@@ -227,10 +228,10 @@ export const STATES_INDEXABLE = true;    // state pages carry real state-specifi
 // ---------- Process (from the live site, tightened) ----------
 export const STEPS = [
   ['Design it', 'Use the 3D design tool, or tell us the size and your ZIP. Either works.'],
-  ['Get your quote', 'A detailed quote covering the full cost: slab, steel, doors, delivery and install.'],
-  ['Lock it in', 'Confirm your order. The price is locked in writing for 6 months.'],
+  ['Get your quote', 'A detailed quote covering the full cost: slab, steel, doors, delivery and install. In writing, locked for 6 months.'],
+  ['Lock it in', 'Confirm your order when you are ready.'],
   ['We fabricate', 'Your specs go to the manufacturer and your building is built to order.'],
-  ['Delivered & installed', 'Our crew delivers and installs your building.'],
+  ['Delivered & installed', 'If the slab is on your invoice, our crew pours it first. Then we deliver and install your building.'],
   ['Walk-around', 'We walk it with you before we leave. You tell the truth about it in a review.'],
 ];
 

@@ -164,7 +164,7 @@ export const dealerBody = ({ GLOGO }) => `<style>${CSS}</style>
 <div class="dlr-fit--no rv"><h3>It is not for you if</h3><ul><li>You want to try it for a month and see.</li><li>You want income promised up front.</li><li>You would rather keep working every lead by hand.</li></ul></div></div></div></section>
 
 <section class="sec sec--dark2"><div class="wrap"><div class="sh rv"><div><div class="eyebrow">How it goes</div><h2>From application to live.</h2></div></div>
-<ol class="np np--5 rv">${STEPS.map(([h, p], i) => `<li><span class="np__n n">${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol></div></section>
+<ol class="np np--5 rv">${STEPS.map(([h, p], i) => `<li><span class="np__n n">${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol><div class="np__cta rv"><a class="btn btn--lg" href="#dlr-apply">Apply now ${ARROW}</a></div></div></section>
 
 <section class="sec sec--paper" id="faq"><div class="wrap split"><div class="rv"><div class="eyebrow">Before you ask</div><h2>Straight answers.</h2><p class="lead" style="margin-top:18px">Rather talk? Call <a href="${SITE.phoneHref}" class="o" style="font-weight:800">${SITE.phone}</a>.</p></div><div class="rv">${faqBlock(DEALER_FAQ)}</div></div></section>
 ${ctaBand('Put the whole system on your leads.', 'Six questions, about two minutes. We call you to talk fit and terms.', ['#dlr-apply', 'Apply Now'])}
