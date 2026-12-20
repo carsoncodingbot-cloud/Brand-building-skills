@@ -161,7 +161,7 @@ const GROUPS = [
 ];
 
 const harvest = (pages, quoteCheck) => {
-  const qc = Object.fromEntries([...quoteCheck().matchAll(/<li class="qc__row">.*?<h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/li>/g)].map((m) => [m[1], m[2].replace(/<span class="nw">(.*?)<\/span>/g, '$1')]));
+  const qc = Object.fromEntries([...quoteCheck().matchAll(/<li class="qc__row">.*?<h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/li>/g)].map((m) => [m[1].replace(/<span class="nw">(.*?)<\/span>/g, '$1'), m[2].replace(/<span class="nw">(.*?)<\/span>/g, '$1')]));
   const answerOf = (path, q) => {
     if (path === '#quote-check') { if (!(q in qc)) throw new Error(`trust FAQ: "${q}" is no longer in the quote check`); return qc[q]; }
     const pg = pages.find((x) => x.path === path); if (!pg) throw new Error('trust FAQ: no page ' + path);

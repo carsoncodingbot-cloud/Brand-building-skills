@@ -27,6 +27,7 @@ export const LI = {
   answer: s('<path class="o" d="M4 4.4h16V16h-8.6L7 19.8V16H4z"/><path d="M4 4.4h16V16h-8.6L7 19.8V16H4z"/><path d="M8.5 10.2l2.4 2.4 4.6-4.8"/>'),
   // A person in a hard hat: one of our crew, not the stock "user" glyph.
   person: s('<path class="o" d="M7.2 8.6a4.8 4.8 0 019.6 0z"/><path d="M7.2 8.6a4.8 4.8 0 019.6 0M5.6 8.6h12.8M8.4 8.6v1.2a3.6 3.6 0 007.2 0V8.6M4.4 20.8a7.6 7.6 0 0115.2 0"/>'),
+  paid: s('<circle class="o" cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="8.2"/><path d="M8.3 12.3l2.6 2.6 4.9-5.3"/>'),
   stamp: s('<path d="M19.6 11.6V3H4.4v18h7.4"/><path d="M7.8 10.4L12 7.4l4.2 3M9 9.8v3.8h6V9.8M7.6 17.2h2.6"/><circle class="o" cx="17" cy="17.4" r="3.7"/><circle cx="17" cy="17.4" r="3.7"/><path d="M15.5 17.5l1.1 1.1 2-2.2" style="stroke-width:1.4"/>'),
 };
 // Optical centring (Dec 20): these glyphs sat 1 px or more off the middle of the tile. Measured with tools in the scratchpad; one vertical nudge each, nothing redrawn.
