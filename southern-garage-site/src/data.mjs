@@ -420,13 +420,14 @@ export const LAYOUTS = [
       LV('garage-40x60x14-three-12x12-doors-3', 'Back and left side', 'a 40 by 60 steel garage with 14-foot walls seen from its back left corner: the plain back gable wall, and the plain left side wall')] },
   // Owner, Dec 20 2026 (his six 3D renders + message): "40x80x14 (3) 12x12 Black Garage Doors, (1) Black 9 Lite Walk-In Door,
   // (4) Black 30x36 Windows. $43,899 + Tax with concrete bundle $63,999 + Tax". It replaces the picture-less 40x80x14 line of Dec 13.
+  // Owner, Dec 21 2026: his renders show a second walk-in door on the other side wall; "Change it to two to match". Price as he gave it.
   { id: 'three-door-40x80', group: 'three-door', size: '', w: 40, l: 80, h: 14, kicker: '80 feet long, three 12-foot doors', name: '40×80×14 with three 12×12 doors',
-    pitch: 'An 80-foot shop with three black 12-foot roll-up doors on the long side wall, a 9-lite walk-in door and four windows. 3,200 square feet with no posts.',
-    spec: [['Building', '40′ × 80′ × 14′'], ['Floor area', '3,200 sq ft, no posts'], ['Roll-up doors', '(3) black 12′ × 12′ on the 80′ side wall'], ['Walk-in door', '(1) black 9-lite, on the same wall'], ['Windows', '(4) black 30″ × 36″']],
+    pitch: 'An 80-foot shop with three black 12-foot roll-up doors on the long side wall, two 9-lite walk-in doors and four windows. 3,200 square feet with no posts.',
+    spec: [['Building', '40′ × 80′ × 14′'], ['Floor area', '3,200 sq ft, no posts'], ['Roll-up doors', '(3) black 12′ × 12′ on the 80′ side wall'], ['Walk-in doors', '(2) black 9-lite, one on each side wall'], ['Windows', '(4) black 30″ × 36″']],
     prices: [['', '$43,899']], slab: '$63,999', eff: '2026-12-20', shown: 'gray vertical panels, black roof, trim, doors and windows',
     views: [LV('shop-40x80x14-three-12x12-doors-1', 'Front and left side', 'a 40 by 80 steel shop with 14-foot walls seen from its front left corner: the plain front gable wall, and the left side wall with a 9-lite walk-in door, two windows and three 12 by 12 roll-up doors'),
       LV('shop-40x80x14-three-12x12-doors-2', 'Back and left side', 'a 40 by 80 steel shop with 14-foot walls seen from its back left corner: the back gable wall with two windows, and the left side wall with a 9-lite walk-in door, two windows and three 12 by 12 roll-up doors'),
-      LV('shop-40x80x14-three-12x12-doors-3', 'Back and right side', 'a 40 by 80 steel shop with 14-foot walls seen from its back right corner: the back gable wall with two windows, and the plain right side wall')] },
+      LV('shop-40x80x14-three-12x12-doors-3', 'Back and right side', 'a 40 by 80 steel shop with 14-foot walls seen from its back right corner: the back gable wall with two windows, and the right side wall with a 9-lite walk-in door in the middle')] },
   { id: 'lean-to-30x40', group: 'lean-to', size: '30x40', w: 30, l: 40, h: 12, kicker: 'Garage with an open lean-to', name: '30×40×12 with a 12×40 open lean-to',
     pitch: 'Two 10-foot roll-up doors on the front and a 12-foot-wide open lean-to down the full 40-foot side. The walk-in door opens under the lean-to roof.',
     spec: [['Building', '30′ × 40′ × 12′'], ['Lean-to', '12′ × 40′, open'], ['Covered by the lean-to', '480 sq ft'], ['Roll-up doors', '(2) 10′ × 10′ on the front'], ['Lean-to legs', 'Galvanized tubular steel']],
