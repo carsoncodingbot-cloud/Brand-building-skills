@@ -26,7 +26,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { SITE, PHOTOS, TYPES, SIZES, STATES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, LAYOUT_PRICE, layIns, CARPORTS, POSTS, BARN_LAYOUT, FAQ_CORE, BUNDLE_STACK, stdViews } from './data.mjs';
+import { SITE, PHOTOS, TYPES, SIZES, STATES, PRICES, PRICE_INFO, LAYOUTS, LAYOUT_GROUPS, LAYOUT_PRICE, layIns, layLead, insQuote, layQuoteSize, CARPORTS, POSTS, BARN_LAYOUT, FAQ_CORE, BUNDLE_STACK, stdViews } from './data.mjs';
 import { esc, num, ARROW, quizCard, priceOf, PRICE_DATE, page, photo } from './lib.mjs';
 import { PLACES, heroSpots, shot, padRatio } from './local.mjs';
 import { RATING, REVIEWS } from './proof.mjs';
@@ -139,15 +139,15 @@ const layHref = (l, carport) => (carport ? `/steel-carports/#${l.id}` : `/metal-
 // What kind of building a layout is, for grouping: g garages, s shops and RV bays, w walk-in door buildings, c carports, b barns.
 const KIND = { 'three-door': 'g', 'lean-to': 'g', 'one-door': 'g', 'two-door': 'g', insulated: 'g', 'big-door': 's', 'walk-in': 'w' };
 const QTYPE = { g: 'Garage', w: 'Garage', s: 'Workshop / Shop', c: 'Carport', b: 'Barn' };
-const layQuote = (l, k) => ({ building_type: QTYPE[k], size: `${l.w}x${l.l}x${l.h}` });
+const layQuote = (l, k) => ({ building_type: QTYPE[k], size: l.ask || (l.prices ? layQuoteSize(l) : `${l.w}x${l.l}x${l.h}`) });
 // Round 16: a layout's own picture for the search answer (its first view, 640 and 1280 wide, 16:9), or 0 when it has none.
 const layPic = (l) => { const v = l.views && l.views[0]; if (!v) return 0; for (const u of [v.small, v.src]) need(existsSync(join(here, '..', 'public', u)), u); const big = v.src.replace(/-1280\.webp$/, '-2560.webp'); return [v.small, v.src, v.alt, big !== v.src && existsSync(join(here, '..', 'public', big)) ? big : '']; };
 // One price to show in a search row: the only one, or "From" the lowest when a layout truly has several.
 // A layout's card rows. Priced both ways (slab): building only and building + slab. Priced plain and insulated: the plain
 // price as "Building only" (its insulated prices are on its own page). Truly several prices: "From" the lowest.
-const layCardRows = (l) => (l.slab ? [['Building only', l.prices[0][1]], ['Building + slab', l.slab]] : layIns(l) ? [['Building only', l.prices[0][1]]] : onePrice(l.prices));
+const layCardRows = (l) => (layLead(l) ? layLead(l).map(([k, p]) => [k.split(',')[0], p]) : l.slab ? [['Building only', l.prices[0][1]], ['Building + slab', l.slab]] : layIns(l) ? [['Building only', l.prices[0][1]]] : onePrice(l.prices));
 const onePrice = (prices) => { if (prices.length < 2) return prices; const lo = prices.reduce((a, b) => (dollars(b[1]) < dollars(a[1]) ? b : a)); return [['From', lo[1]]]; };
-const ALSO = LAYOUT_GROUPS.flatMap((g) => (g.also || []).map(([n, d, pr], i) => { const [w, l, h] = n.split('×').map(Number); return { id: `${g.id}-${w}x${l}${i ? `-${i + 1}` : ''}`, group: g.id, w, l, h, n, d, pr }; }));
+const ALSO = LAYOUT_GROUPS.flatMap((g) => (g.also || []).map(([n, d, pr, ins], i) => { const [w, l, h] = n.split('×').map(Number); return { id: `${g.id}-${w}x${l}${i ? `-${i + 1}` : ''}`, group: g.id, w, l, h, n, d, pr, ask: ins ? `${w}x${l}x${h} ${insQuote(ins)}` : '' }; }));
 const KEY_PAGES = [
   ['Sizes & prices', `All ${BY_AREA.length} standard sizes with both prices`, '/sizes-and-prices/', 'price prices cost list table sizes'],
   ['Layouts with prices', 'Three doors, lean-tos, camper bays, insulated', '/metal-garage-layouts/', 'layout layouts three door lean to camper rv insulated walk in'],
@@ -219,7 +219,7 @@ const layCard = (l, carport = false, eager = false) => { const v = l.views[0], s
   return `<article class="hv-lc" data-hv-g="${carport ? 'carport' : l.group}"><a class="hv-lc__ph" href="${layHref(l, carport)}" tabindex="-1" aria-hidden="true"><img src="${v.small}" srcset="${v.small} 640w, ${v.src} 1280w" sizes="(max-width:700px) 86vw, (max-width:1100px) 46vw, 380px" width="640" height="360" alt="" ${eager ? '' : 'loading="lazy" '}decoding="async">${ILL()}</a>
 <div class="hv-lc__bd"><p class="hv-lc__k">${carport ? 'Carport' : esc(GROUP[l.group] || 'Layout')}<span>${esc(l.kicker)}</span></p><h3 class="hv-lc__sz n${sn.length > 9 ? ' hv-lc__sz--2' : ''}"><a href="${layHref(l, carport)}">${sn}<span class="sr">: ${esc(l.name)}</span></a></h3><p class="hv-lc__dr">${doorLine(l)}</p>
 <div class="hv-lc__price"><ul class="hv-lc__pr">${rows.map(([lb, p]) => `<li><span>${lb || (carport ? 'Carport only' : 'Building only')}</span><b class="n">${p}</b><i>+ tax</i></li>`).join('')}</ul>
-<div class="hv-lc__act"><a class="btn btn--sm" href="#sg-quote" data-hv-quote="${qAttr({ ...layQuote(l, k), layout: l.id })}" data-hv-pick="${esc(carport ? `${sn} carport` : `${sn} · ${GROUP[l.group] || 'Layout'}`)}" aria-label="${BTN}: ${esc(sn)} ${carport ? 'carport' : 'layout'}">${BTN} ${ARROW}</a><a class="hv-lc__more" href="${layHref(l, carport)}">${ins ? 'See it insulated' : many ? `See all ${l.prices.length} options` : carport ? 'See the carport' : 'See the layout'}</a></div></div></div></article>`; };
+<div class="hv-lc__act"><a class="btn btn--sm" href="#sg-quote" data-hv-quote="${qAttr({ ...layQuote(l, k), layout: l.id })}" data-hv-pick="${esc(carport ? `${sn} carport` : `${sn} · ${GROUP[l.group] || 'Layout'}`)}" aria-label="${BTN}: ${esc(sn)} ${carport ? 'carport' : 'layout'}">${BTN} ${ARROW}</a><a class="hv-lc__more" href="${layHref(l, carport)}">${ins && layLead(l) ? 'See both options' : ins ? 'See it insulated' : many ? `See all ${l.prices.length} options` : carport ? 'See the carport' : 'See the layout'}</a></div></div></div></article>`; };
 const layFoot = () => `<p class="note hv-lay__foot">${PRICE_LINE} Layout and carport prices are for the building, delivered and installed, plus tax. ${LAYOUT_PRICE.slabRule} The pictures are illustrations made from our 3D drawings, not photos of a customer’s job.</p>`;
 
 // One of each kind, side by side, swipeable. The arrows only appear where they help.
