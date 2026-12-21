@@ -115,3 +115,9 @@ GHL_WEBHOOK=… GHL_POPUP_WEBHOOK=… node tools/ghl.mjs
 - The block was checked against the live GHL page shell: computed styles match
   the standalone build on desktop and phone. GHL's own `.drawer`, `p + p` and
   `body` rules are the three collisions the shim handles.
+
+## Checks before every commit
+1. `node build.mjs` then `node tools/verify.mjs`: reads every built page (links, titles, prices, review count, structured data). It does not draw the pages.
+2. `node tools/layout-audit.cjs` (or `npm run audit:layout`): opens every built page in a real browser at phone and laptop widths and fails on squeezed text, text cut off at the screen edge, overlapping text, collapsed pictures, words spilling out of buttons and tags, and sideways scrolling. Pass page paths to check only those pages; `WIDTHS=320,390,1366` sets the widths.
+   - Why it exists: from Dec 12 to Dec 21 2026 the commercial page's layout cards were crushed because two different components were both named `lay` in `site.css`. `verify.mjs` could not see it, because the HTML was correct. One block name per component, and this check on every build.
+   - Limit: it checks pages as they load. Opened menus, popups and tapped states are not covered.

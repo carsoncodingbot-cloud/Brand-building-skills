@@ -136,11 +136,6 @@ export const TYPES = [
     why: ['Wider clear spans and taller walls.', 'Heavier-gauge framing options for commercial loads.', 'Engineer-stamped drawings available, with site-specific drawings quoted per job.'],
     sizes: ['40x60'], og: '/covers/og-commercial.jpg',
     shown: ['40×60×16', 'Light Stone, black roof and trim', '14′×14′ roll-up door and a walk-in door'],
-    layouts: [
-      { photo: 'comPewter', tag: 'Door and window', size: '40×60×14', color: 'Pewter Gray, black roof and trim', list: ['12′×12′ roll-up door', 'Walk-in door', '30″×36″ window'] },
-      { photo: 'comLeanto', tag: 'Full-length lean-to', size: '40×60×14', color: 'White, black roof and trim', list: ['(2) 12′×12′ roll-up doors', 'Walk-in door', '12′×60′ lean-to, galvanized legs'] },
-      { photo: 'comRed', tag: 'Side-wall doors', size: '40×60×14', color: 'Barn Red, black roof and trim', list: ['(3) 12′×12′ roll-up doors', 'One on the front, two on the side', '(2) walk-in doors'] },
-    ],
     faq: [['Do commercial buildings need heavier steel?', 'Often, yes. 12-gauge framing and 26-gauge panels are the heavier options, and the engineered drawings state what the building is designed for.']] },
 ];
 
