@@ -1189,6 +1189,8 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 @media(max-width:900px){.twn__grid,.rtrio{grid-template-columns:1fr}}
 .ttab--jobs .ttab__r{grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr) 140px}
 @media(max-width:640px){.ttab__h{display:none}.ttab__r{grid-template-columns:minmax(0,1fr) auto auto 18px;gap:0 14px}.ttab__r span:nth-child(2){display:none}.ttab--jobs .ttab__r{grid-template-columns:1fr auto;gap:4px 14px}.ttab--jobs .ttab__r span:nth-child(2){display:block;grid-column:1/-1;order:3}}
+/* Smallest phones (under 380 px): long town names wrap inside their column instead of running over the numbers. Found by tools/layout-audit.cjs at 320 px, Dec 21 2026. */
+@media(max-width:380px){.ttab__r{gap:0 10px}.ttab__r b{font-size:15.5px;overflow-wrap:anywhere}.ttab__r span{font-size:14px}}
 .tpm__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
 .tpm__side{display:grid;gap:16px;align-content:start}.tpm__side .btn{justify-self:start}.checks.tpm__ck{margin-top:6px}
 .toffice{display:flex;flex-direction:column;gap:6px;background:#fff;border:2px solid #14100c;border-radius:16px;padding:22px 24px}
@@ -1216,6 +1218,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .prose .tfact__claim{margin:0;font-size:16.5px;color:var(--t1)}.prose .tfact__src{color:var(--mute)}
 .prose .twn__src{margin:18px 0 0;font-size:13px;color:var(--mute)}
 @media(max-width:560px){.ltab__h,.ltab__r{grid-template-columns:minmax(0,1fr) 62px 62px 70px;gap:0 8px}.ltab__r b{font-size:15px}.ltab__r span{font-size:13.5px}.ltab__h{font-size:10.5px;letter-spacing:.1em}}
+@media(max-width:380px){.ltab__h,.ltab__r{grid-template-columns:minmax(0,1fr) 50px 50px 58px;gap:0 6px}.ltab__r b{font-size:14px;overflow-wrap:anywhere}.ltab__r span{font-size:12.5px}.ltab__h{font-size:9.5px;letter-spacing:.06em}}
 .prose a.ltab__r{color:inherit;font-weight:inherit;text-decoration:none}
 .tfact__tag{white-space:nowrap}
 .twn__loc{margin-top:22px;padding:20px 22px;background:#fff;border:2px solid var(--t1);border-radius:16px;display:grid;gap:10px;max-width:920px}
@@ -1292,7 +1295,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .tga__ends{display:flex;justify-content:space-between;gap:12px;margin:9px 0 10px;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
 .tga__area{grid-area:area;align-self:start;display:grid;gap:8px;background:#fff;border:2px solid var(--t1);border-radius:16px;padding:22px 24px}.tga__area .twn__n--txt{min-height:0}
 .tga__mi{margin-top:6px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--t2)}.tga__mi b{font-weight:900;font-size:19px;color:var(--t1)}
-@media(max-width:900px){.tsp,.tga{grid-template-columns:1fr}.tga{grid-template-areas:"say" "card"}.tga__card{padding:18px 18px 2px}.twn__grid--5{grid-template-columns:1fr}.twn__grid--5>.twn__card,.twn__grid--5>.twn__card:nth-child(n+4){grid-column:auto}.tsp__dl{padding:4px 18px}}
+@media(max-width:900px){.tsp,.tga{grid-template-columns:minmax(0,1fr)}.tga{grid-template-areas:"say" "card"}.tga__card{padding:18px 18px 2px}.twn__grid--5{grid-template-columns:1fr}.twn__grid--5>.twn__card,.twn__grid--5>.twn__card:nth-child(n+4){grid-column:auto}.tsp__dl{padding:4px 18px}}
 @media(max-width:560px){.tsp__dl>div{grid-template-columns:1fr}}
 
 /* Town page: this town next to the nearest covered towns */
@@ -1317,6 +1320,7 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 .tga__row--two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px clamp(16px,2.4vw,32px)}
 .tga__row--two>div{display:grid;gap:8px}.tga__row--two .twn__lab{white-space:normal;min-height:2.5em;display:flex;align-items:flex-end;line-height:1.25}
 .tga__row--two .twn__n{font-size:clamp(30px,3vw,40px)}.tga__row--two .twn__sub{grid-column:1/-1}
+@media(max-width:380px){.tga__row--two .twn__n,.t2d .twn__n{font-size:26px}.tga__hd .twn__n{font-size:28px}.tga__row--two,.t2d{column-gap:12px}}
 .t2p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:14px 20px;background:#14100C;border-radius:16px;padding:22px 22px 24px}
 .t2p>.twn__lab,.t2p>p,.t2p>.btn{grid-column:1/-1}.t2p>.btn{justify-self:start;margin-top:4px}
 .t2p p{margin-top:-6px;font-size:14.5px;line-height:1.5;color:#E4DDD5}.t2p__n{display:grid;gap:4px}.t2p__n b{font-weight:900;font-size:clamp(28px,2.8vw,38px);letter-spacing:-.03em;line-height:1;color:#fff}.t2p__n small{font-size:12.5px;font-weight:700;color:#C4BBB1}
