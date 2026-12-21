@@ -195,6 +195,8 @@ export const PRICES = {
 // effective: the date the prices took effect. line: the typical-price line, approved word for word by the owner (Dec 10 2026).
 // Owner, Dec 10 2026: both prices include delivery and install. Permits and engineered plans are extra; stamped plans typically $300 to $500. Owner, Dec 12 2026: that stamped set is the generic engineered drawings; site-specific drawings are a further extra, per job.
 export const PRICE_INFO = { effective: '2026-12-10', line: 'These are typical prices, not a quote. Your exact price depends on where the building goes.', extras: 'Permits and engineer-stamped drawings are extra. The standard engineer-stamped set is typically $300 to $500. Drawings made for your exact site are quoted per job.' };
+// A standard size's own price as the site prints it, for a layout that is that same building (never a retyped number).
+const STD_USD = (slug, k) => `$${PRICES[slug][k].toLocaleString('en-US')}`;
 export const BARN = { slug: '30x20-raised-center-barn', name: '30×20 raised-center barn', photo: 'barn30x20' };
 
 // Old live URLs -> new URLs (emit as _redirects for Cloudflare Pages / Netlify; keeps any existing ranking)
@@ -365,13 +367,20 @@ export const LAYOUT_PRICE = { effective: '2026-12-13', short: 'Typical price for
 export const layEff = (l) => (l && l.eff) || LAYOUT_PRICE.effective;
 const longDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 export const layDate = (l) => longDate(layEff(l));
+// A layout whose plain and with-slab prices are a standard size's own carries that table's date (baseEff) for those two numbers.
+export const layBaseDate = (l) => (l.baseEff ? longDate(l.baseEff) : '');
+// A layout priced plain AND insulated lists the plain price first ('Not insulated'); the rest are its insulated prices.
+// Every card and page shows such a layout the regular way (building only, building + slab) with the insulated prices beside it.
+export const layIns = (l) => (l.prices.length > 1 && l.prices[0][0] === 'Not insulated' ? l.prices.slice(1) : null);
 export const LAYOUT_GROUPS = [
   { id: 'three-door', nav: 'Three doors', name: 'Three roll-up doors on the long wall', lead: 'Three vehicles, three doors. The doors go on the long side wall, with a walk-in door and a window on the same wall.' },
   { id: 'lean-to', nav: 'Lean-tos', name: 'Garages with a lean-to', lead: 'A lean-to down the long side, open on galvanized steel legs or closed in as a second room.' },
   { id: 'big-door', nav: 'RV & big doors', name: 'Camper bays and big-door shops', lead: '14-foot walls and 12-foot doors for campers, tall trailers and equipment.' },
   { id: 'one-door', nav: 'One door', name: 'One roll-up door', lead: 'A single roll-up door and a walk-in door on a smaller building.' },
   { id: 'two-door', nav: 'Two doors', name: 'Two roll-up doors on the front', lead: 'Two doors side by side on the front wall and a walk-in door on the side.' },
-  { id: 'insulated', nav: 'Insulated', name: 'Two-door garages, insulated', lead: 'The two-door garage with insulation put on by our crew while the building goes up.' },
+  { id: 'insulated', nav: 'Insulated', name: 'Two-door garages, insulated', lead: 'The two-door garage with insulation put on by our crew while the building goes up.',
+    // The 60-foot version at 12-foot walls has insulated prices and no drawing yet: price lines only, never a made-up picture.
+    also: [['30×60×12', 'two 10′ × 10′ doors and 2-inch fiberglass on the full building', '$21,299'], ['30×60×12', 'two 10′ × 10′ doors and double bubble in the roof only', '$17,299']] },
   { id: 'walk-in', nav: 'Walk-in doors', name: 'Walk-in doors and windows, no roll-up doors', lead: 'For a workshop, storage or a hobby room: walk-in doors and windows, priced plain or insulated.' },
 ];
 const DG = 'dark gray walls with a black wainscot, black roof, trim and doors';
@@ -525,10 +534,13 @@ export const LAYOUTS = [
     views: [LV('garage-26x30x12-two-10x10-doors-1', 'Front and right side', 'a 26 by 30 steel garage with 12-foot walls seen from its front right corner: the front gable wall with two 10 by 10 roll-up doors, and the plain right side wall'),
       LV('garage-26x30x12-two-10x10-doors-2', 'Front and left side', 'a 26 by 30 steel garage with 12-foot walls seen from its front left corner: the front gable wall with two 10 by 10 roll-up doors, and the left side wall with a walk-in door'),
       LV('garage-26x30x12-two-10x10-doors-3', 'Back and left side', 'a 26 by 30 steel garage with 12-foot walls seen from its back left corner: the plain back gable wall, and the left side wall with a walk-in door')] },
-  { id: 'insulated-30x50', group: 'insulated', size: '30x50', w: 30, l: 50, h: 12, kicker: 'Two doors on the front, insulated', name: '30×50×12 or 30×60×12, two 10×10 doors, insulated',
-    pitch: 'Two 10-foot roll-up doors on the front gable and one walk-in door, priced with the insulation already in it: 2-inch fiberglass on the whole building, or double bubble in the roof only.',
-    spec: [['Building', '30′ × 50′ × 12′ or 30′ × 60′ × 12′'], ['Roll-up doors', '(2) 10′ × 10′ on the front'], ['Walk-in door', 'One, on the side wall'], ['Insulation', '2-inch fiberglass, or double bubble in the roof']],
-    prices: [['30×50×12, 2-inch fiberglass, full building', '$19,299'], ['30×50×12, double bubble, roof only', '$15,899'], ['30×60×12, 2-inch fiberglass, full building', '$21,299'], ['30×60×12, double bubble, roof only', '$17,299']], shown: 'the 30×50, charcoal walls, black roof and trim, white doors',
+  { id: 'insulated-30x50', group: 'insulated', size: '30x50', w: 30, l: 50, h: 12, kicker: 'Two doors, plain or insulated', name: '30×50×12 with two 10×10 doors, plain or insulated',
+    pitch: 'Two 10-foot roll-up doors on the front gable and one walk-in door. Priced plain, or with the insulation our crew puts on while the building goes up: 2-inch fiberglass on the whole building, or double bubble in the roof only.',
+    spec: [['Building', '30′ × 50′ × 12′'], ['Roll-up doors', '(2) 10′ × 10′ on the front'], ['Walk-in door', 'One, on the side wall'], ['Insulation', 'Optional: 2-inch fiberglass, or double bubble in the roof']],
+    // Owner, Dec 21 2026: this card shows the regular 30x50 price too and says nothing about the 30x60. The plain price and the
+    // with-slab price are the standard 30x50's own (PRICES, same building: two 10x10 doors and a walk-in door), read from the table, never retyped.
+    prices: [['Not insulated', STD_USD('30x50', 'only')], ['2-inch fiberglass, full building', '$19,299'], ['Double bubble, roof only', '$15,899']], slab: STD_USD('30x50', 'slab'), baseEff: PRICE_INFO.effective,
+    shown: 'charcoal walls, black roof and trim, white doors',
     views: [LV('garage-30x50x12-two-10x10-doors-1', 'Front and right side', 'a 30 by 50 steel garage with 12-foot walls seen from its front right corner: the front gable wall with two 10 by 10 roll-up doors, and the right side wall with a walk-in door'),
       LV('garage-30x50x12-two-10x10-doors-2', 'Front and left side', 'a 30 by 50 steel garage with 12-foot walls seen from its front left corner: the front gable wall with two 10 by 10 roll-up doors, and the plain left side wall'),
       LV('garage-30x50x12-two-10x10-doors-3', 'Back and right side', 'a 30 by 50 steel garage with 12-foot walls seen from its back right corner: the plain back gable wall, and the right side wall with a walk-in door')] },

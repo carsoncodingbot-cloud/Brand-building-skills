@@ -3,7 +3,7 @@
 // what is on it. Nothing is computed: prices are printed exactly as stored, a layout with several stored prices lists each
 // one, and a building with no with-slab price says "On your quote" (LAYOUT_PRICE.short: the slab is a separate line on the
 // written quote).
-import { SITE, SIZES, LAYOUTS, LAYOUT_GROUPS, CARPORTS, BARN_LAYOUT, LAYOUT_PRICE, layDate, PRICE_INFO, stdViews } from './data.mjs';
+import { SITE, SIZES, LAYOUTS, LAYOUT_GROUPS, CARPORTS, BARN_LAYOUT, LAYOUT_PRICE, layDate, layIns, PRICE_INFO, stdViews } from './data.mjs';
 import { esc, num, abs, ARROW, priceOf } from './lib.mjs';
 
 const rv = ' rv';
@@ -58,7 +58,7 @@ const items = (p) => {
       cells: [['Building only', pr.only], ['Building + slab', pr.slab]], tax: 'Typical installed price, plus tax', facts: [`${s.w}′ clear span`, `${s.h}′ walls`, s.doors], quote: `${s.w}x${s.l}x${s.h}`,
       views: vs || [{ small: `/covers/${s.photo}-640.webp`, src: `/covers/${s.photo}-1280.webp`, label: 'Front', alt: '' }], ar: '1280/850', wh: [1280, 850], thumb: `/covers/${s.photo}-480.webp`,
       shown: 'Pewter Gray walls, black roof and trim, white doors', blurb: s.use }); }
-  const lay = (l, noun) => { const kind = LAY_KINDS[l.id]; if (!kind) throw new Error(`sizesvar: no kind for ${l.id}`); const many = l.prices.length > 1, none = !l.prices.length, sn = sizeName(l);
+  const lay = (l, noun) => { const kind = LAY_KINDS[l.id]; if (!kind) throw new Error(`sizesvar: no kind for ${l.id}`); const ins = layIns(l), many = l.prices.length > 1 && !ins, none = !l.prices.length, sn = sizeName(l);
     const lo = many ? l.prices.reduce((a, b) => (dollars(b[1]) < dollars(a[1]) ? b : a)) : l.prices[0];
     const href = noun === 'carport' ? `/steel-carports/#${l.id}` : noun === 'barn' ? '/steel-barns/#barn-design' : STD.has(`${l.w}x${l.l}`) ? `/metal-garage-layouts/#${l.id}` : `/steel-buildings/${l.w}x${l.l}/${LAYOUTS.find((x) => x.w === l.w && x.l === l.l && (x.views || []).length) === l ? '' : `#price-${l.id}`}`;
     const what = noun === 'carport' ? 'Carport' : 'Building';
@@ -67,10 +67,10 @@ const items = (p) => {
     // three lines a card, each from this building's own spec rows (carports: "every one is a clear span", the carport page's words)
     const facts = (noun === 'carport' ? [`${l.w}′ clear span`, `${l.h}′ legs`, m.Legs.split(',')[0]]
       : noun === 'barn' ? [`${m.Center} center`, `${m['Side lean-tos'].split(',').slice(0, 2).join(',')} lean-tos`, `${m['Center door']} in the center`]
-      : posts ? [`${l.w}′ wide, no posts`, `${l.h}′ walls`, doorLine(l)] : [`${l.h}′ walls`, doorLine(l), extraLine(l)]).filter(Boolean);
+      : posts ? [`${l.w}′ wide, no posts`, `${l.h}′ walls`, doorLine(l)] : ins ? [`${l.w}′ clear span`, `${l.h}′ walls`, doorLine(l)] : [`${l.h}′ walls`, doorLine(l), extraLine(l)]).filter(Boolean);
     const area = noun === 'barn' ? `${l.w}′ × ${l.l}′` : `${num(l.w * l.l)} sq ft`;
     const o = { id: `l-${l.id}`, kind, key: `${l.w}x${l.l}x${l.h} ${l.w}x${l.l} ${l.name} ${l.kicker} ${noun}`.toLowerCase().replace(/×/g, 'x'), name: sn, tag: l.kicker, href, area, sort: l.w * 1e6 + l.l * 1e3 + l.h,
-      cells, tax: none ? 'Yours is drawn for your site' : 'Typical installed price, plus tax', facts, quote: `${l.w}x${l.l}x${l.h}`, views: l.views, ar: '16/9', wh: [1280, 720], thumb: l.views[0].small, blurb: l.pitch, full: l.name, shown: l.shown, prices: many ? l.prices : null, lay: l, noun };
+      cells, tax: none ? 'Yours is drawn for your site' : 'Typical installed price, plus tax', facts, quote: `${l.w}x${l.l}x${l.h}`, views: l.views, ar: '16/9', wh: [1280, 720], thumb: l.views[0].small, blurb: l.pitch, full: l.name, shown: l.shown, prices: many ? l.prices : null, ins, lay: l, noun };
     out.push(o); };
   for (const l of LAYOUTS) lay(l, 'building');
   for (const c of CARPORTS) lay(c, 'carport');
@@ -90,15 +90,18 @@ const chips = (its) => `<div class="sz-chips" role="group" aria-label="Kinds of 
 // one heading per kind, in the page's own HTML (the script shows the one that is tapped; without it they all read as a list)
 const kindHeads = (its) => `<div class="sz-kh" data-sz-kh><div class="sz-kh__i" data-sz-h="all"><h3>All ${its.length} buildings, narrowest to widest</h3><p>Tap a kind above to narrow it down.</p></div>${KINDS.map(([k, , h, l, href]) => `<div class="sz-kh__i" data-sz-h="${k}"><h3>${h}</h3><p>${l} <a class="o" href="${href}">About our ${k === 'rv' ? 'RV and boat covers' : k === 'com' ? 'commercial buildings' : `${KINDS.find((x) => x[0] === k)[1].toLowerCase()}`} ${ARROW}</a></p></div>`).join('')}</div>`;
 // Sizes that have a stored price but no picture yet (LAYOUT_GROUPS[].also): one plain line each, never a made-up picture.
-const ALSO_KIND = { 'big-door': 'com' };
+const ALSO_KIND = { 'big-door': 'com', insulated: 'garage' };
 const ALSO = LAYOUT_GROUPS.flatMap((g) => (g.also || []).map(([n, d, pr]) => { if (!ALSO_KIND[g.id]) throw new Error(`sizeshow: no kind for the extra sizes in ${g.id}`); return { n, d, pr, k: ALSO_KIND[g.id], q: n.replace(/×/g, 'x') }; }));
-const also = ALSO.length ? `<div class="sz-also${rv}" data-sz-also><p class="sz-also__h">Also priced. ${ALSO.length > 1 ? 'Their pictures are' : 'Its picture is'} being drawn.</p><ul>${ALSO.map((a) => `<li data-sz-a data-sz-k="${a.k}" data-sz-s="${a.q} ${a.q.split('x').slice(0, 2).join('x')}"><span class="sz-also__n"><b class="n">${a.n}</b> with ${a.d}</span><span class="sz-also__p"><b class="n">${a.pr}</b> <i>+ tax</i></span><button type="button" class="btn btn--ghost" data-quote-size="${a.q}" aria-label="Price the ${a.q}">Price this building ${ARROW}</button></li>`).join('')}</ul></div>` : '';
+const also = ALSO.length ? `<div class="sz-also${rv}" data-sz-also><p class="sz-also__h">Also priced. ${new Set(ALSO.map((a) => a.n)).size > 1 ? 'Their pictures are' : 'Its picture is'} being drawn.</p><ul>${ALSO.map((a) => `<li data-sz-a data-sz-k="${a.k}" data-sz-s="${a.q} ${a.q.split('x').slice(0, 2).join('x')}"><span class="sz-also__n"><b class="n">${a.n}</b> with ${a.d}</span><span class="sz-also__p"><b class="n">${a.pr}</b> <i>+ tax</i></span><button type="button" class="btn btn--ghost" data-quote-size="${a.q}" aria-label="Price the ${a.q}">Price this building ${ARROW}</button></li>`).join('')}</ul></div>` : '';
 const more = `<button type="button" class="btn btn--ghost sz-more" data-sz-more hidden></button>`;
 const head = (eyebrow, h, lead, right) => `<div class="sz-top"><div class="sz-top__hd${rv}"><div class="eyebrow">${eyebrow}</div><h2>${h}</h2><p class="lead">${lead}</p></div><div class="sz-top__tool${rv}">${right}</div></div>`;
 
 // ---------- the showcase ----------
+// A building priced plain and insulated (owner, Dec 21 2026): the regular price box, and under it one more row in the same
+// box with its insulated prices. "2-inch fiberglass, full building" prints as a label and what it covers.
+const insRow = (ins) => `<p class="sz-st__insh">With insulation <i>building only</i></p>${ins.map(([lb, pz]) => { const [a, b] = lb.split(/,\s+/), m = a.match(/^(\d+-inch) (.+)$/i); return `<div class="is-i"><span>${esc(m ? m[2] : a)}</span><b class="n">${pz}</b><em class="n">${esc([m && m[1], b].filter(Boolean).join(', '))}</em></div>`; }).join('')}`;
 const stage = (it, on) => { const v = it.views[0];
-  const pr = it.prices ? `<ul class="sz-st__opts">${it.prices.map(([lb, pz]) => `<li><span>${esc(lb)}</span><b class="n">${pz}</b></li>`).join('')}</ul>` : `<div class="sz-st__pr">${it.cells.map(([dt, dd, q]) => `<div${q ? ' class="is-q"' : ''}><span>${dt}</span><b class="${q ? '' : 'n'}">${dd}</b></div>`).join('')}</div>`;
+  const pr = it.prices ? `<ul class="sz-st__opts">${it.prices.map(([lb, pz]) => `<li><span>${esc(lb)}</span><b class="n">${pz}</b></li>`).join('')}</ul>` : `<div class="sz-st__pr">${it.cells.map(([dt, dd, q]) => `<div${q ? ' class="is-q"' : ''}><span>${dt}</span><b class="${q ? '' : 'n'}">${dd}</b></div>`).join('')}${it.ins ? insRow(it.ins) : ''}</div>`;
   return `<article class="sz-st" id="st-${it.id}" data-sz-stage${on ? '' : ' hidden'}><div class="sz-st__media"><figure class="ph" style="--ar:${it.ar}"><img src="${v.src}" srcset="${v.small} 640w, ${v.src} 1280w" sizes="(max-width:900px) calc(100vw - 40px), 700px" width="${it.wh[0]}" height="${it.wh[1]}" alt="${esc(v.alt)}" ${on ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" data-sz-main></figure>${it.views.length > 1 ? `<div class="sz-st__views" role="group" aria-label="Views">${it.views.map((w, i) => `<button type="button" class="sz-st__v${i ? '' : ' is-on'}" data-sz-view data-src="${w.src}" data-small="${w.small}" data-alt="${esc(w.alt)}" aria-pressed="${i ? 'false' : 'true'}"><img src="${w.small}" width="640" height="${Math.round((640 * it.wh[1]) / it.wh[0])}" alt="" loading="lazy" decoding="async"><span>${esc(w.label)}</span></button>`).join('')}</div>` : ''}${it.shown ? `<p class="sz-st__cap">Shown: ${esc(it.shown)}. You pick the colors.</p>` : ''}</div>
 <div class="sz-st__bd"><p class="sz-st__tag">${esc(it.tag)}</p><h3 class="n">${it.name}</h3><p class="sz-st__say">${esc(it.blurb || '')}</p>${pr}<p class="sz-st__tax">${it.tax}</p><ul class="bcard__in sz-st__facts"><li><span class="n">${it.area}</span></li>${it.facts.map((f) => `<li><span class="n">${f}</span></li>`).join('')}</ul>${it.cells[0][2] ? '' : INC}<div class="sz-st__act"><button type="button" class="btn" data-quote-size="${it.quote}">Price this building ${ARROW}</button><a class="btn btn--ghost" href="${it.href}">See the specs ${ARROW}</a></div></div></article>`; };
 const INC = `<ul class="sz-st__inc"><li><b>Delivered and installed</b><span>in the price</span></li><li><b class="n">${SITE.priceLockMonths}-month price lock</b><span>in writing</span></li><li><b class="n">${SITE.deliveryWeeks} weeks</b><span>typical delivery</span></li></ul>`;
@@ -156,6 +159,8 @@ const CSS = `<style>
 .sz-st__pr div{min-width:0;padding:12px 14px 11px}.sz-st__pr div+div{border-left:2px dashed var(--line)}.sz-st__pr div:only-child{grid-column:1/-1}
 .sz-st__pr span{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
 .sz-st__pr b{display:block;margin-top:4px;font-size:clamp(26px,2.9vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.05;white-space:nowrap}.sz-st__pr .is-q b{font-size:15px;letter-spacing:0;line-height:1.25;white-space:normal;padding-top:6px}
+.sz-st__insh{grid-column:1/-1;margin:0;padding:7px 14px 6px;border-block:2px solid var(--t1);background:#F6F2EC;font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--t1)}.sz-st__insh i{margin-left:6px;font-style:normal;font-weight:700;letter-spacing:.04em;color:var(--mute)}
+.sz-st__pr .is-i{display:flex;flex-direction:column;padding:10px 14px 10px}.sz-st__pr .is-i b{margin-top:auto;padding-top:4px;font-size:clamp(21px,2.2vw,27px)}.sz-st__pr .is-i em{display:block;margin-top:2px;font-size:12px;font-style:normal;font-weight:700;color:var(--mute)}
 .sz-st__opts{margin-top:18px;border:2px solid var(--t1);border-radius:14px;overflow:hidden}.sz-st__opts li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 14px}.sz-st__opts li+li{border-top:2px dashed var(--line)}
 .sz-st__opts span{font-size:13px;font-weight:700;color:var(--t3)}.sz-st__opts b{font-size:19px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
 .sz-st__tax{margin-top:8px;font-size:12px;font-weight:700;color:var(--mute)}
