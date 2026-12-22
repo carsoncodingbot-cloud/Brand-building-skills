@@ -10,20 +10,6 @@ User-agent: Perplexity-User
 User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
-Allow: /
-Disallow: /api/
-Disallow: /thank-you
-Disallow: /*?*gclid=
-Disallow: /*?*gbraid=
-Disallow: /*?*wbraid=
-Disallow: /*?*gclsrc=
-Disallow: /*?*gad_source=
-Disallow: /*?*gad_campaignid=
-Disallow: /*?*fbclid=
-Disallow: /*?*msclkid=
-Disallow: /*?*cq_cmp=
-Disallow: /*?*utm_
-
 User-agent: AdsBot-Google
 User-agent: AdsBot-Google-Mobile
 User-agent: Mediapartners-Google

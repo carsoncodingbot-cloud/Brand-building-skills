@@ -114,11 +114,17 @@ Any static host works (Cloudflare Pages, Netlify, Vercel, GitHub Pages). Keep Go
 
 **One lead, one `event_id`.** A form keeps the same `event_id` however many times it is retried, and the relay's own second try to a slow CRM carries it too. Have the CRM workflow ignore a second post with an `event_id` it has already seen, so a customer never gets two automatic messages. If the visitor's browser blocks `track.js`, the form makes the id itself (and the relay makes one, `sg.srv.…`, if a post arrives with none).
 
-**Limits to know.** Safari keeps storage and cookies written by a script for 7 days, not 90: a Safari visitor who returns after a week counts as a new first touch. The hidden field `sg_leave_blank` must stay empty; a post that fills it is dropped without a word. A send is given 25 seconds in the browser; the relay gives the CRM two tries of 8 seconds (`CRM_TIMEOUT_MS`, most 9000).
+**Safari and the 90 days.** Safari deletes a cookie written by a script after 7 days (24 hours when the visit came from an ad click). So on the Cloudflare build `src/track.js` posts a new touch once to `functions/api/touch.js`, which sets the same two cookies from the site's own server; Safari keeps those for the full 90 days. The script never rewrites a cookie that already holds the touch. It runs once per new touch, not per page view, and stores nothing.
+
+**Limits to know.** The hidden field `sg_leave_blank` must stay empty; a post that fills it is dropped without a word. A send is given 25 seconds in the browser; the relay gives the CRM two tries of 8 seconds (`CRM_TIMEOUT_MS`, most 9000).
 
 **Money rule.** No browser or server event carries a building's price. Real profit per sale goes back to the ad platforms from the CRM (offline conversions), not from the website.
 
 **Sitemaps.** `/sitemap-index.xml` (also served at `/sitemap.xml`) lists six files by kind of page. Each page's `<lastmod>` comes from `src/lastmod.json`: the build changes a page's date only when its title, description, or the words, pictures and links of its main content changed (`tools/contentprint.mjs`); a new stylesheet or script version does not move it. Commit `src/lastmod.json` with the change that caused it: `verify.mjs` fails on your machine if it is out of step. A build server never writes the file; a page whose line was not committed is dated there with the commit's date and a warning is printed.
+
+**Crawlers.** `robots.txt` is one group for every crawler: `Allow: /`, and only the lead relay (`/api/`) is off limits. Addresses with ad tags (`?gclid=`, `?utm_…`) are crawlable on purpose, so the canonical link on them can be read. Pages that must stay out of search results carry a `noindex` tag instead. `verify.mjs` fails on any other `Disallow`.
+
+**Caching (Cloudflare build).** Scripts, styles and fonts: one year, fingerprinted. Pictures and the hero video, in every folder: one day, then shown from the browser's copy while a fresh one is fetched in the background for a week more, so a remade picture reaches returning visitors within a day. Pages: always checked, so a new deploy shows at once.
 
 **Redirects.** `src/redirects.json` (Cloudflare build) and `REDIRECTS` in `src/data.mjs` (trailing-slash build). The two lists must hold the same moves, one hop each; `verify.mjs` fails on a chain or a difference.
 

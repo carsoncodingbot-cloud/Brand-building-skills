@@ -38,7 +38,7 @@ const fixHtml = (html, path) => {
   html = html.replace(/(\s(?:href|action|data-href)=")(\/[^"]*)"/g, (all, a, h) => { const n = strip(h); if (n !== h) relinked++; return `${a}${n}"`; });
   // the forms post to the relay on whatever host the page is on (production or a preview address), so it is always same-origin
   html = html.replace(/<script>window\.SG_CONFIG=(\{[\s\S]*?\})<\/script>/, (all, cfg) => { cfgSet++;
-    return `<script>window.SG_CONFIG=${cfg};(function(c,o){c.webhook=o+"/api/lead?f=quote";c.popup=Object.assign({},c.popup,{webhook:o+"/api/lead?f=popup"});${path === '/dealer-program' ? 'c.dealerWebhook=o+"/api/lead?f=dealer";' : ''}${TS_KEY ? `c.turnstile=${JSON.stringify(TS_KEY)};` : ''}})(window.SG_CONFIG,location.origin)</script>`; });
+    return `<script>window.SG_CONFIG=${cfg};(function(c,o){c.webhook=o+"/api/lead?f=quote";c.popup=Object.assign({},c.popup,{webhook:o+"/api/lead?f=popup"});${path === '/dealer-program' ? 'c.dealerWebhook=o+"/api/lead?f=dealer";' : ''}c.touch=o+"/api/touch";${TS_KEY ? `c.turnstile=${JSON.stringify(TS_KEY)};` : ''}})(window.SG_CONFIG,location.origin)</script>`; });
   return html; };
 
 let nPages = 0, nAssets = 0;
@@ -60,6 +60,14 @@ for (const r of redirects) { if (!pages.has(r.to)) throw new Error(`cf: redirect
 writeFileSync(join(OUT, '_redirects'), `# Old addresses from the GoHighLevel site, one hop each. Source: src/redirects.json\n${redirects.map((r) => `${r.from} ${r.to} 301`).join('\n')}\n`);
 
 // Security and caching. HSTS is set without "preload" on purpose: preload is close to permanent and covers every subdomain.
+// Pictures (every folder, matched by file type): the browser keeps one for a day without asking, and for a week after that
+// shows its copy at once while it checks for a newer one in the background. A remade picture therefore reaches a returning
+// visitor within a day, and nobody waits on a picture they already have. They are not "cached for a year" like /assets/*,
+// because a picture keeps its name when it is remade and several are addressed by script, so they carry no fingerprint.
+// /assets/* comes AFTER the picture rules and first drops their header ("! Cache-Control"): two matching rules would
+// otherwise be joined into one conflicting header (Cloudflare Pages joins, it does not override).
+const PIC_EXT = ['webp', 'avif', 'jpg', 'jpeg', 'png', 'svg', 'ico', 'gif', 'mp4', 'webm'], PIC_CACHE = 'public, max-age=86400, stale-while-revalidate=604800';
+{ const other = files.map((f) => relative(SRC, f).split(sep).join('/')).filter((r) => /\.(bmp|tiff?|mov|ogv|heic)$/i.test(r)); if (other.length) throw new Error(`cf: a media file type has no cache rule: ${other[0]}`); }
 writeFileSync(join(OUT, '_headers'), `/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
@@ -67,20 +75,14 @@ writeFileSync(join(OUT, '_headers'), `/*
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+${PIC_EXT.map((x) => `/*.${x}\n  Cache-Control: ${PIC_CACHE}`).join('\n\n')}
+
 /assets/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
-
-/covers/*
-  Cache-Control: public, max-age=2592000
-
-/layouts/*
-  Cache-Control: public, max-age=2592000
-
-/pads/*
-  Cache-Control: public, max-age=2592000
 
 /preview/*
   X-Robots-Tag: noindex

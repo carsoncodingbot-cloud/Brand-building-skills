@@ -12,7 +12,9 @@
 
    Where a visitor came from (first touch sg_ft, last touch sg_lt) is kept in this browser for up to 90 days and sent with the
    form, so a lead that lands on one page and fills the form on another still carries its ad click. See "attribution" below.
-   (Safari on iPhone and Mac keeps anything a script stores for 7 days at most, whatever is asked for; that is Apple's rule.)
+   (Safari on iPhone and Mac keeps anything a SCRIPT stores for 7 days at most, whatever is asked for; that is Apple's rule.
+   On the Cloudflare build the touches are therefore also set by the site's own server, functions/api/touch.js, which Safari
+   keeps for the full 90 days. This script then leaves those cookies alone.)
 
    Money rule: no event from this file carries a building's price. A Lead has no value unless a flat or profit-based number is
    passed in on purpose (opts.profitProxy). The ticket price of a building is never a conversion value. */
@@ -56,6 +58,10 @@
   var DAYS90 = 7776000;
   var CLICK = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'];
   function clip(v) { return String(v == null ? '' : v).slice(0, 200); }
+  // synced: a cookie was (re)written by this script on this page. Such a cookie is short-lived in Safari, so the touches are
+  // then handed to the site's own server once (see the end of capture), which sets them again for the full 90 days.
+  var synced = false;
+  function sameTouch(a, b) { try { var x = JSON.parse(a); return !!x && x.ts === b.ts && x.landing_page === b.landing_page; } catch (e) { return false; } }
   function put(name, o) {
     var j = JSON.stringify(o);
     try { window.localStorage.setItem(name, j); } catch (e) {}
@@ -64,6 +70,9 @@
       // matters most (the click ids, source, medium, campaign, landing page, time); localStorage keeps all of it.
       var c = encodeURIComponent(j);
       if (c.length > 3600) { var s = {}; CLICK.concat(['gad_source', 'gad_campaignid', 'utm_source', 'utm_medium', 'utm_campaign', 'landing_page', 'ts']).forEach(function (k) { if (o[k]) s[k] = o[k]; }); c = encodeURIComponent(JSON.stringify(s)); }
+      // a cookie that already holds this touch is left alone: rewriting it from a script would shorten the life the server gave it
+      if (sameTouch(cookie(name), o)) return;
+      synced = true;
       if (c.length <= 3600) document.cookie = name + '=' + c + '; path=/; max-age=' + DAYS90 + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
     } catch (e) {}
   }
@@ -85,6 +94,11 @@
       var ft = touch('sg_ft'), lt = touch('sg_lt');
       if (!ft) put('sg_ft', t); else put('sg_ft', ft);   // written once; re-saved so the cookie and localStorage copies stay in step
       if (hit || ext) put('sg_lt', t); else if (lt) put('sg_lt', lt);
+      // only on the Cloudflare build (C.touch is set there), only when a cookie was just written, and only after the page has
+      // loaded, so it never competes with the page itself
+      if (synced && C.touch && window.fetch) { var send = function () { setTimeout(function () { try {
+        fetch(C.touch, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', keepalive: true, body: JSON.stringify({ sg_ft: touch('sg_ft'), sg_lt: touch('sg_lt') }) }).catch(function () {});
+      } catch (e) {} }, 0); }; if (document.readyState === 'complete') send(); else window.addEventListener('load', send); }
     } catch (e) {}
   })();
 

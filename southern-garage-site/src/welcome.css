@@ -141,3 +141,5 @@ a.wl-fo:hover{color:var(--orange)}
   .wl-rows__h span{white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){.wl-q__bar i{transition:none}}
+/* narrow phones (360 px): "30×30×12" was wider than its column and ran into the first price */
+@media(max-width:400px){.wl-rows__h,.wl-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:8px}.wl-row b{font-size:17px}}

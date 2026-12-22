@@ -33,12 +33,12 @@
 // - Money rule: the value sent to Meta is never the building's price or anything derived from it. Real profit per sale
 //   belongs in the CRM's offline conversion upload, not here.
 // - A dealer application is reported as SubmitApplication, never as Lead: a dealer is not a building buyer.
-const HOSTS = ['southerngarage.com', 'www.southerngarage.com'];
+export const HOSTS = ['southerngarage.com', 'www.southerngarage.com'];
 const MAX_BYTES = 20000;
 const META_GRAPH_DEFAULT = 'v26.0';   // current on Dec 22 2026. v21.0 is switched off by Meta on Jan 21 2027; do not go back to it.
 const TOUCH_KEYS = ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid', 'gclsrc', 'fbclid', 'msclkid', 'cq_cmp', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing_page', 'referrer', 'ts'];
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
-const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch (e) { return ''; } };
+export const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch (e) { return ''; } };
 const withTimeout = (ms) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return { signal: c.signal, done: () => clearTimeout(t) }; };
 
 // A touch (first or last) as the browser sent it: only the known fields, only short text. Anything else is dropped.

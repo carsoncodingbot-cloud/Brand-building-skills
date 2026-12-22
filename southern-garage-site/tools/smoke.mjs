@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import * as relay from '../functions/api/lead.js';
+import * as touchFn from '../functions/api/touch.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), CF = join(root, 'cf');
 if (!existsSync(join(CF, 'index.html'))) { console.error('smoke: cf/ is missing. Run node build.mjs && node tools/cf.mjs first.'); process.exit(1); }
@@ -27,7 +28,9 @@ const section = (t) => console.log('\n' + t);
 
 // ---------- stand-ins for everything outside ----------
 const CRM = 'https://crm.smoke.invalid';
-const S = { upstream: 200, delay: 0, crmHang: false, metaHang: false, verifyDown: false, crm: [], meta: [], verify: [], pending: [], env: {} };
+const S = { upstream: 200, delay: 0, crmHang: false, metaHang: false, verifyDown: false, crm: [], meta: [], verify: [], pending: [], touch: [], env: {} };
+// a touch with its empty fields dropped and its keys in order, so the browser's copy and the server-set cookie compare equal
+const nz = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v !== '' && v != null).sort(([a], [b]) => (a < b ? -1 : 1)));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const never = (signal) => new Promise((_, rej) => { if (signal) signal.addEventListener('abort', () => rej(new Error('aborted'))); });   // answers only when the caller gives up
 const browserEnv = () => ({ GHL_LEAD_WEBHOOK_URL: `${CRM}/quote`, GHL_POPUP_WEBHOOK_URL: `${CRM}/popup`, GHL_DEALER_WEBHOOK_URL: `${CRM}/dealer`, META_PIXEL_ID: '1234567890', META_CAPI_ACCESS_TOKEN: fake('token'), META_TEST_EVENT_CODE: 'TEST00000' });
@@ -45,6 +48,15 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 const server = http.createServer(async (req, res) => {
   try {
     const path = decodeURIComponent(req.url.split('?')[0]);
+    if (path === '/api/touch') {
+      const chunks = []; for await (const c of req) chunks.push(c);
+      const headers = {}; for (const h of ['origin', 'referer', 'content-type', 'content-length']) if (req.headers[h]) headers[h] = req.headers[h];
+      const request = new Request(`http://localhost:${PORT}${req.url}`, { method: req.method, headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined });
+      const r = req.method === 'POST' ? await touchFn.onRequestPost({ request, env: S.env }) : touchFn.onRequest();
+      const set = r.headers.getSetCookie(); S.touch.push({ status: r.status, set, body: Buffer.concat(chunks).toString() });
+      const h = Object.fromEntries(r.headers); delete h['set-cookie']; if (set.length) h['set-cookie'] = set;
+      res.writeHead(r.status, h); return res.end();
+    }
     if (path === '/api/lead') {
       const chunks = []; for await (const c of req) chunks.push(c);
       const headers = {}; for (const h of ['origin', 'referer', 'user-agent', 'content-type']) if (req.headers[h]) headers[h] = req.headers[h];
@@ -98,9 +110,14 @@ try {
   eq(ft0.landing_page, `${O}/`, 'first touch landing_page is the clean landing address');
   ok(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(ft0.ts), 'first touch carries an ISO timestamp');
   for (const n of ['sg_ft', 'sg_lt']) { const c = t.ck[n]; ok(!!c, `${n} cookie is set`); if (!c) continue;
-    eq(JSON.parse(decodeURIComponent(c.value)), n === 'sg_ft' ? ft0 : lt0, `${n} cookie holds the same touch as localStorage`);
+    eq(nz(JSON.parse(decodeURIComponent(c.value))), nz(n === 'sg_ft' ? ft0 : lt0), `${n} cookie holds the same touch as localStorage`);
     eq(c.path, '/', `${n} cookie path`); eq(c.sameSite, 'Lax', `${n} cookie SameSite`);
     ok(Math.abs(c.expires - (Date.now() / 1000 + 7776000)) < 120, `${n} cookie lasts 90 days (max-age=7776000)`); }
+  // the touches are handed to the site's own server once, which sets the same two cookies from its side (kept 90 days by Safari too)
+  await page.waitForFunction(() => true); for (let i = 0; i < 40 && !S.touch.length; i++) await sleep(50);
+  eq([S.touch.length, S.touch[0] && S.touch[0].status, S.touch[0] && S.touch[0].set.length], [1, 204, 2], 'one post to /api/touch after the page loaded, answered with two server-set cookies');
+  ok((S.touch[0] ? S.touch[0].set : []).every((c) => /^sg_[fl]t=[^;]+; Path=\/; Max-Age=7776000; SameSite=Lax$/.test(c)), 'each is set for 90 days, path /, SameSite=Lax (plus Secure on https)');
+  eq(nz(JSON.parse(decodeURIComponent(((S.touch[0] || { set: [''] }).set[0].match(/^sg_ft=([^;]+)/) || [])[1] || '%7B%7D'))), nz(ft0), 'and it holds exactly the first touch');
   let q = await fb();
   eq(q.filter((e) => e[0] === 'init').length, 1, 'the pixel is initialised once');
   eq(named(q, 'PageView').length, 1, 'one PageView');
@@ -113,7 +130,7 @@ try {
   await page.waitForFunction(() => window.SG_TRACK);
   t = await touches();
   eq(JSON.parse(t.ls.ft), ft0, 'page 2: first touch unchanged in localStorage'); eq(JSON.parse(t.ls.lt), lt0, 'page 2: last touch unchanged in localStorage');
-  eq(JSON.parse(decodeURIComponent(t.ck.sg_ft.value)), ft0, 'page 2: first touch unchanged in the cookie'); eq(JSON.parse(decodeURIComponent(t.ck.sg_lt.value)), lt0, 'page 2: last touch unchanged in the cookie');
+  eq(nz(JSON.parse(decodeURIComponent(t.ck.sg_ft.value))), nz(ft0), 'page 2: first touch unchanged in the cookie'); eq(nz(JSON.parse(decodeURIComponent(t.ck.sg_lt.value))), nz(lt0), 'page 2: last touch unchanged in the cookie');
   q = await fb(); let vc = named(q, 'ViewContent');
   eq(vc.length, 1, 'size page: one ViewContent');
   eq(vc[0] && vc[0][2], { content_name: '30x40', content_category: 'size', content_ids: ['30x40'], content_type: 'product' }, 'size page: ViewContent says what was viewed and carries no price');
@@ -125,12 +142,14 @@ try {
   await page.waitForFunction(() => window.SG_TRACK);
   t = await touches();
   eq(JSON.parse(t.ls.ft), ft0, 'page 3: first touch unchanged in localStorage'); eq(JSON.parse(t.ls.lt), lt0, 'page 3: last touch unchanged in localStorage');
-  eq(JSON.parse(decodeURIComponent(t.ck.sg_ft.value)), ft0, 'page 3: first touch unchanged in the cookie'); eq(JSON.parse(decodeURIComponent(t.ck.sg_lt.value)), lt0, 'page 3: last touch unchanged in the cookie');
+  eq(nz(JSON.parse(decodeURIComponent(t.ck.sg_ft.value))), nz(ft0), 'page 3: first touch unchanged in the cookie'); eq(nz(JSON.parse(decodeURIComponent(t.ck.sg_lt.value))), nz(lt0), 'page 3: last touch unchanged in the cookie');
+  eq(S.touch.length, 1, 'no further post to /api/touch on pages 2 and 3: the cookies already hold these touches and are not rewritten');
   // localStorage wiped (a privacy tool, another browser profile): the cookie alone still carries the touch
   await page.evaluate(() => { localStorage.removeItem('sg_ft'); localStorage.removeItem('sg_lt'); });
   eq((await page.evaluate(() => SG_TRACK.attr())).gclid, 'TEST_GCLID', 'with localStorage wiped, the cookie still supplies the click id');
   await page.reload({ waitUntil: 'load' }); await page.waitForFunction(() => window.SG_TRACK);
-  eq(JSON.parse((await touches()).ls.ft), ft0, 'and the next page load restores localStorage from the cookie');
+  eq(nz(JSON.parse((await touches()).ls.ft)), nz(ft0), 'and the next page load restores localStorage from the cookie');
+  eq(S.touch.length, 1, 'restoring from the cookie does not rewrite it (a script-written cookie would be short-lived in Safari)');
   vc = named(await fb(), 'ViewContent');
   eq(vc[0] && vc[0][2].content_category, 'town', 'town page: ViewContent category is town');
 
@@ -408,6 +427,22 @@ S.upstream = 500; r = await post(base, { env: META }); S.upstream = 200; eq([r.s
 { const g = await relay.onRequest({ request: new Request(`${O}/api/lead`) }); eq(g.status, 405, 'a GET to the relay is refused'); }
 
 // ===== 11. the cookie on the real (https) site =====
+section('10b. /api/touch on its own');
+{ const call = async (body, { origin = O, url = `${O}/api/touch`, raw } = {}) => touchFn.onRequestPost({ request: new Request(url, { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: raw !== undefined ? raw : JSON.stringify(body) }), env: {} });
+  const T1 = { gclid: 'G'.repeat(480), utm_source: 'google', landing_page: 'https://southerngarage.com/', referrer: '', ts: '2026-12-22T10:00:00.000Z', evil: '<script>', nested: { a: 1 } };
+  let r = await call({ sg_ft: T1, sg_lt: T1 }, { url: 'https://southerngarage.com/api/touch', origin: 'https://southerngarage.com' }); let set = r.headers.getSetCookie();
+  eq([r.status, set.length, set.every((c) => /; Path=\/; Max-Age=7776000; SameSite=Lax; Secure$/.test(c))], [204, 2, true], 'on https both cookies are set for 90 days with Secure');
+  const back = JSON.parse(decodeURIComponent(set[0].match(/^sg_ft=([^;]+)/)[1]));
+  eq([back.gclid.length, back.utm_source, 'evil' in back, 'nested' in back, 'referrer' in back], [480, 'google', false, false, false], 'the click id is whole; unknown and empty fields are dropped');
+  r = await call({ sg_ft: T1 }, { origin: 'https://evil.example' }); eq([r.status, r.headers.getSetCookie().length], [403, 0], 'a post from another site is refused, no cookie');
+  r = await call(null, { raw: 'not json' }); eq([r.status, r.headers.getSetCookie().length], [400, 0], 'text that is not JSON: refused');
+  r = await call({ sg_ft: { utm_source: 'x' } }); eq([r.status, r.headers.getSetCookie().length], [204, 0], 'a touch with no time is not turned into a cookie');
+  r = await call({ sg_ft: { ...T1, note: 'x'.repeat(9000) } }); eq(r.status, 400, 'an oversized post is refused');
+  const long = { ...T1, utm_campaign: 'c'.repeat(300), utm_content: 'd'.repeat(300), utm_term: 'e'.repeat(300), referrer: 'https://r.example/' + 'f'.repeat(280), landing_page: 'https://southerngarage.com/' + 'g'.repeat(270), gbraid: 'B'.repeat(500), wbraid: 'W'.repeat(500), fbclid: 'F'.repeat(500), msclkid: 'M'.repeat(500), gclid: 'G'.repeat(500) };
+  r = await call({ sg_ft: long }); set = r.headers.getSetCookie();
+  ok(set.length === 1 && set[0].length < 4096 && JSON.parse(decodeURIComponent(set[0].match(/^sg_ft=([^;]+)/)[1])).gclid.length === 500 && !/utm_term/.test(decodeURIComponent(set[0])), 'a touch too long for a cookie is set in short form: every click id whole, the long extras left out');
+  eq((touchFn.onRequest()).status, 405, 'anything but POST gets 405'); }
+
 section('11. The cookie as written on https');
 { const jar = []; const store = {};
   const sandbox = { window: null, document: { referrer: 'https://www.google.com/search?q=steel+garage', querySelector: () => null, getElementsByTagName: () => [{ parentNode: { insertBefore() {} } }], createElement: () => ({}), addEventListener() {}, get cookie() { return jar.map((c) => c.split(';')[0]).join('; '); }, set cookie(v) { jar.push(v); } },

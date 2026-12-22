@@ -160,13 +160,13 @@ const must = (ok, where, msg) => { if (!ok) add(where, msg); };
   must(/Sitemap: https:\/\/southerngarage\.com\/sitemap-index\.xml/.test(rb), '/robots.txt', 'must point at /sitemap-index.xml');
   for (const b of ['Googlebot', 'Bingbot', 'Applebot', 'OAI-SearchBot', 'OAI-AdsBot', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot']) must(new RegExp(`^User-agent: ${b}$`, 'm').test(rb), '/robots.txt', `does not name ${b}`);
   must(!/^Disallow: \/\s*$/m.test(rb), '/robots.txt', 'blocks the whole site');
-  // the ad-review and link-preview crawlers must be able to fetch a tagged landing page (?utm_..., ?gclid=...)
-  { const groups = rb.split(/\n\s*\n/), adGroup = groups.find((gr) => /^User-agent: AdsBot-Google$/m.test(gr)) || '';
-    for (const b of ['AdsBot-Google', 'AdIdxBot', 'facebookexternalhit', 'meta-externalagent', 'OAI-AdsBot']) must(new RegExp(`^User-agent: ${b}$`, 'm').test(adGroup), '/robots.txt', `the ad-review group does not name ${b}`);
-    must(adGroup && !/Disallow: \/\*\?/.test(adGroup) && /^Allow: \/$/m.test(adGroup), '/robots.txt', 'the ad-review crawlers must not be kept off tagged landing pages');
-    // a crawler named in two groups gets both sets of rules from Google: each name once
-    const names = [...rb.matchAll(/^User-agent: (.+)$/gm)].map((m) => m[1].toLowerCase()); must(new Set(names).size === names.length, '/robots.txt', 'a crawler is named in more than one group'); }
-  for (const t of ['gclid=', 'gbraid=', 'wbraid=', 'fbclid=', 'msclkid=', 'utm_']) must(rb.includes(`Disallow: /*?*${t}`), '/robots.txt', `does not keep crawlers off ?${t} addresses`); }
+  // owner decision, Dec 22 2026: nothing stands between a crawler and a page. The only rule is the lead relay.
+  { for (const b of ['AdsBot-Google', 'AdIdxBot', 'facebookexternalhit', 'meta-externalagent', 'Twitterbot', 'LinkedInBot']) must(new RegExp(`^User-agent: ${b}$`, 'm').test(rb), '/robots.txt', `does not name ${b}`);
+    const dis = [...rb.matchAll(/^Disallow:\s*(.*)$/gm)].map((m) => m[1].trim());
+    must(dis.length === 1 && dis[0] === '/api/', '/robots.txt', `keeps crawlers off ${dis.filter((d) => d !== '/api/').join(', ') || 'nothing, not even /api/'}: the only rule allowed is "Disallow: /api/"`);
+    must(/^Allow: \/$/m.test(rb), '/robots.txt', 'must say "Allow: /"');
+    must(rb.split(/\n\s*\n/).filter((gr) => /^User-agent:/m.test(gr)).length === 1, '/robots.txt', 'must be one group of rules, so every crawler gets the same ones');
+    const names = [...rb.matchAll(/^User-agent: (.+)$/gm)].map((m) => m[1].toLowerCase()); must(new Set(names).size === names.length, '/robots.txt', 'a crawler is named twice'); } }
 
 // ---- 5. redirects: one hop, to a page that exists, never from a page that exists ----
 { let list = []; try { list = JSON.parse(src('src/redirects.json') || '[]'); } catch (e) { add('src/redirects.json', 'does not parse'); }

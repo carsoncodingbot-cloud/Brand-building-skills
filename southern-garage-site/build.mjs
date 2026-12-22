@@ -99,16 +99,16 @@ writeFileSync(join(dist, 'llms.txt'), `# ${SITE.name}\n\n> Custom steel garages,
 // Every crawler is welcome on every page. The search engines and the AI search / citation crawlers are also named, so there is
 // no doubt they are allowed. They are named in the SAME group as "*": a crawler that finds its own name follows only that
 // group, so a separate "Allow: /" group would let it skip the rules below.
-// Not crawled: the lead relay, the thank-you page, and addresses that only differ by an ad or session tag (?gclid=, ?utm_...).
-// Each of those is the same page as its clean address (the canonical says so); crawling them wastes visits on duplicates.
-// The crawlers that CHECK AD LANDING PAGES (Google Ads, Meta, Microsoft Ads, OpenAI ads) and the ones that build link previews
-// fetch the tagged address itself (?utm_source=..., ?gclid=...). They get their own group WITHOUT the tag rules: if they were
-// kept off tagged addresses, an ad platform could report the landing page as unreachable and limit or reject the ad.
-const BOTS = ['Googlebot', 'Bingbot', 'Applebot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User'];
-const AD_BOTS = ['AdsBot-Google', 'AdsBot-Google-Mobile', 'Mediapartners-Google', 'AdIdxBot', 'facebookexternalhit', 'Facebot', 'meta-externalagent', 'meta-externalads', 'OAI-AdsBot',
+// Nothing on the site is hidden from a crawler except the lead relay (/api/, which only takes form posts).
+// Owner decision, Dec 22 2026: no rule may stand between a crawler and a page. Addresses that carry an ad or session tag
+// (?gclid=, ?utm_...) stay crawlable, so every crawler can read the canonical link on them and fold them into the clean
+// address; a blocked address cannot be read, so its canonical is never seen. Pages that must stay out of search results
+// (/thank-you, /welcome, /preview/) say so with a noindex tag, which also only works when the page can be fetched.
+// Ad landing-page checkers and link-preview crawlers are named too, so no platform can doubt it may fetch a tagged address.
+const BOTS = ['Googlebot', 'Bingbot', 'Applebot', 'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
+  'AdsBot-Google', 'AdsBot-Google-Mobile', 'Mediapartners-Google', 'AdIdxBot', 'facebookexternalhit', 'Facebot', 'meta-externalagent', 'meta-externalads', 'OAI-AdsBot',
   'Twitterbot', 'LinkedInBot', 'Pinterestbot', 'Pinterest', 'Slackbot', 'Slackbot-LinkExpanding', 'TelegramBot', 'Discordbot', 'WhatsApp', 'redditbot', 'Nextdoor', 'TikTokSpider', 'Applebot-Extended', 'iMessageBot'];
-const TAGS = ['gclid=', 'gbraid=', 'wbraid=', 'gclsrc=', 'gad_source=', 'gad_campaignid=', 'fbclid=', 'msclkid=', 'cq_cmp=', 'utm_'];
-writeFileSync(join(dist, 'robots.txt'), `User-agent: *\n${BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /api/\nDisallow: /thank-you\n${TAGS.map((t) => `Disallow: /*?*${t}`).join('\n')}\n\n${AD_BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /api/\n\nSitemap: ${abs('/sitemap-index.xml')}\n`);
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\n${BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /api/\n\nSitemap: ${abs('/sitemap-index.xml')}\n`);
 writeFileSync(join(dist, '_redirects'), REDIRECTS.map(([a, b]) => `${a} ${b} 301`).join('\n') + '\n');
 // Cache rules. /assets/ and /fonts/ keep their names for good, so they cache for a year. Pictures are not fingerprinted and are
 // replaced under the same name (the layout pictures are being re-shot), so they get one day, then are served from cache while

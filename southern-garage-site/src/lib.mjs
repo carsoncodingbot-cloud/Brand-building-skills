@@ -105,6 +105,11 @@ ${nav.slice(2).map(([n, h]) => `<a class="drawer__big" href="${h}">${n}</a>`).jo
 <a class="btn" href="/#sg-quote">Get My Price</a><a class="btn btn--ghost" href="${SITE.phoneHref}">Call ${SITE.phone}</a></div>`;
 }
 
+// The 25 to 28 ft two-door garages and the slab-and-building bundles: buildings people ask for most, which the Sizes column
+// above (the nine list-price sizes) does not reach. One line in the footer puts a link to each on every page.
+// Owner decision, Dec 22 2026.
+const FOOT_MORE = [['25′ × 30′ garage', '/steel-buildings/25x30/'], ['25′ × 35′ garage', '/steel-buildings/25x35/'], ['26′ × 30′ garage', '/steel-buildings/26x30/'], ['28′ × 35′ garage', '/steel-buildings/28x35/'],
+  ['30′ × 30′ with slab', '/bundles/30x30/'], ['30′ × 35′ with slab', '/bundles/30x35/'], ['30′ × 50′ with slab', '/bundles/30x50/'], ['30′ × 60′ with slab', '/bundles/30x60/'], ['All bundles', '/bundles/']];
 function footer() {
   const col = (h, links) => `<div><h2>${h}</h2>${links.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</div>`;
   return `<footer class="ftr"><div class="wrap">
@@ -114,6 +119,7 @@ ${col('Buildings', TYPES.map((t) => [t.short, `/${t.slug}/`]))}
 ${col('Sizes', [...SIZES.map((s) => [`${s.w}′ × ${s.l}′`, `/steel-buildings/${s.slug}/`]), ['All sizes & prices', '/sizes-and-prices/']])}
 ${col('Company', [['About', '/about/'], ['Concrete slabs', '/concrete-slabs/'], ['How it’s built', '/how-its-built/'], ['Financing', '/financing/'], ['Service areas', '/service-areas/'], ['Blog', '/blog/'], ['Dealer program', '/dealer-program/'], ['Contact', '/contact/']])}
 </div>
+<div class="ftr__states ftr__more"><h2>More garages &amp; slab bundles</h2><p>${FOOT_MORE.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</p></div>
 <div class="ftr__states"><h2>We install in</h2><p>${STATES.map((s) => `<a href="/service-areas/#${s.slug}">${s.name}</a>`).join('')}</p></div>
 <div class="ftr__legal"><p>© ${new Date().getFullYear()} ${SITE.legal} All rights reserved. Financing is subject to approved credit; payment varies. By requesting a price you agree ${SITE.name} may contact you by phone, text or email about your quote; consent is not a condition of purchase; message and data rates may apply; reply STOP to opt out. Size images are illustrations made from our 3D building designer; your building is built to your own design.</p><p><a href="#" data-sg-popup>Ask a builder</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap.xml">Sitemap</a></p></div>
 </div></footer>`;
