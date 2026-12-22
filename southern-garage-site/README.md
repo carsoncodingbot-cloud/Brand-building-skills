@@ -116,6 +116,8 @@ Any static host works (Cloudflare Pages, Netlify, Vercel, GitHub Pages). Keep Go
 
 **Safari and the 90 days.** Safari deletes a cookie written by a script after 7 days (24 hours when the visit came from an ad click). So on the Cloudflare build `src/track.js` posts a new touch once to `functions/api/touch.js`, which sets the same two cookies from the site's own server; Safari keeps those for the full 90 days. The script never rewrites a cookie that already holds the touch. It runs once per new touch, not per page view, and stores nothing.
 
+**When the two outside scripts load.** Tag Manager and Meta's pixel script are fetched after the page has painted, never while it is drawing: at the visitor's first touch, scroll or key press, or when the page has finished loading and the browser is idle, or 2 seconds after the first frame, whichever comes first. PageView and every later event wait in a queue and are sent when the scripts arrive. The ad click (`sg_ft` / `sg_lt`) is saved at once by the site's own script and does not wait for them. A visitor who leaves before any of the three starts is not counted as a page view; a lead cannot be missed this way, because filling a form is an interaction. `verify.mjs` fails if either script is fetched anywhere else.
+
 **Limits to know.** The hidden field `sg_leave_blank` must stay empty; a post that fills it is dropped without a word. A send is given 25 seconds in the browser; the relay gives the CRM two tries of 8 seconds (`CRM_TIMEOUT_MS`, most 9000).
 
 **Money rule.** No browser or server event carries a building's price. Real profit per sale goes back to the ad platforms from the CRM (offline conversions), not from the website.

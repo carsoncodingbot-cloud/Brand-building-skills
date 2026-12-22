@@ -99,6 +99,14 @@ const must = (ok, where, msg) => { if (!ok) add(where, msg); };
   must(/toISOString\(\)/.test(t), 'src/track.js', 'a touch must carry an ISO timestamp');
   must(/if \(ID && !window\.fbq\)/.test(t), 'src/track.js', 'the single-pixel guard (if (ID && !window.fbq)) is gone');
   must((t.match(/fbq\('init'/g) || []).length === 1, 'src/track.js', 'the pixel must be initialised exactly once');
+  // the two outside scripts are fetched after the page has painted, never while it is drawing (owner, Dec 22 2026)
+  { const at = t.indexOf('function startTags()'), end = t.indexOf('T.startTags = startTags');
+    must(at > 0 && end > at, 'src/track.js', 'startTags() (the delayed loader of Tag Manager and the pixel script) is gone');
+    for (const [src, what] of [["src = 'https://www.googletagmanager.com/gtm.js?id=' + GT", 'Tag Manager'], ["src = 'https://connect.facebook.net/en_US/fbevents.js'", 'the pixel script']]) {
+      const i = t.indexOf(src);
+      must(i > at && i < end && t.indexOf(src, i + 1) < 0 && t.split(src.slice(15, 45)).length === 2, 'src/track.js', what + ' must be fetched once, inside startTags() only (after the page has painted)'); }
+    must(/setTimeout\(startTags, 2000\)/.test(t) && /addEventListener\('load', whenIdle\)/.test(t) && /TAG_EVENTS = \['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'\]/.test(t), 'src/track.js', 'the three starts of the outside scripts (first touch, page loaded and idle, 2 s after the first frame) must all be there');
+    must(t.indexOf('(function capture()') > 0 && !/startTags|tagsStarted/.test(t.slice(t.indexOf('(function capture()'), t.indexOf('(function capture()') + 1600)), 'src/track.js', 'saving the ad click (sg_ft / sg_lt) must not wait for the outside scripts'); }
   must(/'ViewContent'/.test(t) && /'InitiateCheckout'/.test(t), 'src/track.js', 'ViewContent and InitiateCheckout are missing');
   must(/dealer \? 'SubmitApplication' : 'Lead'/.test(t) && /dealer \? 'dealer_application' : 'generate_lead'/.test(t), 'src/track.js', 'a dealer application must go to SubmitApplication / dealer_application, never Lead / generate_lead');
   must((t.match(/'Lead'/g) || []).length === 1, 'src/track.js', 'Lead must be fired from one place only');

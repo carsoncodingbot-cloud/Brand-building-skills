@@ -23,25 +23,57 @@
   window.dataLayer = window.dataLayer || [];
   if (!window.gtag) window.gtag = function () { window.dataLayer.push(arguments); };
 
-  // Google Tag Manager, Google's standard loader. It carries the Google Analytics tag. Skipped when the same container is
-  // already on the page (for example in GoHighLevel's site-wide head code), so it never loads twice.
+  /* The two outside scripts (Tag Manager and Meta's fbevents.js) are fetched AFTER the page has painted, never before:
+     on a slow phone they froze the page for a third to half a second while it was still drawing (lab run, Dec 22 2026).
+     Nothing is lost by waiting: the queues below exist at once, so PageView and every later event are held and sent the
+     moment the scripts arrive, and the visitor's ad click (sg_ft / sg_lt, further down) is saved straight away with no
+     outside script involved. They start at whichever comes first:
+       - the visitor touches, scrolls, clicks or types;
+       - the page has finished loading and the browser is idle;
+       - 2 seconds after the first frame was drawn.
+     A visitor who leaves before any of those is not counted as a page view; a lead can never be missed this way,
+     because filling a form is an interaction. */
   var GT = C.gtm || '';
-  if (GT && !(window.google_tag_manager && window.google_tag_manager[GT]) && !document.querySelector('script[src*="googletagmanager.com/gtm.js?id=' + GT + '"]')) {
+  // Skipped when the same container is already on the page (for example in site-wide head code), so it never loads twice.
+  var wantGT = !!GT && !(window.google_tag_manager && window.google_tag_manager[GT]) && !document.querySelector('script[src*="googletagmanager.com/gtm.js?id=' + GT + '"]');
+  var wantFB = false;
+
+  // Meta's standard queue. Skipped when a pixel is already on the page, so a visit is never counted twice from here.
+  if (ID && !window.fbq) {
     try {
-      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-      var gs = document.createElement('script'), g0 = document.getElementsByTagName('script')[0];
-      gs.async = true; gs.src = 'https://www.googletagmanager.com/gtm.js?id=' + GT;
-      g0.parentNode.insertBefore(gs, g0);
+      !function (f, n) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; }(window);
+      window.fbq('init', ID);
+      window.fbq('track', 'PageView');
+      wantFB = true;
     } catch (e) {}
   }
 
-  // Meta's standard loader. Skipped when a pixel is already on the page, so a visit is never counted twice from here.
-  if (ID && !window.fbq) {
+  var tagsStarted = false, TAG_EVENTS = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'];
+  function startTags() {
+    if (tagsStarted) return; tagsStarted = true;
+    try { for (var i = 0; i < TAG_EVENTS.length; i++) window.removeEventListener(TAG_EVENTS[i], startTags, true); } catch (e) {}
+    var s0 = document.getElementsByTagName('script')[0];
+    if (wantGT) {
+      try {
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var gs = document.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtm.js?id=' + GT;
+        s0.parentNode.insertBefore(gs, s0);
+      } catch (e) {}
+    }
+    if (wantFB) {
+      try { var fs = document.createElement('script'); fs.async = true; fs.src = 'https://connect.facebook.net/en_US/fbevents.js'; s0.parentNode.insertBefore(fs, s0); } catch (e) {}
+    }
+  }
+  T.startTags = startTags;
+  if (wantGT || wantFB) {
     try {
-      !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-      window.fbq('init', ID);
-      window.fbq('track', 'PageView');
-    } catch (e) {}
+      for (var ti = 0; ti < TAG_EVENTS.length; ti++) window.addEventListener(TAG_EVENTS[ti], startTags, { capture: true, passive: true });
+      var whenIdle = function () { if (window.requestIdleCallback) window.requestIdleCallback(startTags, { timeout: 500 }); else setTimeout(startTags, 1); };
+      if (document.readyState === 'complete') whenIdle(); else window.addEventListener('load', whenIdle);
+      var armed = false, arm = function () { if (armed) return; armed = true; setTimeout(startTags, 2000); };
+      if (window.requestAnimationFrame) window.requestAnimationFrame(arm);
+      setTimeout(arm, 1000);                                   // a tab opened in the background draws no frame: start the count anyway
+    } catch (e) { startTags(); }
   }
 
   function cookie(n) { try { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }

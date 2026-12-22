@@ -370,6 +370,32 @@ try {
   eq([await page.locator('#sg-pop .pop__done').isVisible(), legacy.includes('POST'), named(await fb(), 'Lead').length], [true, true, 1], 'it is re-sent as a simple request, the thank-you shows and one Lead is counted');
   await page.unroute(isPage);
 
+  section('9e. Tag Manager and the pixel script wait for the page to paint; the ad click is saved at once');
+  { const tagRun = async (name, { slowPicture, touchAt }, check) => {
+      const c2 = await browser.newContext({ viewport: { width: 390, height: 844 } }); const asked = [];
+      await c2.route((u) => !String(u).startsWith(O), (route) => { asked.push(route.request().url().split('?')[0]); return route.abort(); });
+      if (slowPicture) await c2.route((u) => String(u).startsWith(O + '/covers/hero'), async (route) => { await new Promise((r) => setTimeout(r, 3500)); return route.continue().catch(() => {}); });
+      await c2.addInitScript(() => { const t = window.__t = {}; requestAnimationFrame(() => { t.frame = performance.now(); }); addEventListener('load', () => { t.load = performance.now(); });
+        new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.tagName === 'SCRIPT' && n.src) { if (/googletagmanager\.com\/gtm\.js/.test(n.src)) t.gtm = performance.now(); if (/connect\.facebook\.net/.test(n.src)) t.fb = performance.now(); } }).observe(document, { childList: true, subtree: true }); });
+      const p2 = await c2.newPage(); const errs = []; p2.on('pageerror', (e) => errs.push(e.message));
+      await p2.goto(O + '/?gclid=TAG_TIMING&utm_source=google', { waitUntil: 'commit' });
+      await p2.waitForFunction(() => window.SG_TRACK && window.__t && window.__t.frame, null, { timeout: 10000 });
+      const early = await p2.evaluate(() => ({ ft: JSON.parse(localStorage.getItem('sg_ft') || '{}').gclid, cookie: /(?:^|; )sg_ft=/.test(document.cookie), queue: [...window.fbq.queue].map((a) => a[0] + ':' + (a[1] === 'PageView' ? a[1] : 'id')), started: !!(window.__t.gtm || window.__t.fb), gtmStart: (window.dataLayer || []).some((e) => e && e.event === 'gtm.js') }));
+      if (touchAt != null) { await p2.waitForTimeout(touchAt); await p2.mouse.move(100, 300); await p2.mouse.down(); await p2.mouse.up(); }
+      await p2.waitForFunction(() => window.__t.gtm && window.__t.fb, null, { timeout: 8000 }).catch(() => {});
+      await p2.waitForTimeout(300);
+      const t = await p2.evaluate(() => ({ ...window.__t, n: document.querySelectorAll('script[src*="googletagmanager.com/gtm.js"],script[src*="connect.facebook.net"]').length, gtmStart: (window.dataLayer || []).filter((e) => e && e.event === 'gtm.js').length, queue: [...window.fbq.queue].map((a) => a[1]) }));
+      check(early, t, asked, errs); await c2.close(); };
+    await tagRun('slow page, no touch', { slowPicture: true }, (early, t, asked, errs) => {
+      eq([early.ft, early.cookie, early.queue, early.started, early.gtmStart], ['TAG_TIMING', true, ['init:id', 'track:PageView'], false, false], 'slow page: the ad click is saved and PageView is queued before either outside script is asked for');
+      ok(t.gtm - t.frame >= 1900 && t.gtm - t.frame <= 3200 && t.fb - t.frame >= 1900 && t.gtm < (t.load || 1e9), `slow page: both scripts start about 2 s after the first frame, without waiting for the slow picture (${Math.round(t.gtm - t.frame)} ms after the frame)`);
+      eq([t.n, t.gtmStart, asked.filter((u) => /gtm\.js|fbevents\.js/.test(u)).length, errs.length], [2, 1, 2, 0], 'slow page: each script is asked for exactly once, and nothing breaks'); });
+    await tagRun('fast page, no touch', {}, (early, t) => {
+      ok(t.load && t.gtm >= t.load && t.fb >= t.load && t.gtm - t.load < 1500, `fast page: both scripts start right after the page has finished loading (${Math.round(t.gtm - (t.load || 0))} ms after load), not during it`);
+      eq([t.n, t.queue.includes('PageView')], [2, true], 'fast page: one copy of each script, PageView still queued for it'); });
+    await tagRun('slow page, early touch', { slowPicture: true, touchAt: 250 }, (early, t) => {
+      ok(t.gtm - t.frame < 1500 && t.fb - t.frame < 1500 && t.n === 2 && t.gtmStart === 1, `a touch starts both scripts at once (${Math.round(t.gtm - t.frame)} ms after the first frame), once each`); }); }
+
   ok(errors.length === 0, `no JavaScript errors on any page (${errors.slice(0, 2).join(' | ')})`);
   const strangers = [...new Set(outside)].filter((u) => !/^https:\/\/(www\.googletagmanager\.com|connect\.facebook\.net|www\.facebook\.com|api\.zippopotam\.us|get\.geojs\.io)\//.test(u));
   eq(strangers, [], 'the pages asked for nothing outside except Tag Manager, the pixel and the two existing ZIP / area lookups (all blocked here)');
