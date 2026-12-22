@@ -541,7 +541,7 @@ const fastPaint = (slug, { tiles = true, hold = true } = {}) => (html) => {
   html = html.replace(SITE_LINK, () => `<style>${critical(SITE_CSS, first)}</style><noscript>${SITE_LINK}<link rel="stylesheet" href="${hvUrl}"></noscript><style data-hv-crit>${FIRST_GUARD}${critical(hvText, first)}</style>${hold ? HOLD : HOLD.replace(/<style data-hv-hold>.*?<\/style>/, '')}`);
   const js = [];
   html = html.replace(/<script src="([^"]+)"(?: data-hv-index="([^"]*)")? defer><\/script>\n?/g, (m, u, d) => { js.push([u, d || '']); return ''; });
-  if (js.length !== 6) throw new Error('fastPaint: expected 6 scripts, found ' + js.length);
+  if (js.length !== 7) throw new Error('fastPaint: expected 7 scripts, found ' + js.length);   // 7 since guard.js (the form guard) joined the page's scripts, Dec 22 2026
   // The quiz's two picture tiles sit just under the hero: with JavaScript on they are fetched once the page is up (hv.js), not
   // before the hero. Without it, a <noscript> copy of each picture shows instead (the held-back one is hidden by the page CSS).
   const qn = (html.match(/<img loading="lazy" src="/g) || []).length;

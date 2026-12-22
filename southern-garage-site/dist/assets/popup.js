@@ -59,7 +59,7 @@ setTimeout(function () { ready = true; tryOpen(); window.addEventListener('scrol
 }
 function showErr(m) { err.textContent = m; err.classList.add('is-vis'); }
 $$('input').forEach(function (i) { i.addEventListener('input', function () { i.classList.remove('is-bad'); err.classList.remove('is-vis'); }); });
-function tracking() { var o = {}; try { var q = new URLSearchParams(location.search); ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach(function (k) { if (q.get(k)) o[k] = q.get(k); }); o.landing_page = location.href.split('?')[0]; } catch (e) {} return o; }
+function tracking() { var o = {}; try { if (window.SG_TRACK && SG_TRACK.attr) return SG_TRACK.attr(); } catch (e) {} try { var q = new URLSearchParams(location.search); ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach(function (k) { if (q.get(k)) o[k] = q.get(k); }); o.landing_page = location.href.split('?')[0]; } catch (e) {} return o; }
 function lookupZip(zip, cb) { var d = false; function fin(v) { if (!d) { d = true; cb(v || {}); } } try { var t = setTimeout(function () { fin({}); }, 2500); fetch('https://api.zippopotam.us/us/' + zip).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { clearTimeout(t); var p = j && j.places && j.places[0]; fin(p ? { city: p['place name'], state: p['state'], state_abbr: p['state abbreviation'] } : {}); }).catch(function () { clearTimeout(t); fin({}); }); } catch (e) { fin({}); } }
 form.addEventListener('submit', function (e) {
 e.preventDefault();
@@ -70,15 +70,30 @@ if (v.phone.length < 10) mark(f.phone, 'Please enter a valid phone number.');
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) mark(f.email, 'Please enter a valid email.');
 if (!/^\d{5}$/.test(v.zip)) mark(f.zip, 'Please enter your 5-digit ZIP.');
 if (bad) return showErr(bad);
+var ctaText = $('.pop__ctal').textContent;
 btn.disabled = true; $('.pop__ctal').textContent = 'Sending…';
 lookupZip(v.zip, function (geo) {
 var hook = PC.webhook || CFG.webhook, nm = v.name.split(' ');
 var tid = {}; try { if (window.SG_TRACK) tid = SG_TRACK.ids(); } catch (e) {}
 var payload = Object.assign({}, v, geo, tracking(), tid, { full_name: v.name, first_name: nm[0], last_name: nm.slice(1).join(' '), postal_code: v.zip, page: location.href, source: PC.source || 'Southern Garage Popup, Building Experts' });
 if (endsAt) payload.offer = OF.name + ': ' + OF.line;
-function done() { $('.pop__main').hidden = true; $('.pop__done').hidden = false; try { if (window.SG_TRACK) SG_TRACK.lead('popup', tid.event_id); else if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
-if (!hook) return done();
-fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(done).catch(done);
+function done(sent) { $('.pop__main').hidden = true; $('.pop__done').hidden = false; if (sent !== true || (window.SG_GUARD && SG_GUARD.trap())) return; try { if (window.SG_TRACK) SG_TRACK.lead('popup', tid.event_id); else if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
+function fail() {
+btn.disabled = false; $('.pop__ctal').textContent = ctaText;
+err.innerHTML = 'That didn\u2019t send. Try again, or call or text <a href="' + (CFG.phoneHref || 'tel:+12059416115') + '">' + (CFG.phone || '(205) 941-6115') + '</a>.'; err.classList.add('is-vis');
+}
+if (!hook) return done(false);
+var same = hook.indexOf(location.origin + '/') === 0 || hook.charAt(0) === '/';
+var go = function (body) {
+var json = JSON.stringify(body);
+fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json })
+.then(function (r) { if (r && r.ok) return done(true); if (r && r.type === 'opaque' && !same) return done(true); fail(); })
+.catch(function () {
+if (same || navigator.onLine === false) return fail();
+try { fetch(hook, { method: 'POST', mode: 'no-cors', body: json }).then(function () { done(true); }).catch(fail); } catch (e) { fail(); }
+});
+};
+if (window.SG_GUARD) SG_GUARD.stamp(payload, go); else go(payload);
 });
 });
 })();

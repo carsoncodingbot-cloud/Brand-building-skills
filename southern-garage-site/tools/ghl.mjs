@@ -162,7 +162,8 @@ writeFileSync(join(OUT, 'pages.csv'), ['GHL page path,Paste file,SEO title,SEO d
   ...rows.map((p) => [p.path, `pages/${p.slug}.txt`, p.title, p.desc, p.noindex ? 'yes' : 'no', p.canonical, p.social].map(q).join(','))].join('\n') + '\n');
 // For GoHighLevel's own search settings: the robots.txt text, and the full list of addresses that belong in the sitemap
 // (hidden pages left out). GoHighLevel writes its own robots.txt and sitemap.xml, so these two files are the text to match.
-writeFileSync(join(OUT, 'robots.txt'), readFileSync(join(DIST, 'robots.txt'), 'utf8'));
+// (GoHighLevel serves one /sitemap.xml of its own and has no /api/ relay; the sitemap index is for the Cloudflare build.)
+writeFileSync(join(OUT, 'robots.txt'), readFileSync(join(DIST, 'robots.txt'), 'utf8').replace('/sitemap-index.xml', '/sitemap.xml'));
 writeFileSync(join(OUT, 'sitemap-addresses.txt'), rows.filter((p) => !p.noindex && p.path !== '/404.html').map((p) => p.canonical).join('\n') + '\n');
 // Old addresses that must forward (301) to their new page, for GoHighLevel's Settings > URL Redirects. An old path that
 // keeps its address on the new site (for example /about) needs no redirect and is left out.

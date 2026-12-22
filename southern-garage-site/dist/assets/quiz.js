@@ -131,6 +131,7 @@ grid.querySelectorAll('.qopt').forEach(function(btn){
 if(answers[key] && answers[key] === btn.getAttribute('data-v')) btn.classList.add('was');
 btn.addEventListener('click', function(){
 window.SGQuizStarted = true;
+try{ if(window.SG_TRACK && SG_TRACK.quoteStart) SG_TRACK.quoteStart({form: BUNDLE ? 'bundle' : 'quiz'}); }catch(e){}
 if(busy) return; busy = true;
 answers[key] = btn.getAttribute('data-v');
 btn.classList.add('picked');
@@ -187,6 +188,7 @@ if(er) er.classList.add('show');
 }
 function tracking(){
 var out = {};
+try{ if(window.SG_TRACK && SG_TRACK.attr) return SG_TRACK.attr(); }catch(e){}
 try{
 var q = new URLSearchParams(window.location.search);
 ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){
@@ -224,7 +226,7 @@ lookupZip(answers.zip, function(geo){
 var tid = {}; try{ if(window.SG_TRACK) tid = SG_TRACK.ids(); }catch(e){}
 var payload = Object.assign({}, answers, geo, tracking(), tid, {source: BUNDLE ? 'Southern Garage Bundle Funnel' : 'Southern Garage Hero Quote Form'});
 if(BUNDLE) payload.bundle = BUNDLE.label || answers.size;
-function done(){
+function done(sent){
 bar.style.width = '100%'; paintTrack(true); burst();
 body.innerHTML =
 '<div class="qpane qdone">'+
@@ -233,22 +235,31 @@ body.innerHTML =
 '<p>You\u2019ll hear from us within minutes. A building specialist will call or text you with your price in writing, locked for 6 months.</p>'+ /* owner fact, Dec 20 2026: every new lead is messaged within minutes */
 '<a href="'+SG_PHONE_HREF+'">Need it faster? Call '+SG_PHONE+'</a>'+
 '</div>';
+if(sent !== true || (window.SG_GUARD && SG_GUARD.trap())) return;
 try{ if(window.SG_TRACK) SG_TRACK.lead(BUNDLE ? 'bundle' : 'quiz', tid.event_id); else if(window.fbq) fbq('track','Lead'); }catch(e){}
 }
 function fail(){
 btn.disabled = false; btn.innerHTML = 'TRY AGAIN '+ic.arrow;
 if(!body.querySelector('.qerr')) btn.insertAdjacentHTML('beforebegin','<p class="qerr" role="alert">That didn\u2019t send. Check your connection and try again, or call or text <a href="'+SG_PHONE_HREF+'">'+SG_PHONE+'</a>.</p>');
 }
-if(SG_WEBHOOK_URL.indexOf('http') !== 0){ done(); return; }
+if(SG_WEBHOOK_URL.indexOf('http') !== 0){ done(false); return; }
+var same = SG_WEBHOOK_URL.indexOf(window.location.origin + '/') === 0;
+function go(p){
+var json = JSON.stringify(p);
 fetch(SG_WEBHOOK_URL, {
 method:'POST',
 headers:{'Content-Type':'application/json'},
-body: JSON.stringify(payload)
-}).then(function(r){ if(r && r.ok === false && r.type !== 'opaque') fail(); else done(); })
+body: json
+}).then(function(r){
+if(same){ if(r && r.ok) done(true); else fail(); return; }
+if(r && r.ok === false && r.type !== 'opaque') fail(); else done(true);
+})
 .catch(function(){
-if(navigator.onLine === false){ fail(); return; }
-try{ fetch(SG_WEBHOOK_URL, {method:'POST', mode:'no-cors', body: JSON.stringify(payload)}).then(done).catch(fail); }catch(e){ fail(); }
+if(same || navigator.onLine === false){ fail(); return; }
+try{ fetch(SG_WEBHOOK_URL, {method:'POST', mode:'no-cors', body: json}).then(function(){ done(true); }).catch(fail); }catch(e){ fail(); }
 });
+}
+if(window.SG_GUARD) SG_GUARD.stamp(payload, go); else go(payload);
 });
 }
 function applyPreset(o){

@@ -25,6 +25,9 @@ export const SITE = {
   preview: false,                          // true outlines every unverified item for an internal fact-check pass; never ship or share with it on
   designToolUrl: 'https://southerngarageco.sensei3d.com',
   facebook: 'https://www.facebook.com/profile.php?id=61576593310422',
+  // The business's other official profiles, for the structured data's "sameAs" list (src/lib.mjs). Paste each address here
+  // ONLY once the profile is claimed and shows the right name, address and phone. Blank = left out of the site.
+  profiles: { googleBusiness: '', yelp: '', bingPlaces: '', appleMaps: '', youtube: '', bbb: '', instagram: '', linkedin: '' },
   // Your Hearth contractor link: the "Get monthly payments" buttons go here.
   hearthUrl: 'https://app.gethearth.com/financing/66973/117920/prequalify?utm_campaign=66973&utm_content=general&utm_medium=custom-lp&utm_source=contractor&utm_term=117920',
   // Payment estimate rules, kept in step with the customer quote page. apr = APR per credit band. The estimate runs
@@ -204,6 +207,7 @@ export const REDIRECTS = [
   ['/alabama', '/steel-buildings/alabama/'], ['/alabama-803069', '/steel-buildings/alabama/'], ['/texas', '/steel-buildings/texas/'],
   ['/louisiana', '/steel-buildings/louisiana/'], ['/kansas', '/steel-buildings/kansas/'], ['/arkansas', '/steel-buildings/arkansas/'], ['/location1', '/service-areas/'],
   ['/dealerprogram', '/dealer-program/'], ['/about', '/about/'], ['/contact', '/contact/'],
+  ['/25x40-steel-garage-overview', '/steel-buildings/25x35/'],   // owner decision pending: no approved 25x40 price yet (see the note in src/redirects.json)
 ];
 
 // ---------- States: the 17 states Southern Garage installs in (confirmed by the owner) ----------

@@ -78,5 +78,10 @@
  {
   "from": "/dealerprogram",
   "to": "/dealer-program"
+ },
+ {
+  "from": "/25x40-steel-garage-overview",
+  "to": "/steel-buildings/25x35",
+  "note": "OWNER DECISION PENDING (Dec 22 2026): there is no approved 25x40 price, so no 25x40 page was made and no price was guessed. Until the owner prices a 25x40, the old address goes in one hop to the closest 25-ft-wide building that has a price. If a 25x40 page is built later, delete this line (cf.mjs stops the build if a redirect source is a live page)."
  }
 ]

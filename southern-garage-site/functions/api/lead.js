@@ -1,21 +1,114 @@
 // Lead relay for Cloudflare Pages (runs on the server, never in the browser).
 //
-// The quote form, the popup and the dealer form post their answers here as JSON. This function checks the post and forwards
-// it to the CRM's inbound webhook. The webhook addresses are NOT in this file and NOT in the repository: they are encrypted
-// secrets set in the Cloudflare Pages project (Settings > Variables and secrets):
-//   GHL_LEAD_WEBHOOK_URL     the quote form's webhook (required)
-//   GHL_POPUP_WEBHOOK_URL    the popup's webhook (optional; falls back to the quote form's)
-//   GHL_DEALER_WEBHOOK_URL   the dealer form's webhook (optional; falls back to the quote form's)
-//   LEAD_ALLOWED_HOSTS       optional, comma separated; extra hosts allowed to post (a preview address, for a test)
+// The quote form, the popup and the dealer form post their answers here as JSON. This function checks the post, forwards it
+// to the CRM's inbound webhook and, when Meta's server-side reporting is switched on, reports the same lead to Meta with the
+// same event id the browser used, so the two are counted as one.
 //
-// The form shows "sent" only on a 2xx answer. Anything else shows its "that didn't send, call or text us" line, so a lead is
-// never dropped silently: if the secret is missing or the CRM does not answer, the customer is told to call.
+// NOTHING SECRET IS IN THIS FILE OR IN THE REPOSITORY. Everything below is read from the Cloudflare Pages project
+// (Settings > Variables and secrets). Secrets are marked (secret); the rest are plain variables.
+//   GHL_LEAD_WEBHOOK_URL     (secret) the quote form's webhook. Required. GHL_WEBHOOK_URL is accepted as the same thing.
+//   GHL_POPUP_WEBHOOK_URL    (secret) the popup's webhook (optional; falls back to the quote form's)
+//   GHL_DEALER_WEBHOOK_URL   (secret) the dealer form's webhook (optional; falls back to the quote form's)
+//   LEAD_ALLOWED_HOSTS       optional, comma separated; extra hosts allowed to post (a preview address, for a test)
+//   TURNSTILE_SECRET_KEY     (secret) optional. When set, every post must carry a valid Cloudflare Turnstile token.
+//                            Not set (local preview, tests): the check is skipped and everything else works.
+//   TURNSTILE_MODE           optional. "enforce" (the default when the secret is set): a missing or bad token is refused.
+//                            "flag": such a post is still forwarded to the CRM, marked relay_turnstile=missing|fail, and
+//                            is not reported to Meta. Useful for the first days of real traffic.
+//   META_PIXEL_ID            optional. The Meta dataset (pixel) id. With META_CAPI_ACCESS_TOKEN it switches on Meta's
+//   META_CAPI_ACCESS_TOKEN   (secret) server-side reporting (Conversions API). META_CAPI_TOKEN is accepted as the same thing.
+//   META_TEST_EVENT_CODE     optional. Sends the server events to Events Manager > Test events while testing a preview.
+//   META_GRAPH_VERSION       optional. Meta API version; default below.
+//   META_LEAD_VALUE          optional. ONE flat number (a profit-based stand-in) sent as the value of every buyer lead.
+//                            Leave unset for no value. A building's price is never sent: see the money rule below.
+//
+// Rules this file keeps:
+// - The form shows "sent" only on a 2xx answer. Anything else shows its "that didn't send, call or text us" line, so a lead
+//   is never dropped silently: if a secret is missing or the CRM does not answer, the customer is told to call.
+// - A robot that fills in the hidden field (company_website) is answered "ok" and nothing is forwarded.
+// - Meta is told only after the CRM has taken the lead, in the background (waitUntil): a slow or failing Meta call can never
+//   delay or break the customer's "sent" or the CRM delivery.
+// - Money rule: the value sent to Meta is never the building's price or anything derived from it. Real profit per sale
+//   belongs in the CRM's offline conversion upload, not here.
+// - A dealer application is reported as SubmitApplication, never as Lead: a dealer is not a building buyer.
 const HOSTS = ['southerngarage.com', 'www.southerngarage.com'];
 const MAX_BYTES = 20000;
+const META_GRAPH_DEFAULT = 'v26.0';   // current on Dec 22 2026. v21.0 is switched off by Meta on Jan 21 2027; do not go back to it.
+const TOUCH_KEYS = ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid', 'gclsrc', 'fbclid', 'msclkid', 'cq_cmp', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing_page', 'referrer', 'ts'];
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch (e) { return ''; } };
+const withTimeout = (ms) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return { signal: c.signal, done: () => clearTimeout(t) }; };
 
-export async function onRequestPost({ request, env }) {
+// A touch (first or last) as the browser sent it: only the known fields, only short text. Anything else is dropped.
+export function cleanTouch(t) {
+  if (!t || typeof t !== 'object' || Array.isArray(t)) return null;
+  const o = {};
+  for (const k of TOUCH_KEYS) { const v = t[k]; if (typeof v === 'string' && v) o[k] = v.slice(0, 300); else if (typeof v === 'number' && isFinite(v)) o[k] = String(v); }
+  return Object.keys(o).length ? o : null;
+}
+
+// Cloudflare Turnstile. Returns 'off' (no secret set), 'pass', 'fail', 'missing' (no token) or 'unverified' (Cloudflare's
+// check could not be reached; the lead is not thrown away for that).
+export async function turnstile(token, env, ip) {
+  if (!env.TURNSTILE_SECRET_KEY) return 'off';
+  if (!token || typeof token !== 'string' || token.length > 2048) return 'missing';
+  const t = withTimeout(5000);
+  try {
+    const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token }); if (ip) body.set('remoteip', ip);
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body, signal: t.signal });
+    if (!r.ok) return 'unverified';
+    const j = await r.json();
+    return j && j.success === true ? 'pass' : 'fail';
+  } catch (e) { return 'unverified'; } finally { t.done(); }
+}
+
+// ---------- Meta Conversions API ----------
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+export async function sha256(s) { return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))); }
+const STATES = { alabama: 'al', arkansas: 'ar', florida: 'fl', georgia: 'ga', indiana: 'in', kansas: 'ks', kentucky: 'ky', louisiana: 'la', missouri: 'mo', 'north carolina': 'nc', ohio: 'oh', oklahoma: 'ok', 'south carolina': 'sc', tennessee: 'tn', texas: 'tx', virginia: 'va', 'west virginia': 'wv' };
+// Meta's normalising rules, then SHA-256: lower case, no spaces; phone as digits with the country code; state as two letters.
+export async function userData(lead, ip, ua) {
+  const s = (v) => String(v == null ? '' : v).trim().toLowerCase();
+  const name = s(lead.name || lead.full_name), parts = name.split(/\s+/).filter(Boolean);
+  const fn = s(lead.first_name) || parts[0] || '', ln = s(lead.last_name) || (parts.length > 1 ? parts.slice(1).join(' ') : '');
+  let ph = String(lead.phone || '').replace(/\D/g, ''); if (ph.length === 10) ph = '1' + ph; if (ph.length < 11) ph = '';
+  const em = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s(lead.email)) ? s(lead.email) : '';
+  const stRaw = s(lead.state_abbr) || s(lead.state), st = /^[a-z]{2}$/.test(stRaw) ? stRaw : (STATES[stRaw] || '');
+  const zp = (String(lead.zip || lead.postal_code || '').match(/\d{5}/) || [''])[0];
+  const plain = { em, ph, fn: fn.replace(/[^\p{L}\p{N}]/gu, ''), ln: ln.replace(/[^\p{L}\p{N}]/gu, ''), ct: s(lead.city).replace(/[^\p{L}]/gu, ''), st, zp, country: 'us' };
+  const out = {};
+  for (const [k, v] of Object.entries(plain)) if (v) out[k] = [await sha256(v)];
+  if (ip) out.client_ip_address = ip;
+  if (ua) out.client_user_agent = ua;
+  const lt = lead.sg_lt || lead.sg_ft || {};
+  const fbc = typeof lead.fbc === 'string' && /^fb\.\d\.\d+\..+/.test(lead.fbc) ? lead.fbc : (lt.fbclid ? `fb.1.${Date.parse(lt.ts) || Date.now()}.${lt.fbclid}` : (typeof lead.fbclid === 'string' && lead.fbclid ? `fb.1.${Date.now()}.${lead.fbclid}` : ''));
+  if (typeof lead.fbp === 'string' && /^fb\.\d\.\d+\.\d+/.test(lead.fbp)) out.fbp = lead.fbp.slice(0, 200);
+  if (fbc) out.fbc = fbc.slice(0, 500);
+  return out;
+}
+export async function metaEvent(lead, form, env, ip, ua, pageUrl) {
+  const dealer = form === 'dealer';
+  const ev = { event_name: dealer ? 'SubmitApplication' : 'Lead', event_time: Math.floor(Date.now() / 1000), event_id: String(lead.event_id).slice(0, 100), action_source: 'website',
+    event_source_url: pageUrl, user_data: await userData(lead, ip, ua), custom_data: { content_name: form } };
+  // a flat, profit-based stand-in if the owner set one. Never read from the lead: no price, no size-based number.
+  const flat = Number(env.META_LEAD_VALUE);
+  if (!dealer && isFinite(flat) && flat > 0) { ev.custom_data.value = flat; ev.custom_data.currency = 'USD'; }
+  return ev;
+}
+async function sendMeta(ev, env) {
+  const t = withTimeout(8000);
+  try {
+    const ver = /^v\d+\.\d+$/.test(env.META_GRAPH_VERSION || '') ? env.META_GRAPH_VERSION : META_GRAPH_DEFAULT;
+    const token = env.META_CAPI_ACCESS_TOKEN || env.META_CAPI_TOKEN;
+    // the token travels in the body of the request, never in the address, so it cannot end up in a log line
+    const body = { data: [ev], access_token: token }; if (env.META_TEST_EVENT_CODE) body.test_event_code = env.META_TEST_EVENT_CODE;
+    const r = await fetch(`https://graph.facebook.com/${ver}/${encodeURIComponent(env.META_PIXEL_ID)}/events`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: t.signal });
+    if (!r.ok) console.log(`lead relay: Meta answered ${r.status} for ${ev.event_name}`);   // status only: no lead data, no token
+  } catch (e) { console.log('lead relay: Meta could not be reached'); } finally { t.done(); }
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
   const url = new URL(request.url);
   const allowed = new Set([...HOSTS, url.hostname.toLowerCase(), ...String(env.LEAD_ALLOWED_HOSTS || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)]);
   // A browser always sends Origin on a POST from a page. No Origin and no Referer means it did not come from one of our pages.
@@ -27,23 +120,56 @@ export async function onRequestPost({ request, env }) {
   let lead;
   try { lead = JSON.parse(raw); } catch (e) { return json(400, { ok: false, error: 'json' }); }
   if (!lead || typeof lead !== 'object' || Array.isArray(lead)) return json(400, { ok: false, error: 'shape' });
+
+  // The hidden field. A person cannot see or reach it; a robot that fills in every field does. Answer as if all went well,
+  // forward nothing, report nothing.
+  if (typeof lead.company_website === 'string' && lead.company_website.trim()) { console.log('lead relay: hidden field was filled in, post dropped'); return json(200, { ok: true }); }
+  delete lead.company_website;
+
   // A lead we can answer has a phone number or an email address.
   const phone = String(lead.phone || '').replace(/\D/g, ''), email = String(lead.email || '');
   if (phone.length < 10 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(400, { ok: false, error: 'contact' });
   for (const k of Object.keys(lead)) { const v = lead[k]; if (typeof v === 'string' && v.length > 2000) lead[k] = v.slice(0, 2000); }
 
   const form = url.searchParams.get('f') || 'quote';
-  const hook = (form === 'popup' && env.GHL_POPUP_WEBHOOK_URL) || (form === 'dealer' && env.GHL_DEALER_WEBHOOK_URL) || env.GHL_LEAD_WEBHOOK_URL;
+  const ip = request.headers.get('cf-connecting-ip') || '', ua = (request.headers.get('user-agent') || '').slice(0, 500);
+
+  // The person check, before anything is forwarded anywhere.
+  const token = lead.cf_turnstile_token; delete lead.cf_turnstile_token;
+  const human = await turnstile(token, env, ip);
+  const flagOnly = String(env.TURNSTILE_MODE || '').toLowerCase() === 'flag';
+  if ((human === 'fail' || human === 'missing') && !flagOnly) return json(403, { ok: false, error: 'turnstile' });
+
+  const hook = (form === 'popup' && env.GHL_POPUP_WEBHOOK_URL) || (form === 'dealer' && env.GHL_DEALER_WEBHOOK_URL) || env.GHL_LEAD_WEBHOOK_URL || env.GHL_WEBHOOK_URL;
   if (!hook || !/^https:\/\//.test(hook)) return json(503, { ok: false, error: 'not-configured' });
 
-  const body = JSON.stringify({ ...lead, relay_form: form, relay_host: from, relay_received_at: new Date().toISOString() });
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const r = await fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
-      if (r.ok) return json(200, { ok: true });
-    } catch (e) { /* try once more */ }
+  // Where the lead came from: the first and last touch as two tidy objects, and the same fields flat (ft_*, lt_*) so each can
+  // be mapped to a CRM field by name.
+  const ft = cleanTouch(lead.sg_ft), lt = cleanTouch(lead.sg_lt);
+  delete lead.sg_ft; delete lead.sg_lt;
+  const flat = {};
+  if (ft) { lead.sg_ft = ft; for (const [k, v] of Object.entries(ft)) flat[`ft_${k}`] = v; }
+  if (lt) { lead.sg_lt = lt; for (const [k, v] of Object.entries(lt)) flat[`lt_${k}`] = v; }
+  const cf = request.cf || {};
+  const relay = { relay_form: form, relay_host: from, relay_received_at: new Date().toISOString(), relay_turnstile: human,
+    relay_client_ip: ip, relay_user_agent: ua, relay_cf_country: cf.country || request.headers.get('cf-ipcountry') || '', relay_cf_region: cf.regionCode || cf.region || '' };
+
+  const body = JSON.stringify({ ...lead, ...flat, ...relay });
+  let delivered = false;
+  for (let attempt = 0; attempt < 2 && !delivered; attempt++) {
+    try { const r = await fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json' }, body }); delivered = r.ok; } catch (e) { /* try once more */ }
   }
-  return json(502, { ok: false, error: 'upstream' });
+  if (!delivered) return json(502, { ok: false, error: 'upstream' });
+
+  // The CRM has the lead. Now, in the background, tell Meta (when switched on, the person check did not fail, and the browser
+  // sent the event id it used for its own Lead event).
+  const metaOn = env.META_PIXEL_ID && (env.META_CAPI_ACCESS_TOKEN || env.META_CAPI_TOKEN);
+  if (metaOn && lead.event_id && human !== 'fail' && human !== 'missing') {
+    const pageUrl = String(lead.current_page || lead.page || request.headers.get('referer') || `https://${from}/`).split('?')[0].slice(0, 500);
+    const work = (async () => { try { await sendMeta(await metaEvent(lead, form, env, ip, ua, pageUrl), env); } catch (e) { console.log('lead relay: Meta event was not built'); } })();
+    if (context.waitUntil) context.waitUntil(work); else work.catch(() => {});
+  }
+  return json(200, { ok: true });
 }
 
 // Anything that is not a POST: nothing to see.

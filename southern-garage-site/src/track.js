@@ -4,8 +4,17 @@
    - every page: PageView
    - a form that sent (quiz, bundle, popup, dealer): Lead to Meta, generate_lead to Google Analytics
    - a tap on the business phone number: Contact to Meta, click_to_call to Google Analytics
+   - a size, bundle, state or town page: ViewContent to Meta, view_item to Google Analytics (what was looked at, never a price)
+   - the quote form started or a "get my price" button tapped: InitiateCheckout to Meta, begin_quote to Google Analytics (once a page)
+   - the dealer form sent: SubmitApplication to Meta, dealer_application to Google Analytics. Never "Lead": a dealer is not a buyer.
    No name, phone number, email or ZIP is passed to either tool from this file.
-   The Tag Manager container has Google's own automatic detection of typed contact details switched on; the privacy page says so. */
+   The Tag Manager container has Google's own automatic detection of typed contact details switched on; the privacy page says so.
+
+   Where a visitor came from (first touch sg_ft, last touch sg_lt) is kept in this browser for 90 days and sent with the form,
+   so a lead that lands on one page and fills the form on another still carries its ad click. See "attribution" below.
+
+   Money rule: no event from this file carries a building's price. A Lead has no value unless a flat or profit-based number is
+   passed in on purpose (opts.profitProxy). The ticket price of a building is never a conversion value. */
 (function () {
   var C = window.SG_CONFIG || {}, ID = C.metaPixel || '', T = window.SG_TRACK = {};
   window.dataLayer = window.dataLayer || [];
@@ -35,13 +44,98 @@
   function cookie(n) { try { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
   function newId() { return 'sg.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10); }
 
-  // Sent along with the form so the same lead can be matched later if leads are also reported from the CRM.
-  T.ids = function () { var o = { event_id: newId() }, p = cookie('_fbp'), c = cookie('_fbc'); if (p) o.fbp = p; if (c) o.fbc = c; return o; };
+  /* ---------- attribution: first touch (sg_ft) and last touch (sg_lt) ----------
+     A touch is what the address and the referrer said when the visitor arrived: the ad click ids, the UTM tags, the page they
+     landed on, where they came from, and when. It is written to localStorage and to a first-party cookie (90 days), so it is
+     still there on the next page and on the next visit.
+     - sg_ft is written once and kept: how this person first found us.
+     - sg_lt is rewritten whenever a visit arrives with a click id, a UTM tag or from another website: the latest real source.
+       A plain visit with none of those never wipes it. */
+  var KEYS = ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid', 'gclsrc', 'fbclid', 'msclkid', 'cq_cmp', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var DAYS90 = 7776000;
+  function clip(v) { return String(v == null ? '' : v).slice(0, 200); }
+  function put(name, o) {
+    var j = JSON.stringify(o);
+    try { window.localStorage.setItem(name, j); } catch (e) {}
+    try { document.cookie = name + '=' + encodeURIComponent(j) + '; path=/; max-age=' + DAYS90 + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+  }
+  function touch(name) {
+    var j = ''; try { j = window.localStorage.getItem(name) || ''; } catch (e) {}
+    if (!j) j = cookie(name);
+    try { var o = j ? JSON.parse(j) : null; if (!o || typeof o !== 'object') return null;
+      if (o.ts && Date.now() - Date.parse(o.ts) > DAYS90 * 1000) return null;   // older than 90 days: no longer counts
+      return o; } catch (e) { return null; }
+  }
+  function here() { return location.origin + location.pathname; }
+  (function capture() {
+    try {
+      var q = new URLSearchParams(location.search), t = {}, hit = false, ref = '', ext = false;
+      KEYS.forEach(function (k) { var v = q.get(k); if (v) { t[k] = clip(v); hit = true; } });
+      try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) { ext = true; ref = clip(document.referrer.split('?')[0]); } } } catch (e) {}
+      t.landing_page = clip(here()); t.referrer = ref; t.ts = new Date().toISOString();
+      var ft = touch('sg_ft'), lt = touch('sg_lt');
+      if (!ft) put('sg_ft', t); else put('sg_ft', ft);   // written once; re-saved so the cookie and localStorage copies stay in step
+      if (hit || ext) put('sg_lt', t); else if (lt) put('sg_lt', lt);
+    } catch (e) {}
+  })();
 
-  T.lead = function (form, id) {
-    id = id || newId();
-    try { if (window.fbq) window.fbq('track', 'Lead', { content_name: form }, { eventID: id }); } catch (e) {}
-    try { window.gtag('event', 'generate_lead', { form_name: form, event_id: id }); } catch (e) {}
+  // What the forms send. The top-level fields are the LAST touch (the names the CRM already maps: gclid, fbclid, utm_*),
+  // sg_ft and sg_lt carry both touches whole, and current_page is the page the form was filled in on.
+  T.attr = function () {
+    var o = {};
+    try {
+      var ft = touch('sg_ft'), lt = touch('sg_lt') || ft || {};
+      KEYS.forEach(function (k) { if (lt[k]) o[k] = lt[k]; });
+      o.landing_page = lt.landing_page || here(); if (lt.referrer) o.referrer = lt.referrer;
+      o.current_page = here();
+      if (ft) o.sg_ft = ft; if (touch('sg_lt')) o.sg_lt = touch('sg_lt');
+    } catch (e) {}
+    return o;
+  };
+
+  /* ---------- what was looked at, and the start of a quote ----------
+     The page type is read from the address, so no page needs extra markup. Sizes 25 to 30 ft wide are the volume buildings
+     (tier 1); the rest are tier 2. No price is sent: these events describe interest, they are not money. */
+  function pageMeta() {
+    var p = location.pathname.replace(/\/+$/, ''), m;
+    if ((m = p.match(/^\/steel-buildings\/(\d+)x(\d+)([^/]*)$/))) { var w = +m[1]; return { type: 'size', id: m[1] + 'x' + m[2], name: m[1] + 'x' + m[2] + m[3], tier: w >= 25 && w <= 30 ? 'tier1' : 'tier2' }; }
+    if ((m = p.match(/^\/bundles\/(\d+)x(\d+)([^/]*)$/))) { var bw = +m[1]; return { type: 'bundle', id: m[1] + 'x' + m[2] + '-bundle', name: m[1] + 'x' + m[2] + m[3] + ' bundle', tier: bw >= 25 && bw <= 30 ? 'tier1' : 'tier2' }; }
+    if ((m = p.match(/^\/steel-buildings\/([a-z-]+)\/([a-z0-9-]+)$/))) return { type: 'town', id: m[1] + '/' + m[2], name: m[2], state: m[1] };
+    if ((m = p.match(/^\/steel-buildings\/([a-z-]+)$/))) return { type: 'state', id: m[1], name: m[1], state: m[1] };
+    return null;
+  }
+  T.page = pageMeta;
+  T.view = function (meta) {
+    meta = meta || pageMeta(); if (!meta) return;
+    try { if (window.fbq) window.fbq('track', 'ViewContent', { content_name: meta.name, content_category: meta.type, content_ids: [meta.id], content_type: 'product' }); } catch (e) {}
+    try { window.gtag('event', 'view_item', { item_id: meta.id, item_name: meta.name, item_category: meta.type, sg_tier: meta.tier || '', sg_state: meta.state || '' }); } catch (e) {}
+  };
+  // Once a page, however many buttons are tapped: the visitor started toward a price.
+  var started = false;
+  T.quoteStart = function (meta) {
+    if (started) return; started = true; meta = meta || {};
+    var pm = pageMeta() || {}, name = meta.form || 'quote';
+    try { if (window.fbq) window.fbq('track', 'InitiateCheckout', { content_name: name, content_category: pm.type || 'page', content_ids: pm.id ? [pm.id] : [] }); } catch (e) {}
+    try { window.gtag('event', 'begin_quote', { form_name: name, item_id: pm.id || '', item_category: pm.type || 'page' }); } catch (e) {}
+  };
+  T.view();
+
+  // Sent along with the form so the same lead can be matched later if leads are also reported from the CRM.
+  T.ids = function () {
+    var o = { event_id: newId() }, p = cookie('_fbp'), c = cookie('_fbc');
+    if (!c) { try { var l = touch('sg_lt') || touch('sg_ft'); if (l && l.fbclid) c = 'fb.1.' + (Date.parse(l.ts) || Date.now()) + '.' + l.fbclid; } catch (e) {} }   // Meta's documented format for a click id seen in the address
+    if (p) o.fbp = p; if (c) o.fbc = c; return o;
+  };
+
+  // A form that SENT (the caller only calls this after the server said yes).
+  // form 'dealer' is a business applying to resell: its own events, so ad delivery for buyers never learns from it.
+  // opts.profitProxy: an optional flat or profit-based number. Never a building's price.
+  T.lead = function (form, id, opts) {
+    id = id || newId(); opts = opts || {};
+    var dealer = form === 'dealer', fb = { content_name: form }, ga = { form_name: form, event_id: id };
+    if (typeof opts.profitProxy === 'number' && opts.profitProxy > 0) { fb.value = ga.value = opts.profitProxy; fb.currency = ga.currency = 'USD'; }
+    try { if (window.fbq) window.fbq('track', dealer ? 'SubmitApplication' : 'Lead', fb, { eventID: id }); } catch (e) {}
+    try { window.gtag('event', dealer ? 'dealer_application' : 'generate_lead', ga); } catch (e) {}
     return id;
   };
 
@@ -55,6 +149,9 @@
     try {
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
       if (a && C.phoneHref && a.getAttribute('href') === C.phoneHref) T.call();
+      // a "get my price" button: one that opens the popup or jumps to the quote form
+      var c = ev.target && ev.target.closest ? ev.target.closest('[data-sg-popup],a[href$="#sg-quote"]') : null;
+      if (c) T.quoteStart({ form: c.hasAttribute('data-sg-popup') ? 'popup' : 'quiz' });
     } catch (e) {}
   }, true);
 })();

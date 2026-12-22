@@ -223,8 +223,7 @@ export function page({ path, title, desc, body, ld = [], noindex = false, quiz =
   const url = abs(path);
   // Indexable pages allow the large picture preview in search results; without this tag Google may show only a small thumbnail.
   const robots = noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">';
-  const ldFull = ld.some((o) => o['@id'] === abs('/#business')) ? ld : [...ld, localBusinessLD()];
-  const ldAll = ldFull.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
+  const ldAll = `<script type="application/ld+json">${JSON.stringify(graphLD({ ld, url, title, desc }))}</script>`;
   const cfg = { webhook: SITE.ghlWebhook, metaPixel: SITE.metaPixel, gtm: SITE.gtm, phone: SITE.phone, phoneHref: SITE.phoneHref, preset, states, popup: SITE.popup, ...(bundle ? { bundle: bundle.pick ? { pick: bundle.pick } : { label: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, size: `${bundle.w}x${bundle.l}x${bundle.h} Bundle`, type: 'Garage' } } : {}), ...(SITE.offer && SITE.offer.on ? { offer: SITE.offer } : {}), ...(SITE.xmas ? { xmas: SITE.xmas } : {}) };
   const html = `<!doctype html>
 <html lang="en"><head>
@@ -246,6 +245,7 @@ ${offerBar(quiz, bar)}
 <script>window.SG_CONFIG=${JSON.stringify(cfg)}</script>
 <script>${BAR_JS}</script>
 <script src="/assets/track.js" defer></script>
+<script src="/assets/guard.js" defer></script>
 ${quiz ? `<script src="/assets/quiz.js" defer></script>` : ''}
 ${popup ? `<script src="/assets/popup.js" defer></script>` : ''}
 <script src="/assets/site.js" defer></script>
@@ -256,7 +256,42 @@ ${popup ? `<script src="/assets/popup.js" defer></script>` : ''}
 
 export const localBusinessLD = () => ({ '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', '@id': abs('/#business'), name: SITE.name, alternateName: `${SITE.name} — ${SITE.tagline}`, url: abs('/'), logo: abs(LOGO), image: abs('/og.png'), telephone: '+1-205-941-6115',
   description: 'Custom steel garages, workshops, barns and carports. Slab, steel, delivery and install on one invoice.',
-  address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.zip, addressCountry: 'US' }, areaServed: STATES.map((s) => ({ '@type': 'State', name: s.name })), sameAs: [SITE.facebook, SITE.mapUrl] });
+  address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.zip, addressCountry: 'US' }, areaServed: STATES.map((s) => ({ '@type': 'State', name: s.name })), sameAs: sameAs() });
+
+// The business's own profiles on other sites. Facebook and the Google Maps listing are confirmed; the rest are read from
+// SITE.profiles in src/data.mjs and are left out while they are blank, so nothing unverified is ever published.
+export const sameAs = () => [...new Set([SITE.facebook, SITE.mapUrl, ...Object.values(SITE.profiles || {})].filter((u) => typeof u === 'string' && /^https:\/\//.test(u)))];
+
+// ---------- Structured data: one connected graph per page ----------
+// Every page carries one JSON-LD block whose parts point at each other by address (@id):
+//   the business  https://southerngarage.com/#business     (the same on every page)
+//   the website   https://southerngarage.com/#website      (the same on every page)
+//   this page     <page address>#webpage                   (part of the website, about the business)
+//   its trail     <page address>#breadcrumb                (when the page has one)
+// plus whatever the page itself describes (a service, a priced building, its questions, an article), each tied to the page.
+// The site does not mark up its own star rating or review count: Google does not allow a business to do that for itself,
+// and tools/verify.mjs stops the build if one appears.
+export const BUSINESS_ID = abs('/#business'), WEBSITE_ID = abs('/#website');
+export function graphLD({ ld = [], url, title, desc }) {
+  const nodes = [];
+  const add = (o) => { if (!o) return; if (Array.isArray(o)) return o.forEach(add); if (Array.isArray(o['@graph'])) return o['@graph'].forEach(add); const { '@context': _c, ...rest } = o; nodes.push(rest); };
+  ld.forEach(add);
+  if (!nodes.some((n) => n['@id'] === BUSINESS_ID)) add(localBusinessLD());
+  const is = (n, t) => [].concat(n['@type'] || []).includes(t);
+  let site = nodes.find((n) => is(n, 'WebSite'));
+  if (!site) { site = { '@type': 'WebSite', name: SITE.name, url: abs('/') }; nodes.push(site); }
+  Object.assign(site, { '@id': WEBSITE_ID, inLanguage: 'en-US', publisher: { '@id': BUSINESS_ID } });
+  const crumb = nodes.find((n) => is(n, 'BreadcrumbList'));
+  if (crumb && !crumb['@id']) crumb['@id'] = `${url}#breadcrumb`;
+  const webpage = { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, inLanguage: 'en-US', isPartOf: { '@id': WEBSITE_ID }, about: { '@id': BUSINESS_ID }, ...(crumb ? { breadcrumb: { '@id': crumb['@id'] } } : {}) };
+  for (const n of nodes) {
+    if (is(n, 'FAQPage') && !n['@id']) { n['@id'] = `${url}#faq`; if (!n.isPartOf) n.isPartOf = { '@id': webpage['@id'] }; }
+    if ((is(n, 'Product') || is(n, 'Service') || is(n, 'Article')) && !n.mainEntityOfPage) n.mainEntityOfPage = { '@id': webpage['@id'] };
+  }
+  const business = nodes.find((n) => n['@id'] === BUSINESS_ID);
+  const ordered = [business, site, webpage, ...(crumb ? [crumb] : []), ...nodes.filter((n) => n !== business && n !== site && n !== crumb)];
+  return { '@context': 'https://schema.org', '@graph': ordered };
+}
 
 // The font's own multiplication sign is blunt. Every visible "×" is wrapped so CSS can draw a sharp, pointed one in its place
 // (see .x in site.css). The character itself stays in the HTML, so search engines and screen readers still read "30×100".

@@ -110,6 +110,7 @@ if(body){
   }
   function tracking(){
     var out = {};
+    try{ if(window.SG_TRACK && SG_TRACK.attr) return SG_TRACK.attr(); }catch(e){}
     try{
       var q = new URLSearchParams(window.location.search);
       ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){ if(q.get(k)) out[k] = q.get(k); });
@@ -135,10 +136,14 @@ if(body){
     btn.disabled = true; btn.innerHTML = 'Sending…';
     /* read at the moment of sending, never earlier: set at deploy; blank (the preview) = nothing is sent */
     var C = window.SG_CONFIG || {}, HOOK = C.dealerWebhook || C.webhook || '';
-    var payload = Object.assign({}, answers, tracking(), {lead_type:'dealer', source:'Southern Garage Dealer Application'});
-    function done(){
+    /* the same event id goes to the server and to the browser event, so the two are counted as one */
+    var tid = {}; try{ if(window.SG_TRACK) tid = SG_TRACK.ids(); }catch(e){}
+    var payload = Object.assign({}, answers, tracking(), tid, {lead_type:'dealer', source:'Southern Garage Dealer Application'});
+    /* sent = the server (or the CRM) said yes; only then is it counted. A dealer application is its own event (never a
+       buyer's "Lead"): SG_TRACK.lead('dealer', ...) sends SubmitApplication / dealer_application. */
+    function done(sent){
       paint(true); burst();
-      try{ if(window.SG_TRACK) SG_TRACK.lead('dealer'); }catch(e){}
+      try{ if(sent === true && window.SG_TRACK && !(window.SG_GUARD && SG_GUARD.trap())) SG_TRACK.lead('dealer', tid.event_id); }catch(e){}
       body.innerHTML = '<div class="qpane qdone"><div class="ok">'+CHECK+'</div><h3>Application in, '+esc(answers.name.split(' ')[0]||'')+'.</h3>'+
         '<p>We will call you to talk about your market, fit and terms.</p><a href="'+PHONE_HREF+'">Want to talk now? Call '+PHONE+'</a></div>';
     }
@@ -146,13 +151,21 @@ if(body){
       btn.disabled = false; btn.innerHTML = 'TRY AGAIN '+ARROW;
       if(!body.querySelector('.qerr[role]')) btn.insertAdjacentHTML('beforebegin','<p class="qerr show" role="alert">That didn’t send. Check your connection and try again, or call or text <a href="'+PHONE_HREF+'">'+PHONE+'</a>.</p>');
     }
-    if(HOOK.indexOf('http') !== 0){ done(); return; }
-    fetch(HOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)})
-      .then(function(r){ if(r && r.ok === false && r.type !== 'opaque') fail(); else done(); })
-      .catch(function(){
-        if(navigator.onLine === false){ fail(); return; }
-        try{ fetch(HOOK, {method:'POST', mode:'no-cors', body: JSON.stringify(payload)}).then(done).catch(fail); }catch(e){ fail(); }
-      });
+    if(HOOK.indexOf('http') !== 0){ done(false); return; }
+    var same = HOOK.indexOf(window.location.origin + '/') === 0;
+    function go(p){
+      var json = JSON.stringify(p);
+      fetch(HOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body: json})
+        .then(function(r){
+          if(same){ if(r && r.ok) done(true); else fail(); return; }
+          if(r && r.ok === false && r.type !== 'opaque') fail(); else done(true);
+        })
+        .catch(function(){
+          if(same || navigator.onLine === false){ fail(); return; }
+          try{ fetch(HOOK, {method:'POST', mode:'no-cors', body: json}).then(function(){ done(true); }).catch(fail); }catch(e){ fail(); }
+        });
+    }
+    if(window.SG_GUARD) SG_GUARD.stamp(payload, go); else go(payload);
   }
   /* the lead check can hand its number to step 2 */
   window.DLR = { leads:function(n){ answers.monthly_leads = n < 25 ? 'Under 25' : n <= 100 ? '25 to 100' : n <= 300 ? '100 to 300' : 'Over 300'; if(step === 1) render(); } };

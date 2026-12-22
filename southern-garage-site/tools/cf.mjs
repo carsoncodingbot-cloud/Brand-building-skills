@@ -29,11 +29,16 @@ const pages = new Set(files.filter((f) => f.endsWith(`${sep}index.html`) || f ==
 // "/a/b/" -> "/a/b" for links to our own pages; the home page stays "/". Anything else is left exactly as written.
 const strip = (href) => { const m = href.match(/^(\/[^?#]*?)\/([?#].*)?$/); if (!m) return href; return pages.has(m[1]) ? m[1] + (m[2] || '') : href; };
 let relinked = 0, cfgSet = 0;
+// Cloudflare Turnstile's SITE key (the public half; it is meant to be in the page). It comes from the build variable
+// TURNSTILE_SITE_KEY and is never written in the repository. With no variable the forms carry no check, exactly as before.
+// The SECRET key is only ever read by functions/api/lead.js, on the server, from an encrypted Cloudflare secret.
+const TS_KEY = /^[0-9A-Za-z_-]{10,80}$/.test(process.env.TURNSTILE_SITE_KEY || '') ? process.env.TURNSTILE_SITE_KEY : '';
+if (process.env.TURNSTILE_SITE_KEY && !TS_KEY) throw new Error('cf: TURNSTILE_SITE_KEY does not look like a Turnstile site key');
 const fixHtml = (html, path) => {
   html = html.replace(/(\s(?:href|action|data-href)=")(\/[^"]*)"/g, (all, a, h) => { const n = strip(h); if (n !== h) relinked++; return `${a}${n}"`; });
   // the forms post to the relay on whatever host the page is on (production or a preview address), so it is always same-origin
   html = html.replace(/<script>window\.SG_CONFIG=(\{[\s\S]*?\})<\/script>/, (all, cfg) => { cfgSet++;
-    return `<script>window.SG_CONFIG=${cfg};(function(c,o){c.webhook=o+"/api/lead?f=quote";c.popup=Object.assign({},c.popup,{webhook:o+"/api/lead?f=popup"});${path === '/dealer-program' ? 'c.dealerWebhook=o+"/api/lead?f=dealer";' : ''}})(window.SG_CONFIG,location.origin)</script>`; });
+    return `<script>window.SG_CONFIG=${cfg};(function(c,o){c.webhook=o+"/api/lead?f=quote";c.popup=Object.assign({},c.popup,{webhook:o+"/api/lead?f=popup"});${path === '/dealer-program' ? 'c.dealerWebhook=o+"/api/lead?f=dealer";' : ''}${TS_KEY ? `c.turnstile=${JSON.stringify(TS_KEY)};` : ''}})(window.SG_CONFIG,location.origin)</script>`; });
   return html; };
 
 let nPages = 0, nAssets = 0;
@@ -62,6 +67,9 @@ writeFileSync(join(OUT, '_headers'), `/*
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -82,5 +90,22 @@ writeFileSync(join(OUT, '_headers'), `/*
   Cache-Control: no-store
 `);
 
+// /assets/* is cached for a year and never re-checked (the rule above), so every page must ask for its scripts and styles by
+// fingerprint (?v=<hash>). A file asked for by its bare name would stay stale in browsers for a year: stop the build instead.
+{ const bare = new Set(); for (const f of walk(OUT).filter((x) => x.endsWith('.html'))) for (const m of readFileSync(f, 'utf8').matchAll(/(?:src|href)="(\/assets\/[^"?]+)"/g)) bare.add(m[1]);
+  if (bare.size) throw new Error(`cf: asset(s) linked without a fingerprint, but /assets/* is cached for a year: ${[...bare].join(', ')}`); }
+
+// IndexNow (Bing, Yandex and others): the key must be served as /<key>.txt. It comes from the build variable INDEXNOW_KEY and
+// is written only into the output folder. tools/indexnow.mjs sends the changed addresses; nothing is sent from here.
+const INKEY = process.env.INDEXNOW_KEY || '';
+if (INKEY) { if (!/^[0-9A-Za-z-]{8,128}$/.test(INKEY)) throw new Error('cf: INDEXNOW_KEY must be 8 to 128 letters, digits or dashes'); writeFileSync(join(OUT, `${INKEY}.txt`), INKEY); }
+
+// The sitemaps must list exactly the addresses this folder serves, slash-less, one hop.
+{ const xml = (n) => readFileSync(join(OUT, n), 'utf8'), locs = (t) => [...t.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const kids = locs(xml('sitemap-index.xml')), origin = 'https://southerngarage.com';
+  if (xml('sitemap.xml') !== xml('sitemap-index.xml')) throw new Error('cf: /sitemap.xml must serve the sitemap index');
+  for (const k of kids) for (const u of locs(xml(k.replace(origin + '/', '')))) { const p = u.replace(origin, '') || '/'; if (!pages.has(p)) throw new Error(`cf: sitemap lists an address that is not served: ${u}`); } }
+
 if (cfgSet !== nPages + 1 && cfgSet !== nPages) console.log(`cf: note, ${cfgSet} pages carry the form settings out of ${nPages}`);
 console.log(`cf: ${nPages} pages, ${nAssets} other files, ${relinked} links made slash-less, ${redirects.length} redirects -> ${relative(root, OUT)}/`);
+console.log(`cf: form check ${TS_KEY ? 'ON (Turnstile site key from the build variable)' : 'off (no TURNSTILE_SITE_KEY)'}; IndexNow key file ${INKEY ? 'written' : 'not written (no INDEXNOW_KEY)'}`);

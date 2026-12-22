@@ -124,7 +124,7 @@ export const STATE_INFO = {
     conds: [
       ['Snow', 'East Tennessee mountains', 'The Smokies, the Plateau and the Tri-Cities see more snow and ice than the rest of the state. A vertical roof sheds it faster.'],
       ['Ground', 'Limestone under Middle Tennessee', 'Around Nashville, Murfreesboro and Cookeville, rock often sits just under the topsoil. It makes a solid base, but it can add work when a site has to be cut level.'],
-      ['Seismic', 'West Tennessee and New Madrid', 'Memphis and the counties near the Mississippi sit close to the New Madrid seismic zone, and codes there include seismic design. Where it is required, your permit office will ask for drawings that show it, and we quote those per job.'],
+      ['Seismic', 'West Tennessee and New Madrid', 'Memphis and the counties near the Mississippi River sit close to the New Madrid seismic zone, and codes there include seismic design. Where it is required, your permit office will ask for drawings that show it, and we quote those per job.'],
       ['Wind', 'Spring and fall storms', 'Tennessee gets strong straight-line wind and tornadoes. The frame is anchored to the slab with wedge anchors, and the wind rating has to match your county.'],
     ],
     code: 'Tennessee building permits are handled by counties and cities, and requirements differ widely between metro areas and rural counties. Ask your local codes office what they need for a building of your size.',
