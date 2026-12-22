@@ -132,12 +132,17 @@ if(body){
       card.appendChild(box); setTimeout(function(){ box.remove(); }, 1500);
     }catch(e){}
   }
+  /* one send at a time, and one event id for this form however many times it is tried */
+  var sending = false, formTid = null;
   function send(btn){
+    if(sending) return; sending = true;
     btn.disabled = true; btn.innerHTML = 'Sending…';
+    var bk = document.getElementById('dlr-back'); if(bk) bk.disabled = true;
     /* read at the moment of sending, never earlier: set at deploy; blank (the preview) = nothing is sent */
     var C = window.SG_CONFIG || {}, HOOK = C.dealerWebhook || C.webhook || '';
     /* the same event id goes to the server and to the browser event, so the two are counted as one */
-    var tid = {}; try{ if(window.SG_TRACK) tid = SG_TRACK.ids(); }catch(e){}
+    if(!formTid){ try{ if(window.SG_TRACK) formTid = SG_TRACK.ids(); }catch(e){} }
+    var tid = formTid || {};
     var payload = Object.assign({}, answers, tracking(), tid, {lead_type:'dealer', source:'Southern Garage Dealer Application'});
     /* sent = the server (or the CRM) said yes; only then is it counted. A dealer application is its own event (never a
        buyer's "Lead"): SG_TRACK.lead('dealer', ...) sends SubmitApplication / dealer_application. */
@@ -148,6 +153,7 @@ if(body){
         '<p>We will call you to talk about your market, fit and terms.</p><a href="'+PHONE_HREF+'">Want to talk now? Call '+PHONE+'</a></div>';
     }
     function fail(){
+      sending = false; if(bk) bk.disabled = false;
       btn.disabled = false; btn.innerHTML = 'TRY AGAIN '+ARROW;
       if(!body.querySelector('.qerr[role]')) btn.insertAdjacentHTML('beforebegin','<p class="qerr show" role="alert">That didn’t send. Check your connection and try again, or call or text <a href="'+PHONE_HREF+'">'+PHONE+'</a>.</p>');
     }
@@ -155,13 +161,17 @@ if(body){
     var same = HOOK.indexOf(window.location.origin + '/') === 0;
     function go(p){
       var json = JSON.stringify(p);
-      fetch(HOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body: json})
+      /* never left on "Sending…": after 25 seconds with no answer it stops and shows the error with the phone number */
+      var ac = ('AbortController' in window) ? new AbortController() : null, late = false, tm = setTimeout(function(){ late = true; if(ac) ac.abort(); }, 25000);
+      fetch(HOOK, {method:'POST', headers:{'Content-Type':'application/json'}, body: json, keepalive: true, signal: ac ? ac.signal : undefined})
         .then(function(r){
+          clearTimeout(tm);
           if(same){ if(r && r.ok) done(true); else fail(); return; }
           if(r && r.ok === false && r.type !== 'opaque') fail(); else done(true);
         })
         .catch(function(){
-          if(same || navigator.onLine === false){ fail(); return; }
+          clearTimeout(tm);
+          if(same || late || navigator.onLine === false){ fail(); return; }
           try{ fetch(HOOK, {method:'POST', mode:'no-cors', body: json}).then(function(){ done(true); }).catch(fail); }catch(e){ fail(); }
         });
     }

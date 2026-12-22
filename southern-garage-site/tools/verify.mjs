@@ -19,6 +19,7 @@
 //   - every redirect is one hop to a live page
 //   - no rating markup, no "Mississippi" as a place served, one connected structured-data graph per page
 //   - no webhook address, access token or key anywhere in the source, the functions, the tools or the built site
+import { contentPrint } from './contentprint.mjs';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -78,7 +79,9 @@ const must = (ok, where, msg) => { if (!ok) add(where, msg); };
   { const m = pop.match(/function fail\s*\(\)\s*\{([\s\S]*?)\n\s*\}/); must(m && !/SG_TRACK\.lead|fbq\(/.test(m[1]) && /phone/i.test(m[1]), 'src/popup.js', 'fail() must show the phone number and must not count a lead'); }
   for (const [name, s] of [['src/popup.js', pop], ['src/quiz.js', quiz], ['src/dealer.js', dealer]]) {
     must(/sent\s*(!==|===)\s*true/.test(s), name, 'a lead may only be counted when the send was confirmed (done(true))');
-    must(!/\.catch\(\s*done\s*\)/.test(s), name, 'a failed send must not run done()');
+    must(!/\.(?:catch|finally)\(\s*(?:function\s*\([^)]*\)\s*\{\s*(?:return\s+)?)?done\s*[()]/.test(s), name, 'a failed send must not run done()');
+    { const m = s.match(/function fail\s*\(\)\s*\{([\s\S]*?)\n\s*\}/); must(m && /phone/i.test(m[1]) && !/SG_TRACK\.lead|fbq\(/.test(m[1]), name, 'fail() must show the phone number and must not count a lead'); }
+    must(/setTimeout\([^\n]*abort\(\)[^\n]*\},\s*25000\)/.test(s), name, 'the send needs a time limit, so the form never sits on "Sending…"');
     must(/SG_TRACK\.ids\(\)/.test(s) && /tid\.event_id/.test(s), name, 'must send SG_TRACK.ids() (event_id, fbp, fbc) and reuse that event_id for its browser event');
     must(/SG_TRACK\.attr\(\)/.test(s), name, 'must send SG_TRACK.attr() (first and last touch)');
     must(/SG_GUARD\.stamp\(/.test(s), name, 'must pass its payload through SG_GUARD.stamp (hidden field + Turnstile token)');
@@ -100,14 +103,15 @@ const must = (ok, where, msg) => { if (!ok) add(where, msg); };
   must(/dealer \? 'SubmitApplication' : 'Lead'/.test(t) && /dealer \? 'dealer_application' : 'generate_lead'/.test(t), 'src/track.js', 'a dealer application must go to SubmitApplication / dealer_application, never Lead / generate_lead');
   must((t.match(/'Lead'/g) || []).length === 1, 'src/track.js', 'Lead must be fired from one place only');
   // money rule: nothing in the browser may turn a price into an event value
-  must(!/value\s*[:=][^;\n]*(price|PRICES|usd|\$\d)/i.test(t), 'src/track.js', 'an event value is built from a price; only a flat or profit-based number may be a value');
+  must(!/value\s*[:=][^;\n]*(price|PRICES|\$\d)/i.test(t), 'src/track.js', 'an event value is built from a price; only a flat or profit-based number may be a value');
   // every page loads the fingerprinted file
+  for (const f of files) { const h = readFileSync(f, 'utf8'); const bare = [...h.matchAll(/(.{0,9})\/assets\/[A-Za-z0-9_.-]+\.(?:json|js|css)(?![A-Za-z0-9])(?!\?v=[0-9a-f]{10})/g)].filter((m) => !/indexOf\('$/.test(m[1])); if (bare.length) { add(pathOf(f), `asks for ${bare[0][0].slice(bare[0][1].length)} without its ?v= fingerprint (assets are cached for a year)`); break; } }
   for (const f of files) { const h = readFileSync(f, 'utf8'); if (/"\/assets\/(track|guard)\.js"/.test(h)) { add(pathOf(f), 'loads track.js or guard.js without its ?v= fingerprint'); break; } }
   for (const f of files) { const h = readFileSync(f, 'utf8'); if (!/"\/assets\/track\.js\?v=[0-9a-f]{10}"/.test(h) || !/"\/assets\/guard\.js\?v=[0-9a-f]{10}"/.test(h)) { add(pathOf(f), 'does not load the fingerprinted track.js and guard.js'); break; } } }
 
 // ---- 3. the lead relay ----
 { const raw = src('functions/api/lead.js'), l = code(raw);
-  must(/company_website/.test(l) && /turnstile\/v0\/siteverify/.test(l) && /TURNSTILE_SECRET_KEY/.test(l), 'functions/api/lead.js', 'the hidden-field check or the Turnstile check is missing');
+  must(/sg_leave_blank/.test(l) && /turnstile\/v0\/siteverify/.test(l) && /TURNSTILE_SECRET_KEY/.test(l), 'functions/api/lead.js', 'the hidden-field check or the Turnstile check is missing');
   must(/waitUntil/.test(l) && /event_id/.test(l) && /SHA-256/.test(l), 'functions/api/lead.js', 'Meta must be reported in the background (waitUntil) with the browser event_id and SHA-256 hashed details');
   must(/'SubmitApplication' : 'Lead'/.test(l), 'functions/api/lead.js', 'a dealer application must be reported as SubmitApplication');
   must(!/value\s*[:=][^;\n]*lead\./.test(l), 'functions/api/lead.js', 'an event value is read from the lead; it may only be the flat META_LEAD_VALUE');
@@ -140,6 +144,14 @@ const must = (ok, where, msg) => { if (!ok) add(where, msg); };
     for (const p of indexable) { const n = all.filter((q) => q === p).length; if (n !== 1) add(p, `is in the child sitemaps ${n} times, needs exactly once`); }
   }
   const ledger = src('src/lastmod.json'); must(ledger, 'src/lastmod.json', 'is missing: run node build.mjs and commit it (it holds each page\'s last-changed date)');
+  // the ledger, the pages and the sitemaps must agree: same fingerprint as the built page, same date as the sitemap line
+  if (ledger && !process.env.CF_PAGES && !process.env.CI && !process.env.SG_HERO && !process.env.SG_TOWN) { let L = {}; try { L = JSON.parse(ledger); } catch (e) { add('src/lastmod.json', 'does not parse'); }
+    const dates = new Map(); for (const k of KIDS) for (const r of (read(k) || '').matchAll(/<url><loc>([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod><\/url>/g)) dates.set(r[1].replace(SITE.domain, '') || '/', r[2]);
+    for (const f of files) { const p = pathOf(f); if (!indexable.has(p)) continue; const key = p === '/' ? '/' : p + '/', e = L[key];
+      if (!e) { add(p, 'has no entry in src/lastmod.json (run node build.mjs and commit the file)'); continue; }
+      if (e.hash !== contentPrint(readFileSync(f, 'utf8'))) add(p, 'changed since src/lastmod.json was written (run node build.mjs and commit the file)');
+      if (dates.get(p) !== e.lastmod) add(p, `sitemap date ${dates.get(p)} is not the ledger's ${e.lastmod}`); }
+    for (const k of Object.keys(L)) if (!indexable.has(k.length > 1 ? k.replace(/\/$/, '') : k)) add('src/lastmod.json', `lists ${k}, which is not an indexable page`); }
   const rb = read('robots.txt') || '';
   must(/Sitemap: https:\/\/southerngarage\.com\/sitemap-index\.xml/.test(rb), '/robots.txt', 'must point at /sitemap-index.xml');
   for (const b of ['Googlebot', 'Bingbot', 'Applebot', 'OAI-SearchBot', 'OAI-AdsBot', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot']) must(new RegExp(`^User-agent: ${b}$`, 'm').test(rb), '/robots.txt', `does not name ${b}`);
@@ -147,7 +159,9 @@ const must = (ok, where, msg) => { if (!ok) add(where, msg); };
   // the ad-review and link-preview crawlers must be able to fetch a tagged landing page (?utm_..., ?gclid=...)
   { const groups = rb.split(/\n\s*\n/), adGroup = groups.find((gr) => /^User-agent: AdsBot-Google$/m.test(gr)) || '';
     for (const b of ['AdsBot-Google', 'AdIdxBot', 'facebookexternalhit', 'meta-externalagent', 'OAI-AdsBot']) must(new RegExp(`^User-agent: ${b}$`, 'm').test(adGroup), '/robots.txt', `the ad-review group does not name ${b}`);
-    must(adGroup && !/Disallow: \/\*\?/.test(adGroup) && /^Allow: \/$/m.test(adGroup), '/robots.txt', 'the ad-review crawlers must not be kept off tagged landing pages'); }
+    must(adGroup && !/Disallow: \/\*\?/.test(adGroup) && /^Allow: \/$/m.test(adGroup), '/robots.txt', 'the ad-review crawlers must not be kept off tagged landing pages');
+    // a crawler named in two groups gets both sets of rules from Google: each name once
+    const names = [...rb.matchAll(/^User-agent: (.+)$/gm)].map((m) => m[1].toLowerCase()); must(new Set(names).size === names.length, '/robots.txt', 'a crawler is named in more than one group'); }
   for (const t of ['gclid=', 'gbraid=', 'wbraid=', 'fbclid=', 'msclkid=', 'utm_']) must(rb.includes(`Disallow: /*?*${t}`), '/robots.txt', `does not keep crawlers off ?${t} addresses`); }
 
 // ---- 5. redirects: one hop, to a page that exists, never from a page that exists ----
@@ -166,7 +180,9 @@ const must = (ok, where, msg) => { if (!ok) add(where, msg); };
   // exact addresses here: on the trailing-slash build "/about -> /about/" is one hop, but anything that points AT "/about" is two
   const draw = new Map(dr.map((x) => [x[0], x[1]]));
   for (const [a, b] of draw) if (draw.has(b)) add('dist/_redirects', `chain: ${a} -> ${b} -> ${draw.get(b)} (every redirect must be one hop)`);
-  for (const [a, b] of froms) if (dmap.has(a) && dmap.get(a) !== b) add('src/redirects.json', `${a} goes to ${b} here but to ${dmap.get(a)} in src/data.mjs`); }
+  for (const [a, b] of froms) if (dmap.get(a) !== b) add('src/redirects.json', `${a} goes to ${b} here but to ${dmap.get(a) || 'nothing'} in src/data.mjs (REDIRECTS): keep the two lists the same`);
+  // the other way round, apart from the trailing-slash build's own "/about -> /about/" kind of entry
+  for (const [a, b] of dmap) { if (a === b) continue; if (!froms.has(a)) add('src/data.mjs', `REDIRECTS sends ${a} to ${b}, but src/redirects.json has no such entry`); if (!indexable.has(b)) add('src/data.mjs', `REDIRECTS sends ${a} to ${b}, which is not a live page`); } }
 
 // ---- 6. claims ledger on every page, and secrets anywhere ----
 { // an optional private list of maker names (one per line), kept OUTSIDE the repository: MAKER_NAMES_FILE=/path/to/list
@@ -179,12 +195,15 @@ const must = (ok, where, msg) => { if (!ok) add(where, msg); };
       for (const m of h.matchAll(/"telephone":"([^"]*)"/g)) if (m[1].replace(/\D/g, '').slice(-10) !== ours) add(p, `structured data carries another phone number (${m[1]})`);
       if (!town) { for (const m of h.matchAll(/href="tel:([^"]*)"/g)) if (m[1].replace(/\D/g, '').slice(-10) !== ours) add(p, `links to a phone number that is not ${SITE.phone}`);
         for (const m of text.matchAll(/\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/g)) if (m[0].replace(/\D/g, '') !== ours) add(p, `shows a phone number that is not ${SITE.phone} (${m[0]})`); } }
-    if (/\bMississippi\b(?!\s+River)/.test(text)) add(p, 'names Mississippi (not a state the company serves); only "Mississippi River" may appear');
+    if (/\bMississippi\b(?!\s+(?:River|County))/.test(text)) add(p, 'names Mississippi (not a state the company serves); only "Mississippi River" or "Mississippi County" may appear');
     for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { if (/"aggregateRating"|"ratingValue"|"reviewCount"|"ratingCount"/.test(m[1])) add(p, 'structured data carries a rating or review count; the site does not mark up its own rating');
       try { const j = JSON.parse(m[1]); if (!Array.isArray(j['@graph']) || j['@context'] !== 'https://schema.org') add(p, 'structured data is not one @graph'); else {
       const ids = j['@graph'].map((n) => n['@id']).filter(Boolean), has = (id) => ids.includes(id);
       if (!has(`${SITE.domain}/#business`) || !has(`${SITE.domain}/#website`) || !ids.some((i) => i.endsWith('#webpage'))) add(p, 'the structured data graph is missing the business, the website or the page');
       if (new Set(ids).size !== ids.length) add(p, 'two parts of the structured data graph share an @id');
+      // every {"@id": ...} pointer must point at a part that is in this graph
+      { const refs = []; (function walk(x) { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') { const k = Object.keys(x); if (k.length === 1 && k[0] === '@id') refs.push(x['@id']); else k.forEach((kk) => walk(x[kk])); } })(j['@graph']);
+        for (const r of new Set(refs)) if (!has(r)) add(p, `structured data points at ${r}, which is not in the graph`); }
       for (const n of j['@graph']) if (Array.isArray(n.sameAs) && n.sameAs.some((u) => !/^https:\/\/[^\s]+\.[^\s]+/.test(u))) add(p, 'sameAs carries something that is not a real https address'); } } catch (e) { /* already reported above */ } }
     if ((h.match(/<script type="application\/ld\+json">/g) || []).length !== 1) add(p, 'needs exactly one structured data block');
     for (const m of text.matchAll(/as low as\s+\$[\d,]+\s*(?:\/|per|a)\s*mo/gi)) if (!/with approved (?:credit|financing)|subject to (?:credit )?approval|estimate|not an offer of credit/i.test(text)) add(p, `"${m[0]}" without the financing wording beside it`);

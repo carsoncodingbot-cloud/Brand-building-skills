@@ -92,6 +92,32 @@ If Sensei changes your color list, the captures have to be redone. Colony Green 
 ## Hosting
 Any static host works (Cloudflare Pages, Netlify, Vercel, GitHub Pages). Keep GoHighLevel for CRM, texts and automations; the site posts leads to its webhook.
 
+## Cloudflare Pages build (`cf/`), lead relay, tracking, sitemaps
+`npm run cf` (build, verify, pack) writes `cf/`, the folder Cloudflare Pages serves, with slash-less addresses. `functions/api/lead.js` is the lead relay: the three forms post to `/api/lead`, and it forwards to the CRM webhook. `npm run smoke` then runs the end-to-end test against `cf/` (a real headless browser plus the real relay; every outside service is replaced by a stand-in, so nothing leaves the machine).
+
+**Variables** (Cloudflare dashboard > the Pages project > Settings > Variables and secrets). Nothing secret is ever written in this repository.
+
+| Name | Kind | Where it is read | What it does |
+|---|---|---|---|
+| `GHL_LEAD_WEBHOOK_URL` (or `GHL_WEBHOOK_URL`) | secret | relay | The CRM webhook for the quote form. Required: without it the forms show "that didn't send, call us". |
+| `GHL_POPUP_WEBHOOK_URL`, `GHL_DEALER_WEBHOOK_URL` | secret | relay | Optional separate webhooks for the popup and the dealer form. Fall back to the one above. |
+| `TURNSTILE_SITE_KEY` | plain, **build** variable | `tools/cf.mjs` | Cloudflare Turnstile's public key. Switches the person check on in the forms. |
+| `TURNSTILE_SECRET_KEY` | secret | relay | Turnstile's private key. Switches the check on at the relay. Set both keys or neither. |
+| `TURNSTILE_MODE` | plain | relay | Default (unset): a post with no token or a bad one is still forwarded, marked `relay_turnstile=missing` or `fail`, so no real customer is turned away; filter on the mark in the CRM. `enforce` = such a post is refused. |
+| `META_PIXEL_ID` + `META_CAPI_ACCESS_TOKEN` | plain + secret | relay | Switch on Meta's server-side reporting (same event id as the browser, hashed contact details). Leave unset until the privacy page says so. |
+| `META_TEST_EVENT_CODE` | plain | relay | Sends server events to Events Manager > Test events. Preview deployments only. |
+| `META_LEAD_VALUE` | plain | relay | One flat, profit-based number sent as the value of a buyer lead. Unset = no value. Never a building price. |
+| `INDEXNOW_KEY` | plain, **build** variable | `tools/cf.mjs`, `tools/indexnow.mjs` | Writes `/<key>.txt`; `npm run indexnow -- --send` then tells Bing which pages changed. Dry run without `--send`. |
+| `LEAD_ALLOWED_HOSTS` | plain | relay | Extra hosts allowed to post (only for a test on another address). |
+
+**What a lead carries.** `src/track.js` keeps the first touch (`sg_ft`) and the last touch (`sg_lt`) for 90 days: every ad click id (`gclid`, `gbraid`, `wbraid`, `gad_source`, `gad_campaignid`, `gclsrc`, `fbclid`, `msclkid`, `cq_cmp`), the UTM tags, the landing page, the referrer and the time. The relay passes both on as objects and flat (`ft_gclid`, `lt_utm_campaign`, …), plus `event_id`, `fbp`, `fbc`, `relay_form`, `relay_turnstile`, `relay_client_ip`. Map the ones you want to CRM fields in the GoHighLevel workflow.
+
+**Money rule.** No browser or server event carries a building's price. Real profit per sale goes back to the ad platforms from the CRM (offline conversions), not from the website.
+
+**Sitemaps.** `/sitemap-index.xml` (also served at `/sitemap.xml`) lists six files by kind of page. Each page's `<lastmod>` comes from `src/lastmod.json`: the build changes a page's date only when its title, description or main content changed. Commit `src/lastmod.json` with the change that caused it.
+
+**Redirects.** `src/redirects.json` (Cloudflare build) and `REDIRECTS` in `src/data.mjs` (trailing-slash build). One hop each; `verify.mjs` fails on a chain.
+
 ## Share link (`staging/`)
 `node build.mjs && node tools/staging.mjs` writes `staging/`: the same 52 pages with every path made relative, so the folder opens from any address, and every page marked `noindex`. It is for showing people the site before launch. Do not deploy `staging/` to southerngarage.com; deploy `dist/`.
 
@@ -117,7 +143,8 @@ GHL_WEBHOOK=… GHL_POPUP_WEBHOOK=… node tools/ghl.mjs
   `body` rules are the three collisions the shim handles.
 
 ## Checks before every commit
-1. `node build.mjs` then `node tools/verify.mjs`: reads every built page (links, titles, prices, review count, structured data). It does not draw the pages.
+1. `node build.mjs` then `node tools/verify.mjs`: reads every built page (links, titles, prices, review count, structured data). It does not draw the pages. It also fails on: a form that could count a lead the server did not confirm, a click id `track.js` no longer captures, the dealer form firing a buyer event, a broken or incomplete sitemap, a redirect chain, rating markup, a second phone number, or anything that looks like a webhook address, token or key in the code or the built site.
+   - After a change to a form, `track.js`, `guard.js` or `functions/api/lead.js`: `npm run cf && npm run smoke`.
 2. `node tools/layout-audit.cjs` (or `npm run audit:layout`): opens every built page in a real browser at phone and laptop widths and fails on squeezed text, text cut off at the screen edge, overlapping text, collapsed pictures, words spilling out of buttons and tags, and sideways scrolling. Pass page paths to check only those pages; `WIDTHS=320,390,1366` sets the widths.
    - Why it exists: from Dec 12 to Dec 21 2026 the commercial page's layout cards were crushed because two different components were both named `lay` in `site.css`. `verify.mjs` could not see it, because the HTML was correct. One block name per component, and this check on every build.
    - Limit: it checks pages as they load. Opened menus, popups and tapped states are not covered.

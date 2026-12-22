@@ -33,6 +33,20 @@ User-agent: Facebot
 User-agent: meta-externalagent
 User-agent: meta-externalads
 User-agent: OAI-AdsBot
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: Pinterestbot
+User-agent: Pinterest
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: TelegramBot
+User-agent: Discordbot
+User-agent: WhatsApp
+User-agent: redditbot
+User-agent: Nextdoor
+User-agent: TikTokSpider
+User-agent: Applebot-Extended
+User-agent: iMessageBot
 Allow: /
 Disallow: /api/
 

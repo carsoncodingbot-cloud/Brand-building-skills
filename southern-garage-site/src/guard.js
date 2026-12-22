@@ -3,7 +3,7 @@
    send a lead.
 
    Two checks, both checked again on the server (functions/api/lead.js):
-   1. A field a person never sees (company_website). A robot that fills in every field fills this one too; a person cannot.
+   1. A field a person never sees (sg_leave_blank). A robot that fills in every field fills this one too; a person cannot.
    2. Cloudflare Turnstile, the invisible "are you a person" check. It runs only when the site was built with a Turnstile
       site key (SG_CONFIG.turnstile, set by tools/cf.mjs from the TURNSTILE_SITE_KEY build variable). With no key, nothing
       loads and the forms work exactly as before. The site key is public by design; the secret key never leaves the server.
@@ -12,7 +12,7 @@
    (SG_TRACK.attr(), when tracking loaded), the hidden field's value and the Turnstile token, then hands the payload back. */
 (function () {
   var C = window.SG_CONFIG || {}, KEY = C.turnstile || '', G = window.SG_GUARD = {};
-  var HP = 'company_website';
+  var HP = 'sg_leave_blank';
 
   // The hidden field is added here, once, at the end of the page (not inside a form, so no form's layout or styling can
   // change). display:none, no tab stop, no autofill: a person cannot reach it; a robot filling in every input does.
@@ -30,31 +30,35 @@
   G.trap = function () { var v = ''; try { [].forEach.call(document.querySelectorAll('input[name="' + HP + '"]'), function (i) { if (i.value) v = i.value; }); } catch (e) {} return v; };
 
   // Turnstile: loaded the first time it is needed (a form is started or about to send), never on a plain page view.
-  var loading = null, wid = null, box = null, waiting = [];
+  var loading = null, wid = null, box = null;
   function load(cb) {
     if (!KEY) return cb(false);
     if (window.turnstile) return cb(true);
     if (loading) { loading.push(cb); return; }
     loading = [cb];
-    var fin = function (ok) { var l = loading || []; loading = null; l.forEach(function (f) { try { f(ok); } catch (e) {} }); };
+    var mine = loading, fin = function (ok) { if (loading !== mine) return; loading = null; mine.forEach(function (f) { try { f(ok); } catch (e) {} }); };
     try {
       window.__sgTs = function () { fin(true); };
       var s = document.createElement('script'); s.async = true; s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__sgTs';
       s.onerror = function () { fin(false); }; document.head.appendChild(s);
-      setTimeout(function () { if (loading) fin(!!window.turnstile); }, 6000);
+      setTimeout(function () { fin(!!window.turnstile); }, 6000);
     } catch (e) { fin(false); }
   }
   G.warm = function () { load(function () {}); };
-  // cb(token): '' when there is no key, or the check could not run (the server then decides; see TURNSTILE_MODE there).
+  // cb(token): '' when there is no key, or the check could not finish in time (the relay then decides; see TURNSTILE_MODE there).
+  // The check is given 12 seconds. If Cloudflare decides to show its tick box, the visitor gets up to 90 seconds to tick it.
+  // One error from the check does not end the wait: Cloudflare retries by itself, and a token that arrives in time is used.
   G.token = function (cb) {
-    var done = false, fin = function (t) { if (done) return; done = true; cb(t || ''); };
+    var done = false, tm = null, fin = function (t) { if (done) return; done = true; clearTimeout(tm); cb(t || ''); };
     load(function (ok) {
       if (!ok || !window.turnstile) return fin('');
       try {
-        setTimeout(function () { fin(''); }, 8000);
+        tm = setTimeout(function () { fin(''); }, 12000);
         if (!box) { box = document.createElement('div'); box.style.cssText = 'position:fixed;left:0;bottom:0;z-index:2147483000'; document.body.appendChild(box); }
-        if (wid !== null) { try { window.turnstile.remove(wid); } catch (e) {} wid = null; }
-        wid = window.turnstile.render(box, { sitekey: KEY, appearance: 'interaction-only', callback: function (t) { fin(t); }, 'error-callback': function () { fin(''); }, 'timeout-callback': function () { fin(''); } });
+        if (wid !== null) { try { window.turnstile.remove(wid); } catch (e) {} wid = null; }   // a token works once: every send gets a fresh one
+        wid = window.turnstile.render(box, { sitekey: KEY, appearance: 'interaction-only', callback: function (t) { fin(t); },
+          'before-interactive-callback': function () { clearTimeout(tm); tm = setTimeout(function () { fin(''); }, 90000); },
+          'error-callback': function () { return true; }, 'timeout-callback': function () {}, 'unsupported-callback': function () { fin(''); } });
       } catch (e) { fin(''); }
     });
   };

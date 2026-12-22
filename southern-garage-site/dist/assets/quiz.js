@@ -219,11 +219,15 @@ state_abbr: p['state abbreviation'] || ''
 .catch(function(){ clearTimeout(timer); finish({}); });
 }catch(e){ finish({}); }
 }
+var sgSending = false, sgTid = null;
 function submit(btn){
+if(sgSending) return; sgSending = true;
 btn.disabled = true;
 btn.innerHTML = 'Sending\u2026';
+var bk = document.getElementById('sgq-back'); if(bk) bk.disabled = true;   /* no going back and sending a second copy while this one is on its way */
 lookupZip(answers.zip, function(geo){
-var tid = {}; try{ if(window.SG_TRACK) tid = SG_TRACK.ids(); }catch(e){}
+if(!sgTid){ try{ if(window.SG_TRACK) sgTid = SG_TRACK.ids(); }catch(e){} }
+var tid = sgTid || {};
 var payload = Object.assign({}, answers, geo, tracking(), tid, {source: BUNDLE ? 'Southern Garage Bundle Funnel' : 'Southern Garage Hero Quote Form'});
 if(BUNDLE) payload.bundle = BUNDLE.label || answers.size;
 function done(sent){
@@ -231,7 +235,7 @@ bar.style.width = '100%'; paintTrack(true); burst();
 body.innerHTML =
 '<div class="qpane qdone">'+
 '<div class="ok">'+ic.check+'</div>'+
-'<h3>You\u2019re all set, '+(answers.name.split(' ')[0]||'')+'!</h3>'+
+'<h3>You\u2019re all set, '+String(answers.name.split(' ')[0]||'').replace(/[&<>"]/g,'')+'!</h3>'+
 '<p>You\u2019ll hear from us within minutes. A building specialist will call or text you with your price in writing, locked for 6 months.</p>'+ /* owner fact, Dec 20 2026: every new lead is messaged within minutes */
 '<a href="'+SG_PHONE_HREF+'">Need it faster? Call '+SG_PHONE+'</a>'+
 '</div>';
@@ -239,23 +243,27 @@ if(sent !== true || (window.SG_GUARD && SG_GUARD.trap())) return;
 try{ if(window.SG_TRACK) SG_TRACK.lead(BUNDLE ? 'bundle' : 'quiz', tid.event_id); else if(window.fbq) fbq('track','Lead'); }catch(e){}
 }
 function fail(){
+sgSending = false; if(bk) bk.disabled = false;
 btn.disabled = false; btn.innerHTML = 'TRY AGAIN '+ic.arrow;
-if(!body.querySelector('.qerr')) btn.insertAdjacentHTML('beforebegin','<p class="qerr" role="alert">That didn\u2019t send. Check your connection and try again, or call or text <a href="'+SG_PHONE_HREF+'">'+SG_PHONE+'</a>.</p>');
+if(!body.querySelector('.qerr[role]')) btn.insertAdjacentHTML('beforebegin','<p class="qerr show" role="alert">That didn\u2019t send. Check your connection and try again, or call or text <a href="'+SG_PHONE_HREF+'">'+SG_PHONE+'</a>.</p>');
 }
 if(SG_WEBHOOK_URL.indexOf('http') !== 0){ done(false); return; }
 var same = SG_WEBHOOK_URL.indexOf(window.location.origin + '/') === 0;
 function go(p){
 var json = JSON.stringify(p);
+var ac = ('AbortController' in window) ? new AbortController() : null, late = false, tm = setTimeout(function(){ late = true; if(ac) ac.abort(); }, 25000);
 fetch(SG_WEBHOOK_URL, {
 method:'POST',
 headers:{'Content-Type':'application/json'},
-body: json
+body: json, keepalive: true, signal: ac ? ac.signal : undefined
 }).then(function(r){
+clearTimeout(tm);
 if(same){ if(r && r.ok) done(true); else fail(); return; }
 if(r && r.ok === false && r.type !== 'opaque') fail(); else done(true);
 })
 .catch(function(){
-if(same || navigator.onLine === false){ fail(); return; }
+clearTimeout(tm);
+if(same || late || navigator.onLine === false){ fail(); return; }
 try{ fetch(SG_WEBHOOK_URL, {method:'POST', mode:'no-cors', body: json}).then(function(){ done(true); }).catch(fail); }catch(e){ fail(); }
 });
 }

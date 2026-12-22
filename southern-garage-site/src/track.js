@@ -10,8 +10,9 @@
    No name, phone number, email or ZIP is passed to either tool from this file.
    The Tag Manager container has Google's own automatic detection of typed contact details switched on; the privacy page says so.
 
-   Where a visitor came from (first touch sg_ft, last touch sg_lt) is kept in this browser for 90 days and sent with the form,
-   so a lead that lands on one page and fills the form on another still carries its ad click. See "attribution" below.
+   Where a visitor came from (first touch sg_ft, last touch sg_lt) is kept in this browser for up to 90 days and sent with the
+   form, so a lead that lands on one page and fills the form on another still carries its ad click. See "attribution" below.
+   (Safari on iPhone and Mac keeps anything a script stores for 7 days at most, whatever is asked for; that is Apple's rule.)
 
    Money rule: no event from this file carries a building's price. A Lead has no value unless a flat or profit-based number is
    passed in on purpose (opts.profitProxy). The ticket price of a building is never a conversion value. */
@@ -53,11 +54,18 @@
        A plain visit with none of those never wipes it. */
   var KEYS = ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid', 'gclsrc', 'fbclid', 'msclkid', 'cq_cmp', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   var DAYS90 = 7776000;
+  var CLICK = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid'];
   function clip(v) { return String(v == null ? '' : v).slice(0, 200); }
   function put(name, o) {
     var j = JSON.stringify(o);
     try { window.localStorage.setItem(name, j); } catch (e) {}
-    try { document.cookie = name + '=' + encodeURIComponent(j) + '; path=/; max-age=' + DAYS90 + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+    try {
+      // a cookie holds about 4,000 characters. A touch with unusually long tags is written to the cookie with only what
+      // matters most (the click ids, source, medium, campaign, landing page, time); localStorage keeps all of it.
+      var c = encodeURIComponent(j);
+      if (c.length > 3600) { var s = {}; CLICK.concat(['gad_source', 'gad_campaignid', 'utm_source', 'utm_medium', 'utm_campaign', 'landing_page', 'ts']).forEach(function (k) { if (o[k]) s[k] = o[k]; }); c = encodeURIComponent(JSON.stringify(s)); }
+      if (c.length <= 3600) document.cookie = name + '=' + c + '; path=/; max-age=' + DAYS90 + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    } catch (e) {}
   }
   function touch(name) {
     var j = ''; try { j = window.localStorage.getItem(name) || ''; } catch (e) {}
@@ -70,7 +78,8 @@
   (function capture() {
     try {
       var q = new URLSearchParams(location.search), t = {}, hit = false, ref = '', ext = false;
-      KEYS.forEach(function (k) { var v = q.get(k); if (v) { t[k] = clip(v); hit = true; } });
+      // a click id is kept whole (a cut one is worthless); the other tags are cut at 200 characters
+      KEYS.forEach(function (k) { var v = q.get(k); if (v) { t[k] = CLICK.indexOf(k) >= 0 ? String(v).slice(0, 500) : clip(v); hit = true; } });
       try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) { ext = true; ref = clip(document.referrer.split('?')[0]); } } } catch (e) {}
       t.landing_page = clip(here()); t.referrer = ref; t.ts = new Date().toISOString();
       var ft = touch('sg_ft'), lt = touch('sg_lt');
@@ -86,6 +95,8 @@
     try {
       var ft = touch('sg_ft'), lt = touch('sg_lt') || ft || {};
       KEYS.forEach(function (k) { if (lt[k]) o[k] = lt[k]; });
+      // an ad click id still counts after a later plain or organic visit: if the last touch has none, the first touch's is sent
+      if (ft && !CLICK.some(function (k) { return lt[k]; })) CLICK.forEach(function (k) { if (ft[k]) o[k] = ft[k]; });
       o.landing_page = lt.landing_page || here(); if (lt.referrer) o.referrer = lt.referrer;
       o.current_page = here();
       if (ft) o.sg_ft = ft; if (touch('sg_lt')) o.sg_lt = touch('sg_lt');
@@ -123,7 +134,7 @@
   // Sent along with the form so the same lead can be matched later if leads are also reported from the CRM.
   T.ids = function () {
     var o = { event_id: newId() }, p = cookie('_fbp'), c = cookie('_fbc');
-    if (!c) { try { var l = touch('sg_lt') || touch('sg_ft'); if (l && l.fbclid) c = 'fb.1.' + (Date.parse(l.ts) || Date.now()) + '.' + l.fbclid; } catch (e) {} }   // Meta's documented format for a click id seen in the address
+    if (!c) { try { var l = touch('sg_lt'), f1 = touch('sg_ft'); if (!(l && l.fbclid)) l = f1; if (l && l.fbclid) c = 'fb.1.' + (Date.parse(l.ts) || Date.now()) + '.' + l.fbclid; } catch (e) {} }   // Meta's documented format for a click id seen in the address
     if (p) o.fbp = p; if (c) o.fbc = c; return o;
   };
 

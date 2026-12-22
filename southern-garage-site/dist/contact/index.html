@@ -68,9 +68,9 @@ var hat='<svg class="xhat" viewBox="0 0 44 38" aria-hidden="true"><path d="M7 28
 var btn=bar.querySelector('.obar__btn');if(btn)btn.insertAdjacentHTML('beforeend',hat);var tag=document.querySelector('.pop__pitch .pop__tag');if(tag)tag.insertAdjacentHTML('beforeend',hat);}
 var o=CFG.offer;if(o&&o.on&&o.name&&o.line&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(o.ends||'')){var end=new Date(o.ends+'T23:59:59-06:00').getTime();if(!isNaN(end)&&end>Date.now()){var when=new Date(o.ends+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 runs.forEach(function(r){var s=document.createElement('span');s.className='obar__offer';s.textContent=o.name+': '+o.line+' · ends '+when;r.insertBefore(s,r.firstChild);});}}})()</script>
-<script src="/assets/track.js?v=5ec2de3948" defer></script>
-<script src="/assets/guard.js?v=67c6b6afbd" defer></script>
-<script src="/assets/quiz.js?v=7c349d311c" defer></script>
+<script src="/assets/track.js?v=3fdf61df75" defer></script>
+<script src="/assets/guard.js?v=22d310893b" defer></script>
+<script src="/assets/quiz.js?v=57c4bd34da" defer></script>
 
 <script src="/assets/site.js?v=631e4c38f1" defer></script>
 <script src="/assets/local.js?v=d588c432d5" defer></script>

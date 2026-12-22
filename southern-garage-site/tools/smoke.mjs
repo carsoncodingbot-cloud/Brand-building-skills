@@ -27,12 +27,14 @@ const section = (t) => console.log('\n' + t);
 
 // ---------- stand-ins for everything outside ----------
 const CRM = 'https://crm.smoke.invalid';
-const S = { upstream: 200, verifyDown: false, crm: [], meta: [], verify: [], pending: [], env: {} };
+const S = { upstream: 200, delay: 0, crmHang: false, metaHang: false, verifyDown: false, crm: [], meta: [], verify: [], pending: [], env: {} };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const never = (signal) => new Promise((_, rej) => { if (signal) signal.addEventListener('abort', () => rej(new Error('aborted'))); });   // answers only when the caller gives up
 const browserEnv = () => ({ GHL_LEAD_WEBHOOK_URL: `${CRM}/quote`, GHL_POPUP_WEBHOOK_URL: `${CRM}/popup`, GHL_DEALER_WEBHOOK_URL: `${CRM}/dealer`, META_PIXEL_ID: '1234567890', META_CAPI_ACCESS_TOKEN: fake('token'), META_TEST_EVENT_CODE: 'TEST00000' });
 globalThis.fetch = async (u, init = {}) => {
   const url = String(u);
-  if (url.startsWith(CRM)) { S.crm.push({ url, body: JSON.parse(init.body) }); return new Response('{}', { status: S.upstream }); }
-  if (url.startsWith('https://graph.facebook.com/')) { S.meta.push({ url, body: JSON.parse(init.body) }); return new Response('{"events_received":1}', { status: 200 }); }
+  if (url.startsWith(CRM)) { S.crm.push({ url, body: JSON.parse(init.body) }); if (S.crmHang) return never(init.signal); if (S.delay) await sleep(S.delay); return new Response('{}', { status: S.upstream }); }
+  if (url.startsWith('https://graph.facebook.com/')) { S.meta.push({ url, body: JSON.parse(init.body) }); if (S.metaHang) return never(init.signal); return new Response('{"events_received":1}', { status: 200 }); }
   if (url === 'https://challenges.cloudflare.com/turnstile/v0/siteverify') { if (S.verifyDown) throw new Error('down'); const t = init.body.get('response'); S.verify.push(t); return new Response(JSON.stringify({ success: t === 'GOOD-TOKEN' }), { status: 200 }); }
   throw new Error('smoke: unexpected outside request to ' + url.split('?')[0]);
 };
@@ -150,7 +152,7 @@ try {
   eq(L.current_page, `${O}/steel-buildings/alabama/clanton`, 'payload current_page is the page the form was filled in on');
   ok(/^sg\.\d+\.[a-z0-9]+$/.test(L.event_id || ''), 'payload carries an event_id');
   eq([L.relay_form, L.relay_turnstile, L.relay_client_ip], ['quote', 'off', '203.0.113.7'], 'relay adds form, person-check result and client address');
-  ok(!('company_website' in L) && !('cf_turnstile_token' in L), 'the hidden field and the Turnstile token are not passed on to the CRM');
+  ok(!('sg_leave_blank' in L) && !('cf_turnstile_token' in L), 'the hidden field and the Turnstile token are not passed on to the CRM');
   ok(/^fb\.1\.\d+\./.test(L.fbc || '') === false, 'no fbc is invented when there was no Facebook click id');
   q = await fb(); let leads = named(q, 'Lead');
   eq(leads.length, 1, 'browser: exactly one Lead');
@@ -194,6 +196,7 @@ try {
   const [resp] = await Promise.all([page.waitForResponse((r) => r.url().includes('/api/lead')), page.click('#sg-pop .pop__cta')]);
   await page.waitForSelector('#sg-pop .pop__err.is-vis', { timeout: 15000 }).catch(() => {}); await settle();
   eq(resp.status(), 502, 'the relay answers 502 when the CRM did not take the lead');
+  const failedId = (S.crm[0] || { body: {} }).body.event_id;
   ok((await page.locator('#sg-pop .pop__err').innerText()).includes('(205) 941-6115'), 'popup shows "that didn’t send" with the phone number');
   ok(await page.locator('#sg-pop .pop__done').isHidden(), 'popup does NOT show its thank-you');
   ok(await page.locator('#sg-pop .pop__cta').isEnabled() && (await page.locator('#sg-pop .pop__ctal').innerText()).trim().toLowerCase() === 'send my price', 'the button is live again for another try');
@@ -202,15 +205,19 @@ try {
   eq(g.filter((e) => e[0] === 'generate_lead').length, 0, 'ZERO generate_lead after the failed send');
   eq(S.meta.length, 0, 'ZERO server events to Meta after the failed send');
   // the relay itself down (a plain 500 from /api/lead), and the network cut
-  await page.route('**/api/lead*', (r) => r.fulfill({ status: 500, body: 'x' })); await page.click('#sg-pop .pop__cta'); await page.waitForTimeout(900);
-  eq(named(await fb(), 'Lead').length, 0, 'ZERO Lead when /api/lead itself answers 500'); ok(await page.locator('#sg-pop .pop__err.is-vis').isVisible(), 'and the error shows again');
-  await page.unroute('**/api/lead*'); await page.route('**/api/lead*', (r) => r.abort()); await page.click('#sg-pop .pop__cta'); await page.waitForTimeout(900);
-  eq(named(await fb(), 'Lead').length, 0, 'ZERO Lead when the connection drops'); ok(await page.locator('#sg-pop .pop__done').isHidden(), 'and still no thank-you');
-  await page.unroute('**/api/lead*');
+  const failedTry = async (how, label) => { let release; const held = new Promise((r) => { release = r; });
+    await page.route('**/api/lead*', async (r) => { await held; return how(r); });
+    await page.click('#sg-pop .pop__cta'); await page.waitForFunction(() => /sending/i.test(document.querySelector('#sg-pop .pop__ctal').textContent));
+    ok(await page.locator('#sg-pop .pop__err.is-vis').count() === 0, `${label}: the old error is cleared while the new try is on its way`);
+    release(); await page.waitForSelector('#sg-pop .pop__err.is-vis', { timeout: 15000 }).catch(() => {}); await page.unroute('**/api/lead*');
+    eq([named(await fb(), 'Lead').length, await page.locator('#sg-pop .pop__err.is-vis').count(), await page.locator('#sg-pop .pop__done').isHidden(), await page.locator('#sg-pop .pop__cta').isEnabled()], [0, 1, true, true], `${label}: ZERO Lead, the error shows again, no thank-you, the button is live`); };
+  await failedTry((r) => r.fulfill({ status: 500, body: 'x' }), '/api/lead itself answers 500');
+  await failedTry((r) => r.abort(), 'the connection drops');
   // the customer tries again and it goes through: counted once
   S.upstream = 200; S.crm.length = 0;
   await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__done:not([hidden])', { timeout: 15000 }).catch(() => {}); await settle();
   eq([S.crm.length, named(await fb(), 'Lead').length, S.meta.length], [1, 1, 1], 'the retry is delivered and counted exactly once (CRM, browser, server)');
+  eq(S.crm[0] && S.crm[0].body.event_id, failedId, 'the retry carries the SAME event_id as the failed try (a lost answer can never become two leads at Meta)');
 
   // ===== 6. quote form: the send fails =====
   section('6. Quote form when the send fails');
@@ -218,8 +225,17 @@ try {
   await page.goto(`${O}/steel-buildings/30x50`, { waitUntil: 'load' }); await page.waitForFunction(() => window.SG_TRACK && window.SG_GUARD);
   await quiz(); await page.waitForFunction(() => /try again/i.test((document.querySelector('#sgq-next') || {}).textContent || ''), null, { timeout: 15000 }).catch(() => {}); await settle();
   ok(/try again/i.test(await page.locator('#sgq-next').innerText()), 'the quote form offers "try again"');
+  ok(await page.locator('#sg-quote .qerr[role=alert]').isVisible() && (await page.locator('#sg-quote .qerr[role=alert]').innerText()).includes('(205) 941-6115'), 'the quote form SHOWS "that didn’t send" with the phone number');
   eq([named(await fb(), 'Lead').length, S.meta.length], [0, 0], 'ZERO Lead in the browser and on the server');
-  S.upstream = 200;
+  const qFailedId = (S.crm[0] || { body: {} }).body.event_id;
+  // a slow CRM: while the send is on its way the customer cannot go back and send a second copy
+  S.upstream = 200; S.crm.length = 0; S.delay = 1500;
+  await page.click('#sgq-next'); await page.waitForFunction(() => /sending/i.test(document.querySelector('#sgq-next').textContent));
+  eq([await page.locator('#sgq-back').isDisabled(), await page.locator('#sgq-next').isDisabled()], [true, true], 'while sending, Back and Send are both off');
+  await page.evaluate(() => { const b = document.getElementById('sgq-back'); b.disabled = false; b.click(); }); await page.waitForTimeout(300);   // even if Back is forced
+  for (let i = 0; i < 3; i++) { if (await page.locator('#sgq-zip').isVisible().catch(() => false)) await page.click('#sgq-next').catch(() => {}); else if (await page.locator('#sgq-name').isVisible().catch(() => false)) { await page.click('#sgq-next').catch(() => {}); break; } await page.waitForTimeout(250); }
+  await page.waitForFunction(() => [...window.fbq.queue].some((a) => a[1] === 'Lead'), null, { timeout: 15000 }).catch(() => {}); await settle(); S.delay = 0;
+  eq([S.crm.length, named(await fb(), 'Lead').length, S.meta.length, S.crm[0] && S.crm[0].body.event_id === qFailedId], [1, 1, 1, true], 'one post, one Lead, one server event, and the same event_id as the failed try');
 
   // ===== 7. dealer form =====
   section('7. Dealer application: SubmitApplication, never Lead');
@@ -243,17 +259,84 @@ try {
   section('8. The hidden field');
   S.crm.length = 0; S.meta.length = 0;
   await openPopup('/financing');
-  eq(await page.locator('input[name=company_website]').count(), 1, 'one hidden field on the page'); ok(await page.locator('input[name=company_website]').isHidden(), 'a person cannot see it');
-  await page.evaluate(() => { document.querySelector('input[name=company_website]').value = 'http://spam.example'; });
+  eq(await page.locator('input[name=sg_leave_blank]').count(), 1, 'one hidden field on the page'); ok(await page.locator('input[name=sg_leave_blank]').isHidden(), 'a person cannot see it');
+  await page.evaluate(() => { document.querySelector('input[name=sg_leave_blank]').value = 'http://spam.example'; });
   const [hp] = await Promise.all([page.waitForResponse((r) => r.url().includes('/api/lead')), page.click('#sg-pop .pop__cta')]); await page.waitForTimeout(500); await settle();
   eq([hp.status(), S.crm.length, S.meta.length, named(await fb(), 'Lead').length], [200, 0, 0, 0], 'the robot is told "ok"; nothing reaches the CRM or Meta, and no Lead is counted');
 
   await page.goto(`${O}/dealer-program`, { waitUntil: 'load' }); await page.waitForFunction(() => window.SG_TRACK && window.SG_GUARD);
   for (let i = 0; i < 12 && !(await page.locator('#dlr-name').isVisible().catch(() => false)); i++) { await page.locator('.qcard .qopt').first().click(); await page.waitForTimeout(350); }
   await page.fill('#dlr-name', PERSON.name); await page.fill('#dlr-phone', PERSON.phone); await page.fill('#dlr-email', PERSON.email); await page.fill('#dlr-zip', PERSON.zip);
-  await page.evaluate(() => { document.querySelector('input[name=company_website]').value = 'http://spam.example'; });
+  await page.evaluate(() => { document.querySelector('input[name=sg_leave_blank]').value = 'http://spam.example'; });
   await Promise.all([page.waitForResponse((r) => r.url().includes('/api/lead')), page.click('#dlr-next')]); await page.waitForTimeout(500); await settle();
   eq([S.crm.length, S.meta.length, named(await fb(), 'SubmitApplication').length, named(await fb(), 'Lead').length], [0, 0, 0, 0], 'the same on the dealer form: nothing forwarded, nothing counted');
+
+  // ===== 9. the person check (Cloudflare Turnstile) switched on =====
+  section('9. Turnstile switched on (site key in the page, secret at the relay)');
+  // the page exactly as tools/cf.mjs writes it when TURNSTILE_SITE_KEY is set, and a stand-in for Cloudflare's script
+  const SITE_KEY = '1x00000000000000000000AA';   // Cloudflare's published always-passes TEST key, not a real one
+  const withKey = async (route) => { const r = await route.fetch(); let body = await r.text(); const mark = '})(window.SG_CONFIG,location.origin)</script>';
+    if (body.includes(mark)) body = body.replace(mark, `c.turnstile=${JSON.stringify(SITE_KEY)};` + mark); return route.fulfill({ response: r, body }); };
+  const isPage = (u) => String(u).startsWith(O) && !/\.[a-z0-9]+(\?|$)/.test(String(u).slice(O.length)) && !String(u).includes('/api/');
+  await page.route(isPage, withKey);
+  let tsScript = 'ok', rendered = 0;
+  await ctx.route('https://challenges.cloudflare.com/**', (route) => { if (tsScript !== 'ok') return route.abort(); rendered++;
+    return route.fulfill({ contentType: 'text/javascript', body: 'window.turnstile={render:function(b,o){window.__tsKey=o.sitekey;setTimeout(function(){o.callback("GOOD-TOKEN")},40);return "w"+Math.random()},remove:function(){}};window.__sgTs&&window.__sgTs();' }); });
+  S.env = { ...browserEnv(), TURNSTILE_SECRET_KEY: fake('turnstile-secret') };
+  S.crm.length = 0; S.meta.length = 0; S.verify.length = 0;
+  await openPopup('/concrete-slabs');
+  eq(await page.evaluate(() => window.SG_CONFIG.turnstile), SITE_KEY, 'the page carries the site key');
+  await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__done:not([hidden])', { timeout: 15000 }).catch(() => {}); await settle();
+  eq([S.verify, S.crm.length, S.crm[0] && S.crm[0].body.relay_turnstile, 'cf_turnstile_token' in ((S.crm[0] || {}).body || {}), named(await fb(), 'Lead').length, S.meta.length], [['GOOD-TOKEN'], 1, 'pass', false, 1, 1], 'a real visitor: token made in the page, checked at the relay, lead delivered as "pass" and counted once');
+  eq(await page.evaluate(() => window.__tsKey), SITE_KEY, 'the check was rendered with the site key');
+  ok(rendered >= 1, 'Cloudflare\'s script is only fetched once a form is in use');
+  // the visitor's browser blocks Cloudflare's script (an ad blocker). With TURNSTILE_MODE=enforce the post is refused, and
+  // the form says so with the phone number
+  tsScript = 'blocked'; S.crm.length = 0; S.meta.length = 0; S.env.TURNSTILE_MODE = 'enforce';
+  await openPopup('/rv-covers');
+  await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__err.is-vis', { timeout: 15000 }).catch(() => {}); await settle();
+  eq([S.crm.length, named(await fb(), 'Lead').length, await page.locator('#sg-pop .pop__done').isHidden(), (await page.locator('#sg-pop .pop__err').innerText()).includes('(205) 941-6115')], [0, 0, true, true], 'check script blocked, enforce mode: not forwarded, not counted, the visitor is told to call or text');
+  // the same visitor in the default mode: the lead is kept
+  delete S.env.TURNSTILE_MODE;
+  await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__done:not([hidden])', { timeout: 15000 }).catch(() => {}); await settle();
+  eq([S.crm.length, S.crm[0] && S.crm[0].body.relay_turnstile, named(await fb(), 'Lead').length, S.meta.length], [1, 'missing', 1, 0], 'check script blocked, default mode: the lead still reaches the CRM, marked "missing"; Meta\'s server event is held back');
+  // Cloudflare's check reports an error first and delivers its token a moment later (it retries by itself): the token is used
+  tsScript = 'ok'; S.crm.length = 0; S.verify.length = 0; S.env.TURNSTILE_MODE = 'enforce';
+  await ctx.unroute('https://challenges.cloudflare.com/**');
+  await ctx.route('https://challenges.cloudflare.com/**', (route) => route.fulfill({ contentType: 'text/javascript', body: 'window.turnstile={render:function(b,o){setTimeout(function(){o["error-callback"]("110600")},30);setTimeout(function(){o.callback("GOOD-TOKEN")},900);return "w"},remove:function(){}};window.__sgTs&&window.__sgTs();' }));
+  await openPopup('/steel-barns');
+  await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__done:not([hidden])', { timeout: 15000 }).catch(() => {}); await settle();
+  eq([S.verify, S.crm.length, S.crm[0] && S.crm[0].body.relay_turnstile], [['GOOD-TOKEN'], 1, 'pass'], 'an early error from the check does not send the form without its token');
+  await ctx.unroute('https://challenges.cloudflare.com/**'); await page.unroute(isPage); S.env = browserEnv();
+
+  // ===== the tracking script is blocked (an ad blocker): the lead must still arrive, and the server still tells Meta =====
+  section('9b. track.js blocked by the visitor\'s browser');
+  S.crm.length = 0; S.meta.length = 0;
+  await page.route('**/assets/track.js*', (r) => r.abort());
+  await page.goto(`${O}/financing`, { waitUntil: 'load' }); await page.waitForFunction(() => window.SGPopup && window.SG_GUARD);
+  eq(await page.evaluate(() => [typeof window.SG_TRACK, typeof window.fbq]), ['undefined', 'undefined'], 'no tracking script, no pixel');
+  await page.evaluate(() => SGPopup.open()); await page.waitForSelector('#sg-pop.is-on'); for (const k of ['name', 'phone', 'email', 'zip']) await page.fill(`#sg-pop input[name=${k}]`, PERSON[k]);
+  await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__done:not([hidden])', { timeout: 15000 }).catch(() => {}); await settle();
+  eq([S.crm.length, S.meta.length, /^sg\.srv\./.test((S.crm[0] || { body: {} }).body.event_id || ''), S.meta[0] && S.meta[0].body.data[0].event_id === S.crm[0].body.event_id], [1, 1, true, true], 'the lead reaches the CRM, and the relay makes the event id and reports the Lead to Meta itself');
+  await page.unroute('**/assets/track.js*');
+
+  // ===== a later visit from somewhere else: the ad click id is not lost =====
+  section('9c. The customer comes back later from a plain search result');
+  await page.goto(`${O}/financing`, { waitUntil: 'load', referer: 'https://www.google.com/' }); await page.waitForFunction(() => window.SG_TRACK);
+  const back = await page.evaluate(() => ({ a: SG_TRACK.attr(), ids: SG_TRACK.ids() }));
+  eq([back.a.sg_lt.referrer, 'gclid' in back.a.sg_lt, back.a.sg_ft.gclid, back.a.gclid, back.a.gbraid], ['https://www.google.com/', false, 'TEST_GCLID', 'TEST_GCLID', 'TEST_GBRAID'], 'last touch is now the search visit, first touch still holds the ad click, and the click ids are still sent with the form');
+
+  // ===== the older set-up: the form posts straight to a CRM address on another site =====
+  section('9d. Posting straight to a CRM on another site (the GoHighLevel build\'s way) still works');
+  const LEGACY = 'https://legacy-crm.smoke.invalid/hook'; const legacy = [];
+  await ctx.route('https://legacy-crm.smoke.invalid/**', (route) => { const rq = route.request(); legacy.push(rq.method());
+    return rq.method() === 'OPTIONS' ? route.fulfill({ status: 200, body: '' }) : route.fulfill({ status: 200, body: 'ok' }); });   // no cross-site permission headers, like the real CRM
+  await page.route(isPage, async (route) => { const r = await route.fetch(); const body = (await r.text()).replace('webhook:o+"/api/lead?f=popup"', `webhook:${JSON.stringify(LEGACY)}`); return route.fulfill({ response: r, body }); });
+  await openPopup('/how-its-built');
+  eq(await page.evaluate(() => window.SG_CONFIG.popup.webhook), LEGACY, 'the page is set to post to the outside address');
+  await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__done:not([hidden])', { timeout: 15000 }).catch(() => {});
+  eq([await page.locator('#sg-pop .pop__done').isVisible(), legacy.includes('POST'), named(await fb(), 'Lead').length], [true, true, 1], 'it is re-sent as a simple request, the thank-you shows and one Lead is counted');
+  await page.unroute(isPage);
 
   ok(errors.length === 0, `no JavaScript errors on any page (${errors.slice(0, 2).join(' | ')})`);
   const strangers = [...new Set(outside)].filter((u) => !/^https:\/\/(www\.googletagmanager\.com|connect\.facebook\.net|www\.facebook\.com|api\.zippopotam\.us|get\.geojs\.io)\//.test(u));
@@ -261,44 +344,57 @@ try {
 } catch (e) { fails.push('the browser run stopped: ' + e.message); console.log('  FAIL  the browser run stopped: ' + e.message.split('\n')[0]); }
 await browser.close();
 
-// ===== 9. the relay on its own =====
-section('9. The lead relay on its own (person check, limits, money rule)');
-const post = async (body, { env = {}, f = 'quote', origin = O, raw } = {}) => { S.crm.length = 0; S.meta.length = 0; S.verify.length = 0;
+// ===== 10. the relay on its own =====
+section('10. The lead relay on its own (person check, limits, money rule)');
+const post = async (body, { env = {}, f = 'quote', origin = O, raw, hold } = {}) => { S.crm.length = 0; S.meta.length = 0; S.verify.length = 0;
   const request = new Request(`${O}/api/lead?f=${f}`, { method: 'POST', headers: { 'content-type': 'application/json', ...(origin ? { origin } : {}), 'cf-connecting-ip': '203.0.113.7', 'user-agent': 'smoke' }, body: raw || JSON.stringify(body) });
-  const r = await relay.onRequestPost({ request, env: { GHL_LEAD_WEBHOOK_URL: `${CRM}/quote`, ...env }, waitUntil: (p) => S.pending.push(p) }); await settle();
+  const r = await relay.onRequestPost({ request, env: { GHL_LEAD_WEBHOOK_URL: `${CRM}/quote`, ...env }, waitUntil: (p) => S.pending.push(p) }); if (!hold) await settle();
   return { status: r.status, json: await r.json(), crm: S.crm.slice(), meta: S.meta.slice() }; };
 const base = { name: 'Smoke Tester', phone: '2055550123', email: 'smoke@example.com', zip: '35045', event_id: 'sg.1.abc' };
 const TS = { TURNSTILE_SECRET_KEY: fake('turnstile-secret') }, META = { META_PIXEL_ID: '1234567890', META_CAPI_ACCESS_TOKEN: fake('token') };
 let r = await post(base);
 eq([r.status, r.crm.length, r.crm[0] && r.crm[0].body.relay_turnstile, r.meta.length], [200, 1, 'off', 0], 'no Turnstile secret and no Meta token (local preview): the lead is forwarded, the check is off, Meta is not called');
-r = await post(base, { env: TS }); eq([r.status, r.json.error, r.crm.length], [403, 'turnstile', 0], 'Turnstile on, no token: refused, nothing forwarded');
-r = await post({ ...base, cf_turnstile_token: 'BAD' }, { env: TS }); eq([r.status, r.crm.length], [403, 0], 'Turnstile on, bad token: refused');
+const ENF = { ...TS, TURNSTILE_MODE: 'enforce' };
+r = await post(base, { env: ENF }); eq([r.status, r.json.error, r.crm.length], [403, 'turnstile', 0], 'Turnstile in enforce mode, no token: refused, nothing forwarded');
+r = await post({ ...base, cf_turnstile_token: 'BAD' }, { env: ENF }); eq([r.status, r.crm.length], [403, 0], 'Turnstile in enforce mode, bad token: refused');
+r = await post({ ...base, cf_turnstile_token: 'BAD' }, { env: { ...TS, ...META } }); eq([r.status, r.crm.length, r.crm[0] && r.crm[0].body.relay_turnstile, r.meta.length], [200, 1, 'fail', 0], 'default mode, bad token: forwarded to the CRM marked "fail", NOT reported to Meta');
 r = await post({ ...base, cf_turnstile_token: 'GOOD-TOKEN' }, { env: { ...TS, ...META } }); eq([r.status, r.crm.length, r.crm[0] && r.crm[0].body.relay_turnstile, r.meta.length], [200, 1, 'pass', 1], 'Turnstile on, good token: forwarded as "pass" and reported to Meta');
-r = await post(base, { env: { ...TS, ...META, TURNSTILE_MODE: 'flag' } }); eq([r.status, r.crm.length, r.crm[0] && r.crm[0].body.relay_turnstile, r.meta.length], [200, 1, 'missing', 0], 'flag mode, no token: still forwarded to the CRM, marked "missing", NOT reported to Meta');
+r = await post(base, { env: { ...TS, ...META } }); eq([r.status, r.crm.length, r.crm[0] && r.crm[0].body.relay_turnstile, r.meta.length], [200, 1, 'missing', 0], 'default mode, no token: still forwarded to the CRM, marked "missing", NOT reported to Meta');
 S.verifyDown = true; r = await post({ ...base, cf_turnstile_token: 'GOOD-TOKEN' }, { env: TS }); S.verifyDown = false;
 eq([r.status, r.crm.length, r.crm[0] && r.crm[0].body.relay_turnstile], [200, 1, 'unverified'], 'Cloudflare\'s check unreachable: the lead is NOT lost, it is forwarded marked "unverified"');
-r = await post({ ...base, company_website: 'http://spam.example' }, { env: META }); eq([r.status, r.json.ok, r.crm.length, r.meta.length], [200, true, 0, 0], 'hidden field filled: answered "ok", nothing forwarded');
+r = await post({ ...base, sg_leave_blank: 'http://spam.example' }, { env: META }); eq([r.status, r.json.ok, r.crm.length, r.meta.length], [200, true, 0, 0], 'hidden field filled: answered "ok", nothing forwarded');
 r = await post(base, { env: { GHL_LEAD_WEBHOOK_URL: '' } }); eq([r.status, r.json.error], [503, 'not-configured'], 'no webhook set: 503, so the form shows its error instead of a false thank-you');
 r = await post(base, { env: { GHL_LEAD_WEBHOOK_URL: '', GHL_WEBHOOK_URL: `${CRM}/quote` } }); eq([r.status, r.crm.length], [200, 1], 'GHL_WEBHOOK_URL is accepted as the webhook name too');
 r = await post(base, { origin: 'https://evil.example' }); eq([r.status, r.crm.length], [403, 0], 'a post from another website is refused');
 r = await post(base, { origin: '' }); eq(r.status, 403, 'a post with no origin is refused');
 r = await post({ name: 'x' }); eq([r.status, r.json.error], [400, 'contact'], 'no phone and no email: refused');
-r = await post(null, { raw: 'x'.repeat(20001) }); eq(r.status, 400, 'an oversized post is refused');
+r = await post({ ...base, note: 'x'.repeat(21000) }); eq([r.status, r.json.error, r.crm.length], [400, 'size', 0], 'an oversized post is refused (valid JSON, over 20,000 bytes)');
+r = await post({ ...base, note: 'é'.repeat(10500) }); eq([r.status, r.json.error], [400, 'size'], 'the limit counts bytes, not characters');
+r = await post({ ...base, note: 'x'.repeat(15000) }); eq([r.status, r.crm[0] && r.crm[0].body.note.length], [200, 2000], 'a post under the limit goes through, with long text cut to 2,000 characters');
+r = await post(base, { f: 'anything-else' }); eq([r.status, r.crm[0] && r.crm[0].body.relay_form], [200, 'quote'], 'an unknown form name is treated as the quote form');
+r = await post({ ...base, name: 'Mary Ann Smith-Jones' }, { env: META }); eq([r.meta[0].body.data[0].user_data.fn, r.meta[0].body.data[0].user_data.ln], [[sha('mary')], [sha('smithjones')]], 'a three-word name: first word and last word are the first and last name');
 r = await post(null, { raw: '{not json' }); eq(r.status, 400, 'a malformed post is refused');
 r = await post({ ...base, price: 22999, total: '$22,999', size: '30x40', slab: true }, { env: META });
 eq([r.meta.length, r.meta[0] && 'value' in r.meta[0].body.data[0].custom_data], [1, false], 'money rule: a lead that mentions a $22,999 building sends NO value to Meta');
 ok(r.meta[0] && !JSON.stringify(r.meta[0].body.data[0]).includes('22999') && !JSON.stringify(r.meta[0].body.data[0]).includes('22,999'), 'money rule: the price appears nowhere in the Meta event');
 r = await post({ ...base, price: 22999 }, { env: { ...META, META_LEAD_VALUE: '75' } }); eq([r.meta[0].body.data[0].custom_data.value, r.meta[0].body.data[0].custom_data.currency], [75, 'USD'], 'a flat stand-in set by the owner (META_LEAD_VALUE) is the only value ever sent');
 r = await post({ ...base, price: 22999 }, { env: { ...META, META_LEAD_VALUE: '75' }, f: 'dealer' }); eq([r.meta[0].body.data[0].event_name, 'value' in r.meta[0].body.data[0].custom_data], ['SubmitApplication', false], 'a dealer application never carries a value');
-r = await post({ ...base, event_id: undefined }, { env: META }); eq([r.status, r.crm.length, r.meta.length], [200, 1, 0], 'no event_id from the browser: forwarded to the CRM, not reported to Meta (nothing to match it with)');
+r = await post({ ...base, event_id: undefined }, { env: META }); eq([r.status, r.crm.length, r.meta.length, /^sg\.srv\.[0-9a-f-]{36}$/.test(r.crm[0].body.event_id), r.meta[0] && r.meta[0].body.data[0].event_id === r.crm[0].body.event_id], [200, 1, 1, true, true], 'no event_id from the browser (tracking blocked): the relay makes one, gives it to the CRM and reports to Meta with it');
+r = await post({ ...base, sg_ft: { fbclid: 'OLDCLICK', ts: '2026-12-01T10:00:00.000Z' }, sg_lt: { utm_source: 'google', ts: '2026-12-10T10:00:00.000Z' } }, { env: META });
+eq(r.meta[0].body.data[0].user_data.fbc, `fb.1.${Date.parse('2026-12-01T10:00:00.000Z')}.OLDCLICK`, 'fbc comes from the newest touch that has a Facebook click id, even when the last touch has none');
+{ S.metaHang = true; const t0 = Date.now(); r = await post(base, { env: META, hold: true }); const ms = Date.now() - t0; S.metaHang = false;
+  await sleep(150);   // the background call starts after the answer has gone out
+  ok(r.status === 200 && ms < 1500 && S.pending.length === 1 && S.meta.length === 1, `Meta never answers: the form still gets its 200 at once (${ms} ms); the Meta call is left to finish in the background`); S.pending.length = 0; }
+{ S.crmHang = true; const t0 = Date.now(); r = await post(base, { env: { ...META, CRM_TIMEOUT_MS: '200' } }); const ms = Date.now() - t0; S.crmHang = false;
+  eq([r.status, r.json.error, r.crm.length, r.meta.length], [502, 'upstream', 2, 0], 'the CRM takes the connection and never answers: two timed tries, then 502 so the form shows its error'); ok(ms < 3000, `and it does not hang (${ms} ms)`); }
 r = await post({ ...base, fbp: 'fb.1.1700000000000.1234567890', sg_ft: { fbclid: 'FBCLICK', ts: '2026-12-01T10:00:00.000Z', evil: '<script>', utm_source: 'x'.repeat(900), nested: { a: 1 } }, sg_lt: 'not-an-object' }, { env: META });
 eq([Object.keys(r.crm[0].body.sg_ft).sort(), r.crm[0].body.sg_ft.utm_source.length, 'sg_lt' in r.crm[0].body, r.crm[0].body.ft_fbclid], [['fbclid', 'ts', 'utm_source'], 300, false, 'FBCLICK'], 'first/last touch are cleaned: unknown keys dropped, long text cut, junk ignored');
 eq([r.meta[0].body.data[0].user_data.fbp, r.meta[0].body.data[0].user_data.fbc], ['fb.1.1700000000000.1234567890', `fb.1.${Date.parse('2026-12-01T10:00:00.000Z')}.FBCLICK`], 'fbp is passed, and fbc is built from the stored Facebook click id in Meta\'s format');
 S.upstream = 500; r = await post(base, { env: META }); S.upstream = 200; eq([r.status, r.json.error, r.crm.length, r.meta.length], [502, 'upstream', 2, 0], 'CRM answers 500: tried twice, 502 to the form, nothing to Meta');
 { const g = await relay.onRequest({ request: new Request(`${O}/api/lead`) }); eq(g.status, 405, 'a GET to the relay is refused'); }
 
-// ===== 10. the cookie on the real (https) site =====
-section('10. The cookie as written on https');
+// ===== 11. the cookie on the real (https) site =====
+section('11. The cookie as written on https');
 { const jar = []; const store = {};
   const sandbox = { window: null, document: { referrer: 'https://www.google.com/search?q=steel+garage', querySelector: () => null, getElementsByTagName: () => [{ parentNode: { insertBefore() {} } }], createElement: () => ({}), addEventListener() {}, get cookie() { return jar.map((c) => c.split(';')[0]).join('; '); }, set cookie(v) { jar.push(v); } },
     location: { protocol: 'https:', origin: 'https://southerngarage.com', pathname: '/steel-buildings/30x40', hostname: 'southerngarage.com', search: '?gclid=G1&wbraid=W1&gclsrc=aw.ds&fbclid=F1&msclkid=M1&cq_cmp=C1&utm_content=ad1&utm_term=30x40+garage' },

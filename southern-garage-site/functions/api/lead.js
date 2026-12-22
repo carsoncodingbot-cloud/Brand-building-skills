@@ -12,9 +12,11 @@
 //   LEAD_ALLOWED_HOSTS       optional, comma separated; extra hosts allowed to post (a preview address, for a test)
 //   TURNSTILE_SECRET_KEY     (secret) optional. When set, every post must carry a valid Cloudflare Turnstile token.
 //                            Not set (local preview, tests): the check is skipped and everything else works.
-//   TURNSTILE_MODE           optional. "enforce" (the default when the secret is set): a missing or bad token is refused.
-//                            "flag": such a post is still forwarded to the CRM, marked relay_turnstile=missing|fail, and
-//                            is not reported to Meta. Useful for the first days of real traffic.
+//   TURNSTILE_MODE           optional. Default ("flag"): a post with no token or a bad one is STILL forwarded to the CRM,
+//                            marked relay_turnstile=missing|fail, and is not reported to Meta. No real customer is ever
+//                            turned away because their browser blocked or was slow with the check; filter on the mark
+//                            in the CRM. "enforce": such a post is refused (the form then shows its "call us" error).
+//   CRM_TIMEOUT_MS           optional. How long to wait for the CRM on each of the two tries. Default 8000.
 //   META_PIXEL_ID            optional. The Meta dataset (pixel) id. With META_CAPI_ACCESS_TOKEN it switches on Meta's
 //   META_CAPI_ACCESS_TOKEN   (secret) server-side reporting (Conversions API). META_CAPI_TOKEN is accepted as the same thing.
 //   META_TEST_EVENT_CODE     optional. Sends the server events to Events Manager > Test events while testing a preview.
@@ -25,7 +27,7 @@
 // Rules this file keeps:
 // - The form shows "sent" only on a 2xx answer. Anything else shows its "that didn't send, call or text us" line, so a lead
 //   is never dropped silently: if a secret is missing or the CRM does not answer, the customer is told to call.
-// - A robot that fills in the hidden field (company_website) is answered "ok" and nothing is forwarded.
+// - A robot that fills in the hidden field (sg_leave_blank) is answered "ok" and nothing is forwarded.
 // - Meta is told only after the CRM has taken the lead, in the background (waitUntil): a slow or failing Meta call can never
 //   delay or break the customer's "sent" or the CRM delivery.
 // - Money rule: the value sent to Meta is never the building's price or anything derived from it. Real profit per sale
@@ -70,7 +72,8 @@ const STATES = { alabama: 'al', arkansas: 'ar', florida: 'fl', georgia: 'ga', in
 export async function userData(lead, ip, ua) {
   const s = (v) => String(v == null ? '' : v).trim().toLowerCase();
   const name = s(lead.name || lead.full_name), parts = name.split(/\s+/).filter(Boolean);
-  const fn = s(lead.first_name) || parts[0] || '', ln = s(lead.last_name) || (parts.length > 1 ? parts.slice(1).join(' ') : '');
+  // last name: the last word ("Mary Ann Smith" is Smith), which is right far more often than everything after the first word
+  const fn = (s(lead.first_name) || parts[0] || '').split(/\s+/)[0], lnAll = (s(lead.last_name) || (parts.length > 1 ? parts.slice(1).join(' ') : '')).split(/\s+/).filter(Boolean), ln = lnAll.length ? lnAll[lnAll.length - 1] : '';
   let ph = String(lead.phone || '').replace(/\D/g, ''); if (ph.length === 10) ph = '1' + ph; if (ph.length < 11) ph = '';
   const em = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s(lead.email)) ? s(lead.email) : '';
   const stRaw = s(lead.state_abbr) || s(lead.state), st = /^[a-z]{2}$/.test(stRaw) ? stRaw : (STATES[stRaw] || '');
@@ -80,7 +83,7 @@ export async function userData(lead, ip, ua) {
   for (const [k, v] of Object.entries(plain)) if (v) out[k] = [await sha256(v)];
   if (ip) out.client_ip_address = ip;
   if (ua) out.client_user_agent = ua;
-  const lt = lead.sg_lt || lead.sg_ft || {};
+  const lt = lead.sg_lt && lead.sg_lt.fbclid ? lead.sg_lt : (lead.sg_ft || {});   // the newest touch that has a Facebook click id
   const fbc = typeof lead.fbc === 'string' && /^fb\.\d\.\d+\..+/.test(lead.fbc) ? lead.fbc : (lt.fbclid ? `fb.1.${Date.parse(lt.ts) || Date.now()}.${lt.fbclid}` : (typeof lead.fbclid === 'string' && lead.fbclid ? `fb.1.${Date.now()}.${lead.fbclid}` : ''));
   if (typeof lead.fbp === 'string' && /^fb\.\d\.\d+\.\d+/.test(lead.fbp)) out.fbp = lead.fbp.slice(0, 200);
   if (fbc) out.fbc = fbc.slice(0, 500);
@@ -116,29 +119,29 @@ export async function onRequestPost(context) {
   if (!from || !allowed.has(from)) return json(403, { ok: false, error: 'origin' });
 
   const raw = await request.text();
-  if (!raw || raw.length > MAX_BYTES) return json(400, { ok: false, error: 'size' });
+  if (!raw || new TextEncoder().encode(raw).length > MAX_BYTES) return json(400, { ok: false, error: 'size' });
   let lead;
   try { lead = JSON.parse(raw); } catch (e) { return json(400, { ok: false, error: 'json' }); }
   if (!lead || typeof lead !== 'object' || Array.isArray(lead)) return json(400, { ok: false, error: 'shape' });
 
   // The hidden field. A person cannot see or reach it; a robot that fills in every field does. Answer as if all went well,
   // forward nothing, report nothing.
-  if (typeof lead.company_website === 'string' && lead.company_website.trim()) { console.log('lead relay: hidden field was filled in, post dropped'); return json(200, { ok: true }); }
-  delete lead.company_website;
+  if (typeof lead.sg_leave_blank === 'string' && lead.sg_leave_blank.trim()) { console.log('lead relay: hidden field was filled in, post dropped'); return json(200, { ok: true }); }
+  delete lead.sg_leave_blank;
 
   // A lead we can answer has a phone number or an email address.
   const phone = String(lead.phone || '').replace(/\D/g, ''), email = String(lead.email || '');
   if (phone.length < 10 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(400, { ok: false, error: 'contact' });
   for (const k of Object.keys(lead)) { const v = lead[k]; if (typeof v === 'string' && v.length > 2000) lead[k] = v.slice(0, 2000); }
 
-  const form = url.searchParams.get('f') || 'quote';
+  const f = url.searchParams.get('f'), form = f === 'popup' || f === 'dealer' ? f : 'quote';
   const ip = request.headers.get('cf-connecting-ip') || '', ua = (request.headers.get('user-agent') || '').slice(0, 500);
 
   // The person check, before anything is forwarded anywhere.
   const token = lead.cf_turnstile_token; delete lead.cf_turnstile_token;
   const human = await turnstile(token, env, ip);
-  const flagOnly = String(env.TURNSTILE_MODE || '').toLowerCase() === 'flag';
-  if ((human === 'fail' || human === 'missing') && !flagOnly) return json(403, { ok: false, error: 'turnstile' });
+  const enforce = String(env.TURNSTILE_MODE || '').toLowerCase() === 'enforce';
+  if ((human === 'fail' || human === 'missing') && enforce) return json(403, { ok: false, error: 'turnstile' });
 
   const hook = (form === 'popup' && env.GHL_POPUP_WEBHOOK_URL) || (form === 'dealer' && env.GHL_DEALER_WEBHOOK_URL) || env.GHL_LEAD_WEBHOOK_URL || env.GHL_WEBHOOK_URL;
   if (!hook || !/^https:\/\//.test(hook)) return json(503, { ok: false, error: 'not-configured' });
@@ -154,17 +157,23 @@ export async function onRequestPost(context) {
   const relay = { relay_form: form, relay_host: from, relay_received_at: new Date().toISOString(), relay_turnstile: human,
     relay_client_ip: ip, relay_user_agent: ua, relay_cf_country: cf.country || request.headers.get('cf-ipcountry') || '', relay_cf_region: cf.regionCode || cf.region || '' };
 
+  // The id the browser used for its own event. If the tracking script was blocked there is none: one is made here, so the
+  // CRM still has a key for this lead and Meta can still be told (there was no browser event to double it).
+  if (typeof lead.event_id !== 'string' || !lead.event_id) lead.event_id = 'sg.srv.' + crypto.randomUUID();
+
   const body = JSON.stringify({ ...lead, ...flat, ...relay });
+  const wait = Number(env.CRM_TIMEOUT_MS) > 0 ? Number(env.CRM_TIMEOUT_MS) : 8000;
   let delivered = false;
   for (let attempt = 0; attempt < 2 && !delivered; attempt++) {
-    try { const r = await fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json' }, body }); delivered = r.ok; } catch (e) { /* try once more */ }
+    const t = withTimeout(wait);   // a CRM that takes the connection and never answers must not leave the customer on "Sending…"
+    try { const r = await fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json' }, body, signal: t.signal }); delivered = r.ok; } catch (e) { /* try once more */ } finally { t.done(); }
   }
   if (!delivered) return json(502, { ok: false, error: 'upstream' });
 
   // The CRM has the lead. Now, in the background, tell Meta (when switched on, the person check did not fail, and the browser
   // sent the event id it used for its own Lead event).
   const metaOn = env.META_PIXEL_ID && (env.META_CAPI_ACCESS_TOKEN || env.META_CAPI_TOKEN);
-  if (metaOn && lead.event_id && human !== 'fail' && human !== 'missing') {
+  if (metaOn && human !== 'fail' && human !== 'missing') {
     const pageUrl = String(lead.current_page || lead.page || request.headers.get('referer') || `https://${from}/`).split('?')[0].slice(0, 500);
     const work = (async () => { try { await sendMeta(await metaEvent(lead, form, env, ip, ua, pageUrl), env); } catch (e) { console.log('lead relay: Meta event was not built'); } })();
     if (context.waitUntil) context.waitUntil(work); else work.catch(() => {});
