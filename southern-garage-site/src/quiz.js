@@ -258,16 +258,19 @@ function submit(btn){
   btn.disabled = true;
   btn.innerHTML = 'Sending\u2026';
   var bk = document.getElementById('sgq-back'); if(bk) bk.disabled = true;   /* no going back and sending a second copy while this one is on its way */
+  var old = body.querySelector('.qerr[role]'); if(old) old.parentNode.removeChild(old);   /* a new try starts clean; a second failure is announced again */
 
   lookupZip(answers.zip, function(geo){
     if(!sgTid){ try{ if(window.SG_TRACK) sgTid = SG_TRACK.ids(); }catch(e){} }
-    var tid = sgTid || {};
+    if(!sgTid) sgTid = {event_id: 'sg.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10)};   /* tracking blocked: still one id per form, so a retry is the same lead */
+    var tid = sgTid;
     var payload = Object.assign({}, answers, geo, tracking(), tid, {source: BUNDLE ? 'Southern Garage Bundle Funnel' : 'Southern Garage Hero Quote Form'});
     if(BUNDLE) payload.bundle = BUNDLE.label || answers.size;
 
     /* sent = the server (or the CRM) said yes; only then is a lead counted. A preview build with no address shows the
        thank-you screen and counts nothing. */
     function done(sent){
+      sgSending = false; sgTid = null;   /* this form is finished and replaced below; a later quote (another size) is a new lead with a new id */
       bar.style.width = '100%'; paintTrack(true); burst();
       body.innerHTML =
         '<div class="qpane qdone">'+
@@ -284,7 +287,7 @@ function submit(btn){
       sgSending = false; if(bk) bk.disabled = false;
       btn.disabled = false; btn.innerHTML = 'TRY AGAIN '+ic.arrow;
       /* its own line (role=alert), shown: the field-error box above is hidden unless a field is wrong */
-      if(!body.querySelector('.qerr[role]')) btn.insertAdjacentHTML('beforebegin','<p class="qerr show" role="alert">That didn\u2019t send. Check your connection and try again, or call or text <a href="'+SG_PHONE_HREF+'">'+SG_PHONE+'</a>.</p>');
+      btn.insertAdjacentHTML('beforebegin','<p class="qerr show" role="alert">That didn\u2019t send. Check your connection and try again, or call or text <a href="'+SG_PHONE_HREF+'">'+SG_PHONE+'</a>.</p>');
     }
 
     if(SG_WEBHOOK_URL.indexOf('http') !== 0){ done(false); return; }
@@ -308,7 +311,9 @@ function submit(btn){
         .catch(function(){
           clearTimeout(tm);
           if(same || late || navigator.onLine === false){ fail(); return; }
-          try{ fetch(SG_WEBHOOK_URL, {method:'POST', mode:'no-cors', body: json}).then(function(){ done(true); }).catch(fail); }catch(e){ fail(); }
+          /* the simple re-send gets its own 15-second limit */
+          try{ var a2 = ('AbortController' in window) ? new AbortController() : null, t2 = setTimeout(function(){ if(a2) a2.abort(); }, 15000);
+            fetch(SG_WEBHOOK_URL, {method:'POST', mode:'no-cors', body: json, signal: a2 ? a2.signal : undefined}).then(function(){ clearTimeout(t2); done(true); }).catch(function(){ clearTimeout(t2); fail(); }); }catch(e){ fail(); }
         });
     }
     if(window.SG_GUARD) SG_GUARD.stamp(payload, go); else go(payload);

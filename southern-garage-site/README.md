@@ -112,11 +112,15 @@ Any static host works (Cloudflare Pages, Netlify, Vercel, GitHub Pages). Keep Go
 
 **What a lead carries.** `src/track.js` keeps the first touch (`sg_ft`) and the last touch (`sg_lt`) for 90 days: every ad click id (`gclid`, `gbraid`, `wbraid`, `gad_source`, `gad_campaignid`, `gclsrc`, `fbclid`, `msclkid`, `cq_cmp`), the UTM tags, the landing page, the referrer and the time. The relay passes both on as objects and flat (`ft_gclid`, `lt_utm_campaign`, …), plus `event_id`, `fbp`, `fbc`, `relay_form`, `relay_turnstile`, `relay_client_ip`. Map the ones you want to CRM fields in the GoHighLevel workflow.
 
+**One lead, one `event_id`.** A form keeps the same `event_id` however many times it is retried, and the relay's own second try to a slow CRM carries it too. Have the CRM workflow ignore a second post with an `event_id` it has already seen, so a customer never gets two automatic messages. If the visitor's browser blocks `track.js`, the form makes the id itself (and the relay makes one, `sg.srv.…`, if a post arrives with none).
+
+**Limits to know.** Safari keeps storage and cookies written by a script for 7 days, not 90: a Safari visitor who returns after a week counts as a new first touch. The hidden field `sg_leave_blank` must stay empty; a post that fills it is dropped without a word. A send is given 25 seconds in the browser; the relay gives the CRM two tries of 8 seconds (`CRM_TIMEOUT_MS`, most 9000).
+
 **Money rule.** No browser or server event carries a building's price. Real profit per sale goes back to the ad platforms from the CRM (offline conversions), not from the website.
 
-**Sitemaps.** `/sitemap-index.xml` (also served at `/sitemap.xml`) lists six files by kind of page. Each page's `<lastmod>` comes from `src/lastmod.json`: the build changes a page's date only when its title, description or main content changed. Commit `src/lastmod.json` with the change that caused it.
+**Sitemaps.** `/sitemap-index.xml` (also served at `/sitemap.xml`) lists six files by kind of page. Each page's `<lastmod>` comes from `src/lastmod.json`: the build changes a page's date only when its title, description, or the words, pictures and links of its main content changed (`tools/contentprint.mjs`); a new stylesheet or script version does not move it. Commit `src/lastmod.json` with the change that caused it: `verify.mjs` fails on your machine if it is out of step. A build server never writes the file; a page whose line was not committed is dated there with the commit's date and a warning is printed.
 
-**Redirects.** `src/redirects.json` (Cloudflare build) and `REDIRECTS` in `src/data.mjs` (trailing-slash build). One hop each; `verify.mjs` fails on a chain.
+**Redirects.** `src/redirects.json` (Cloudflare build) and `REDIRECTS` in `src/data.mjs` (trailing-slash build). The two lists must hold the same moves, one hop each; `verify.mjs` fails on a chain or a difference.
 
 ## Share link (`staging/`)
 `node build.mjs && node tools/staging.mjs` writes `staging/`: the same 52 pages with every path made relative, so the folder opens from any address, and every page marked `noindex`. It is for showing people the site before launch. Do not deploy `staging/` to southerngarage.com; deploy `dist/`.

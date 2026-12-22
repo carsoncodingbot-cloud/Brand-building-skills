@@ -138,11 +138,13 @@ if(body){
     if(sending) return; sending = true;
     btn.disabled = true; btn.innerHTML = 'Sending…';
     var bk = document.getElementById('dlr-back'); if(bk) bk.disabled = true;
+    var old = body.querySelector('.qerr[role]'); if(old) old.parentNode.removeChild(old);   /* a new try starts clean */
     /* read at the moment of sending, never earlier: set at deploy; blank (the preview) = nothing is sent */
     var C = window.SG_CONFIG || {}, HOOK = C.dealerWebhook || C.webhook || '';
     /* the same event id goes to the server and to the browser event, so the two are counted as one */
     if(!formTid){ try{ if(window.SG_TRACK) formTid = SG_TRACK.ids(); }catch(e){} }
-    var tid = formTid || {};
+    if(!formTid) formTid = {event_id: 'sg.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10)};   /* tracking blocked: still one id per form */
+    var tid = formTid;
     var payload = Object.assign({}, answers, tracking(), tid, {lead_type:'dealer', source:'Southern Garage Dealer Application'});
     /* sent = the server (or the CRM) said yes; only then is it counted. A dealer application is its own event (never a
        buyer's "Lead"): SG_TRACK.lead('dealer', ...) sends SubmitApplication / dealer_application. */
@@ -155,7 +157,7 @@ if(body){
     function fail(){
       sending = false; if(bk) bk.disabled = false;
       btn.disabled = false; btn.innerHTML = 'TRY AGAIN '+ARROW;
-      if(!body.querySelector('.qerr[role]')) btn.insertAdjacentHTML('beforebegin','<p class="qerr show" role="alert">That didn’t send. Check your connection and try again, or call or text <a href="'+PHONE_HREF+'">'+PHONE+'</a>.</p>');
+      btn.insertAdjacentHTML('beforebegin','<p class="qerr show" role="alert">That didn’t send. Check your connection and try again, or call or text <a href="'+PHONE_HREF+'">'+PHONE+'</a>.</p>');
     }
     if(HOOK.indexOf('http') !== 0){ done(false); return; }
     var same = HOOK.indexOf(window.location.origin + '/') === 0;
@@ -172,7 +174,8 @@ if(body){
         .catch(function(){
           clearTimeout(tm);
           if(same || late || navigator.onLine === false){ fail(); return; }
-          try{ fetch(HOOK, {method:'POST', mode:'no-cors', body: json}).then(function(){ done(true); }).catch(fail); }catch(e){ fail(); }
+          try{ var a2 = ('AbortController' in window) ? new AbortController() : null, t2 = setTimeout(function(){ if(a2) a2.abort(); }, 15000);
+            fetch(HOOK, {method:'POST', mode:'no-cors', body: json, signal: a2 ? a2.signal : undefined}).then(function(){ clearTimeout(t2); done(true); }).catch(function(){ clearTimeout(t2); fail(); }); }catch(e){ fail(); }
         });
     }
     if(window.SG_GUARD) SG_GUARD.stamp(payload, go); else go(payload);

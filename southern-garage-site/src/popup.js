@@ -93,7 +93,8 @@
          already mapped to them keeps working. */
       var hook = PC.webhook || CFG.webhook, nm = v.name.split(' ');
       if (!formTid) { try { if (window.SG_TRACK) formTid = SG_TRACK.ids(); } catch (e) {} }
-      var tid = formTid || {};
+      if (!formTid) formTid = { event_id: 'sg.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10) };   /* tracking blocked: still one id per form, so a retry is the same lead */
+      var tid = formTid;
       var payload = Object.assign({}, v, geo, tracking(), tid, { full_name: v.name, first_name: nm[0], last_name: nm.slice(1).join(' '), postal_code: v.zip, page: location.href, source: PC.source || 'Southern Garage Popup, Building Experts' });
       if (endsAt) payload.offer = OF.name + ': ' + OF.line;
       /* sent = the server (or the CRM) said yes. Only then is a lead counted. With no address to send to (a preview build)
@@ -117,7 +118,8 @@
                browser's pre-check, so it is re-sent once as a simple request (the form's long-standing behaviour there). */
             clearTimeout(tm);
             if (same || late || navigator.onLine === false) return fail();
-            try { fetch(hook, { method: 'POST', mode: 'no-cors', body: json }).then(function () { done(true); }).catch(fail); } catch (e) { fail(); }
+            try { var a2 = ('AbortController' in window) ? new AbortController() : null, t2 = setTimeout(function () { if (a2) a2.abort(); }, 15000);
+              fetch(hook, { method: 'POST', mode: 'no-cors', body: json, signal: a2 ? a2.signal : undefined }).then(function () { clearTimeout(t2); done(true); }).catch(function () { clearTimeout(t2); fail(); }); } catch (e) { fail(); }
           });
       };
       if (window.SG_GUARD) SG_GUARD.stamp(payload, go); else go(payload);

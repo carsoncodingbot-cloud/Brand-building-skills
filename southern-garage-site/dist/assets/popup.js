@@ -76,7 +76,8 @@ btn.disabled = true; $('.pop__ctal').textContent = 'Sending…'; err.classList.r
 lookupZip(v.zip, function (geo) {
 var hook = PC.webhook || CFG.webhook, nm = v.name.split(' ');
 if (!formTid) { try { if (window.SG_TRACK) formTid = SG_TRACK.ids(); } catch (e) {} }
-var tid = formTid || {};
+if (!formTid) formTid = { event_id: 'sg.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10) };   /* tracking blocked: still one id per form, so a retry is the same lead */
+var tid = formTid;
 var payload = Object.assign({}, v, geo, tracking(), tid, { full_name: v.name, first_name: nm[0], last_name: nm.slice(1).join(' '), postal_code: v.zip, page: location.href, source: PC.source || 'Southern Garage Popup, Building Experts' });
 if (endsAt) payload.offer = OF.name + ': ' + OF.line;
 function done(sent) { $('.pop__main').hidden = true; $('.pop__done').hidden = false; if (sent !== true || (window.SG_GUARD && SG_GUARD.trap())) return; try { if (window.SG_TRACK) SG_TRACK.lead('popup', tid.event_id); else if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
@@ -94,7 +95,8 @@ fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, b
 .catch(function () {
 clearTimeout(tm);
 if (same || late || navigator.onLine === false) return fail();
-try { fetch(hook, { method: 'POST', mode: 'no-cors', body: json }).then(function () { done(true); }).catch(fail); } catch (e) { fail(); }
+try { var a2 = ('AbortController' in window) ? new AbortController() : null, t2 = setTimeout(function () { if (a2) a2.abort(); }, 15000);
+fetch(hook, { method: 'POST', mode: 'no-cors', body: json, signal: a2 ? a2.signal : undefined }).then(function () { clearTimeout(t2); done(true); }).catch(function () { clearTimeout(t2); fail(); }); } catch (e) { fail(); }
 });
 };
 if (window.SG_GUARD) SG_GUARD.stamp(payload, go); else go(payload);

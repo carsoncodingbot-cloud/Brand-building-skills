@@ -16,7 +16,7 @@
 //                            marked relay_turnstile=missing|fail, and is not reported to Meta. No real customer is ever
 //                            turned away because their browser blocked or was slow with the check; filter on the mark
 //                            in the CRM. "enforce": such a post is refused (the form then shows its "call us" error).
-//   CRM_TIMEOUT_MS           optional. How long to wait for the CRM on each of the two tries. Default 8000.
+//   CRM_TIMEOUT_MS           optional. How long to wait for the CRM on each of the two tries. Default 8000, most 9000.
 //   META_PIXEL_ID            optional. The Meta dataset (pixel) id. With META_CAPI_ACCESS_TOKEN it switches on Meta's
 //   META_CAPI_ACCESS_TOKEN   (secret) server-side reporting (Conversions API). META_CAPI_TOKEN is accepted as the same thing.
 //   META_TEST_EVENT_CODE     optional. Sends the server events to Events Manager > Test events while testing a preview.
@@ -42,10 +42,11 @@ const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch 
 const withTimeout = (ms) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return { signal: c.signal, done: () => clearTimeout(t) }; };
 
 // A touch (first or last) as the browser sent it: only the known fields, only short text. Anything else is dropped.
+const CLICK_IDS = new Set(['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid']);   // kept whole: an ad platform rejects a shortened id
 export function cleanTouch(t) {
   if (!t || typeof t !== 'object' || Array.isArray(t)) return null;
   const o = {};
-  for (const k of TOUCH_KEYS) { const v = t[k]; if (typeof v === 'string' && v) o[k] = v.slice(0, 300); else if (typeof v === 'number' && isFinite(v)) o[k] = String(v); }
+  for (const k of TOUCH_KEYS) { const v = t[k]; if (typeof v === 'string' && v) o[k] = v.slice(0, CLICK_IDS.has(k) ? 500 : 300); else if (typeof v === 'number' && isFinite(v)) o[k] = String(v); }
   return Object.keys(o).length ? o : null;
 }
 
@@ -118,6 +119,7 @@ export async function onRequestPost(context) {
   const from = hostOf(request.headers.get('origin') || '') || hostOf(request.headers.get('referer') || '');
   if (!from || !allowed.has(from)) return json(403, { ok: false, error: 'origin' });
 
+  if (Number(request.headers.get('content-length')) > MAX_BYTES) return json(400, { ok: false, error: 'size' });
   const raw = await request.text();
   if (!raw || new TextEncoder().encode(raw).length > MAX_BYTES) return json(400, { ok: false, error: 'size' });
   let lead;
@@ -162,7 +164,9 @@ export async function onRequestPost(context) {
   if (typeof lead.event_id !== 'string' || !lead.event_id) lead.event_id = 'sg.srv.' + crypto.randomUUID();
 
   const body = JSON.stringify({ ...lead, ...flat, ...relay });
-  const wait = Number(env.CRM_TIMEOUT_MS) > 0 ? Number(env.CRM_TIMEOUT_MS) : 8000;
+  // two tries of at most 9 seconds each: with the person check that stays inside the form's own 25-second limit. Both tries
+  // carry the same event_id, so if a slow CRM did take the first one, the CRM can drop the second (dedupe on event_id).
+  const wait = Math.min(Number(env.CRM_TIMEOUT_MS) > 0 ? Number(env.CRM_TIMEOUT_MS) : 8000, 9000);
   let delivered = false;
   for (let attempt = 0; attempt < 2 && !delivered; attempt++) {
     const t = withTimeout(wait);   // a CRM that takes the connection and never answers must not leave the customer on "Sending…"

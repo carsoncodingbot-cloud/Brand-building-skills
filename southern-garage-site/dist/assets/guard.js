@@ -28,16 +28,17 @@ setTimeout(function () { fin(!!window.turnstile); }, 6000);
 }
 G.warm = function () { load(function () {}); };
 G.token = function (cb) {
-var done = false, tm = null, fin = function (t) { if (done) return; done = true; clearTimeout(tm); cb(t || ''); };
+var done = false, tm = null, errs = 0, fin = function (t) { if (done) return; done = true; clearTimeout(tm);
+try { if (wid !== null && window.turnstile) window.turnstile.remove(wid); } catch (e) {} wid = null; cb(t || ''); };
 load(function (ok) {
 if (!ok || !window.turnstile) return fin('');
 try {
 tm = setTimeout(function () { fin(''); }, 12000);
 if (!box) { box = document.createElement('div'); box.style.cssText = 'position:fixed;left:0;bottom:0;z-index:2147483000'; document.body.appendChild(box); }
 if (wid !== null) { try { window.turnstile.remove(wid); } catch (e) {} wid = null; }   // a token works once: every send gets a fresh one
-wid = window.turnstile.render(box, { sitekey: KEY, appearance: 'interaction-only', callback: function (t) { fin(t); },
+wid = window.turnstile.render(box, { sitekey: KEY, appearance: 'interaction-only', 'retry-interval': 2000, callback: function (t) { fin(t); },
 'before-interactive-callback': function () { clearTimeout(tm); tm = setTimeout(function () { fin(''); }, 90000); },
-'error-callback': function () { return true; }, 'timeout-callback': function () {}, 'unsupported-callback': function () { fin(''); } });
+'error-callback': function () { if (++errs >= 2) fin(''); return true; }, 'timeout-callback': function () {}, 'unsupported-callback': function () { fin(''); } });
 } catch (e) { fin(''); }
 });
 };

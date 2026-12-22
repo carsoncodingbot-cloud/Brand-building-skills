@@ -229,13 +229,18 @@ try {
   eq([named(await fb(), 'Lead').length, S.meta.length], [0, 0], 'ZERO Lead in the browser and on the server');
   const qFailedId = (S.crm[0] || { body: {} }).body.event_id;
   // a slow CRM: while the send is on its way the customer cannot go back and send a second copy
-  S.upstream = 200; S.crm.length = 0; S.delay = 1500;
+  S.upstream = 200; S.crm.length = 0; S.delay = 3000;
   await page.click('#sgq-next'); await page.waitForFunction(() => /sending/i.test(document.querySelector('#sgq-next').textContent));
   eq([await page.locator('#sgq-back').isDisabled(), await page.locator('#sgq-next').isDisabled()], [true, true], 'while sending, Back and Send are both off');
   await page.evaluate(() => { const b = document.getElementById('sgq-back'); b.disabled = false; b.click(); }); await page.waitForTimeout(300);   // even if Back is forced
   for (let i = 0; i < 3; i++) { if (await page.locator('#sgq-zip').isVisible().catch(() => false)) await page.click('#sgq-next').catch(() => {}); else if (await page.locator('#sgq-name').isVisible().catch(() => false)) { await page.click('#sgq-next').catch(() => {}); break; } await page.waitForTimeout(250); }
   await page.waitForFunction(() => [...window.fbq.queue].some((a) => a[1] === 'Lead'), null, { timeout: 15000 }).catch(() => {}); await settle(); S.delay = 0;
   eq([S.crm.length, named(await fb(), 'Lead').length, S.meta.length, S.crm[0] && S.crm[0].body.event_id === qFailedId], [1, 1, 1, true], 'one post, one Lead, one server event, and the same event_id as the failed try');
+  // the same visitor now asks about another size: the form must work a second time, as a new lead
+  S.crm.length = 0; S.meta.length = 0;
+  await page.evaluate(() => window.SGQ.preset({ size: '30x50' })); await page.waitForSelector('#sg-quote .qopt, #sgq-zip, #sgq-name');
+  await quiz(); await page.waitForSelector('#sg-quote .qdone', { timeout: 15000 }).catch(() => {}); await settle();
+  eq([S.crm.length, named(await fb(), 'Lead').length, S.crm[0] && S.crm[0].body.event_id !== qFailedId], [1, 2, true], 'a second quote from the same page is sent and counted, with its own event_id');
 
   // ===== 7. dealer form =====
   section('7. Dealer application: SubmitApplication, never Lead');
@@ -289,7 +294,9 @@ try {
   await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__done:not([hidden])', { timeout: 15000 }).catch(() => {}); await settle();
   eq([S.verify, S.crm.length, S.crm[0] && S.crm[0].body.relay_turnstile, 'cf_turnstile_token' in ((S.crm[0] || {}).body || {}), named(await fb(), 'Lead').length, S.meta.length], [['GOOD-TOKEN'], 1, 'pass', false, 1, 1], 'a real visitor: token made in the page, checked at the relay, lead delivered as "pass" and counted once');
   eq(await page.evaluate(() => window.__tsKey), SITE_KEY, 'the check was rendered with the site key');
-  ok(rendered >= 1, 'Cloudflare\'s script is only fetched once a form is in use');
+  eq(rendered, 1, 'Cloudflare\'s script was fetched once, for the form');
+  { const before = rendered; await page.goto(`${O}/steel-buildings/30x30`, { waitUntil: 'load' }); await page.waitForFunction(() => window.SG_GUARD); await page.waitForTimeout(400);
+    eq(rendered, before, 'a plain page view does not fetch Cloudflare\'s script (only a form in use does)'); }
   // the visitor's browser blocks Cloudflare's script (an ad blocker). With TURNSTILE_MODE=enforce the post is refused, and
   // the form says so with the phone number
   tsScript = 'blocked'; S.crm.length = 0; S.meta.length = 0; S.env.TURNSTILE_MODE = 'enforce';
@@ -317,7 +324,13 @@ try {
   eq(await page.evaluate(() => [typeof window.SG_TRACK, typeof window.fbq]), ['undefined', 'undefined'], 'no tracking script, no pixel');
   await page.evaluate(() => SGPopup.open()); await page.waitForSelector('#sg-pop.is-on'); for (const k of ['name', 'phone', 'email', 'zip']) await page.fill(`#sg-pop input[name=${k}]`, PERSON[k]);
   await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__done:not([hidden])', { timeout: 15000 }).catch(() => {}); await settle();
-  eq([S.crm.length, S.meta.length, /^sg\.srv\./.test((S.crm[0] || { body: {} }).body.event_id || ''), S.meta[0] && S.meta[0].body.data[0].event_id === S.crm[0].body.event_id], [1, 1, true, true], 'the lead reaches the CRM, and the relay makes the event id and reports the Lead to Meta itself');
+  eq([S.crm.length, S.meta.length, /^sg\.\d+\.[a-z0-9]+$/.test((S.crm[0] || { body: {} }).body.event_id || ''), S.meta[0] && S.meta[0].body.data[0].event_id === S.crm[0].body.event_id], [1, 1, true, true], 'the lead reaches the CRM with an event id the form made itself, and the relay reports the Lead to Meta');
+  { S.crm.length = 0; S.meta.length = 0; await page.goto(`${O}/financing`, { waitUntil: 'load' }); await page.waitForFunction(() => window.SGPopup && window.SG_GUARD);
+    await page.evaluate(() => SGPopup.open()); await page.waitForSelector('#sg-pop.is-on'); for (const k of ['name', 'phone', 'email', 'zip']) await page.fill(`#sg-pop input[name=${k}]`, PERSON[k]);
+    let drop = true; await page.route('**/api/lead*', async (r) => { if (!drop) return r.fallback(); drop = false; await r.fetch().catch(() => {}); return r.abort(); });   // the relay delivers, the answer is lost
+    await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__err.is-vis', { timeout: 15000 }).catch(() => {});
+    await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__done:not([hidden])', { timeout: 15000 }).catch(() => {}); await settle(); await page.unroute('**/api/lead*');
+    eq([S.crm.length, S.crm[0] && S.crm[1] && S.crm[0].body.event_id === S.crm[1].body.event_id, /^sg\.\d+\./.test((S.crm[0] || { body: {} }).body.event_id || ''), S.meta[0] && S.meta[1] && S.meta[0].body.data[0].event_id === S.meta[1].body.data[0].event_id], [2, true, true, true], 'tracking blocked and the answer lost: the retry carries the same event_id, so the CRM and Meta can treat the two as one lead'); }
   await page.unroute('**/assets/track.js*');
 
   // ===== a later visit from somewhere else: the ad click id is not lost =====
@@ -382,8 +395,9 @@ r = await post({ ...base, price: 22999 }, { env: { ...META, META_LEAD_VALUE: '75
 r = await post({ ...base, event_id: undefined }, { env: META }); eq([r.status, r.crm.length, r.meta.length, /^sg\.srv\.[0-9a-f-]{36}$/.test(r.crm[0].body.event_id), r.meta[0] && r.meta[0].body.data[0].event_id === r.crm[0].body.event_id], [200, 1, 1, true, true], 'no event_id from the browser (tracking blocked): the relay makes one, gives it to the CRM and reports to Meta with it');
 r = await post({ ...base, sg_ft: { fbclid: 'OLDCLICK', ts: '2026-12-01T10:00:00.000Z' }, sg_lt: { utm_source: 'google', ts: '2026-12-10T10:00:00.000Z' } }, { env: META });
 eq(r.meta[0].body.data[0].user_data.fbc, `fb.1.${Date.parse('2026-12-01T10:00:00.000Z')}.OLDCLICK`, 'fbc comes from the newest touch that has a Facebook click id, even when the last touch has none');
-{ S.metaHang = true; const t0 = Date.now(); r = await post(base, { env: META, hold: true }); const ms = Date.now() - t0; S.metaHang = false;
-  await sleep(150);   // the background call starts after the answer has gone out
+r = await post({ ...base, sg_lt: { gclid: 'G'.repeat(480), utm_campaign: 'c'.repeat(480) } }); eq([r.crm[0].body.sg_lt.gclid.length, r.crm[0].body.lt_gclid.length, r.crm[0].body.sg_lt.utm_campaign.length], [480, 480, 300], 'a long ad click id reaches the CRM whole; other text is cut to 300');
+{ S.metaHang = true; const t0 = Date.now(); r = await post(base, { env: META, hold: true }); const ms = Date.now() - t0;
+  await sleep(150); S.metaHang = false;   // the background call starts after the answer has gone out, and is left hanging
   ok(r.status === 200 && ms < 1500 && S.pending.length === 1 && S.meta.length === 1, `Meta never answers: the form still gets its 200 at once (${ms} ms); the Meta call is left to finish in the background`); S.pending.length = 0; }
 { S.crmHang = true; const t0 = Date.now(); r = await post(base, { env: { ...META, CRM_TIMEOUT_MS: '200' } }); const ms = Date.now() - t0; S.crmHang = false;
   eq([r.status, r.json.error, r.crm.length, r.meta.length], [502, 'upstream', 2, 0], 'the CRM takes the connection and never answers: two timed tries, then 502 so the form shows its error'); ok(ms < 3000, `and it does not hang (${ms} ms)`); }

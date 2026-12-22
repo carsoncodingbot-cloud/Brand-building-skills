@@ -47,18 +47,21 @@
   G.warm = function () { load(function () {}); };
   // cb(token): '' when there is no key, or the check could not finish in time (the relay then decides; see TURNSTILE_MODE there).
   // The check is given 12 seconds. If Cloudflare decides to show its tick box, the visitor gets up to 90 seconds to tick it.
-  // One error from the check does not end the wait: Cloudflare retries by itself, and a token that arrives in time is used.
+  // One error from the check does not end the wait: Cloudflare retries by itself (after 2 seconds here), and a token that
+  // arrives in time is used. A second error ends it, so a check that cannot work (wrong site, bad key) costs seconds, not 12.
+  // When the wait ends the check is taken off the page: nothing is left on screen, and nothing keeps running.
   G.token = function (cb) {
-    var done = false, tm = null, fin = function (t) { if (done) return; done = true; clearTimeout(tm); cb(t || ''); };
+    var done = false, tm = null, errs = 0, fin = function (t) { if (done) return; done = true; clearTimeout(tm);
+      try { if (wid !== null && window.turnstile) window.turnstile.remove(wid); } catch (e) {} wid = null; cb(t || ''); };
     load(function (ok) {
       if (!ok || !window.turnstile) return fin('');
       try {
         tm = setTimeout(function () { fin(''); }, 12000);
         if (!box) { box = document.createElement('div'); box.style.cssText = 'position:fixed;left:0;bottom:0;z-index:2147483000'; document.body.appendChild(box); }
         if (wid !== null) { try { window.turnstile.remove(wid); } catch (e) {} wid = null; }   // a token works once: every send gets a fresh one
-        wid = window.turnstile.render(box, { sitekey: KEY, appearance: 'interaction-only', callback: function (t) { fin(t); },
+        wid = window.turnstile.render(box, { sitekey: KEY, appearance: 'interaction-only', 'retry-interval': 2000, callback: function (t) { fin(t); },
           'before-interactive-callback': function () { clearTimeout(tm); tm = setTimeout(function () { fin(''); }, 90000); },
-          'error-callback': function () { return true; }, 'timeout-callback': function () {}, 'unsupported-callback': function () { fin(''); } });
+          'error-callback': function () { if (++errs >= 2) fin(''); return true; }, 'timeout-callback': function () {}, 'unsupported-callback': function () { fin(''); } });
       } catch (e) { fin(''); }
     });
   };

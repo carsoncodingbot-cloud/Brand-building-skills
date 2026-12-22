@@ -145,10 +145,14 @@ const must = (ok, where, msg) => { if (!ok) add(where, msg); };
   }
   const ledger = src('src/lastmod.json'); must(ledger, 'src/lastmod.json', 'is missing: run node build.mjs and commit it (it holds each page\'s last-changed date)');
   // the ledger, the pages and the sitemaps must agree: same fingerprint as the built page, same date as the sitemap line
-  if (ledger && !process.env.CF_PAGES && !process.env.CI && !process.env.SG_HERO && !process.env.SG_TOWN) { let L = {}; try { L = JSON.parse(ledger); } catch (e) { add('src/lastmod.json', 'does not parse'); }
+  // (on a build server a page whose ledger line was not committed is dated with the commit's date by build.mjs, so the
+  //  fingerprint and date comparisons run on a developer's machine only; a missing or stray line fails everywhere)
+  const onServer = !!(process.env.CF_PAGES || process.env.CI);
+  if (ledger && !process.env.SG_HERO && !process.env.SG_TOWN) { let L = {}; try { L = JSON.parse(ledger); } catch (e) { add('src/lastmod.json', 'does not parse'); }
     const dates = new Map(); for (const k of KIDS) for (const r of (read(k) || '').matchAll(/<url><loc>([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod><\/url>/g)) dates.set(r[1].replace(SITE.domain, '') || '/', r[2]);
     for (const f of files) { const p = pathOf(f); if (!indexable.has(p)) continue; const key = p === '/' ? '/' : p + '/', e = L[key];
       if (!e) { add(p, 'has no entry in src/lastmod.json (run node build.mjs and commit the file)'); continue; }
+      if (onServer) continue;
       if (e.hash !== contentPrint(readFileSync(f, 'utf8'))) add(p, 'changed since src/lastmod.json was written (run node build.mjs and commit the file)');
       if (dates.get(p) !== e.lastmod) add(p, `sitemap date ${dates.get(p)} is not the ledger's ${e.lastmod}`); }
     for (const k of Object.keys(L)) if (!indexable.has(k.length > 1 ? k.replace(/\/$/, '') : k)) add('src/lastmod.json', `lists ${k}, which is not an indexable page`); }
