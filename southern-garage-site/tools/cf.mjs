@@ -68,12 +68,17 @@ writeFileSync(join(OUT, '_redirects'), `# Old addresses from the GoHighLevel sit
 // otherwise be joined into one conflicting header (Cloudflare Pages joins, it does not override).
 const PIC_EXT = ['webp', 'avif', 'jpg', 'jpeg', 'png', 'svg', 'ico', 'gif', 'mp4', 'webm'], PIC_CACHE = 'public, max-age=86400, stale-while-revalidate=604800';
 { const other = files.map((f) => relative(SRC, f).split(sep).join('/')).filter((r) => /\.(bmp|tiff?|mov|ogv|heic)$/i.test(r)); if (other.length) throw new Error(`cf: a media file type has no cache rule: ${other[0]}`); }
+// Cloudflare also serves every build at <project>.pages.dev. Those copies are told to stay out of search engines, so only
+// southerngarage.com is ever indexed (the rule names the pages.dev host, so it never applies on the real domain).
 writeFileSync(join(OUT, '_headers'), `/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
 
 ${PIC_EXT.map((x) => `/*.${x}\n  Cache-Control: ${PIC_CACHE}`).join('\n\n')}
 
