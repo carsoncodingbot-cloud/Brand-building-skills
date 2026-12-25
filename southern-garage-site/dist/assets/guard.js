@@ -12,7 +12,7 @@ document.body.appendChild(i);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trap); else trap();
 G.trap = function () { var v = ''; try { [].forEach.call(document.querySelectorAll('input[name="' + HP + '"]'), function (i) { if (i.value) v = i.value; }); } catch (e) {} return v; };
-var loading = null, wid = null, box = null;
+var loading = null, box = null;
 function load(cb) {
 if (!KEY) return cb(false);
 if (window.turnstile) return cb(true);
@@ -26,26 +26,52 @@ s.onerror = function () { fin(false); }; document.head.appendChild(s);
 setTimeout(function () { fin(!!window.turnstile); }, 6000);
 } catch (e) { fin(false); }
 }
-G.warm = function () { load(function () {}); };
-G.token = function (cb) {
-var done = false, tm = null, errs = 0, fin = function (t) { if (done) return; done = true; clearTimeout(tm);
-try { if (wid !== null && window.turnstile) window.turnstile.remove(wid); } catch (e) {} wid = null; cb(t || ''); };
+var SEND_WAIT = 3500, GIVE_UP = 10000, FRESH = 240000;
+var st = null;   // the one running check: { wid, token, at, started, errs, dead, tick, waiters, onTick }
+function drop() { var o = st; st = null; if (o) { try { if (o.wid !== null && window.turnstile) window.turnstile.remove(o.wid); } catch (e) {} } }
+function wake(me) { var w = me.waiters; me.waiters = []; w.forEach(function (f) { try { f(); } catch (e) {} }); }
+function begin() {
+if (!KEY) return null;
+if (st && (st.dead || !st.token || Date.now() - st.at < FRESH)) return st;   // running, finished for good, or holding a fresh token
+drop();
+var me = st = { wid: null, token: '', at: 0, started: Date.now(), errs: 0, dead: false, tick: false, waiters: [], onTick: null };
 load(function (ok) {
-if (!ok || !window.turnstile) return fin('');
+if (st !== me) return;
+if (!ok || !window.turnstile) { me.dead = true; return wake(me); }
 try {
-tm = setTimeout(function () { fin(''); }, 12000);
 if (!box) { box = document.createElement('div'); box.style.cssText = 'position:fixed;left:0;bottom:0;z-index:2147483000'; document.body.appendChild(box); }
-if (wid !== null) { try { window.turnstile.remove(wid); } catch (e) {} wid = null; }   // a token works once: every send gets a fresh one
-wid = window.turnstile.render(box, { sitekey: KEY, appearance: 'interaction-only', 'retry-interval': 2000, callback: function (t) { fin(t); },
-'before-interactive-callback': function () { clearTimeout(tm); tm = setTimeout(function () { fin(''); }, 90000); },
-'error-callback': function () { if (++errs >= 2) fin(''); return true; }, 'timeout-callback': function () {}, 'unsupported-callback': function () { fin(''); } });
-} catch (e) { fin(''); }
+me.wid = window.turnstile.render(box, { sitekey: KEY, appearance: 'interaction-only', 'retry-interval': 2000,
+callback: function (t) { me.token = t || ''; me.at = Date.now(); wake(me); },
+'expired-callback': function () { me.token = ''; },
+'before-interactive-callback': function () { me.tick = true; if (me.onTick) me.onTick(); },
+'error-callback': function () { if (++me.errs >= 2) { me.dead = true; wake(me); } return true; },
+'timeout-callback': function () {}, 'unsupported-callback': function () { me.dead = true; wake(me); } });
+} catch (e) { me.dead = true; wake(me); }
 });
+return me;
+}
+G.warm = function () { begin(); };
+G.token = function (cb) {
+var me = begin(); if (!me) return cb('');
+if (me.dead && !me.token) { drop(); me = begin(); }   // an earlier try failed for good: a new send gets one new try
+var done = false, tm = null;
+function fin() {
+if (done) return; done = true; clearTimeout(tm); me.onTick = null;
+var t = (me.token && Date.now() - me.at < FRESH + 30000) ? me.token : '';
+if (st === me) drop();   // the token is spent (or was never made): the next send starts a new check
+cb(t);
+}
+if (me.token || me.dead) return fin();
+me.waiters.push(fin);
+me.onTick = function () { clearTimeout(tm); tm = setTimeout(fin, 90000); };
+if (me.tick) return me.onTick();
+tm = setTimeout(fin, Math.min(SEND_WAIT, Math.max(0, GIVE_UP - (Date.now() - me.started))));
 };
 G.stamp = function (payload, cb) {
 try { if (window.SG_TRACK && SG_TRACK.attr) { var a = SG_TRACK.attr(); for (var k in a) if (!(k in payload) || k === 'landing_page') payload[k] = a[k]; } } catch (e) {}
 payload[HP] = G.trap();
 G.token(function (t) { if (t) payload.cf_turnstile_token = t; cb(payload); });
 };
-document.addEventListener('focusin', function w(ev) { try { if (ev.target && ev.target.closest && ev.target.closest('#sg-pop,#sg-quote,.qcard')) { document.removeEventListener('focusin', w); G.warm(); } } catch (e) {} });
+function used(ev) { try { if (ev.target && ev.target.closest && ev.target.closest('#sg-pop,#sg-quote,.qcard')) G.warm(); } catch (e) {} }
+document.addEventListener('focusin', used); document.addEventListener('pointerdown', used, { passive: true });
 })();

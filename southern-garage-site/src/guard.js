@@ -30,7 +30,7 @@
   G.trap = function () { var v = ''; try { [].forEach.call(document.querySelectorAll('input[name="' + HP + '"]'), function (i) { if (i.value) v = i.value; }); } catch (e) {} return v; };
 
   // Turnstile: loaded the first time it is needed (a form is started or about to send), never on a plain page view.
-  var loading = null, wid = null, box = null;
+  var loading = null, box = null;
   function load(cb) {
     if (!KEY) return cb(false);
     if (window.turnstile) return cb(true);
@@ -44,26 +44,56 @@
       setTimeout(function () { fin(!!window.turnstile); }, 6000);
     } catch (e) { fin(false); }
   }
-  G.warm = function () { load(function () {}); };
-  // cb(token): '' when there is no key, or the check could not finish in time (the relay then decides; see TURNSTILE_MODE there).
-  // The check is given 12 seconds. If Cloudflare decides to show its tick box, the visitor gets up to 90 seconds to tick it.
-  // One error from the check does not end the wait: Cloudflare retries by itself (after 2 seconds here), and a token that
-  // arrives in time is used. A second error ends it, so a check that cannot work (wrong site, bad key) costs seconds, not 12.
-  // When the wait ends the check is taken off the page: nothing is left on screen, and nothing keeps running.
-  G.token = function (cb) {
-    var done = false, tm = null, errs = 0, fin = function (t) { if (done) return; done = true; clearTimeout(tm);
-      try { if (wid !== null && window.turnstile) window.turnstile.remove(wid); } catch (e) {} wid = null; cb(t || ''); };
+  // ---- The check itself. It starts in the background as soon as a form is touched, so by the time the visitor presses
+  // send the answer is normally already here and sending does not wait at all.
+  // Rules (a lead must never be held up or lost because of this check):
+  // - a token that is ready is used at once;
+  // - a check that is still running is given at most SEND_WAIT more, and never more than GIVE_UP in total since it began;
+  // - a check that cannot work (script blocked, two errors, unsupported browser) is not waited for at all;
+  // - only if Cloudflare is showing its tick box does the visitor get up to 90 seconds to tick it;
+  // - a token works once and for about five minutes: each send takes its own, and one older than FRESH is replaced.
+  // With no token the form still sends; the relay then decides (see TURNSTILE_MODE in functions/api/lead.js).
+  var SEND_WAIT = 3500, GIVE_UP = 10000, FRESH = 240000;
+  var st = null;   // the one running check: { wid, token, at, started, errs, dead, tick, waiters, onTick }
+  function drop() { var o = st; st = null; if (o) { try { if (o.wid !== null && window.turnstile) window.turnstile.remove(o.wid); } catch (e) {} } }
+  function wake(me) { var w = me.waiters; me.waiters = []; w.forEach(function (f) { try { f(); } catch (e) {} }); }
+  function begin() {
+    if (!KEY) return null;
+    if (st && (st.dead || !st.token || Date.now() - st.at < FRESH)) return st;   // running, finished for good, or holding a fresh token
+    drop();
+    var me = st = { wid: null, token: '', at: 0, started: Date.now(), errs: 0, dead: false, tick: false, waiters: [], onTick: null };
     load(function (ok) {
-      if (!ok || !window.turnstile) return fin('');
+      if (st !== me) return;
+      if (!ok || !window.turnstile) { me.dead = true; return wake(me); }
       try {
-        tm = setTimeout(function () { fin(''); }, 12000);
         if (!box) { box = document.createElement('div'); box.style.cssText = 'position:fixed;left:0;bottom:0;z-index:2147483000'; document.body.appendChild(box); }
-        if (wid !== null) { try { window.turnstile.remove(wid); } catch (e) {} wid = null; }   // a token works once: every send gets a fresh one
-        wid = window.turnstile.render(box, { sitekey: KEY, appearance: 'interaction-only', 'retry-interval': 2000, callback: function (t) { fin(t); },
-          'before-interactive-callback': function () { clearTimeout(tm); tm = setTimeout(function () { fin(''); }, 90000); },
-          'error-callback': function () { if (++errs >= 2) fin(''); return true; }, 'timeout-callback': function () {}, 'unsupported-callback': function () { fin(''); } });
-      } catch (e) { fin(''); }
+        me.wid = window.turnstile.render(box, { sitekey: KEY, appearance: 'interaction-only', 'retry-interval': 2000,
+          callback: function (t) { me.token = t || ''; me.at = Date.now(); wake(me); },
+          'expired-callback': function () { me.token = ''; },
+          'before-interactive-callback': function () { me.tick = true; if (me.onTick) me.onTick(); },
+          'error-callback': function () { if (++me.errs >= 2) { me.dead = true; wake(me); } return true; },
+          'timeout-callback': function () {}, 'unsupported-callback': function () { me.dead = true; wake(me); } });
+      } catch (e) { me.dead = true; wake(me); }
     });
+    return me;
+  }
+  G.warm = function () { begin(); };
+  // cb(token): '' when there is no key or no token could be had in the time allowed.
+  G.token = function (cb) {
+    var me = begin(); if (!me) return cb('');
+    if (me.dead && !me.token) { drop(); me = begin(); }   // an earlier try failed for good: a new send gets one new try
+    var done = false, tm = null;
+    function fin() {
+      if (done) return; done = true; clearTimeout(tm); me.onTick = null;
+      var t = (me.token && Date.now() - me.at < FRESH + 30000) ? me.token : '';
+      if (st === me) drop();   // the token is spent (or was never made): the next send starts a new check
+      cb(t);
+    }
+    if (me.token || me.dead) return fin();
+    me.waiters.push(fin);
+    me.onTick = function () { clearTimeout(tm); tm = setTimeout(fin, 90000); };
+    if (me.tick) return me.onTick();
+    tm = setTimeout(fin, Math.min(SEND_WAIT, Math.max(0, GIVE_UP - (Date.now() - me.started))));
   };
 
   G.stamp = function (payload, cb) {
@@ -72,6 +102,9 @@
     G.token(function (t) { if (t) payload.cf_turnstile_token = t; cb(payload); });
   };
 
-  // A form that is being started is about to need the check: fetch it early so sending does not wait.
-  document.addEventListener('focusin', function w(ev) { try { if (ev.target && ev.target.closest && ev.target.closest('#sg-pop,#sg-quote,.qcard')) { document.removeEventListener('focusin', w); G.warm(); } } catch (e) {} });
+  // A form that is being used is about to need the check: start it now, so sending does not wait. A tap counts as well as a
+  // focus (on an iPhone a tapped button does not take focus). Called again on later taps, it only does work when the token it
+  // holds has gone stale.
+  function used(ev) { try { if (ev.target && ev.target.closest && ev.target.closest('#sg-pop,#sg-quote,.qcard')) G.warm(); } catch (e) {} }
+  document.addEventListener('focusin', used); document.addEventListener('pointerdown', used, { passive: true });
 })();

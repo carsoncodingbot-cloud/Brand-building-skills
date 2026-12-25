@@ -333,6 +333,37 @@ try {
   await openPopup('/steel-barns');
   await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__done:not([hidden])', { timeout: 15000 }).catch(() => {}); await settle();
   eq([S.verify, S.crm.length, S.crm[0] && S.crm[0].body.relay_turnstile], [['GOOD-TOKEN'], 1, 'pass'], 'an early error from the check does not send the form without its token');
+  // ----- a lead is never held up by the check -----
+  // (a) the check starts while the form is being filled in, so the token is ready before send is pressed
+  await ctx.unroute('https://challenges.cloudflare.com/**'); delete S.env.TURNSTILE_MODE;
+  const tsStub = (body) => ctx.route('https://challenges.cloudflare.com/**', (route) => route.fulfill({ contentType: 'text/javascript', body: 'window.__tsN=0;window.turnstile={render:function(b,o){window.__tsN++;' + body + 'return "w"+window.__tsN},remove:function(){}};window.__sgTs&&window.__sgTs();' }));
+  const sendAndTime = async () => { const t0 = Date.now(); await page.click('#sg-pop .pop__cta'); await page.waitForSelector('#sg-pop .pop__done:not([hidden])', { timeout: 20000 }).catch(() => {}); const ms = Date.now() - t0; await settle(); return ms; };
+  await tsStub('setTimeout(function(){o.callback("GOOD-TOKEN")},40);');
+  S.crm.length = 0; S.verify.length = 0;
+  await openPopup('/steel-carports'); await page.waitForFunction(() => window.__tsN >= 1, null, { timeout: 5000 }).catch(() => {});
+  eq(await page.evaluate(() => window.__tsN), 1, 'the check has already run while the form was being filled in, before send is pressed');
+  { const ms = await sendAndTime();
+    eq([S.verify, S.crm.length, S.crm[0] && S.crm[0].body.relay_turnstile, await page.evaluate(() => window.__tsN)], [['GOOD-TOKEN'], 1, 'pass', 1], 'the ready token is used: delivered as "pass" with no second check');
+    ok(ms < 2500, `with the token ready, sending does not wait for the check (${ms} ms)`); }
+  // (b) a token goes stale after about five minutes: a form left open that long gets a new one at send, not a refused one
+  S.crm.length = 0; S.verify.length = 0;
+  await openPopup('/steel-garages'); await page.waitForFunction(() => window.__tsN >= 1, null, { timeout: 5000 }).catch(() => {}); await page.waitForTimeout(300);   // the token has arrived
+  await page.evaluate(() => { const real = Date.now.bind(Date); Date.now = () => real() + 6 * 60 * 1000; });
+  { await sendAndTime();
+    eq([await page.evaluate(() => window.__tsN), S.verify, S.crm.length, S.crm[0] && S.crm[0].body.relay_turnstile], [2, ['GOOD-TOKEN'], 1, 'pass'], 'a form left open six minutes: the stale token is replaced by a new one, lead delivered as "pass"'); }
+  // (c) the check never answers (a browser that Cloudflare keeps waiting): the lead is sent anyway, within a few seconds
+  await ctx.unroute('https://challenges.cloudflare.com/**'); await tsStub('');
+  S.crm.length = 0; S.meta.length = 0;
+  await openPopup('/commercial-steel-buildings');
+  { const ms = await sendAndTime();
+    eq([S.crm.length, S.crm[0] && S.crm[0].body.relay_turnstile, S.meta.length], [1, 'missing', 0], 'check never answers: the lead still reaches the CRM, marked "missing"');
+    ok(ms < 5500, `check never answers: the form waits at most a few seconds before sending (${ms} ms)`); }
+  // (d) the same, on a form that has been open longer than the check is ever given: no wait at all
+  S.crm.length = 0;
+  await openPopup('/steel-workshops'); await page.waitForTimeout(10300);
+  { const ms = await sendAndTime();
+    eq([S.crm.length, S.crm[0] && S.crm[0].body.relay_turnstile], [1, 'missing'], 'check never answered while the form was filled in: the lead is delivered');
+    ok(ms < 2500, `check never answered while the form was filled in: sending does not wait for it again (${ms} ms)`); }
   await ctx.unroute('https://challenges.cloudflare.com/**'); await page.unroute(isPage); S.env = browserEnv();
 
   // ===== the tracking script is blocked (an ad blocker): the lead must still arrive, and the server still tells Meta =====
