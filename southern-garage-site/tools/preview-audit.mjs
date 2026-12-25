@@ -1,7 +1,7 @@
 // node tools/preview-audit.mjs BASE_URL
 // Gate 2 audit of a deployed Southern Garage build (a Cloudflare *.pages.dev preview, or a local `wrangler pages dev`).
-// Read-only by default. It sends NO lead unless --leads is given. The lead probes it does send by default are ones the
-// relay refuses before anything is forwarded (wrong origin, no contact, hidden field filled in).
+// Read-only. It sends NO lead. The lead probes it sends are ones the relay refuses before anything is forwarded (wrong
+// origin, no contact, hidden field filled in).
 // Tag Manager, Analytics and the Meta pixel are blocked in the test browser, so no hit lands in the ad or analytics accounts.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -57,12 +57,13 @@ console.log('\n5a. Lead relay refuses what it should (nothing is forwarded by th
   r = await post('?f=quote', { name: 'x', phone: '2055550100' }, { origin: 'https://example.org' }); ok(r.status === 403, `post from another site -> ${r.status}`);
   r = await post('?f=quote', { name: 'x' }); ok(r.status === 400, `post with no phone or email -> ${r.status}`);
   r = await post('?f=quote', { name: 'x', phone: '2055550100', sg_leave_blank: 'robot' }); ok(r.status === 200, `robot trap filled in -> ${r.status} and dropped`);
-  // No token: with the person check enforced this is refused (403 turnstile). With no webhook saved it is 503. Either way nothing is forwarded.
-  r = await post('?f=quote', { name: 'Audit no token', email: 'audit@example.invalid' }); const j = await r.json().catch(() => ({}));
-  if (r.status === 403 && j.error === 'turnstile') ok(true, 'post with no person-check token -> 403 turnstile (enforced)');
-  else if (r.status === 503) note('post with no token -> 503 not-configured: the lead webhook secret is not set on this deployment yet');
-  else if (process.argv.includes('--leads')) note(`post with no token -> ${r.status} ${j.error || ''}`);
-  else ok(false, `post with no person-check token -> ${r.status} ${j.error || ''} (expected 403 turnstile once TURNSTILE_MODE=enforce and the keys are set). NOTE: this probe may have been forwarded.`); }
+  // No token. This probe is only safe where the person check is ENFORCED (the relay then refuses it, 403 turnstile). In the
+  // default never-block mode the relay forwards such a post to the CRM marked "missing", so the probe would land there as a
+  // contact: it is sent only when --enforced is given.
+  if (process.argv.includes('--enforced')) {
+    r = await post('?f=quote', { name: 'Audit no token', email: 'audit@example.invalid' }); const j = await r.json().catch(() => ({}));
+    ok(r.status === 403 && j.error === 'turnstile', `post with no person-check token -> ${r.status} ${j.error || ''} (403 turnstile expected when enforced)`);
+  } else note('no-token probe not sent: in never-block mode it would be forwarded to the CRM (pass --enforced only where TURNSTILE_MODE=enforce)'); }
 
 console.log('\n1. Ad click is remembered across pages, and the server sets the 90-day cookies');
 { const viaProxy = BASE.startsWith('https') && process.env.HTTPS_PROXY; const b = await chromium.launch(viaProxy ? { proxy: { server: process.env.HTTPS_PROXY } } : {}); const ctx = await b.newContext({ ignoreHTTPSErrors: !!viaProxy }); const page = await ctx.newPage();
