@@ -448,6 +448,10 @@ r = await post(base, { env: ENF }); eq([r.status, r.json.error, r.crm.length], [
 r = await post({ ...base, cf_turnstile_token: 'BAD' }, { env: ENF }); eq([r.status, r.crm.length], [403, 0], 'Turnstile in enforce mode, bad token: refused');
 r = await post({ ...base, cf_turnstile_token: 'BAD' }, { env: { ...TS, ...META } }); eq([r.status, r.crm.length, r.crm[0] && r.crm[0].body.relay_turnstile, r.meta.length], [200, 1, 'fail', 0], 'default mode, bad token: forwarded to the CRM marked "fail", NOT reported to Meta');
 r = await post({ ...base, cf_turnstile_token: 'GOOD-TOKEN' }, { env: { ...TS, ...META } }); eq([r.status, r.crm.length, r.crm[0] && r.crm[0].body.relay_turnstile, r.meta.length], [200, 1, 'pass', 1], 'Turnstile on, good token: forwarded as "pass" and reported to Meta');
+{ const q = await post({ ...base, name: '  Jane  Anne Smith ', city: 'Mc Calla', first_name: undefined, last_name: undefined, full_name: undefined }, { env: {} }); const b = (q.crm[0] || {}).body || {};
+  eq([b.first_name, b.last_name, b.full_name, b.city], ['Jane', 'Anne Smith', 'Jane Anne Smith', 'McCalla'], 'a form that sends only one name box: the CRM gets first, last and full name, and the town as people write it');
+  const k = await post({ ...base, name: 'Jane Smith', first_name: 'Janie', last_name: 'S', full_name: 'Jane Smith', city: 'Clanton' }, { env: {} }); const c = (k.crm[0] || {}).body || {};
+  eq([c.first_name, c.last_name, c.city], ['Janie', 'S', 'Clanton'], 'a form that already sends first and last name: they are passed on unchanged'); }
 r = await post(base, { env: { ...TS, ...META } }); eq([r.status, r.crm.length, r.crm[0] && r.crm[0].body.relay_turnstile, r.meta.length], [200, 1, 'missing', 0], 'default mode, no token: still forwarded to the CRM, marked "missing", NOT reported to Meta');
 S.verifyDown = true; r = await post({ ...base, cf_turnstile_token: 'GOOD-TOKEN' }, { env: TS }); S.verifyDown = false;
 eq([r.status, r.crm.length, r.crm[0] && r.crm[0].body.relay_turnstile], [200, 1, 'unverified'], 'Cloudflare\'s check unreachable: the lead is NOT lost, it is forwarded marked "unverified"');

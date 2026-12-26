@@ -163,7 +163,17 @@ export async function onRequestPost(context) {
   // CRM still has a key for this lead and Meta can still be told (there was no browser event to double it).
   if (typeof lead.event_id !== 'string' || !lead.event_id) lead.event_id = 'sg.srv.' + crypto.randomUUID();
 
-  const body = JSON.stringify({ ...lead, ...flat, ...relay });
+  // Two things every form's lead gets before it goes to the CRM, so a message built from it reads right:
+  // - first_name / last_name / full_name, split from the one name box (the quote and dealer forms send only "name"; a
+  //   greeting built from the full name reads "Hey there Jane Smith");
+  // - the town as people write it: the ZIP lookup uses the post office's spelling "Mc Calla", "Mc Donough"; it is McCalla.
+  const tidy = {};
+  { const full = String(lead.name || lead.full_name || '').replace(/\s+/g, ' ').trim(), parts = full ? full.split(' ') : [];
+    if (full && !String(lead.full_name || '').trim()) tidy.full_name = full;
+    if (full && !String(lead.first_name || '').trim()) tidy.first_name = parts[0];
+    if (full && !String(lead.last_name || '').trim() && !String(lead.first_name || '').trim()) tidy.last_name = parts.slice(1).join(' ');
+    if (typeof lead.city === 'string' && /\bMc [A-Z]/.test(lead.city)) tidy.city = lead.city.replace(/\bMc ([A-Z])/g, 'Mc$1'); }
+  const body = JSON.stringify({ ...lead, ...tidy, ...flat, ...relay });
   // two tries of at most 9 seconds each: with the person check that stays inside the form's own 25-second limit. Both tries
   // carry the same event_id, so if a slow CRM did take the first one, the CRM can drop the second (dedupe on event_id).
   const wait = Math.min(Number(env.CRM_TIMEOUT_MS) > 0 ? Number(env.CRM_TIMEOUT_MS) : 8000, 9000);
