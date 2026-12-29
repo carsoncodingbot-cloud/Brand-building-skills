@@ -21,7 +21,7 @@ export const LI = {
   storms: s('<path d="M9.6 14.2H7.2a3.3 3.3 0 01-.1-6.47 5.4 5.4 0 0110.5-1.1 3.8 3.8 0 01-.5 7.57h-.9"/><path class="o" d="M13.8 10.4L9 16.8h3.6l-1.4 4.8 6-7.2h-3.6l1.8-4z"/><path d="M13.8 10.4L9 16.8h3.6l-1.4 4.8 6-7.2h-3.6l1.8-4z"/>'),
   heat: s('<circle class="o" cx="12" cy="12" r="4.3"/><circle cx="12" cy="12" r="4.3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>'),
   flood: s(`<path class="o" d="${BAND}"/><path d="M6.6 10.2L12 5.2l5.4 5M8.2 9v3.4M15.8 9v3.4"/><path d="${BAND}"/><path d="M5.8 21.2h3M12 21.2h6.2"/>`),
-  // One crew, one invoice (slab page, about, financing)
+  // Slab and building on one quote (slab page, about, financing)
   invoice: s('<rect class="o" x="9" y="16" width="7" height="2.7" rx=".6"/><path d="M6 2.8h8.6L19 7.2v14H6z"/><path d="M14.6 2.8v4.4H19M9 10.4h7M9 13.2h7"/>'),
   layout: s('<path class="o" d="M3 4.6h8.6v8H3z"/><rect x="3" y="4.6" width="18" height="14.8" rx=".8"/><path d="M11.6 4.6v8H3M11.6 16.4v3M16.4 12.6H21"/>'),
   answer: s('<path class="o" d="M4 4.4h16V16h-8.6L7 19.8V16H4z"/><path d="M4 4.4h16V16h-8.6L7 19.8V16H4z"/><path d="M8.5 10.2l2.4 2.4 4.6-4.8"/>'),

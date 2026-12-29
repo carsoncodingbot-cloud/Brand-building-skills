@@ -13,6 +13,20 @@
 (function () {
   var C = window.SG_CONFIG || {}, KEY = C.turnstile || '', G = window.SG_GUARD = {};
   var HP = 'sg_leave_blank';
+  // A second field of the same kind, inside the quote form and the popup (written by the build, lib.mjs): company_website.
+  // It is off screen, not display:none, so a browser's autofill could reach it. A value the browser's own autofill put there
+  // is NOT a robot: it is ignored and wiped, so a real customer can never be dropped because of it.
+  var HP2 = 'company_website';
+  function hp2() {
+    var v = '';
+    try { [].forEach.call(document.querySelectorAll('input[name="' + HP2 + '"]'), function (i) {
+      if (!i.value) return;
+      var auto = false; try { auto = i.matches(':autofill'); } catch (e) {} if (!auto) { try { auto = i.matches(':-webkit-autofill'); } catch (e) {} }
+      if (auto) { i.value = ''; return; }
+      v = i.value;
+    }); } catch (e) {}
+    return v;
+  }
 
   // The hidden field is added here, once, at the end of the page (not inside a form, so no form's layout or styling can
   // change). display:none, no tab stop, no autofill: a person cannot reach it; a robot filling in every input does.
@@ -27,7 +41,7 @@
     } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trap); else trap();
-  G.trap = function () { var v = ''; try { [].forEach.call(document.querySelectorAll('input[name="' + HP + '"]'), function (i) { if (i.value) v = i.value; }); } catch (e) {} return v; };
+  G.trap = function () { var v = ''; try { [].forEach.call(document.querySelectorAll('input[name="' + HP + '"]'), function (i) { if (i.value) v = i.value; }); } catch (e) {} return v || hp2(); };
 
   // Turnstile: loaded the first time it is needed (a form is started or about to send), never on a plain page view.
   var loading = null, box = null;
@@ -98,6 +112,7 @@
 
   G.stamp = function (payload, cb) {
     try { if (window.SG_TRACK && SG_TRACK.attr) { var a = SG_TRACK.attr(); for (var k in a) if (!(k in payload) || k === 'landing_page') payload[k] = a[k]; } } catch (e) {}
+    payload[HP2] = hp2();
     payload[HP] = G.trap();
     G.token(function (t) { if (t) payload.cf_turnstile_token = t; cb(payload); });
   };

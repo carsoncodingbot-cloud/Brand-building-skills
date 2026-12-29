@@ -114,7 +114,7 @@ export const REVIEWS = [
 ];
 
 // Rating summary as stated on the live site. Keep in step with the real Google listing.
-export const RATING = { value: '4.8', count: '345+', source: 'Google' };
+export const RATING = { value: '4.8', count: '348+', source: 'Google' };
 
 // Real job posts from the company's Facebook page (photos cached locally).
 export const BUILDS = [
@@ -187,13 +187,13 @@ export const JOBS = {
    "img": "/builds/00.webp",
    "date": "2026-09-27",
    "url": "https://www.facebook.com/122163993470886443/posts/122202761180886443",
-   "text": "Steel building and concrete slab in Athens, Georgia.\n\nThe customer wanted one company to handle everything instead of hiring a concrete contractor and a building company separately. Our crew did both. Slab first, then the building, one crew and one invoice.\n\nThese photos are from the drone after we wrapped up.\n\nIf you have land and a building in mind, text your ZIP to (205) 941-6115 and we'll send you a written price, usually the same day."
+   "text": "Steel building and concrete slab in Athens, Georgia.\n\nThe customer wanted one company to handle everything instead of hiring a concrete contractor and a building company separately. Our crew did both. Slab first, then the building, on one invoice.\n\nThese photos are from the drone after we wrapped up.\n\nIf you have land and a building in mind, text your ZIP to (205) 941-6115 and we'll send you a written price, usually the same day."
   },
   {
    "img": "/builds/01.webp",
    "date": "2026-09-27",
    "url": "https://www.facebook.com/122163993470886443/posts/122202760730886443",
-   "text": "This is the crew that built the Athens job.\n\nThey poured the slab, then came back and put the building up on it. The customer dealt with one crew and paid one bill, which is what he wanted from the start.\n\nIf you have questions about a project of your own, text us at (205) 941-6115."
+   "text": "This is the crew that built the Athens job.\n\nThey poured the slab, then came back and put the building up on it. The customer dealt with one company and paid one bill, which is what he wanted from the start.\n\nIf you have questions about a project of your own, text us at (205) 941-6115."
   },
   {
    "img": "/builds/02.webp",
@@ -207,7 +207,7 @@ export const JOBS = {
    "img": "/builds/05.webp",
    "date": "2026-08-25",
    "url": "https://www.facebook.com/122163993470886443/posts/122197738652886443",
-   "text": "Just wrapped this one up outside Huntsville. It had a little of everything on it — 30x50x12, lean-to running the whole 50 foot side, concrete, 2 inch insulation, three roll up doors and a walk in.\n\nWe handled all of it. One crew, one invoice.\n\nIf you've been trying to line up a project like this with two or three different contractors, this is exactly why we do it this way.\n\nText us what you're wanting to build and we'll get you a real number in writing — usually same day. (205) 941-6115"
+   "text": "Just wrapped this one up outside Huntsville. It had a little of everything on it — 30x50x12, lean-to running the whole 50 foot side, concrete, 2 inch insulation, three roll up doors and a walk in.\n\nWe handled all of it. One invoice.\n\nIf you've been trying to line up a project like this with two or three different contractors, this is exactly why we do it this way.\n\nText us what you're wanting to build and we'll get you a real number in writing — usually same day. (205) 941-6115"
   },
   {
    "img": "/builds/06.webp",

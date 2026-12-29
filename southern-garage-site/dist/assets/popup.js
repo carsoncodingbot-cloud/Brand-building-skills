@@ -60,25 +60,29 @@ setTimeout(function () { ready = true; tryOpen(); window.addEventListener('scrol
 }
 function showErr(m) { err.textContent = m; err.classList.add('is-vis'); }
 $$('input').forEach(function (i) { i.addEventListener('input', function () { i.classList.remove('is-bad'); err.classList.remove('is-vis'); }); });
-function tracking() { var o = {}; try { if (window.SG_TRACK && SG_TRACK.attr) return SG_TRACK.attr(); } catch (e) {} try { var q = new URLSearchParams(location.search); ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach(function (k) { if (q.get(k)) o[k] = q.get(k); }); o.landing_page = location.href.split('?')[0]; } catch (e) {} return o; }
+function tracking() { var o = {}; try { if (window.SG_TRACK && SG_TRACK.attr) return SG_TRACK.attr(); } catch (e) {} try { var q = new URLSearchParams(location.search); ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'wbraid', 'gbraid'].forEach(function (k) { if (q.get(k)) o[k] = q.get(k); }); o.landing_page = location.href.split('?')[0]; } catch (e) {} return o; }
+function cleanPhone(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1); if (d.length !== 10 || /^(\d)\1{9}$/.test(d) || d === '1234567890' || /^[01]/.test(d)) return ''; return d; }
+var AREA_HOME = ['AL', 'TN'], AREA_17 = ['GA', 'FL', 'LA', 'NC', 'SC', 'VA', 'WV', 'KY', 'OH', 'IN', 'TX', 'OK', 'KS', 'MO', 'AR'];
+function areaOf(geo) { var ab = String((geo && geo.state_abbr) || '').toUpperCase(); if (!/^[A-Z]{2}$/.test(ab)) return ''; return AREA_HOME.indexOf(ab) >= 0 ? 'AL_TN_PRIMARY' : AREA_17.indexOf(ab) >= 0 ? 'SERVICE_AREA_17' : 'OUT_OF_AREA'; }
 function lookupZip(zip, cb) { var d = false; function fin(v) { if (!d) { d = true; cb(v || {}); } } try { var t = setTimeout(function () { fin({}); }, 2500); fetch('https://api.zippopotam.us/us/' + zip).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { clearTimeout(t); var p = j && j.places && j.places[0]; fin(p ? { city: p['place name'], state: p['state'], state_abbr: p['state abbreviation'] } : {}); }).catch(function () { clearTimeout(t); fin({}); }); } catch (e) { fin({}); } }
 form.addEventListener('submit', function (e) {
 e.preventDefault();
-var f = { name: form.name, phone: form.phone, email: form.email, zip: form.zip }, v = { name: f.name.value.trim(), phone: f.phone.value.replace(/\D/g, ''), email: f.email.value.trim(), zip: f.zip.value.trim() }, bad = null;
+var f = { name: form.name, phone: form.phone, email: form.email, zip: form.zip }, v = { name: f.name.value.trim(), phone: cleanPhone(f.phone.value), email: f.email.value.trim(), zip: f.zip.value.trim() }, bad = null;
 function mark(el, m) { el.classList.add('is-bad'); bad = bad || m; }
 if (v.name.length < 2) mark(f.name, 'Please enter your name.');
-if (v.phone.length < 10) mark(f.phone, 'Please enter a valid phone number.');
+if (!v.phone) mark(f.phone, 'Please enter a valid phone number.');
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) mark(f.email, 'Please enter a valid email.');
 if (!/^\d{5}$/.test(v.zip)) mark(f.zip, 'Please enter your 5-digit ZIP.');
 if (bad) return showErr(bad);
 var ctaText = $('.pop__ctal').textContent;
 btn.disabled = true; $('.pop__ctal').textContent = 'Sending…'; err.classList.remove('is-vis');
 lookupZip(v.zip, function (geo) {
-var hook = PC.webhook || CFG.webhook, nm = v.name.split(' ');
+var hook = PC.webhook || CFG.webhook, nm = v.name.split(' '), area = areaOf(geo);
+if (area === 'OUT_OF_AREA') { btn.disabled = false; $('.pop__ctal').textContent = ctaText; f.zip.classList.add('is-bad'); return showErr('We currently build in 17 states and do not service ' + String(geo.state || 'that area').replace(/[&<>"]/g, '') + ' yet.'); }
 if (!formTid) { try { if (window.SG_TRACK) formTid = SG_TRACK.ids(); } catch (e) {} }
 if (!formTid) formTid = { event_id: 'sg.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10) };   /* tracking blocked: still one id per form, so a retry is the same lead */
 var tid = formTid;
-var payload = Object.assign({}, v, geo, tracking(), tid, { full_name: v.name, first_name: nm[0], last_name: nm.slice(1).join(' '), postal_code: v.zip, page: location.href, source: PC.source || 'Southern Garage Popup, Building Experts' });
+var payload = Object.assign({}, v, geo, tracking(), tid, { full_name: v.name, first_name: nm[0], last_name: nm.slice(1).join(' '), postal_code: v.zip, page: location.href, source: PC.source || 'Southern Garage Popup, Building Experts', service_area_status: area });
 if (endsAt) payload.offer = OF.name + ': ' + OF.line;
 function done(sent) { $('.pop__main').hidden = true; $('.pop__done').hidden = false; if (sent !== true || (window.SG_GUARD && SG_GUARD.trap())) return; try { if (window.SG_TRACK) SG_TRACK.lead('popup', tid.event_id); else if (window.fbq) fbq('track', 'Lead'); } catch (e) {} }
 function fail() {
