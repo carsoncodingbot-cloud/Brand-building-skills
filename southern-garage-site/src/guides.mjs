@@ -90,7 +90,7 @@ ${ill('ill-open-lean-to-tan', 'Tan steel garage with a Burnished Slate roof and 
 <h2 id="slab">What goes under it</h2>
 <p>If the lean-to is enclosed, pour it as one slab with the building, the way the Huntsville job was done. If it is open and only for parking, it can sit on a slab or on ground anchors. <a href="/blog/slab-footing-or-gravel/">Our floor guide compares the choices</a>, and <a href="/concrete-slabs/">our own crew pours the concrete</a> when you want one company to do both.</p>
 <h2 id="when">With the building, or later?</h2>
-<p>With the building. Done together it is one delivery, one crew visit and one pour. Done later it is a second delivery and a second trip, plus new concrete poured against a slab that has already cured. Nothing about the second trip is cheaper.</p>
+<p>With the building. Done together it is one delivery, one trip and one pour. Done later it is a second delivery and a second trip, plus new concrete poured against a slab that has already cured. Nothing about the second trip is cheaper.</p>
 <h2 id="carport">What people mean by a “lean-to carport”</h2>
 <p>People use the phrase for two things: an open lean-to on the side of a garage or shop, like the one above, and a single-slope cover fixed to the side of a house. We build the first kind as part of a steel building we set. If you want a cover against an existing house or building, call us at <a href="${SITE.phoneHref}">${SITE.phone}</a> first, because how it attaches to the old structure has to be looked at.</p>
 <h2 id="permit">Permits and property lines</h2>

@@ -31,7 +31,7 @@ const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return
 const pathOf = (f) => { const r = relative(DIST, f).split(sep).join('/'); return r === 'index.html' ? '/' : '/' + r.replace(/\/index\.html$/, '').replace(/\.html$/, ''); };
 const files = walk(DIST).filter((f) => f.endsWith('.html'));
 const BANNED = [[/\b20[- ]year\b/i, '20-year (the warranty is 15-year)'], [/gadsden\s+hwy/i, 'the old Birmingham address'], [/barndominium/i, 'barndominium'], [/NEEDS PRICE|\bTBD\b|\bTODO\b/, 'a placeholder'],
-  [/guaranteed best price/i, 'a best-price guarantee'], [new RegExp(['lead' + 'connectorhq\\.com', 'hooks\\.zap' + 'ier\\.com', 'msgsndr\\.com/hooks'].join('|'), 'i'), 'a webhook address'], [/lorem ipsum/i, 'filler text']];
+  [/guaranteed best price/i, 'a best-price guarantee'], [/poured by us/i, '"poured by us" (Claims Ledger, Dec 28 2026)'], [/\bone crew\b/i, '"one crew" (Claims Ledger, Dec 28 2026)'], [/\blimited[- ]time\b|\bhurry\b|\bact now\b/i, 'fake urgency'], [new RegExp(['lead' + 'connectorhq\\.com', 'hooks\\.zap' + 'ier\\.com', 'msgsndr\\.com/hooks'].join('|'), 'i'), 'a webhook address'], [/lorem ipsum/i, 'filler text']];
 const count = String(RATING.count), tel = SITE.phoneHref;
 const errs = [], add = (p, m) => errs.push(`${p}  ${m}`);
 const titles = new Map(), descs = new Map(), indexable = new Set();

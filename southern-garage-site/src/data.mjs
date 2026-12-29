@@ -8,6 +8,7 @@ export const SITE = {
   domain: 'https://southerngarage.com',
   phone: '(205) 941-6115',
   phoneHref: 'tel:+12059416115',
+  installCount: '2,600+',   // owner's Claims Ledger (Dec 28 2026). Shown as "2,600+ Installs"; never a different number.
   smsHref: 'sms:+12059416115',
   street: '707 Newport Avenue',
   city: 'Clanton',
@@ -110,12 +111,12 @@ export const PHOTOS = {
 // ---------- Building types ----------
 export const TYPES = [
   { slug: 'steel-garages', name: 'Steel garages', short: 'Garages', blurb: 'Single, double and triple-bay garages', photo: 'garage', quiz: 'Garage',
-    h1: 'Custom Steel Garages', title: 'Metal Garage Buildings with Slab', open: '24x30', lead: 'One-, two- and three-bay steel garages with your choice of doors, windows, roof style and colors: slab, steel, delivery and install on one invoice.',
+    h1: 'Custom Steel Garages', title: 'Metal Garages & Steel Garage Buildings', hero: 'Metal garages &amp; steel garage buildings, built on your land.', open: '30x35', lead: 'Metal garages with your choice of doors, windows, roof style and colors. We come to your property. Delivered and installed in the price by our own crew, with the slab and building on one quote.',
     why: ['Roll-up or carriage-style garage doors, walk-in doors and windows placed where you want them.', 'Regular, A-frame or vertical roof styles in your choice of colors.', 'Delivered and installed by our crew.'],
     sizes: ['30x35', '30x40', '30x50'],
-    faq: [['How wide is a two-car steel garage?', 'Most two-car garages are 20–24 feet wide; a triple-bay is typically 26–30 feet wide. Length depends on whether you want workshop or storage space behind the vehicles.'], ['Can I add a workshop area to a garage?', 'Yes. Many owners choose a longer building, for example 30 by 50, so the vehicles park in front and the back third works as a shop.'], ['Is this a metal garage kit?', 'No. A kit is the steel shipped to you to put up yourself. We deliver the building and our crew installs it, and the same crew can pour the concrete slab. See how <a href="/steel-garage-kits/">steel garage kits</a> compare with an installed building.'], ['What does prefab mean for a metal garage?', 'Prefab means the frame and panels are made at the manufacturer to your order, then delivered and put up on your land. With us, delivery and install are part of the price.']] },
+    faq: [['How wide is a two-car steel garage?', 'Most two-car garages are 20–24 feet wide; a triple-bay is typically 26–30 feet wide. Length depends on whether you want workshop or storage space behind the vehicles.'], ['Can I add a workshop area to a garage?', 'Yes. Many owners choose a longer building, for example 30 by 50, so the vehicles park in front and the back third works as a shop.'], ['Is this a metal garage kit?', 'No. A kit is the steel shipped to you to put up yourself. We deliver the building and our own crew installs it, and the concrete slab can go on the same quote. See how <a href="/steel-garage-kits/">steel garage kits</a> compare with an installed building.'], ['What does prefab mean for a metal garage?', 'Prefab means the frame and panels are made at the manufacturer to your order, then delivered and put up on your land. With us, delivery and install are part of the price.']] },
   { slug: 'steel-workshops', name: 'Steel workshops', short: 'Workshops', blurb: 'Clear-span, work-ready shops', photo: 'workshop', quiz: 'Workshop / Shop',
-    h1: 'Custom Steel Workshops & Shops', title: 'Metal Shop Buildings & Workshops', open: '30x50', lead: 'Clear-span steel workshops with no posts in your way. Room for lifts, benches, welders and equipment, with the height to use them.',
+    h1: 'Custom Steel Workshops & Shops', title: 'Metal Shop Buildings & Workshops', hero: 'Metal shop buildings &amp; steel workshops, built on your land.', open: '30x50', lead: 'Clear-span metal shop buildings with no posts in your way, and room for lifts, benches, welders and equipment. We come to you. Delivered and installed on your property by our own crew.',
     why: ['Clear-span framing means the whole floor is usable.', 'Taller walls and larger doors for lifts, equipment and trucks.', 'Insulation-ready, and quoted with the slab so it is one number.'],
     sizes: ['30x50', '30x60', '40x60'],
     faq: [['How tall should a workshop be?', 'Check the clearance your lift or equipment needs, then add room above it. Many two-post lifts need 12 feet or more, so a 14-foot wall is common for shops.'], ['What door size do I need?', 'A 10 by 10 door fits most cars and pickups. Taller trucks, equipment and RVs often need 12 by 12 or larger.']] },
@@ -125,12 +126,12 @@ export const TYPES = [
     sizes: ['30x20', '30x60', '40x60'],
     faq: [['What is a raised-center barn?', 'A raised-center barn has a taller center aisle with lower side sections, so equipment and hay can move through the middle while stalls or storage sit to the sides.']] },
   { slug: 'steel-carports', name: 'Steel carports', short: 'Carports', blurb: 'Open-air steel cover', photo: 'carport', quiz: 'Carport',
-    h1: 'Steel Carports', lead: 'Open-air steel cover for trucks, cars, boats and equipment. Installed on your site by our crew.',
+    h1: 'Steel Carports', title: 'Metal Carports Delivered & Installed', hero: 'Metal carports, delivered &amp; installed on your property.', openCarport: 'carport-24x40', lead: 'Metal carports for trucks, cars, boats and equipment. We come to you. Delivered and installed in the price by our own crew.',
     why: ['Open sides for easy access and airflow.', 'Sized for one vehicle up to a full row of equipment.', 'Can be enclosed later as a garage.'],
     sizes: [],
     faq: [['How much does a 24x40 metal carport cost?', 'A 24×40 carport on 12-foot legs is typically $7,399 plus tax, delivered and installed. These are typical prices, not a quote. Your exact price depends on where the building goes. Price effective December 13, 2026.'], ['Do your carports have posts in the middle?', 'No. Our standard carports are a clear span: one row of legs down each side and nothing in the middle, so you can park anywhere under the roof.'], ['How tall can a carport be?', 'The carports on this page stand on 12-foot legs or 16-foot legs. The 16-foot ones come with double legs or double ladder legs.'], ['Do I need a concrete slab for a carport?', 'Not always. Many carports are anchored to a prepared gravel or concrete pad. We tell you which one fits your site when we quote it.']] },
   { slug: 'rv-covers', name: 'RV & boat covers', short: 'RV & boat covers', blurb: 'Tall, wide, covered', photo: null, quiz: 'Garage',
-    h1: 'Steel RV & Boat Covers', lead: 'Extra-tall, extra-wide steel covers sized for motorhomes, trailers and boats. Open or enclosed.',
+    h1: 'Steel RV & Boat Covers', title: 'Metal RV Carports & Steel RV Covers', hero: 'Metal RV carports &amp; covers, built on your property.', openCarport: 'carport-30x50x16-double-legs', lead: 'Metal RV carports and camper carports sized for motorhomes, trailers and boats, open or enclosed. We come to your property. Installed by our own crew.',
     why: ['Clearance sized to your rig, not a generic default.', 'Open-front or fully enclosed.', 'Steel construction that stands up to sun, rain and hail.'],
     sizes: [],
     faq: [['How tall does an RV cover need to be?', 'Measure the highest point of your RV including roof units, then add at least a foot of clearance. Class A motorhomes often need 14 feet or more of door height.']] },
@@ -207,7 +208,7 @@ export const REDIRECTS = [
   ['/alabama', '/steel-buildings/alabama/'], ['/alabama-803069', '/steel-buildings/alabama/'], ['/texas', '/steel-buildings/texas/'],
   ['/louisiana', '/steel-buildings/louisiana/'], ['/kansas', '/steel-buildings/kansas/'], ['/arkansas', '/steel-buildings/arkansas/'], ['/location1', '/service-areas/'],
   ['/dealerprogram', '/dealer-program/'], ['/about', '/about/'], ['/contact', '/contact/'],
-  ['/25x40-steel-garage-overview', '/sizes-and-prices/'],   // owner decision Dec 28 2026: no 25x40 page, so it goes to sizes and prices (see the note in src/redirects.json)
+  ['/25x40-steel-garage-overview', '/sizes-and-prices/'], ['/steel-buildings/25x40', '/sizes-and-prices/'],   // owner decision Dec 28 2026: no 25x40 page, so it goes to sizes and prices (see the note in src/redirects.json)
 ];
 
 // ---------- States: the 17 states Southern Garage installs in (confirmed by the owner) ----------
@@ -267,7 +268,7 @@ export const POSTS = [
     body: `<p>Steel building quotes look alike and are not. Use these ten questions to compare them, and write the answers down. A good builder will be glad you asked.</p>
 <h2>1. Is the slab in the number?</h2><p>The concrete is a major cost and the line most quotes leave out. A straight answer names the thickness and footing (for us, a 4″ slab with an 8″ × 8″ turn-down footing) and says whether it is on the same invoice.</p>
 <h2>2. Is delivery included?</h2><p>Ask for delivery to your exact address, not “delivery available.”</p>
-<h2>3. Who installs it?</h2><p>The company that sold it, or a stranger they hand you to? One crew from slab to install means one party accountable.</p>
+<h2>3. Who installs it?</h2><p>The company that sold it, or a stranger they hand you to? The slab and the building on one quote means one company accountable.</p>
 <h2>4. What gauge are the frame and panels?</h2><p>Lower numbers are thicker steel. Ask for the frame and the panel gauge separately. <a href="/blog/steel-gauge-explained/">Here is what the numbers mean.</a></p>
 <h2>5. Are the drawings engineer-stamped, and for what loads?</h2><p>Wind and snow loads depend on where you build. Ask whether the stamped drawings are a standard set or made for your exact site, which loads they are rated for, and what each one costs. Your permit office says which one it needs.</p>
 <h2>6. What roof load and wind rating are standard?</h2><p>You should get numbers, not adjectives.</p>
@@ -305,7 +306,7 @@ export const POSTS = [
 <h2>Gravel pads and earth anchors</h2><p>Lighter structures like carports can often be anchored to a compacted gravel pad with earth anchors driven into the ground. Whether that is allowed for your building depends on its size, your soil and local code.</p>
 <h2>Site prep matters</h2><p>The ground has to be level, compacted and accessible. Slope, trees, soft soil and tight access all add work before a single anchor goes in.</p>
 <h2>Cure time</h2><p>Concrete needs time to cure before heavy loads go on it. Your installer should schedule the building install after the slab has cured.</p>
-<h2>Ask this</h2><p>When you compare quotes: is the slab in the number, who pours it, and who is responsible if it is not level? One crew and one invoice for the slab and the steel removes that gap. <a href="/how-its-built/">See how it all goes together.</a></p>` },
+<h2>Ask this</h2><p>When you compare quotes: is the slab in the number, who pours it, and who is responsible if it is not level? The slab and the building on one quote removes that gap. <a href="/how-its-built/">See how it all goes together.</a></p>` },
   { slug: 'clear-span-vs-post-frame', short: 'A clear-span steel building has no posts inside, so the whole floor is usable. A post-frame building stands on posts and often costs less up front, but the posts can limit how you use the floor.', photo: 's30x60', seo: 'Metal Building vs Pole Barn: Clear-Span Steel vs Post-Frame', title: 'Metal building vs. pole barn: clear-span steel and post-frame compared', date: '2026-12-10', read: 4,
     desc: 'A clear-span metal building has no posts inside. A pole barn stands on posts set in the ground. How the two compare for garages, shops and barns.',
     body: `<p>If you are shopping for a garage, shop or barn, you will see two common construction styles: a clear-span metal building and a post-frame building, which most people call a pole barn. They look similar from the road and behave very differently.</p>

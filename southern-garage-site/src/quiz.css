@@ -137,3 +137,13 @@
 .sgq .qopt--pick.picked .qpick__go,.sgq .qopt--pick.was .qpick__go{background:var(--t1)}
 .sgq .qopt--pick.picked .qpick__go svg,.sgq .qopt--pick.was .qpick__go svg{color:#fff}
 @media(prefers-reduced-motion:reduce){.sgq .qpick__go{transition:none}}
+/* building only / building + concrete slab: a two-way switch above the sizes (and above the ZIP on a size page) */
+.sgq .qslab{display:grid;grid-template-columns:1fr 1fr;margin:0 0 12px;border:2px solid var(--t1);border-radius:13px;overflow:hidden;background:#fff}
+.sgq .qslab__b{min-height:46px;padding:8px 10px;background:#fff;border:0;border-radius:0;font:800 13.5px/1.2 Montserrat,sans-serif;color:var(--t2);cursor:pointer;transition:background .15s,color .15s}
+.sgq .qslab__b+.qslab__b{border-left:2px solid var(--t1)}
+.sgq .qslab__b.on{background:var(--t1);color:#fff}
+.sgq .qslab__b:focus-visible{outline:3px solid var(--orange);outline-offset:-4px}
+.sgq .qopt--alt{justify-content:center;min-height:50px;font-size:14px;color:var(--t2);text-align:center}
+@media(max-width:380px){.sgq .qslab__b{font-size:12.5px;padding:8px 6px}}
+/* the second robot trap (company_website): off screen, never display:none; see guard.js */
+.sg-hp{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}

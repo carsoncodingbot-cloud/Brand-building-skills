@@ -11,6 +11,7 @@
 //   GHL_DEALER_WEBHOOK_URL   (secret) the dealer form's webhook (optional; falls back to the quote form's)
 //   LEAD_ALLOWED_HOSTS       optional, comma separated; extra hosts allowed to post (a preview address, for a test)
 //   TURNSTILE_SECRET_KEY     (secret) optional. When set, every post must carry a valid Cloudflare Turnstile token.
+//                            CF_TURNSTILE_SECRET_KEY is accepted as the same thing.
 //                            Not set (local preview, tests): the check is skipped and everything else works.
 //   TURNSTILE_MODE           optional. Default ("flag"): a post with no token or a bad one is STILL forwarded to the CRM,
 //                            marked relay_turnstile=missing|fail, and is not reported to Meta. No real customer is ever
@@ -27,7 +28,11 @@
 // Rules this file keeps:
 // - The form shows "sent" only on a 2xx answer. Anything else shows its "that didn't send, call or text us" line, so a lead
 //   is never dropped silently: if a secret is missing or the CRM does not answer, the customer is told to call.
-// - A robot that fills in the hidden field (sg_leave_blank) is answered "ok" and nothing is forwarded.
+// - A robot that fills in a hidden field (sg_leave_blank or company_website) is answered "ok" and nothing is forwarded.
+// - A phone number that cannot be real (not ten digits, one digit repeated, 1234567890, an area code starting 0 or 1) and a
+//   ZIP that is not five digits are refused on the quote form and the popup; the form then shows its error.
+// - Every lead is marked with where it came from (lead_source_tag) and whether its state is one we build in
+//   (service_area_status), worked out here again so the CRM never depends on what a browser claimed.
 // - Meta is told only after the CRM has taken the lead, in the background (waitUntil): a slow or failing Meta call can never
 //   delay or break the customer's "sent" or the CRM delivery.
 // - Money rule: the value sent to Meta is never the building's price or anything derived from it. Real profit per sale
@@ -53,11 +58,12 @@ export function cleanTouch(t) {
 // Cloudflare Turnstile. Returns 'off' (no secret set), 'pass', 'fail', 'missing' (no token) or 'unverified' (Cloudflare's
 // check could not be reached; the lead is not thrown away for that).
 export async function turnstile(token, env, ip) {
-  if (!env.TURNSTILE_SECRET_KEY) return 'off';
+  const secret = env.TURNSTILE_SECRET_KEY || env.CF_TURNSTILE_SECRET_KEY;
+  if (!secret) return 'off';
   if (!token || typeof token !== 'string' || token.length > 2048) return 'missing';
   const t = withTimeout(5000);
   try {
-    const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token }); if (ip) body.set('remoteip', ip);
+    const body = new URLSearchParams({ secret, response: token }); if (ip) body.set('remoteip', ip);
     const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body, signal: t.signal });
     if (!r.ok) return 'unverified';
     const j = await r.json();
@@ -111,6 +117,26 @@ async function sendMeta(ev, env) {
   } catch (e) { console.log('lead relay: Meta could not be reached'); } finally { t.done(); }
 }
 
+// A real US number, as ten digits: a leading 1 is dropped; one digit repeated, 1234567890 and an area code starting 0 or 1 are not numbers.
+export function cleanPhone(v) {
+  let d = String(v == null ? '' : v).replace(/\D/g, '');
+  if (d.length === 11 && d[0] === '1') d = d.slice(1);
+  if (d.length !== 10 || /^(\d)\1{9}$/.test(d) || d === '1234567890' || /^[01]/.test(d)) return '';
+  return d;
+}
+// Which ad account the lead belongs to, from the campaign name: "sg-..." is ours, "mm-..." is Mark's.
+export function leadSourceTag(lead) {
+  const c = String(lead.utm_campaign || '').toLowerCase();
+  return c.startsWith('sg-') ? 'google-ads-sg' : c.startsWith('mm-') ? 'google-ads-mark' : (typeof lead.gclid === 'string' && lead.gclid) ? 'google-ads-other' : 'organic-or-other';
+}
+// AL and TN are home, fifteen more states are served, anywhere else is out of area. '' when the state is not known.
+const AREA_HOME = new Set(['al', 'tn']), AREA_17 = new Set(['ga', 'fl', 'la', 'nc', 'sc', 'va', 'wv', 'ky', 'oh', 'in', 'tx', 'ok', 'ks', 'mo', 'ar']);
+export function serviceArea(lead) {
+  const s = (v) => String(v == null ? '' : v).trim().toLowerCase();
+  const raw = s(lead.state_abbr) || s(lead.state), st = /^[a-z]{2}$/.test(raw) ? raw : (STATES[raw] || (raw ? 'xx' : ''));
+  return !st ? '' : AREA_HOME.has(st) ? 'AL_TN_PRIMARY' : AREA_17.has(st) ? 'SERVICE_AREA_17' : 'OUT_OF_AREA';
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   const url = new URL(request.url);
@@ -128,19 +154,27 @@ export async function onRequestPost(context) {
 
   // The hidden field. A person cannot see or reach it; a robot that fills in every field does. Answer as if all went well,
   // forward nothing, report nothing.
-  if (typeof lead.sg_leave_blank === 'string' && lead.sg_leave_blank.trim()) { console.log('lead relay: hidden field was filled in, post dropped'); return json(200, { ok: true }); }
-  delete lead.sg_leave_blank;
+  if ((typeof lead.sg_leave_blank === 'string' && lead.sg_leave_blank.trim()) || (typeof lead.company_website === 'string' && lead.company_website.trim())) { console.log('lead relay: hidden field was filled in, post dropped'); return json(200, { ok: true }); }
+  delete lead.sg_leave_blank; delete lead.company_website;
+
+  const f = url.searchParams.get('f'), form = f === 'popup' || f === 'dealer' ? f : 'quote';
 
   // A lead we can answer has a phone number or an email address.
   const phone = String(lead.phone || '').replace(/\D/g, ''), email = String(lead.email || '');
   if (phone.length < 10 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(400, { ok: false, error: 'contact' });
+  // The quote form and the popup: a number that cannot be real, or a ZIP that is not five digits, is refused. (The dealer
+  // form keeps its own checks.) A good number is passed on as its ten digits.
+  if (form !== 'dealer') {
+    if (phone) { const good = cleanPhone(phone); if (!good) return json(400, { ok: false, error: 'phone' }); lead.phone = good; }
+    const zipRaw = String(lead.zip == null ? '' : lead.zip).trim();
+    if (zipRaw && !/^\d{5}$/.test(zipRaw)) return json(400, { ok: false, error: 'zip' });
+  }
   for (const k of Object.keys(lead)) { const v = lead[k]; if (typeof v === 'string' && v.length > 2000) lead[k] = v.slice(0, 2000); }
 
-  const f = url.searchParams.get('f'), form = f === 'popup' || f === 'dealer' ? f : 'quote';
   const ip = request.headers.get('cf-connecting-ip') || '', ua = (request.headers.get('user-agent') || '').slice(0, 500);
 
   // The person check, before anything is forwarded anywhere.
-  const token = lead.cf_turnstile_token; delete lead.cf_turnstile_token;
+  const token = lead.cf_turnstile_token || lead.turnstile_token; delete lead.cf_turnstile_token; delete lead.turnstile_token;
   const human = await turnstile(token, env, ip);
   const enforce = String(env.TURNSTILE_MODE || '').toLowerCase() === 'enforce';
   if ((human === 'fail' || human === 'missing') && enforce) return json(403, { ok: false, error: 'turnstile' });
@@ -173,7 +207,10 @@ export async function onRequestPost(context) {
     if (full && !String(lead.first_name || '').trim()) tidy.first_name = parts[0];
     if (full && !String(lead.last_name || '').trim() && !String(lead.first_name || '').trim()) tidy.last_name = parts.slice(1).join(' ');
     if (typeof lead.city === 'string' && /\bMc [A-Z]/.test(lead.city)) tidy.city = lead.city.replace(/\bMc ([A-Z])/g, 'Mc$1'); }
-  const body = JSON.stringify({ ...lead, ...tidy, ...flat, ...relay });
+  // Marked here, on the server, whatever the browser sent: the ad account it belongs to, and whether we build in its state.
+  const mark = { lead_source_tag: leadSourceTag(lead), service_area_status: serviceArea(lead) };
+  if (mark.service_area_status === 'OUT_OF_AREA') mark.relay_tag = 'out-of-area';
+  const body = JSON.stringify({ ...lead, ...tidy, ...flat, ...relay, ...mark });
   // two tries of at most 9 seconds each: with the person check that stays inside the form's own 25-second limit. Both tries
   // carry the same event_id, so if a slow CRM did take the first one, the CRM can drop the second (dedupe on event_id).
   const wait = Math.min(Number(env.CRM_TIMEOUT_MS) > 0 ? Number(env.CRM_TIMEOUT_MS) : 8000, 9000);

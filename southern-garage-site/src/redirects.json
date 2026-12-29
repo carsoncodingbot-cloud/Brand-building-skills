@@ -83,5 +83,9 @@
   "from": "/25x40-steel-garage-overview",
   "to": "/sizes-and-prices",
   "note": "Dec 28 2026, owner decision: there is no 25x40 page and no approved 25x40 price, so the old address goes in one hop to the sizes and prices page, not to a different size. If a 25x40 page is built later, delete this line (cf.mjs stops the build if a redirect source is a live page)."
+ },
+ {
+  "from": "/steel-buildings/25x40",
+  "to": "/sizes-and-prices"
  }
 ]

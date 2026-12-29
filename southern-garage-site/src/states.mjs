@@ -7,7 +7,7 @@
 export const STATE_INFO = {
   alabama: {
     blurb: 'Our home state. The yard is in Clanton, between Birmingham and Montgomery.',
-    lead: 'Alabama is home. Our yard is in Clanton, right off I-65 between Birmingham and Montgomery, and the same crew pours your slab and stands up your building.',
+    lead: 'Alabama is home. Our yard is in Clanton, right off I-65 between Birmingham and Montgomery.',
     intro: 'A building in Baldwin County sees different weather than one in Madison County. We ask for your ZIP first so the building carries the wind rating your county calls for.',
     conds: [
       ['Wind', 'Gulf Coast and tornado country', 'Mobile and Baldwin counties are designed for hurricane wind. The rest of the state sits in a stretch of the South that sees strong spring and fall storms. The wind rating has to match your county, and the frame is anchored to the slab with wedge anchors at regular spacing. Tell us your ZIP and the building is quoted for your county.'],
@@ -21,7 +21,7 @@ export const STATE_INFO = {
   },
   georgia: {
     blurb: 'From the north Georgia mountains to the coast, on Piedmont red clay.',
-    lead: 'Steel garages, shops and barns delivered and installed across Georgia, with the slab, the steel and the install on one invoice from one crew.',
+    lead: 'Steel garages, shops and barns across Georgia, with the slab and building on one quote.',
     intro: 'North Georgia, the Piedmont and the coast are three different places to build. Your ZIP sets the wind and load ratings your building has to meet.',
     conds: [
       ['Wind', 'Higher ratings toward the coast', 'Chatham, Glynn and the other coastal counties are designed for hurricane wind, and ratings step down as you move inland. Tell us the county so the building is rated for it.'],
@@ -31,11 +31,11 @@ export const STATE_INFO = {
     ],
     code: 'Georgia has state minimum construction codes, and each county or city runs its own permit office. Requirements for a detached garage or shop vary a lot between metro Atlanta and rural counties, so ask your local office what they need for your size of building.',
     metros: ['Atlanta', 'Athens', 'Augusta', 'Columbus', 'Macon', 'Savannah', 'Albany', 'Valdosta', 'Rome', 'Gainesville', 'Dalton', 'Warner Robins', 'Carrollton', 'Statesboro'],
-    faq: [['Have you built in Georgia?', 'Yes. One recent job was a steel building and concrete slab in Athens, poured and built by the same crew. The photos and notes from that job are on our Athens page.'], ['Do you pour the slab in Georgia too?', 'Yes. The same crew pours the slab and puts up the building, and it comes on one invoice.']],
+    faq: [['Have you built in Georgia?', 'Yes. One recent job was a steel building and concrete slab in Athens, on one invoice. The photos and notes from that job are on our Athens page.'], ['Do you pour the slab in Georgia too?', 'Yes. The slab and the building go on one quote, and our own crew puts up the building.']],
   },
   florida: {
     blurb: 'Built to the Florida Building Code, with wind ratings set by county.',
-    lead: 'Steel garages, shops and carports delivered and installed in Florida, drawn to the Florida Building Code for the county you are building in.',
+    lead: 'Steel garages, shops and carports in Florida, drawn to the Florida Building Code for the county you are building in.',
     intro: 'Florida is the strictest wind state we build in. That is not a problem, it just has to be handled on paper before any steel is ordered.',
     conds: [
       ['Wind', 'Every county is hurricane country', 'The Florida Building Code applies statewide and sets a design wind speed for every location. Coastal and South Florida counties are the highest. The drawings state the rating, and your permit office will check it.'],
@@ -49,7 +49,7 @@ export const STATE_INFO = {
   },
   louisiana: {
     blurb: 'Gulf wind, soft ground and flood elevations, handled before the pour.',
-    lead: 'Steel garages, shops and barns delivered and installed in Louisiana, with the slab and the building done by one crew on one invoice.',
+    lead: 'Steel garages, shops and barns in Louisiana, with the slab and building on one quote.',
     intro: 'In Louisiana the ground and the water matter as much as the wind. We ask about your parish and your lot before we draw anything.',
     conds: [
       ['Wind', 'Gulf parishes rate higher', 'Parishes along the coast are designed for hurricane wind, and ratings ease as you go north toward Shreveport and Monroe. Tell us the parish so the building is rated for it.'],
@@ -59,11 +59,11 @@ export const STATE_INFO = {
     ],
     code: 'Louisiana uses a statewide construction code, enforced by each parish or city. Permit offices commonly ask for engineered drawings and, in flood zones, an elevation. Call your parish office before you order.',
     metros: ['Shreveport', 'Bossier City', 'Monroe', 'Alexandria', 'Lake Charles', 'Lafayette', 'Baton Rouge', 'Hammond', 'Slidell', 'Covington', 'Houma', 'Ruston', 'Natchitoches', 'New Iberia'],
-    faq: [['Can a steel building go in a flood zone in Louisiana?', 'Often, yes, but your parish sets the conditions, usually a minimum floor elevation. Find your flood zone first and tell us what your parish requires.'], ['Do you pour concrete in Louisiana?', 'Yes. The slab and the building are done by the same crew and billed on one invoice.']],
+    faq: [['Can a steel building go in a flood zone in Louisiana?', 'Often, yes, but your parish sets the conditions, usually a minimum floor elevation. Find your flood zone first and tell us what your parish requires.'], ['Do you pour concrete in Louisiana?', 'Yes. The slab and the building go on one quote and one invoice.']],
   },
   'north-carolina': {
     blurb: 'Mountain snow in the west, coastal wind in the east, red clay in between.',
-    lead: 'Steel garages, shops and barns delivered and installed across North Carolina, from the mountains to the coast.',
+    lead: 'Steel garages, shops and barns across North Carolina, from the mountains to the coast.',
     intro: 'Boone and Wilmington do not ask the same things of a building. Your ZIP decides the snow and wind ratings your building has to meet.',
     conds: [
       ['Wind', 'Coastal counties rate highest', 'The Outer Banks and the southeast coast are designed for hurricane wind. Ratings step down through the coastal plain and Piedmont.'],
@@ -77,7 +77,7 @@ export const STATE_INFO = {
   },
   'south-carolina': {
     blurb: 'Lowcountry wind and seismic rules, Upstate clay.',
-    lead: 'Steel garages, shops and barns delivered and installed across South Carolina, slab to finished building.',
+    lead: 'Steel garages, shops and barns across South Carolina, slab to finished building.',
     intro: 'South Carolina is one of the few states in the Southeast where both wind and earthquake design show up on a set of plans.',
     conds: [
       ['Wind', 'Hurricane wind along the coast', 'Charleston, Horry, Georgetown and Beaufort counties are designed for hurricane wind. Inland ratings are lower.'],
@@ -91,7 +91,7 @@ export const STATE_INFO = {
   },
   virginia: {
     blurb: 'One statewide code, with snow in the mountains and wind at Hampton Roads.',
-    lead: 'Steel garages, shops and barns delivered and installed across Virginia, from the Blue Ridge to Hampton Roads.',
+    lead: 'Steel garages, shops and barns across Virginia, from the Blue Ridge to Hampton Roads.',
     intro: 'Virginia runs one building code for the whole state, which makes the paperwork predictable. The loads still change from the Blue Ridge to the Bay.',
     conds: [
       ['Snow', 'Mountains and the Valley', 'The Blue Ridge, the Shenandoah Valley and Southwest Virginia carry higher snow loads than the Tidewater. A vertical roof sheds snow faster, and the 12-gauge frame is the upgrade for heavier loads.'],
@@ -105,7 +105,7 @@ export const STATE_INFO = {
   },
   'west-virginia': {
     blurb: 'Mountain snow loads and sloped lots. Site prep is the big item.',
-    lead: 'Steel garages, shops and barns delivered and installed in West Virginia, with one crew handling the slab and the building.',
+    lead: 'Steel garages, shops and barns in West Virginia, with the slab and building on one quote.',
     intro: 'In West Virginia the building is the easy part. The site is where jobs are won or lost, so we talk about your lot first.',
     conds: [
       ['Terrain', 'Making a level site', 'Flat ground is scarce. Most lots need cut-and-fill, and sometimes a retaining edge, before a slab can go down. Access for the delivery truck and the concrete truck matters just as much.'],
@@ -119,7 +119,7 @@ export const STATE_INFO = {
   },
   tennessee: {
     blurb: 'Three regions, three sets of conditions, from Memphis to the Smokies.',
-    lead: 'Steel garages, shops and barns delivered and installed across Tennessee, slab, steel and install on one invoice.',
+    lead: 'Steel garages, shops and barns across Tennessee, slab, steel and install on one invoice.',
     intro: 'East, Middle and West Tennessee each build a little differently. Your ZIP tells us which one you are in.',
     conds: [
       ['Snow', 'East Tennessee mountains', 'The Smokies, the Plateau and the Tri-Cities see more snow and ice than the rest of the state. A vertical roof sheds it faster.'],
@@ -133,7 +133,7 @@ export const STATE_INFO = {
   },
   kentucky: {
     blurb: 'Ice storms, karst ground and a statewide code.',
-    lead: 'Steel garages, shops and barns delivered and installed across Kentucky, slab to finished building.',
+    lead: 'Steel garages, shops and barns across Kentucky, slab to finished building.',
     intro: 'Kentucky winters and Kentucky ground both deserve a conversation before you settle on a building.',
     conds: [
       ['Snow', 'Snow and ice storms', 'Kentucky gets heavy, wet snow and the occasional serious ice storm. A vertical roof sheds both faster than a regular roof, and the 12-gauge frame is the upgrade for more strength.'],
@@ -147,7 +147,7 @@ export const STATE_INFO = {
   },
   ohio: {
     blurb: 'Snow load, frost depth and the Lake Erie snowbelt.',
-    lead: 'Steel garages, shops and barns delivered and installed in Ohio, with the slab and the building done by one crew.',
+    lead: 'Steel garages, shops and barns in Ohio, with the slab and building on one quote.',
     intro: 'Ohio is a snow-load state. The roof and the footing are where a building here differs from one down south.',
     conds: [
       ['Snow', 'Snow load, especially up north', 'Every Ohio county has a design snow load, and the Lake Erie snowbelt east of Cleveland is the heaviest. We recommend a vertical roof statewide, and the 12-gauge frame upgrade where loads are high.'],
@@ -161,7 +161,7 @@ export const STATE_INFO = {
   },
   indiana: {
     blurb: 'Snow, frost and wide-open wind across farm country.',
-    lead: 'Steel garages, shops and barns delivered and installed in Indiana, slab, steel and install on one invoice.',
+    lead: 'Steel garages, shops and barns in Indiana, slab, steel and install on one invoice.',
     intro: 'Indiana asks a building to carry snow, stand in open wind and sit on ground that freezes. All three go into the engineering.',
     conds: [
       ['Snow', 'Lake-effect snow up north', 'South Bend, Elkhart and the counties near Lake Michigan get lake-effect snow on top of normal winter loads. A vertical roof sheds it, and the 12-gauge frame is the upgrade for heavier loads.'],
@@ -175,7 +175,7 @@ export const STATE_INFO = {
   },
   texas: {
     blurb: 'Coastal windstorm rules, North Texas hail and clay that moves.',
-    lead: 'Steel garages, shops and barns delivered and installed in Texas, with the slab and the building on one invoice from one crew.',
+    lead: 'Steel garages, shops and barns in Texas, with the slab and building on one quote.',
     intro: 'Texas is several building climates in one state. The Gulf Coast, the Blackland clay and the hail belt each change what your building has to be engineered for. We ask for your ZIP first so your building is priced for where it goes.',
     conds: [
       ['Wind', 'Gulf Coast windstorm rules', 'In the coastal counties, getting windstorm insurance usually depends on the building being certified to the state windstorm code. If you are near the coast, tell us up front so the building is quoted for it.'],
@@ -189,7 +189,7 @@ export const STATE_INFO = {
   },
   oklahoma: {
     blurb: 'Wind, hail and red clay. Anchoring and pad prep come first.',
-    lead: 'Steel garages, shops and barns delivered and installed in Oklahoma, slab, steel and install by one crew.',
+    lead: 'Steel garages, shops and barns in Oklahoma, with the slab and building on one quote.',
     intro: 'Oklahoma weather is hard on buildings. The answer is the right rating on the plans and a frame that is properly anchored.',
     conds: [
       ['Wind', 'Severe storms and straight-line wind', 'Oklahoma sees some of the strongest storm wind in the country. The frame is tied to the slab with wedge anchors, and the wind rating has to match your county.'],
@@ -203,7 +203,7 @@ export const STATE_INFO = {
   },
   kansas: {
     blurb: 'Constant wind, hail and winter. Built and anchored for the Plains.',
-    lead: 'Steel garages, shops and barns delivered and installed in Kansas, with the slab and building handled by one crew.',
+    lead: 'Steel garages, shops and barns in Kansas, with the slab and building on one quote.',
     intro: 'Out on the Plains there is nothing between your building and the weather. The engineering has to reflect that.',
     conds: [
       ['Wind', 'One of the windiest states', 'Open country means steady wind and strong storm gusts. Anchoring to the slab and the correct wind rating are the first things we settle.'],
@@ -217,7 +217,7 @@ export const STATE_INFO = {
   },
   missouri: {
     blurb: 'No statewide code, Ozark rock, and seismic rules in the Bootheel.',
-    lead: 'Steel garages, shops and barns delivered and installed in Missouri, slab, steel and install on one invoice.',
+    lead: 'Steel garages, shops and barns in Missouri, slab, steel and install on one invoice.',
     intro: 'Missouri has no statewide building code, so what you need depends entirely on where you are. We start with your ZIP.',
     conds: [
       ['Snow', 'Snow and ice', 'Missouri winters bring wet snow and ice storms. A vertical roof sheds both faster than a regular roof.'],
@@ -231,7 +231,7 @@ export const STATE_INFO = {
   },
   arkansas: {
     blurb: 'Ozark hills, Delta clay and spring storms. Built and anchored for all three.',
-    lead: 'Steel garages, shops and barns delivered and installed in Arkansas, with the slab and building handled by one crew.',
+    lead: 'Steel garages, shops and barns in Arkansas, with the slab and building on one quote.',
     intro: 'Arkansas ground changes fast, from Ozark rock to Delta clay. The pad is set for the ground you actually have.',
     conds: [
       ['Storms', 'Spring storm season', 'Strong thunderstorms and tornado-season wind are part of an Arkansas spring. Anchoring to the slab and the correct wind rating are the first things we settle.'],
@@ -255,7 +255,7 @@ export const CITY_INFO = {
       ['Moisture', 'Insulate from day one', 'The job on this page went up with 2-inch insulation on the walls and roof. In Tennessee Valley humidity, that is what keeps a metal roof from dripping on whatever you store under it.'],
     ] },
   athens: { county: 'Athens-Clarke County', near: ['Watkinsville', 'Winterville', 'Bogart', 'Jefferson', 'Commerce', 'Danielsville', 'Monroe', 'Hull'],
-    note: 'Athens is Piedmont country: rolling ground and red clay. A graded, compacted, well-drained pad is what keeps a slab flat here, which is why this customer had one crew do the concrete and the building.',
+    note: 'Athens is Piedmont country: rolling ground and red clay. A graded, compacted, well-drained pad is what keeps a slab flat here, which is why this customer put the concrete and the building on one invoice.',
     conds: [
       ['Ground', 'Piedmont red clay', 'Clay holds water and moves with the seasons. The pad has to be graded, compacted and drained before the pour, or the slab pays for it later.'],
       ['Terrain', 'Rolling lots', 'Clarke, Oconee and Madison counties are rolling Piedmont. A level pad usually has to be cut in, and the water needs somewhere to go once it is.'],

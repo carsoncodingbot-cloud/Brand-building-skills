@@ -86,7 +86,7 @@ const SPOTS = [
   [62, 42, 'Black roof', 'Or any roof color in the 3D designer.'],
   [44.5, 57, 'Roll-up doors', 'Sized to what you park. Add as many as you need.'],
   [62, 60, 'Walk-in door', 'Doors go on the wall that suits your lot.'],
-  [73, 65.8, 'Concrete by our own crew', 'Same crew, same invoice.'],
+  [73, 65.8, 'Slab and building', 'On one quote.'],
 ];
 export const heroSpots = () => `<div class="spots" data-spots data-ox="0" data-oy="72">${SPOTS.map(([x, y, h, p]) => `<button type="button" class="spot" data-x="${x}" data-y="${y}"><i></i><span><b>${h}</b>${p}</span></button>`).join('')}</div>`;
 export const localBar = () => `<div class="lbar" data-local><div class="wrap lbar__in"><p class="lbar__where"><i></i><small data-l="kick">Home base</small><b data-l="place">${HQ.name}, ${HQ.ab}</b></p>
@@ -103,8 +103,8 @@ export const padSrc = (k, w = 1600) => `/pads/${k}-${w}.webp`;
 export const shot = (k, word, line, { cls = '', eager = false, sizes = '(max-width:900px) 100vw, 50vw', tag = 'Job photo' } = {}) => `<figure class="shot ${cls}" style="--ar:1600/${PADS[k][0]}"><img src="${padSrc(k)}" srcset="${padSrc(k, 800)} 800w, ${padSrc(k)} 1600w" sizes="${sizes}" alt="${esc(PADS[k][1])}" width="1600" height="${PADS[k][0]}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}><figcaption><small>Southern Garage Co. · ${tag}</small>${word ? `<b>${word}</b>` : ''}${line ? `<span>${line}</span>` : ''}</figcaption></figure>`;
 
 export const slabSection = () => `<section class="sec slab" id="concrete"><div class="wrap"><div class="sh sh--pair rv"><div><div class="eyebrow">Concrete</div><h2>We pour the slab, too.</h2></div><p class="lead">Formed, poured, troweled and cut by our own crew before the steel arrives, to the same plans the building is made from.</p></div>
-<div class="slab__grid"><div class="slab__main rv">${shot('crew', 'Poured by us.', 'Our crew on a slab, before the steel arrives.', { sizes: '(max-width:900px) 100vw, 46vw' })}</div>
-<div class="slab__side rv"><ul class="checks slab__checks"><li><span><b>4″ slab, 8″ × 8″ turn-down footing.</b> Poured as one piece.</span></li><li><span><b>Formed to the building’s plans.</b> Door openings and anchor lines land where the frame needs them.</span></li><li><span><b>Same crew stands the steel.</b> Nobody to chase, nothing to line up.</span></li></ul><div class="slab__pair">${shot('trowel', '', 'Troweled smooth', { sizes: '(max-width:900px) 50vw, 24vw' })}${shot('joints', '', 'Joints cut', { sizes: '(max-width:900px) 50vw, 24vw' })}</div>
+<div class="slab__grid"><div class="slab__main rv">${shot('crew', 'On the same quote.', 'Our crew on a slab, before the steel arrives.', { sizes: '(max-width:900px) 100vw, 46vw' })}</div>
+<div class="slab__side rv"><ul class="checks slab__checks"><li><span><b>4″ slab, 8″ × 8″ turn-down footing.</b> Poured as one piece.</span></li><li><span><b>Formed to the building’s plans.</b> Door openings and anchor lines land where the frame needs them.</span></li><li><span><b>Our own crew stands the steel.</b> Nobody to chase, nothing to line up.</span></li></ul><div class="slab__pair">${shot('trowel', '', 'Troweled smooth', { sizes: '(max-width:900px) 50vw, 24vw' })}${shot('joints', '', 'Joints cut', { sizes: '(max-width:900px) 50vw, 24vw' })}</div>
 <div class="phero__cta"><a class="btn" href="/concrete-slabs/">How we pour a slab ${ARROW}</a><a class="btn btn--ghost" href="/#sg-quote">Price slab + building</a></div></div></div></div></section>`;
 
 // ---------- The six steps, arriving on a phone ----------

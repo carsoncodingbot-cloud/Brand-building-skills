@@ -1439,3 +1439,23 @@ button.card__more{background:none;border:0;padding:0;cursor:pointer;font-family:
 @media(min-width:901px){.lay__media{position:sticky;top:120px}}
 @media(max-width:900px){.lay{grid-template-columns:1fr}.lay--flip .lay__media{order:0}.rules{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.lay__fig img,.lay__c{transition:none}}
+/* ---------- Trust strip: one compact line of proof under a hero ---------- */
+.tstrip{display:flex;flex-wrap:wrap;gap:4px 0;margin:18px 0 0;padding:0;list-style:none;font-size:12.5px;font-weight:700;line-height:1.4;color:var(--t2)}
+.tstrip li{display:inline-flex;align-items:center;white-space:nowrap}
+.tstrip li+li::before{content:"·";margin:0 8px;color:var(--orange);font-weight:900}
+.tstrip b{margin-right:4px;font-weight:900;color:var(--t1)}
+.tstrip--lt{color:#fff}.tstrip--lt b{color:#fff}
+@media(max-width:640px){.tstrip{margin-top:14px;font-size:11.5px}.tstrip li+li::before{margin:0 6px}}
+/* ---------- Bottom bar on a phone: two equal buttons, call on the left, the price on the right ---------- */
+.obar__call{display:none}
+@media(max-width:768px){
+  body{padding-bottom:56px}
+  .obar{gap:10px;padding-inline:10px;height:calc(56px + env(safe-area-inset-bottom))}
+  #sgq-sticky{display:flex!important}
+  .obar__mq{display:none}
+  .obar__btn,.obar__tel{display:flex;flex:1 1 0;min-width:0;align-items:center;justify-content:center;height:44px;padding:0 8px;border-radius:8px;font-weight:800;font-size:clamp(11.5px,3.5vw,14px);letter-spacing:.01em;text-transform:none;white-space:nowrap}
+  .obar__tel{order:-1;border:2px solid #fff;color:#fff}
+  .obar__btn{background:var(--orange);color:#14100C}
+  .obar__call{display:inline;margin-right:.3em}
+  .xmas body{padding-bottom:68px}.xmas .obar{padding-top:13px;height:calc(68px + env(safe-area-inset-bottom))}
+}

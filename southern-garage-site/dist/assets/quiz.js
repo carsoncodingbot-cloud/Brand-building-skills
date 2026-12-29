@@ -5,9 +5,32 @@ var SG_PHONE = CFG.phone || '(205) 941-6115';
 var SG_PHONE_HREF = CFG.phoneHref || 'tel:+12059416115';
 var answers = {building_type:'', size:'', timeline:'', zip:'', name:'', phone:'', email:''};
 var step = 0;
-var BUNDLE = CFG.bundle || null;   /* bundle pages: size and type are already chosen, so the funnel is three steps */
-var PICK = BUNDLE && BUNDLE.pick;   /* the Concrete page: the full five steps (Residential or Commercial, then a size), sent as a slab-and-building request */
+var BUNDLE = CFG.bundle || null;   /* bundle pages: size and type are already chosen, so the funnel is two steps */
+var PICK = BUNDLE && BUNDLE.pick;   /* the Concrete page: the three steps, starting on "Building + concrete slab" */
 if(BUNDLE && !PICK){ answers.building_type = BUNDLE.type || 'Garage'; answers.size = BUNDLE.size; }
+var slab = !!BUNDLE;
+var FIXED = !BUNDLE && !!(CFG.preset && CFG.preset.size);
+var skipped = false;
+var baseType = (CFG.preset && CFG.preset.building_type) || (BUNDLE && BUNDLE.type) || '';
+var AREA_HOME = ['AL','TN'], AREA_17 = ['GA','FL','LA','NC','SC','VA','WV','KY','OH','IN','TX','OK','KS','MO','AR'];
+function areaOf(geo){
+var ab = String((geo && geo.state_abbr) || '').toUpperCase();
+if(!/^[A-Z]{2}$/.test(ab)) return '';   /* the ZIP could not be looked up: nobody is turned away on a guess */
+return AREA_HOME.indexOf(ab) >= 0 ? 'AL_TN_PRIMARY' : AREA_17.indexOf(ab) >= 0 ? 'SERVICE_AREA_17' : 'OUT_OF_AREA';
+}
+function outMsg(geo){ return 'We currently build in 17 states and do not service '+String((geo && geo.state) || 'that area').replace(/[&<>"]/g,'')+' yet.'; }
+function cleanPhone(v){
+var d = String(v || '').replace(/\D/g,'');
+if(d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+if(d.length !== 10 || /^(\d)\1{9}$/.test(d) || d === '1234567890' || /^[01]/.test(d)) return '';
+return d;
+}
+function sizeOut(){
+var s = answers.size;
+if(!slab) return s;
+if(s === 'Not sure yet') return 'Slab + building, size not decided';
+return / Bundle$/.test(s) ? s : s + ' Bundle';
+}
 var body = document.getElementById('sgq-body');
 var bar  = document.getElementById('sgq-bar');
 var track = document.getElementById('sgq-track');
@@ -35,45 +58,28 @@ function backBtn(){
 return step>0 ? '<button type="button" class="qback" id="sgq-back">&#8592; Back</button>' : '';
 }
 function hint(t){ return ' <span class="qhint">'+t+'</span>'; }
-var S_TYPE = { name:'Type', stamp:'Free 3D design', html:function(){
-var tpl = document.getElementById('sgq-types');
-return '<div class="qq">What are you building?'+(PICK?hint('Slab and building, priced together.'):'')+'</div>'+
-(tpl ? tpl.innerHTML :
-'<div class="qopts" data-key="building_type">'+
-optBtn('Residential Garage','Residential Garage',ic.garage)+
-optBtn('Commercial Garage','Commercial Garage',ic.shop)+
-'</div>');
-}};
-var SIZES_RES = [['24x30x10','24×30','10','720'],['30x35x12','30×35','12','1,050'],['30x50x12','30×50','12','1,500'],['30x60x14','30×60','14','1,800']];
+function slabToggle(){
+return '<div class="qslab" role="group" aria-label="What should we price?">'+
+'<button type="button" class="qslab__b'+(slab?'':' on')+'" data-slab="0" aria-pressed="'+(slab?'false':'true')+'">Building only</button>'+
+'<button type="button" class="qslab__b'+(slab?' on':'')+'" data-slab="1" aria-pressed="'+(slab?'true':'false')+'">Building + concrete slab</button>'+
+'</div>';
+}
+var SIZES_STD = [['24x30x10','24×30','10','720'],['30x30x12','30×30','12','900'],['30x35x12','30×35','12','1,050'],['30x40x12','30×40','12','1,200'],['30x50x12','30×50','12','1,500'],['30x60x14','30×60','14','1,800']];
 var SIZES_COM = [['30x60x14','30×60','14','1,800'],['36x50x14','36×50','14','1,800'],['40x50x14','40×50','14','2,000'],['40x60x14','40×60','14','2,400']];
-var S_SIZE = { name:'Size', stamp:'Slab in the price', html:function(){
-var com = /commercial/i.test(answers.building_type);
+var S_PICK = { name:'Size', stamp:'Delivery + install', html:function(){
+var com = /commercial/i.test(baseType);
 return '<div class="qq">'+(com?'Pick a commercial size.':'Pick a size.')+hint(com?'All with 14′ walls. Close is fine, we’ll dial it in.':'Close is fine. We’ll dial it in.')+'</div>'+
+slabToggle()+
 '<div class="qopts" data-key="size">'+
-(com?SIZES_COM:SIZES_RES).map(function(s){ return sizeBtn(s[0],s[1],s[2],s[3]); }).join('')+
-optBtn('Not sure yet','Not sure yet, help me decide',null,'wide')+
-'</div>';
-}};
-var S_BSIZE = { name:'Size', stamp:'Slab in the price', html:function(){
-var com = /commercial/i.test(answers.building_type);
-var list = com ? SIZES_COM.map(function(s){ return [s[0]+' Bundle',s[1],s[2],s[3]]; }) : PICK;
-return '<div class="qq">'+(com?'Pick a commercial size.':'Pick a size.')+hint(com?'Slab and building, all with 14′ walls. Close is fine.':'Slab and building. Close is fine, we’ll dial it in.')+'</div>'+
-'<div class="qopts" data-key="size">'+
-list.map(function(s){ return sizeBtn(s[0],s[1],s[2],s[3]); }).join('')+
-optBtn('Slab + building, size not decided','Another size, help me decide',null,'wide')+
-'</div>';
-}};
-var S_WHEN = { name:'Timing', stamp:'Delivery + install', html:function(){
-return '<div class="qq">When do you want it up?'+hint('“Just looking” is a fine answer.')+'</div>'+
-'<div class="qopts" data-key="timeline">'+
-optBtn('As soon as possible','As soon as possible')+
-optBtn('1–3 months','1–3 months')+
-optBtn('3–6 months','3–6 months')+
-optBtn('Just getting prices','Just getting prices')+
+(com?SIZES_COM:SIZES_STD).map(function(s){ return sizeBtn(s[0],s[1],s[2],s[3]); }).join('')+
+optBtn('Carport / RV Cover','Carport / RV cover',null,'qopt--alt')+
+optBtn('Not sure yet','Custom size',null,'qopt--alt')+
 '</div>';
 }};
 var S_ZIP = { name:'ZIP', stamp:'Priced for your ZIP', kind:'zip', html:function(){
-return '<div class="qq">Where is it going?'+hint('Price and delivery change by area.')+'</div>'+
+var ask = FIXED || skipped;
+return '<div class="qq">'+(ask?'What should we price, and where?':'Where is it going?')+hint('Price and delivery change by area.')+'</div>'+
+(ask ? slabToggle() : '')+
 '<div class="qfield"><label for="sgq-zip">Installation ZIP code</label>'+
 '<input id="sgq-zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 35210" value="'+answers.zip+'"></div>'+
 '<div class="qerr" id="sgq-err">Please enter a valid 5-digit ZIP code.</div>'+
@@ -89,10 +95,10 @@ return '<div class="qq">Where should we send your number?</div>'+(pf ? pf.innerH
 '<div class="qfield"><label for="sgq-email">Email</label>'+
 '<input id="sgq-email" type="email" autocomplete="email" placeholder="you@example.com" value="'+answers.email+'"></div></div>'+
 '<div class="qerr" id="sgq-err">Please fill in all three fields with a valid phone and email.</div>'+
-'<button type="button" class="qnext" id="sgq-next">'+(BUNDLE?'SEND MY BUNDLE PRICE ':'SEND ME MY PRICE ')+ic.arrow+'</button>'+
+'<button type="button" class="qnext" id="sgq-next">GET MY WRITTEN PRICE '+ic.arrow+'</button>'+
 '<p class="qconsent">By submitting, you agree Southern Garage may contact you by phone, text, or email about your quote, including via automated technology. Consent is not a condition of purchase. Msg &amp; data rates may apply. Reply STOP to opt out.</p>';
 }};
-var steps = PICK ? [S_TYPE, S_BSIZE, S_WHEN, S_ZIP, S_YOU] : BUNDLE ? [S_WHEN, S_ZIP, S_YOU] : [S_TYPE, S_SIZE, S_WHEN, S_ZIP, S_YOU];
+var steps = (BUNDLE && !PICK) || FIXED ? [S_ZIP, S_YOU] : [S_PICK, S_ZIP, S_YOU];
 var TOTAL = steps.length;
 function paintTrack(done){
 if(track){
@@ -124,6 +130,15 @@ if(firstInput && step>0) firstInput.focus({preventScroll:true});
 function wire(){
 var back = document.getElementById('sgq-back');
 if(back) back.addEventListener('click', function(){ step--; render(); });
+var togs = body.querySelectorAll('.qslab__b');
+[].forEach.call(togs, function(b){
+b.addEventListener('click', function(){
+slab = b.getAttribute('data-slab') === '1';
+[].forEach.call(togs, function(x){ var on = (x.getAttribute('data-slab') === '1') === slab; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+window.SGQuizStarted = true;
+try{ if(window.SG_TRACK && SG_TRACK.quoteStart) SG_TRACK.quoteStart({form: BUNDLE ? 'bundle' : 'quiz'}); }catch(e){}
+});
+});
 var grid = body.querySelector('.qopts');
 if(grid){
 var key = grid.getAttribute('data-key'), busy = false;
@@ -134,6 +149,7 @@ window.SGQuizStarted = true;
 try{ if(window.SG_TRACK && SG_TRACK.quoteStart) SG_TRACK.quoteStart({form: BUNDLE ? 'bundle' : 'quiz'}); }catch(e){}
 if(busy) return; busy = true;
 answers[key] = btn.getAttribute('data-v');
+if(key === 'size') answers.building_type = answers.size === 'Carport / RV Cover' ? 'Carport / RV Cover' : (baseType || 'Garage');
 btn.classList.add('picked');
 setTimeout(function(){ step++; render(); }, 190);   /* long enough to see the press land */
 });
@@ -144,15 +160,22 @@ if(next){
 next.addEventListener('click', function(){
 if(steps[step].kind === 'zip'){
 var zip = document.getElementById('sgq-zip').value.trim();
-if(!/^\d{5}$/.test(zip)){ showErr('sgq-zip'); return; }
-answers.zip = zip; step++; render();
+if(!/^\d{5}$/.test(zip)){ showErr('sgq-zip', 'Please enter a valid 5-digit ZIP code.'); return; }
+if(next.disabled) return;
+answers.zip = zip;
+var label = next.innerHTML; next.disabled = true; next.innerHTML = 'Checking\u2026';
+lookupZip(zip, function(geo){
+next.disabled = false; next.innerHTML = label;
+if(areaOf(geo) === 'OUT_OF_AREA'){ showErr('sgq-zip', outMsg(geo)); return; }
+step++; render();
+});
 } else if(steps[step].kind === 'contact'){
 var n = document.getElementById('sgq-name'), p = document.getElementById('sgq-phone'), e = document.getElementById('sgq-email');
-var digits = p.value.replace(/\D/g,'');
+var digits = cleanPhone(p.value);
 var ok = true;
 [n,p,e].forEach(function(f){ f.classList.remove('err'); });
 if(n.value.trim().length < 2){ n.classList.add('err'); ok=false; }
-if(digits.length < 10){ p.classList.add('err'); ok=false; }
+if(!digits){ p.classList.add('err'); ok=false; }
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())){ e.classList.add('err'); ok=false; }
 if(!ok){ document.getElementById('sgq-err').classList.add('show'); return; }
 answers.name = n.value.trim();
@@ -163,6 +186,12 @@ submit(next);
 });
 body.querySelectorAll('input').forEach(function(f){
 f.addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); next.click(); }});
+});
+var zf = document.getElementById('sgq-zip');
+if(zf) zf.addEventListener('input', function(){
+window.SGQuizStarted = true;
+zf.classList.remove('err'); var er = document.getElementById('sgq-err'); if(er) er.classList.remove('show');
+if(/^\d{5}$/.test(zf.value.trim())) lookupZip(zf.value.trim(), function(){});
 });
 }
 }
@@ -180,29 +209,35 @@ box.appendChild(p);
 card.appendChild(box); setTimeout(function(){ box.remove(); }, 1500);
 }catch(e){}
 }
-function showErr(id){
+function showErr(id, msg){
 var f = document.getElementById(id);
 if(f) f.classList.add('err');
 var er = document.getElementById('sgq-err');
-if(er) er.classList.add('show');
+if(er){ if(msg) er.textContent = msg; er.classList.add('show'); }
 }
 function tracking(){
 var out = {};
 try{ if(window.SG_TRACK && SG_TRACK.attr) return SG_TRACK.attr(); }catch(e){}
 try{
 var q = new URLSearchParams(window.location.search);
-['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){
+['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','wbraid','gbraid'].forEach(function(k){
 if(q.get(k)) out[k] = q.get(k);
 });
 out.landing_page = window.location.href.split('?')[0];
 }catch(e){}
 return out;
 }
+var geoSeen = {}, geoWait = {};
 function lookupZip(zip, cb){
 var done = false;
-function finish(v){ if(!done){ done = true; cb(v || {}); } }
+function finish(v){ if(done) return; done = true; v = v || {};
+if(v.state_abbr) geoSeen[zip] = v;   /* a found ZIP is kept; a miss is asked again next time */
+var w = geoWait[zip] || []; delete geoWait[zip]; w.forEach(function(f){ try{ f(v); }catch(e){} }); }
 try{
-if(!/^\d{5}$/.test(zip || '')){ finish({}); return; }
+if(!/^\d{5}$/.test(zip || '')){ cb({}); return; }
+if(geoSeen[zip]){ cb(geoSeen[zip]); return; }
+if(geoWait[zip]){ geoWait[zip].push(cb); return; }
+geoWait[zip] = [cb];
 var ctrl = ('AbortController' in window) ? new AbortController() : null;
 var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); finish({}); }, 2500);
 fetch('https://api.zippopotam.us/us/' + zip, ctrl ? {signal: ctrl.signal} : {})
@@ -230,8 +265,17 @@ lookupZip(answers.zip, function(geo){
 if(!sgTid){ try{ if(window.SG_TRACK) sgTid = SG_TRACK.ids(); }catch(e){} }
 if(!sgTid) sgTid = {event_id: 'sg.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10)};   /* tracking blocked: still one id per form, so a retry is the same lead */
 var tid = sgTid;
-var payload = Object.assign({}, answers, geo, tracking(), tid, {source: BUNDLE ? 'Southern Garage Bundle Funnel' : 'Southern Garage Hero Quote Form'});
-if(BUNDLE) payload.bundle = BUNDLE.label || answers.size;
+var area = areaOf(geo);
+if(area === 'OUT_OF_AREA'){
+sgSending = false; if(bk) bk.disabled = false;
+btn.disabled = false; btn.innerHTML = 'GET MY WRITTEN PRICE '+ic.arrow;
+btn.insertAdjacentHTML('beforebegin','<p class="qerr show" role="alert">'+outMsg(geo)+'</p>');
+return;
+}
+if(!answers.building_type) answers.building_type = baseType || 'Garage';
+var payload = Object.assign({}, answers, {size: sizeOut(), slab_choice: slab ? 'Building + Concrete Slab' : 'Building Only'}, geo, tracking(), tid,
+{source: slab ? 'Southern Garage Bundle Funnel' : 'Southern Garage Hero Quote Form', service_area_status: area});
+if(slab) payload.bundle = (BUNDLE && BUNDLE.label) || sizeOut();
 function done(sent){
 sgSending = false; sgTid = null;   /* this form is finished and replaced below; a later quote (another size) is a new lead with a new id */
 bar.style.width = '100%'; paintTrack(true); burst();
@@ -243,7 +287,7 @@ body.innerHTML =
 '<a href="'+SG_PHONE_HREF+'">Need it faster? Call '+SG_PHONE+'</a>'+
 '</div>';
 if(sent !== true || (window.SG_GUARD && SG_GUARD.trap())) return;
-try{ if(window.SG_TRACK) SG_TRACK.lead(BUNDLE ? 'bundle' : 'quiz', tid.event_id); else if(window.fbq) fbq('track','Lead'); }catch(e){}
+try{ if(window.SG_TRACK) SG_TRACK.lead(slab ? 'bundle' : 'quiz', tid.event_id); else if(window.fbq) fbq('track','Lead'); }catch(e){}
 }
 function fail(){
 sgSending = false; if(bk) bk.disabled = false;
@@ -275,11 +319,13 @@ if(window.SG_GUARD) SG_GUARD.stamp(payload, go); else go(payload);
 });
 }
 function applyPreset(o){
-for(var k in o) if(!(PICK && k==='size')) answers[k]=o[k];
-if(PICK){ if(o.building_type && step===0) step=1; return; }
-if(BUNDLE) return;
-if(o.size){if(!answers.building_type)answers.building_type='Garage';step=2;}
-else if(o.building_type){step=1;}
+for(var k in o) answers[k]=o[k];
+if(o.building_type) baseType = o.building_type;
+if(BUNDLE && !PICK) return;
+if(o.size){
+if(!answers.building_type) answers.building_type = baseType || 'Garage';
+if(!FIXED && step < 1){ skipped = true; step = 1; }   /* a size card chose the size: on to the ZIP, which also asks slab or no slab */
+}
 }
 if(window.SGQ_SSR){
 if(CFG.preset) applyPreset(CFG.preset);

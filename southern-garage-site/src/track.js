@@ -3,7 +3,8 @@
    or every visit and lead is counted twice.
    - every page: PageView
    - a form that sent (quiz, bundle, popup, dealer): Lead to Meta, generate_lead to Google Analytics
-   - a tap on the business phone number: Contact to Meta, click_to_call to Google Analytics
+   - a tap on the business phone number: Contact to Meta, click_to_call to Google Analytics, and a phone_click entry in the
+     dataLayer (phone_number, click_location, page_path) for Tag Manager
    - a size, bundle, state or town page: ViewContent to Meta, view_item to Google Analytics (what was looked at, never a price)
    - the quote form started or a "get my price" button tapped: InitiateCheckout to Meta, begin_quote to Google Analytics (once a page)
    - the dealer form sent: SubmitApplication to Meta, dealer_application to Google Analytics. Never "Lead": a dealer is not a buyer.
@@ -134,6 +135,35 @@
     } catch (e) {}
   })();
 
+  /* ---------- sg_attr: the ad click as one small record, for this visit and for 90 days ----------
+     The click ids and UTM tags from the address, plus the first page this visitor landed on, in sessionStorage AND in a
+     first-party cookie (sg_attr, 90 days). A value in the address replaces the stored one; an address WITHOUT a value never
+     wipes it, so a gclid survives every later page and visit. The forms send these whenever a touch above has none. */
+  var ATTR = ['gclid', 'wbraid', 'gbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  function readAttr() {
+    var j = ''; try { j = window.sessionStorage.getItem('sg_attr') || ''; } catch (e) {}
+    if (!j) j = cookie('sg_attr');
+    try { var o = j ? JSON.parse(j) : null; return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
+  }
+  function saveAttr() {
+    var o = readAttr(), q = null, changed = false;
+    try { q = new URLSearchParams(location.search); } catch (e) {}
+    ATTR.forEach(function (k) { var v = q ? q.get(k) : ''; if (!v) return; v = CLICK.indexOf(k) >= 0 ? String(v).slice(0, 500) : clip(v); if (o[k] !== v) { o[k] = v; changed = true; } });
+    if (!o.first_landing_page) { var f0 = touch('sg_ft'); o.first_landing_page = (f0 && f0.landing_page) || clip(here()); changed = true; }
+    var j = JSON.stringify(o);
+    try { window.sessionStorage.setItem('sg_attr', j); } catch (e) {}
+    try {
+      var c = encodeURIComponent(j);
+      if (c.length > 3600) { var s = {}; ['gclid', 'wbraid', 'gbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'first_landing_page'].forEach(function (k) { if (o[k]) s[k] = o[k]; }); c = encodeURIComponent(JSON.stringify(s)); }
+      if ((changed || !cookie('sg_attr')) && c.length <= 3600) document.cookie = 'sg_attr=' + c + '; Max-Age=7776000; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    } catch (e) {}
+    return o;
+  }
+  var sgAttr = {}; try { sgAttr = saveAttr(); } catch (e) {}
+  // Which ad account a lead belongs to, read from the campaign name: "sg-..." is ours, "mm-..." is Mark's.
+  function sourceTag(o) { var c = String(o.utm_campaign || '').toLowerCase(); return c.indexOf('sg-') === 0 ? 'google-ads-sg' : c.indexOf('mm-') === 0 ? 'google-ads-mark' : o.gclid ? 'google-ads-other' : 'organic-or-other'; }
+  T.sourceTag = sourceTag;
+
   // What the forms send. The top-level fields are the LAST touch (the names the CRM already maps: gclid, fbclid, utm_*),
   // sg_ft and sg_lt carry both touches whole, and current_page is the page the form was filled in on.
   T.attr = function () {
@@ -147,6 +177,14 @@
       o.current_page = here();
       if (ft) o.sg_ft = ft; if (touch('sg_lt')) o.sg_lt = touch('sg_lt');
     } catch (e) {}
+    // the stored ad click fills what the touches left empty, and what is in this page's own address wins over both
+    try {
+      ATTR.forEach(function (k) { if (!o[k] && sgAttr[k]) o[k] = sgAttr[k]; });
+      var q = new URLSearchParams(location.search);
+      ATTR.forEach(function (k) { var v = q.get(k); if (v) o[k] = CLICK.indexOf(k) >= 0 ? String(v).slice(0, 500) : clip(v); });
+      o.first_landing_page = sgAttr.first_landing_page || o.landing_page || here();
+    } catch (e) {}
+    try { o.lead_source_tag = sourceTag(o); } catch (e) {}
     return o;
   };
 
@@ -205,7 +243,12 @@
   document.addEventListener('click', function (ev) {
     try {
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
-      if (a && C.phoneHref && a.getAttribute('href') === C.phoneHref) T.call();
+      if (a && C.phoneHref && a.getAttribute('href') === C.phoneHref) {
+        T.call();
+        // the same tap, named for Tag Manager: which phone link it was (header, hero, sticky-bar, footer ...) and on which page
+        var where = a.getAttribute('data-phone-location') || (a.closest('.hdr,.mnav') ? 'header' : a.closest('.ftr') ? 'footer' : a.closest('.obar') ? 'sticky-bar' : a.closest('.hero,.phero,.chero') ? 'hero' : 'page');
+        window.dataLayer.push({ event: 'phone_click', phone_number: String(C.phoneHref).replace(/^tel:/, ''), click_location: where, page_path: location.pathname });
+      }
       // a "get my price" button: one that opens the popup or jumps to the quote form
       var c = ev.target && ev.target.closest ? ev.target.closest('[data-sg-popup],a[href$="#sg-quote"]') : null;
       if (c) T.quoteStart({ form: c.hasAttribute('data-sg-popup') ? 'popup' : 'quiz' });
