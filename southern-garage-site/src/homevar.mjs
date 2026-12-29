@@ -295,7 +295,7 @@ const ladderSection = ({ dark = true, inc = false, id = 'prices' } = {}) => `<se
 const SMALLEST = BY_AREA[0], SMALLEST_P = priceOf(SMALLEST.slug);
 need(POSTS.some((x) => x.body.includes('3,000 PSI')), 'slab spec (3,000 PSI) in the slab guide');
 need(readFileSync(join(here, 'data.mjs'), 'utf8').includes(`deliveryWeeks: '${SITE.deliveryWeeks}',   // owner, Dec 12 2026`), 'the date of the delivery figure');
-const numbers = ({ h = `Family owned in ${SITE.city}.<br>Building in ${STATES.length} states.`, lead = `We pour the slab and put up the steel ourselves, with one crew and one invoice, from ${SITE.city}, Alabama.`, paper = false, ids = false } = {}) => {
+const numbers = ({ h = `Family owned in ${SITE.city}.<br>Building in ${STATES.length} states.`, lead = `We pour the slab and put up the steel with our own crew, on one quote, from ${SITE.city}, Alabama.`, paper = false, ids = false } = {}) => {
   const tile = (n, unit, what, src, id = '') => `<div class="hv-num__t${rv}"${ids && id ? ` id="${id}"` : ''}><b class="n">${n}${unit ? `<small>${unit}</small>` : ''}</b><span>${what}</span><small class="hv-num__src">${src}</small></div>`;
   return `<section class="sec hv-num${paper ? ' sec--paper' : ''}" id="numbers"><div class="wrap"><div class="sh${rv}"><div><div class="eyebrow">By the numbers</div><h2>${h}</h2></div><p class="lead">${lead}</p></div>
 <div class="hv-num__grid"><div class="hv-num__big${rv}"><div><b class="n">${STATES.length}</b><span>states where we deliver and install</span></div><ul class="hv-num__st" aria-label="The states">${STATES.map((s) => `<li>${s.name}</li>`).join('')}</ul><small class="hv-num__src">Our service areas</small></div>
@@ -463,7 +463,7 @@ const CREW = { set: '/pads/crew-400.webp 400w, /pads/crew-640.webp 640w, /pads/c
 need(readFileSync(join(here, 'local.mjs'), 'utf8').includes(`crew: [1707, '${CREW.alt}']`), 'crew photo');
 const heroC = (p) => `<section class="hv-hc"><div class="wrap hv-hc__grid"><div class="hv-hc__copy">
 <p class="hv-kick"><span>Family owned in ${SITE.city}, Alabama · ${STATES.length} states</span></p>
-<h1>Slab and steel, <span class="o">one crew.</span></h1>
+<h1>Slab and building, <span class="o">on one quote.</span></h1>
 <p class="lead">We pour the slab and put up the steel, on one invoice. Type your size to see its price<span class="hv-hc__more">, then get your whole number in writing, locked for ${SITE.priceLockMonths} months</span>.</p>
 ${finder({ id: 'hvc', variant: 'hero', go: 'See my price', chips: true, placeholder: 'Like 30x40' })}
 <p class="hv-xh__alt hv-hc__alt"><a class="o" href="#sg-quote">Not sure of the size? Answer a few quick questions</a><a class="o hv-hc__tel" href="${SITE.phoneHref}">Or call ${SITE.phone}</a></p>
@@ -733,7 +733,7 @@ const teamPage = (p, team, common) => ({ ...common, path: '/preview/meet-the-tea
 // Each source line is said word for word somewhere on the live site; the build stops if one is gone.
 const LIVE_SRC = ['pages.mjs', 'local.mjs', 'lib.mjs'].map((f) => readFileSync(join(here, f), 'utf8')).join('\n');
 // Each box leads only where the live site states that same fact right where the link lands (checked at build time):
-//   - 4.8 · 345+ Google reviews: the Google listing.
+//   - 4.8 · 348+ Google reviews: the Google listing.
 //   - 15-year warranty: no link. The live site states it only deep inside one size page's spec sheet (24x40, "With every
 //     order"), far from any anchor, so the box is plain text (round 13).
 //   - 6 to 10 weeks: the How it's built page, at the very sentence (a text fragment: browsers scroll to and mark "Typical
@@ -761,7 +761,7 @@ const factBox = (p, f, { src = false } = {}) => {
   return `<li class="hv-pf__i hv-pf__a">${f.href ? `<a class="hv-pf__c" href="${esc(f.href)}"${f.ext ? ' rel="noopener" target="_blank"' : ''}>${inner}</a>` : `<p class="hv-pf__c hv-pf__c--txt">${inner}</p>`}</li>`; };
 // Round 14: three proof blocks that cannot be taken for one another, each from ink, paper, the brand orange and its pale tint.
 //   1 · one elevated card on the paper (ink edge, the site's hard offset shadow): the Google cell leads (wider, pale orange, the
-//       real G, 4.8 and five stars drawn in the brand orange, "345+ Google reviews"), then the three facts, split by hairlines.
+//       real G, 4.8 and five stars drawn in the brand orange, "348+ Google reviews"), then the three facts, split by hairlines.
 //   2 · the dark band of big numerals (round 13), each with its one source line from 600px up.
 //   3 · a full-width band in the pale tint between two ink rules, figures in ink, labels in tracked capitals, thin orange
 //       dividers, running straight into the white price section.
@@ -1075,7 +1075,7 @@ ${productRail(p, { ask: ASK9 })}${ladderSection({ dark: false })}${slabPair(p.sl
     body: `${heroWith(k)}\n${ORDER[k].map((x) => (x in L ? L[x] : x)).join('')}` });
   // Round 22 F10a (Draft 3 only, nothing visible changes): a live control whose accessible name left out its visible words
   // gets a name that starts with them: the payment sizes ("24×30, 24 by 30 by 10"); the reviews' Google summary link is named
-  // by its own words ("Google Reviews 4.8 345+ reviews", its Google mark labelled "Google").
+  // by its own words ("Google Reviews 4.8 348+ reviews", its Google mark labelled "Google").
   { const d3 = pages.find((x) => x.path === '/preview/home-3/'); let n = 0;
     d3.body = d3.body.replace(/(data-fin-size="\d+x\d+" aria-pressed="(?:true|false)" aria-label=")(\d+) by (\d+) by (\d+)"/g, (m, a, w, l, h) => { n++; return `${a}${w}×${l}, ${w} by ${l} by ${h}"`; });
     const rs = 'class="rsum__g" href="' + SITE.mapUrl + '" rel="noopener" target="_blank" aria-label="See our reviews on Google"';

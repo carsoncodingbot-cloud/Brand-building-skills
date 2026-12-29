@@ -114,7 +114,7 @@ export const REVIEWS = [
 ];
 
 // Rating summary as stated on the live site. Keep in step with the real Google listing.
-export const RATING = { value: '4.8', count: '345+', source: 'Google' };
+export const RATING = { value: '4.8', count: '348+', source: 'Google' };
 
 // Real job posts from the company's Facebook page (photos cached locally).
 export const BUILDS = [
