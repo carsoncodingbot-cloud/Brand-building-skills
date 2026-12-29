@@ -27,7 +27,7 @@ for (const p of ['/', '/steel-buildings/30x40', TOWN]) {
 }
 
 console.log('\n3. Old addresses redirect in one hop');
-for (const [from, to] of [['/25x40-steel-garage-overview', '/steel-buildings/25x35'], ['/30x40-steel-garage-overview', '/steel-buildings/30x40'], ['/dealerprogram', '/dealer-program'], ['/location1', '/service-areas']]) {
+for (const [from, to] of [['/25x40-steel-garage-overview', '/sizes-and-prices'], ['/30x40-steel-garage-overview', '/steel-buildings/30x40'], ['/dealerprogram', '/dealer-program'], ['/location1', '/service-areas']]) {
   const r = await head(from); const loc = r.headers.get('location') || '';
   ok(r.status === 301 && new URL(loc, BASE).pathname === to, `${from} -> ${r.status} ${loc}`);
   const r2 = await head(new URL(loc || '/', BASE).pathname); ok(r2.status === 200, `   and ${to} answers ${r2.status} (single hop)`);

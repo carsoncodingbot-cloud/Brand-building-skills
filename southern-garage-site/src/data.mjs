@@ -207,7 +207,7 @@ export const REDIRECTS = [
   ['/alabama', '/steel-buildings/alabama/'], ['/alabama-803069', '/steel-buildings/alabama/'], ['/texas', '/steel-buildings/texas/'],
   ['/louisiana', '/steel-buildings/louisiana/'], ['/kansas', '/steel-buildings/kansas/'], ['/arkansas', '/steel-buildings/arkansas/'], ['/location1', '/service-areas/'],
   ['/dealerprogram', '/dealer-program/'], ['/about', '/about/'], ['/contact', '/contact/'],
-  ['/25x40-steel-garage-overview', '/steel-buildings/25x35/'],   // owner decision pending: no approved 25x40 price yet (see the note in src/redirects.json)
+  ['/25x40-steel-garage-overview', '/sizes-and-prices/'],   // owner decision Dec 28 2026: no 25x40 page, so it goes to sizes and prices (see the note in src/redirects.json)
 ];
 
 // ---------- States: the 17 states Southern Garage installs in (confirmed by the owner) ----------
