@@ -59,7 +59,7 @@ export const clientData = () => `window.SG_PLACES=${JSON.stringify(PLACES.map((p
 
 // ---------- Coverage map ----------
 const stateOf = (ab) => STATES.find((s) => s.ab === ab);
-export function coverageMap({ h = 'Where we build.', lead = `${STATES.length} states, one crew standard. Pick your state for local wind, soil and permit notes, and the cities we have pages for.`, eyebrow = 'Coverage map', id = 'areas', tag = 'h2' } = {}) {
+export function coverageMap({ h = 'Where we build.', lead = `${STATES.length} states, delivered and installed in the price. Pick your state for local wind, soil and permit notes, and the cities we have pages for.`, eyebrow = 'Coverage map', id = 'areas', tag = 'h2' } = {}) {
   const paths = Object.entries(MAP.states).map(([ab, s]) => (s.on
     ? `<path class="map__st on" data-ab="${ab}" d="${s.d}" tabindex="0" role="button" aria-label="${stateOf(ab).name}: show details"/>`
     : `<path class="map__st" d="${s.d}"/>`)).join('');
@@ -86,7 +86,7 @@ const SPOTS = [
   [62, 42, 'Black roof', 'Or any roof color in the 3D designer.'],
   [44.5, 57, 'Roll-up doors', 'Sized to what you park. Add as many as you need.'],
   [62, 60, 'Walk-in door', 'Doors go on the wall that suits your lot.'],
-  [73, 65.8, 'Concrete, poured by us', 'Same crew, same invoice.'],
+  [73, 65.8, 'Concrete by our own crew', 'Same crew, same invoice.'],
 ];
 export const heroSpots = () => `<div class="spots" data-spots data-ox="0" data-oy="72">${SPOTS.map(([x, y, h, p]) => `<button type="button" class="spot" data-x="${x}" data-y="${y}"><i></i><span><b>${h}</b>${p}</span></button>`).join('')}</div>`;
 export const localBar = () => `<div class="lbar" data-local><div class="wrap lbar__in"><p class="lbar__where"><i></i><small data-l="kick">Home base</small><b data-l="place">${HQ.name}, ${HQ.ab}</b></p>
