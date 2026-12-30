@@ -70,7 +70,7 @@ const GET = [
   ['The whole speed-to-lead system', `Our own software, ${NAG} agents deep. It closes the customer from the moment they come in. It is not a chatbot.`],
   ['Hands off', 'You get a text when a customer needs a call, or when something changed before the final purchase order. The rest runs without you.'],
   ['Your CRM and the 3D Builder, connected', 'The system ties straight into any major CRM and into the 3D Builder. Tell us which CRM you run when you apply.'],
-  [`Our crews in ${DEALER.bundleStates} states`, `Slab-and-building bundles in ${DEALER.bundleStates} states, all run by our own crews. One company pours the concrete and puts up the steel.`],
+  [`Bundles in ${DEALER.bundleStates} states`, `Slab-and-building bundles in ${DEALER.bundleStates} states, all scheduled by our team. One company plans the concrete and the steel.`],
   ['White glove on every order', 'Every order is price-checked, the manufacturer is emailed the moment the purchase order is signed, and site photos go onto the thread with one tap.'],
   ['The whole product line', `Steel garages, workshops, barns and carports, made to order. We engineer, deliver and install, in ${STATES.length} states. Typical prices are public on our <a href="/sizes-and-prices/">sizes and prices</a> page.`],
 ];
@@ -90,7 +90,7 @@ export const DEALER_FAQ = [
   ['What do I have to do on a deal?', 'It is hands off. You get a text message when a customer needs a call, or when something changed before the final purchase order goes out.'],
   ['Does it really replace a sales team?', `It costs about what one employee does, and it does the work of ${DEALER.workOf}: the first reply, the answers, the follow-up, the price check, the purchase order and the email to the manufacturer. How you staff around it is your call.`],
   ['Does it work with my CRM?', 'It ties straight into any major CRM, and into the 3D Builder. Tell us which CRM you run on the application.'],
-  ['Where do your crews build?', `Slab-and-building bundles run in ${DEALER.bundleStates} states, all with our own crews. We deliver and install buildings in ${STATES.length} states. On the fit call we tell you what applies to your market.`],
+  ['Where do you offer bundles?', `Slab-and-building bundles run in ${DEALER.bundleStates} states, all scheduled by our team. Buildings are delivered and installed in ${STATES.length} states. On the fit call we tell you what applies to your market.`],
   ['Do I have to stock buildings?', 'No. Every building is made to order, so nothing sits on your lot.'],
   ['Do you promise income?', 'No. Nobody honest can. What you make depends on your market and your work. You get the terms in writing before you pay.'],
 ];
@@ -104,7 +104,7 @@ export const dealerBody = ({ GLOGO }) => `<style>${CSS}</style>
 <div>${breadcrumbs(TRAIL)}<span class="dlr-tag">Dealer program · By application</span>
 <h1>It closes the customer. <span class="o">You get a text.</span></h1>
 <p class="dlr-lead">This is not a chatbot. It is our own speed-to-lead system, and it works every customer <b>from the moment they come in to the final purchase order</b>. Hands off. It costs about what one employee does, and it does the work of ${DEALER.workOf}.</p>
-<ul class="dlr-pts"><li>You get a text when a customer needs a call, or when something changed</li><li>Every order price-checked. The manufacturer emailed the moment it is signed.</li><li>Slab and building in ${DEALER.bundleStates} states, all run by our own crews</li><li>Buy-in from ${usd(DEALER.buyIn)}. Technology ${usd(DEALER.tech)}.</li></ul>
+<ul class="dlr-pts"><li>You get a text when a customer needs a call, or when something changed</li><li>Every order price-checked. The manufacturer emailed the moment it is signed.</li><li>Slab and building in ${DEALER.bundleStates} states, all scheduled by our team</li><li>Buy-in from ${usd(DEALER.buyIn)}. Technology ${usd(DEALER.tech)}.</li></ul>
 <div class="dlr-hero__cta"><a class="btn btn--lg" href="#dlr-apply">Apply now ${ARROW}</a><a class="dlr-link" href="#dlr-team">See it work a lead</a></div></div>
 <div class="sgq dlr-card" id="dlr-apply"><div class="qcard">
 <div class="qhead"><div><h2>Apply for the dealer program</h2><p class="qsub">Six questions · about two minutes · we call you to talk fit and terms</p></div><span class="qmeter" id="dlr-meter" aria-hidden="true"></span></div>
@@ -113,7 +113,7 @@ export const dealerBody = ({ GLOGO }) => `<style>${CSS}</style>
 <div class="qwin"><b>What you are applying for</b><ol class="qstamps" id="dlr-stamps" aria-label="What the dealer program includes"></ol></div>
 <div class="qfoot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Your info is secure &amp; never shared.</div></div></div>
 </div>
-<div class="dlr-stats"><div><b class="n">${AGENTS.length}<small>AI agents</small></b><span>On every lead, start to finish</span></div><div><b class="n">${DEALER.workOf}<small>employees</small></b><span>The work it does, for the cost of one</span></div><div><b class="n">${DEALER.bundleStates}<small>states</small></b><span>Slab and building, our own crews</span></div><a class="dlr-stats__g" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Rated ${RATING.value} on Google from ${RATING.count} reviews"><b class="n">${RATING.value}${GLOGO}</b><span>Google rating, ${RATING.count} reviews</span></a></div>
+<div class="dlr-stats"><div><b class="n">${AGENTS.length}<small>AI agents</small></b><span>On every lead, start to finish</span></div><div><b class="n">${DEALER.workOf}<small>employees</small></b><span>The work it does, for the cost of one</span></div><div><b class="n">${DEALER.bundleStates}<small>states</small></b><span>Slab and building, scheduled for you</span></div><a class="dlr-stats__g" href="${SITE.mapUrl}" rel="noopener" target="_blank" aria-label="Rated ${RATING.value} on Google from ${RATING.count} reviews"><b class="n">${RATING.value}${GLOGO}</b><span>Google rating, ${RATING.count} reviews</span></a></div>
 </div></section>
 
 <section class="dlr-dark dlr-film"><div class="wrap">
@@ -152,7 +152,7 @@ export const dealerBody = ({ GLOGO }) => `<style>${CSS}</style>
 <div class="dlr-shots rv">${shot('s30x40', '30×40×12')}${shot('s40x60', '40×60×14')}${shot('s24x30', '24×30×10')}</div></div></section>
 
 <section class="dlr-dark dlr-cost" id="dlr-cost"><div class="wrap"><div class="sh rv"><div><div class="eyebrow">The investment</div><h2>Two numbers. Said out loud.</h2></div><p class="lead">No “call for pricing”. You know where it starts before you apply.</p></div>
-<div class="dlr-cost__row rv"><div class="dlr-cost__t"><span class="dlr-cost__k">Dealer buy-in</span><span class="dlr-cost__n n">${usd(DEALER.buyIn)}<small>To start</small></span><p>Your place in the program: the product line and our crews behind you.</p></div>
+<div class="dlr-cost__row rv"><div class="dlr-cost__t"><span class="dlr-cost__k">Dealer buy-in</span><span class="dlr-cost__n n">${usd(DEALER.buyIn)}<small>To start</small></span><p>Your place in the program: the product line and our team behind you.</p></div>
 <span class="dlr-cost__plus" aria-hidden="true"><b><i>+</i></b></span>
 <div class="dlr-cost__t"><span class="dlr-cost__k">Technology</span><span class="dlr-cost__n n">${usd(DEALER.tech)}<small>One time</small></span><p>The whole speed-to-lead system, tied into your CRM and the 3D Builder.</p></div></div>
 <p class="dlr-cost__big rv">The cost of one employee. <span class="o">The work of ${DEALER.workOf}.</span></p>
@@ -172,7 +172,7 @@ ${ctaBand('Put the whole system on your leads.', 'Six questions, about two minut
 
 export const dealerPage = (parts) => ({
   path: '/dealer-program/', quiz: false, popup: false,
-  bar: { href: '#dlr-apply', label: 'Apply Now', items: [`${AGENTS.length} AI agents on every lead`, `Slab + building in ${DEALER.bundleStates} states, our own crews`, 'Not a chatbot', `The cost of one employee, the work of ${DEALER.workOf}`, 'Every order price-checked', 'Manufacturer emailed the moment it is signed', 'You get a text when a customer needs a call', 'Ties into your CRM and the 3D Builder', `Buy-in from ${usd(DEALER.buyIn)}`] },
+  bar: { href: '#dlr-apply', label: 'Apply Now', items: [`${AGENTS.length} AI agents on every lead`, `Slab + building in ${DEALER.bundleStates} states, scheduled by our team`, 'Not a chatbot', `The cost of one employee, the work of ${DEALER.workOf}`, 'Every order price-checked', 'Manufacturer emailed the moment it is signed', 'You get a text when a customer needs a call', 'Ties into your CRM and the 3D Builder', `Buy-in from ${usd(DEALER.buyIn)}`] },
   ld: [crumbLD(TRAIL), faqLD(DEALER_FAQ)],
   title: 'Dealer Program With an AI Sales Team | Southern Garage Co.',
   desc: `Not a chatbot. Our own speed-to-lead system works steel building customers from first reply to purchase order. Buy-in from ${usd(DEALER.buyIn)}, technology ${usd(DEALER.tech)}.`,

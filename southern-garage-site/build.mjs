@@ -3,6 +3,7 @@ import { mkdirSync, rmSync, writeFileSync, readFileSync, cpSync, existsSync } fr
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { contentPrint } from './tools/contentprint.mjs';
+import { fillWording } from './src/wording.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, REDIRECTS, STATES, BUNDLES, SIZES, PRICES, PRICE_INFO } from './src/data.mjs';
@@ -27,7 +28,7 @@ writeFileSync(join(dist, 'assets/track.js'), readFileSync(join(root, 'src/track.
 writeFileSync(join(dist, 'assets/guard.js'), minifyJS(readFileSync(join(root, 'src/guard.js'), 'utf8')));   // the form guard (hidden field + Turnstile); see src/guard.js
 writeFileSync(join(dist, 'assets/quiz.js'), minifyJS(readFileSync(join(root, 'src/quiz.js'), 'utf8')));
 writeFileSync(join(dist, 'assets/popup.js'), minifyJS(readFileSync(join(root, 'src/popup.js'), 'utf8')));
-for (const [f, txt] of Object.entries(hvAssets())) writeFileSync(join(dist, 'assets', f), txt);   // home page drafts only (/preview/)
+for (const [f, txt] of Object.entries(hvAssets())) writeFileSync(join(dist, 'assets', f), fillWording(txt, '/'));   // home page drafts only (/preview/)
 writeFileSync(join(dist, 'assets/local.js'), clientData() + '\n' + readFileSync(join(root, 'src/local.js'), 'utf8'));
 
 // /assets/ is cached for a year, so each page asks for its files by content: /assets/site.css?v=<hash>. A deploy that changes
@@ -41,7 +42,7 @@ const out = (path, html) => { const f = path.endsWith('.html') ? join(dist, path
 const seen = new Set(), sm = [], contentPrints = new Map();
 for (const p of [...pages, notFound]) {
   if (seen.has(p.path)) throw new Error('duplicate path ' + p.path); seen.add(p.path);
-  let html = sharpX(page({ ...p, states }));
+  let html = sharpX(fillWording(page({ ...p, states }), p.path));   // each page gets its own wording for the lines that repeat (src/wording.mjs)
   if (p.post) html = p.post(html);   // a page may finish its own markup (used by /preview/home-c/ to add a header button)
   html = versioned(html);
   out(p.path, html);
@@ -94,7 +95,7 @@ writeFileSync(join(dist, 'sitemap.xml'), smIndex);
 const EXPERIMENT = !!(process.env.SG_HERO || process.env.SG_TOWN);
 if (ON_SERVER && ledgerChanged) console.log(`WARNING: ${ledgerChanged} page(s) changed but src/lastmod.json was not committed with the change. They are dated with this commit's date. Run node build.mjs locally and commit src/lastmod.json.`);
 if (!EXPERIMENT && !ON_SERVER && (ledgerChanged || Object.keys(ledger).length !== Object.keys(nextLedger).length)) writeFileSync(ledgerFile, JSON.stringify(Object.fromEntries(Object.keys(nextLedger).sort().map((k) => [k, nextLedger[k]])), null, 1) + '\n');
-writeFileSync(join(dist, 'llms.txt'), `# ${SITE.name}\n\n> Custom steel garages, shops, barns and carports, with the concrete slab poured by the same crew. Based at ${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.zip}. Delivers and installs in ${STATES.length} states: ${STATES.map((s) => s.name).join(', ')}. Phone ${SITE.phone}.\n\n## What a quote covers\n- Slab, steel, delivery and install on one invoice, plus local sales tax\n- Price locked in writing for ${SITE.priceLockMonths} months\n- Free 3D design tool: ${SITE.designToolUrl}\n\n## Key pages\n${[['Bundle packages', '/bundles/'], ['Sizes and prices', '/sizes-and-prices/'], ['Cost guide', '/blog/how-much-does-a-steel-garage-cost/'], ['Concrete slabs', '/concrete-slabs/'], ['How it is built', '/how-its-built/'], ['Financing', '/financing/'], ['Service areas and city pages', '/service-areas/'], ['Guides', '/blog/'], ['Contact', '/contact/']].map(([n, u]) => `- [${n}](${abs(u)})`).join('\n')}\n\n## Typical prices (effective ${PRICE_DATE}, US dollars, plus tax)\n${PRICE_INFO.line} Building only covers the size shown, two garage doors, one walk-in door, delivery and install. Building + slab adds the concrete and is the bundle price. ${PRICE_INFO.extras}\n${SIZES.filter((s) => PRICES[s.slug]).map((s) => `- [${s.w}x${s.l}x${s.h}](${abs(`/steel-buildings/${s.slug}/`)}): two ${s.gd.replace(/′/g, ' ft').replace(/ ×/g, ' x')} garage doors, one walk-in door. Building only ${usd(PRICES[s.slug].only)} plus tax. Building + slab ${usd(PRICES[s.slug].slab)} plus tax.`).join('\n')}\n\n## Bundle packages\nSlab, steel building, doors, delivery and install on one invoice. The bundle price is the building + slab price above.\n${BUNDLES.map((b) => `- [${b.w}x${b.l}x${b.h} bundle](${abs(`/bundles/${b.slug}/`)}): ${b.pitch}`).join('\n')}\n`);
+writeFileSync(join(dist, 'llms.txt'), `# ${SITE.name}\n\n> Custom steel garages, shops, barns and carports, delivered and installed, with the concrete slab lined up and scheduled ahead of the building. Based at ${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.zip}. Serves ${STATES.length} states: ${STATES.map((s) => s.name).join(', ')}. Phone ${SITE.phone}.\n\n## What a quote covers\n- Slab, steel, delivery and install in one written quote, plus local sales tax\n- Price locked in writing for ${SITE.priceLockMonths} months\n- Free 3D design tool: ${SITE.designToolUrl}\n\n## Key pages\n${[['Bundle packages', '/bundles/'], ['Sizes and prices', '/sizes-and-prices/'], ['Cost guide', '/blog/how-much-does-a-steel-garage-cost/'], ['Concrete slabs', '/concrete-slabs/'], ['How it is built', '/how-its-built/'], ['Financing', '/financing/'], ['Service areas and city pages', '/service-areas/'], ['Guides', '/blog/'], ['Contact', '/contact/']].map(([n, u]) => `- [${n}](${abs(u)})`).join('\n')}\n\n## Typical prices (effective ${PRICE_DATE}, US dollars, plus tax)\n${PRICE_INFO.line} Building only covers the size shown, two garage doors, one walk-in door, delivery and install. Building + slab adds the concrete and is the bundle price. ${PRICE_INFO.extras}\n${SIZES.filter((s) => PRICES[s.slug]).map((s) => `- [${s.w}x${s.l}x${s.h}](${abs(`/steel-buildings/${s.slug}/`)}): two ${s.gd.replace(/′/g, ' ft').replace(/ ×/g, ' x')} garage doors, one walk-in door. Building only ${usd(PRICES[s.slug].only)} plus tax. Building + slab ${usd(PRICES[s.slug].slab)} plus tax.`).join('\n')}\n\n## Bundle packages\nSlab, steel building, doors, delivery and install in one written quote. The bundle price is the building + slab price above.\n${BUNDLES.map((b) => `- [${b.w}x${b.l}x${b.h} bundle](${abs(`/bundles/${b.slug}/`)}): ${b.pitch}`).join('\n')}\n`);
 // ---------- robots.txt ----------
 // Every crawler is welcome on every page. The search engines and the AI search / citation crawlers are also named, so there is
 // no doubt they are allowed. They are named in the SAME group as "*": a crawler that finds its own name follows only that

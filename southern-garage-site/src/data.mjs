@@ -110,10 +110,10 @@ export const PHOTOS = {
 // ---------- Building types ----------
 export const TYPES = [
   { slug: 'steel-garages', name: 'Steel garages', short: 'Garages', blurb: 'Single, double and triple-bay garages', photo: 'garage', quiz: 'Garage',
-    h1: 'Custom Steel Garages', title: 'Metal Garage Buildings with Slab', open: '24x30', lead: 'One-, two- and three-bay steel garages with your choice of doors, windows, roof style and colors: slab, steel, delivery and install on one invoice.',
-    why: ['Roll-up or carriage-style garage doors, walk-in doors and windows placed where you want them.', 'Regular, A-frame or vertical roof styles in your choice of colors.', 'Delivered and installed by our crew.'],
+    h1: 'Custom Steel Garages', title: 'Metal Garage Buildings with Slab', open: '24x30', lead: 'One-, two- and three-bay steel garages with your choice of doors, windows, roof style and colors. {{w:covers}}',
+    why: ['Roll-up or carriage-style garage doors, walk-in doors and windows placed where you want them.', 'Regular, A-frame or vertical roof styles in your choice of colors.', '{{w:stack-truck}}'],
     sizes: ['30x35', '30x40', '30x50'],
-    faq: [['How wide is a two-car steel garage?', 'Most two-car garages are 20–24 feet wide; a triple-bay is typically 26–30 feet wide. Length depends on whether you want workshop or storage space behind the vehicles.'], ['Can I add a workshop area to a garage?', 'Yes. Many owners choose a longer building, for example 30 by 50, so the vehicles park in front and the back third works as a shop.'], ['Is this a metal garage kit?', 'No. A kit is the steel shipped to you to put up yourself. We deliver the building and our crew installs it, and the same crew can pour the concrete slab. See how <a href="/steel-garage-kits/">steel garage kits</a> compare with an installed building.'], ['What does prefab mean for a metal garage?', 'Prefab means the frame and panels are made at the manufacturer to your order, then delivered and put up on your land. With us, delivery and install are part of the price.']] },
+    faq: [['How wide is a two-car steel garage?', 'Most two-car garages are 20–24 feet wide; a triple-bay is typically 26–30 feet wide. Length depends on whether you want workshop or storage space behind the vehicles.'], ['Can I add a workshop area to a garage?', 'Yes. Many owners choose a longer building, for example 30 by 50, so the vehicles park in front and the back third works as a shop.'], ['Is this a metal garage kit?', 'No. A kit is the steel shipped to you to put up yourself. Your building is delivered and installed for you, and we can line up the concrete slab ahead of it. See how <a href="/steel-garage-kits/">steel garage kits</a> compare with an installed building.'], ['What does prefab mean for a metal garage?', 'Prefab means the frame and panels are made at the manufacturer to your order, then delivered and put up on your land. With us, delivery and install are part of the price.']] },
   { slug: 'steel-workshops', name: 'Steel workshops', short: 'Workshops', blurb: 'Clear-span, work-ready shops', photo: 'workshop', quiz: 'Workshop / Shop',
     h1: 'Custom Steel Workshops & Shops', title: 'Metal Shop Buildings & Workshops', open: '30x50', lead: 'Clear-span steel workshops with no posts in your way. Room for lifts, benches, welders and equipment, with the height to use them.',
     why: ['Clear-span framing means the whole floor is usable.', 'Taller walls and larger doors for lifts, equipment and trucks.', 'Insulation-ready, and quoted with the slab so it is one number.'],
@@ -125,7 +125,7 @@ export const TYPES = [
     sizes: ['30x20', '30x60', '40x60'],
     faq: [['What is a raised-center barn?', 'A raised-center barn has a taller center aisle with lower side sections, so equipment and hay can move through the middle while stalls or storage sit to the sides.']] },
   { slug: 'steel-carports', name: 'Steel carports', short: 'Carports', blurb: 'Open-air steel cover', photo: 'carport', quiz: 'Carport',
-    h1: 'Steel Carports', lead: 'Open-air steel cover for trucks, cars, boats and equipment. Installed on your site by our crew.',
+    h1: 'Steel Carports', lead: 'Open-air steel cover for trucks, cars, boats and equipment. Delivered and installed on your site, with the install in the price.',
     why: ['Open sides for easy access and airflow.', 'Sized for one vehicle up to a full row of equipment.', 'Can be enclosed later as a garage.'],
     sizes: [],
     faq: [['How much does a 24x40 metal carport cost?', 'A 24×40 carport on 12-foot legs is typically $7,399 plus tax, delivered and installed. These are typical prices, not a quote. Your exact price depends on where the building goes. Price effective December 13, 2026.'], ['Do your carports have posts in the middle?', 'No. Our standard carports are a clear span: one row of legs down each side and nothing in the middle, so you can park anywhere under the roof.'], ['How tall can a carport be?', 'The carports on this page stand on 12-foot legs or 16-foot legs. The 16-foot ones come with double legs or double ladder legs.'], ['Do I need a concrete slab for a carport?', 'Not always. Many carports are anchored to a prepared gravel or concrete pad. We tell you which one fits your site when we quote it.']] },
@@ -168,11 +168,11 @@ export const BUNDLES = [
 ];
 // What every bundle carries. [icon key, name, one plain line]
 export const BUNDLE_STACK = [
-  ['slab', 'Concrete slab', '4″ slab with an 8″ × 8″ turn-down footing, poured by our crew.'],
+  ['slab', 'Concrete slab', '4″ slab with an 8″ × 8″ turn-down footing{{w:stack-slab-tail}}'],
   ['steel', 'Steel building', '14-gauge American steel frame and 29-gauge panels, made to order.'],
   // Accuracy (Dec 20 2026): the typical prices cover two garage doors and one walk-in door. Windows are added to the quote, so they are not named here.
   ['doors', 'Garage and walk-in doors', 'Two garage doors and one walk-in door, placed where you want them.'],
-  ['truck', 'Delivery and install', 'Brought to your property and put up by our own crew.'],
+  ['truck', 'Delivery and install', '{{w:stack-truck}}'],
   ['cube', 'Free 3D design', 'Move the doors, pick the colors and see it before you order.'],
   ['lock', '6-month price lock', 'Your number in writing, good for 6 months.'],
 ];
@@ -231,9 +231,9 @@ export const STEPS = [
   ['Design it', 'Use the 3D design tool, or tell us the size and your ZIP. Either works.'],
   ['Get your quote', 'A detailed quote covering the full cost: slab, steel, doors, delivery and install. In writing, locked for 6 months.'],
   ['Lock it in', 'Confirm your order when you are ready.'],
-  ['We fabricate', 'Your specs go to the manufacturer and your building is built to order.'],
-  ['Delivered & installed', 'If the slab is on your invoice, our crew pours it first. Then we deliver and install your building.'],
-  ['Walk-around', 'We walk it with you before we leave. You tell the truth about it in a review.'],
+  ['Built to order', 'Your specs go to the manufacturer and your building is built to order.'],
+  ['Delivered & installed', '{{w:step-install}}'],
+  ['Walk-around', 'Walk the finished building before the crew leaves. Then tell the truth about it in a review.'],
 ];
 
 export const FAQ_CORE = [
@@ -241,15 +241,15 @@ export const FAQ_CORE = [
   ['What is a clear-span building?', 'A clear-span building has no support posts inside. The roof trusses carry the load across the full width, so the whole floor is usable for parking, work and storage.'],
   ['What is a turn-down footing?', 'The slab is poured thicker along its edge (8″ × 8″) as one piece with the slab, so the walls sit on a solid, monolithic edge instead of a thin slab.'],
   ['Regular, A-frame or vertical roof — which is better?', 'Regular and A-frame are the standard styles. A vertical roof runs the panels from peak to eave so water, leaves and debris shed faster. It is the premium option.'],
-  ['Do I have to be there for the install?', 'No. Most owners choose turnkey: we handle delivery and install, and you get a walk-around at the end.'],
+  ['Do I have to be there for the install?', 'No. Most owners choose turnkey: delivery and install are handled for you, and you walk the finished building at the end.'],
   ['What if I am just looking?', 'Good. Ask for the number and keep it. No harm if it just sits in a drawer.'],
 ];
 
 // ---------- Blog (real, defensible content only. No invented stats. The only prices are the owner's, read from PRICES by the cost guide builder) ----------
 export const POSTS = [
   { slug: 'metal-building-insulation', data: 'insulation', photo: 's30x50', read: 6, date: '2026-12-12', seo: 'Metal Building Insulation: How to Insulate a Steel Building', title: 'Metal building insulation: what stops the sweat, and when to add it',
-    short: 'A metal building sweats when warm, damp air touches steel that is cooler than the air. Insulation keeps that air off the cold steel, so the water does not form. The package we install is 2 inch fiberglass on the walls and roof, and it costs less to add during the build than after.',
-    desc: 'Why metal buildings sweat, four ways to insulate one, and why it costs less during the build. With a real insulated 30x50 we built near Huntsville.', body: '' },
+    short: 'A metal building sweats when warm, damp air touches steel that is cooler than the air. Insulation keeps that air off the cold steel, so the water does not form. The package we offer is 2 inch fiberglass on the walls and roof, and it costs less to add during the build than after.',
+    desc: 'Why metal buildings sweat, four ways to insulate one, and why it costs less during the build. With a real insulated 30x50 from one of our jobs near Huntsville.', body: '' },
   { slug: 'metal-building-with-lean-to', data: 'leanto', photo: 's30x50', read: 6, date: '2026-12-12', seo: 'Metal Building With a Lean-To: Sizes, Open vs. Enclosed', title: 'Adding a lean-to to a metal building: sizes, open or enclosed, and when to do it',
     short: 'A lean-to is a lower roof with one slope along the side of a steel building. Leave it open for covered parking or close it in for more floor space. Two we have built: 15 feet wide down the full 50-foot side of a 30×50×12, and 12 feet wide on a 30×40×12. It costs less to add with the building than later.',
     desc: 'What a lean-to is, how wide and long they run, open or enclosed, what goes under it, and why adding it with the building costs less. With two real builds.', body: '' },
@@ -257,7 +257,7 @@ export const POSTS = [
     short: 'Our 3D designer has 18 colors, and you choose the roof, the walls, the trim and an optional wainscot band separately. Match one color to your house, use the trim to outline the building, and put a darker band at the bottom if your walls are light.',
     desc: 'The 18 colors in our 3D designer, the four parts of a steel building you pick a color for, real color combinations from our builds, and how to choose.', body: '' },
   { slug: 'vertical-roof-vs-a-frame-roof', data: 'roofs', photo: 's30x35', read: 5, date: '2026-12-12', seo: 'Vertical Roof vs. A-Frame Carport Roof: Which One to Pick', title: 'Vertical roof vs. A-frame: which roof goes on a metal garage or carport',
-    short: 'On a vertical roof the steel sheets run from the ridge down to the eave, so water and leaves run straight off. On an A-frame (boxed eave) roof the sheets run the length of the building. We build A-frame roofs on buildings up to 30 feet wide and 35 feet long, and vertical roofs on anything longer or wider.',
+    short: 'On a vertical roof the steel sheets run from the ridge down to the eave, so water and leaves run straight off. On an A-frame (boxed eave) roof the sheets run the length of the building. We offer A-frame roofs on buildings up to 30 feet wide and 35 feet long, and vertical roofs on anything longer or wider.',
     desc: 'Regular, A-frame (boxed eave) and vertical roofs on metal garages and carports: how each sheds water, and which roof each of our nine sizes gets.', body: '' },
   { slug: 'how-tall-should-a-metal-garage-be', data: 'height', photo: 's40x60', read: 5, date: '2026-12-12', seo: 'How Tall Should a Metal Garage Be? Wall and Door Heights', title: 'How tall should a metal garage be? Wall and door heights for trucks, lifts and RVs',
     short: 'Pick the door first, then the wall. A roll-up door needs 2 feet of wall above it, so on our buildings a 10-foot wall takes a door up to 8 feet tall, a 12-foot wall up to 10 feet and a 14-foot wall up to 12 feet. Height cannot be added later.',
@@ -265,9 +265,9 @@ export const POSTS = [
   { slug: 'questions-to-ask-before-buying-a-steel-building', short: 'Ask whether the slab is in the number, whether delivery to your exact address is included, who installs it and what gauge the steel is, then work down the rest of the list. Get every answer in writing.', photo: 'garage', seo: '10 Questions to Ask Before You Buy a Steel Building', title: '10 questions to ask before you buy a steel building', date: '2026-11-16', read: 6,
     desc: 'A checklist for comparing steel building quotes: what is included, who installs, when you pay. And what a straight answer sounds like.',
     body: `<p>Steel building quotes look alike and are not. Use these ten questions to compare them, and write the answers down. A good builder will be glad you asked.</p>
-<h2>1. Is the slab in the number?</h2><p>The concrete is a major cost and the line most quotes leave out. A straight answer names the thickness and footing (for us, a 4″ slab with an 8″ × 8″ turn-down footing) and says whether it is on the same invoice.</p>
+<h2>1. Is the slab in the number?</h2><p>The concrete is a major cost and the line most quotes leave out. A straight answer names the thickness and footing (for us, a 4″ slab with an 8″ × 8″ turn-down footing) and says whether it is in the same written quote.</p>
 <h2>2. Is delivery included?</h2><p>Ask for delivery to your exact address, not “delivery available.”</p>
-<h2>3. Who installs it?</h2><p>The company that sold it, or a stranger they hand you to? One crew from slab to install means one party accountable.</p>
+<h2>3. Who installs it?</h2><p>Ask whose crew puts the building up, whether the install is in the price, and who you call if something is not right. Get the answers in writing before you pay a deposit.</p>
 <h2>4. What gauge are the frame and panels?</h2><p>Lower numbers are thicker steel. Ask for the frame and the panel gauge separately. <a href="/blog/steel-gauge-explained/">Here is what the numbers mean.</a></p>
 <h2>5. Are the drawings engineer-stamped, and for what loads?</h2><p>Wind and snow loads depend on where you build. Ask whether the stamped drawings are a standard set or made for your exact site, which loads they are rated for, and what each one costs. Your permit office says which one it needs.</p>
 <h2>6. What roof load and wind rating are standard?</h2><p>You should get numbers, not adjectives.</p>
@@ -300,12 +300,12 @@ export const POSTS = [
     desc: 'A steel building is only as good as what it sits on. Monolithic slabs, turn-down footings, gravel pads and anchoring explained in plain English.',
     body: `<p>A steel building is only as good as what it sits on. The foundation is also the part that most quotes leave out, so it is worth understanding before you compare prices.</p>
 <h2>The monolithic slab</h2><p>For garages and shops, the standard answer is a concrete slab poured as one piece. Ours is 4 inches thick, 3,000 PSI concrete, poured monolithically with the footing.</p>
-<h2>How thick should the slab be?</h2><p>For a garage or shop that holds cars, pickups and tools, we pour 4 inches with the thickened edge described below. A vehicle lift, heavy equipment or a commercial floor can call for a thicker slab, or thicker concrete just where the load sits. Lift makers publish the concrete their lift needs. Tell us what is going on the floor before the pour, because after is too late.</p>
+<h2>How thick should the slab be?</h2><p>For a garage or shop that holds cars, pickups and tools, our standard slab is 4 inches with the thickened edge described below. A vehicle lift, heavy equipment or a commercial floor can call for a thicker slab, or thicker concrete just where the load sits. Lift makers publish the concrete their lift needs. Tell us what is going on the floor before the pour, because after is too late.</p>
 <h2>The turn-down footing</h2><p>Along the edge of the slab, the concrete is poured thicker and deeper (an 8″ × 8″ turn-down) so the walls sit on a solid edge instead of a thin slab. Wedge anchors then tie the steel to the concrete at regular intervals.</p>
 <h2>Gravel pads and earth anchors</h2><p>Lighter structures like carports can often be anchored to a compacted gravel pad with earth anchors driven into the ground. Whether that is allowed for your building depends on its size, your soil and local code.</p>
 <h2>Site prep matters</h2><p>The ground has to be level, compacted and accessible. Slope, trees, soft soil and tight access all add work before a single anchor goes in.</p>
-<h2>Cure time</h2><p>Concrete needs time to cure before heavy loads go on it. Your installer should schedule the building install after the slab has cured.</p>
-<h2>Ask this</h2><p>When you compare quotes: is the slab in the number, who pours it, and who is responsible if it is not level? One crew and one invoice for the slab and the steel removes that gap. <a href="/how-its-built/">See how it all goes together.</a></p>` },
+<h2>Cure time</h2><p>Concrete needs time to cure before heavy loads go on it. The building install should be scheduled after the slab has cured. We set both dates with that in mind.</p>
+<h2>Ask this</h2><p>When you compare quotes: is the slab in the number, who pours it, and who is responsible if it is not level? Having one company plan the slab and the steel together, in one written quote, closes that gap. <a href="/how-its-built/">See how it all goes together.</a></p>` },
   { slug: 'clear-span-vs-post-frame', short: 'A clear-span steel building has no posts inside, so the whole floor is usable. A post-frame building stands on posts and often costs less up front, but the posts can limit how you use the floor.', photo: 's30x60', seo: 'Metal Building vs Pole Barn: Clear-Span Steel vs Post-Frame', title: 'Metal building vs. pole barn: clear-span steel and post-frame compared', date: '2026-12-10', read: 4,
     desc: 'A clear-span metal building has no posts inside. A pole barn stands on posts set in the ground. How the two compare for garages, shops and barns.',
     body: `<p>If you are shopping for a garage, shop or barn, you will see two common construction styles: a clear-span metal building and a post-frame building, which most people call a pole barn. They look similar from the road and behave very differently.</p>
@@ -382,7 +382,7 @@ export const LAYOUT_GROUPS = [
   { id: 'big-door', nav: 'RV & big doors', name: 'Camper bays and big-door shops', lead: '14-foot walls and 12-foot doors for campers, tall trailers and equipment.' },
   { id: 'one-door', nav: 'One door', name: 'One roll-up door', lead: 'A single roll-up door and a walk-in door on a smaller building.' },
   { id: 'two-door', nav: 'Two doors', name: 'Two roll-up doors on the front', lead: 'Two doors side by side on the front wall and a walk-in door on the side.' },
-  { id: 'insulated', nav: 'Insulated', name: 'Two-door garages, insulated', lead: 'The two-door garage with insulation put on by our crew while the building goes up.',
+  { id: 'insulated', nav: 'Insulated', name: 'Two-door garages, insulated', lead: 'The two-door garage with insulation put on while the building goes up.',
     // The 60-foot version at 12-foot walls has insulated prices and no drawing yet: price lines only, never a made-up picture.
     also: [['30×60×12', 'two 10′ × 10′ doors and 2-inch fiberglass on the full building', '$21,299', '2-inch fiberglass, full building'], ['30×60×12', 'two 10′ × 10′ doors and double bubble in the roof only', '$17,299', 'Double bubble, roof only']] },
   { id: 'walk-in', nav: 'Walk-in doors', name: 'Walk-in doors and windows, no roll-up doors', lead: 'For a workshop, storage or a hobby room: walk-in doors and windows, priced plain or insulated.' },

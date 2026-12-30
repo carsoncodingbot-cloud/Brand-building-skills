@@ -80,7 +80,7 @@
       if (!ab) res.innerHTML = 'We couldn’t place ZIP <b>' + z + '</b>. Call ' + tel + ' and we’ll tell you straight.';
       else if (ab === 'FL') res.innerHTML = 'That is a <b>Florida</b> ZIP. Call ' + tel + ' and we’ll tell you straight.';
       else if (S[ab]) {
-        res.innerHTML = '<b class="yes">Yes.</b> We deliver and install in <b>' + S[ab] + '</b>. <a href="' + quote + '">Get my price →</a>';
+        res.innerHTML = '<b class="yes">Yes.</b> We serve <b>' + S[ab] + '</b>, delivered and installed. <a href="' + quote + '">Get my price →</a>';
         var h = $('.st[data-state="' + ab + '"]'); if (h) h.classList.add('hit');
         document.dispatchEvent(new CustomEvent('sg:state', { detail: ab })); if (window.SGQ) window.SGQ.preset({ zip: z });
       }

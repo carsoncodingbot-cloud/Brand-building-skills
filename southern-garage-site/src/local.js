@@ -37,7 +37,7 @@
   $$('[data-local]').forEach(function (el) {
     where(function (l) {
       if (!l) return; var p = l.p, set = function (k, v) { var n = $('[data-l=' + k + ']', el); if (n) n.textContent = v; };
-      set('kick', 'We build near'); set('place', l.label); set('say', 'Delivered and installed across ' + p.county + (/ County| Parish|city$/i.test(p.county) ? '' : ' County') + ' by our own crew.');
+      set('kick', 'We serve'); set('place', l.label); set('say', 'Delivered and installed across ' + p.county + (/ County| Parish|city$/i.test(p.county) ? '' : ' County') + '.');
       var a = $('[data-l=link]', el); if (a) { a.setAttribute('href', a.getAttribute('href').replace(window.SG_HQ, p.key)); $('span', a).textContent = p.name + ' page'; }
       el.classList.add('is-geo');
     });

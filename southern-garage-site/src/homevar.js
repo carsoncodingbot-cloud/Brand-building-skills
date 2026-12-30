@@ -1088,7 +1088,7 @@
       if (c.near) { var tw = c.alt.name.replace(/ garage$/, '');
         /* Round 22 F6: the closest standard size's own prices, read from its card as the card prints them, after its name */
         /* Round 25a A6: one lead in the line (the phone's short one under 768px), so the answer is said once */
-        nearLd = { l: '<span class="hv-say__l">We build <b class="n">' + xs(tw) + '</b> to order. Closest standard size: </span>', s: '<span class="hv-say__s">Closest to <b class="n">' + xs(tw) + '</b>: </span>' };
+        nearLd = { l: '<span class="hv-say__l">We offer <b class="n">' + xs(tw) + '</b> to order. Closest standard size: </span>', s: '<span class="hv-say__s">Closest to <b class="n">' + xs(tw) + '</b>: </span>' };
         h = (narrow.matches ? nearLd.s : nearLd.l) + name + (ps.length ? ' · ' + ps.join(' · ') + ' · plus tax' : '') + '.';
         o = c.alt.o; pick = c.alt.name; lab = 'Price my <span class="hv-nw">' + xs(tw) + '</span>';
       } else {

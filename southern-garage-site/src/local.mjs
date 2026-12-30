@@ -59,7 +59,7 @@ export const clientData = () => `window.SG_PLACES=${JSON.stringify(PLACES.map((p
 
 // ---------- Coverage map ----------
 const stateOf = (ab) => STATES.find((s) => s.ab === ab);
-export function coverageMap({ h = 'Where we build.', lead = `${STATES.length} states, one crew standard. Pick your state for local wind, soil and permit notes, and the cities we have pages for.`, eyebrow = 'Coverage map', id = 'areas', tag = 'h2' } = {}) {
+export function coverageMap({ h = 'Where we deliver.', lead = `${STATES.length} states, one standard. Pick your state for local wind, soil and permit notes, and the cities we have pages for.`, eyebrow = 'Coverage map', id = 'areas', tag = 'h2' } = {}) {
   const paths = Object.entries(MAP.states).map(([ab, s]) => (s.on
     ? `<path class="map__st on" data-ab="${ab}" d="${s.d}" tabindex="0" role="button" aria-label="${stateOf(ab).name}: show details"/>`
     : `<path class="map__st" d="${s.d}"/>`)).join('');
@@ -68,13 +68,13 @@ export function coverageMap({ h = 'Where we build.', lead = `${STATES.length} st
   const [hx, hy] = MAP.hq;
   const hq = `<a href="${HQ.path}" class="map__hq" aria-label="${SITE.city}, Alabama: our home base"><circle class="map__pulse" cx="${hx}" cy="${hy}" r="7"/><circle cx="${hx}" cy="${hy}" r="6.5"/><text x="${hx + 13}" y="${hy + 4.5}">${SITE.city}</text></a>`;
   const panels = STATES.map((s) => { const info = STATE_INFO[s.slug], cities = placesIn(s.slug);
-    return `<article class="map__panel${s.ab === 'AL' ? ' on' : ''}" data-panel="${s.ab}"><p class="map__kick"><span class="n">${s.ab}</span>We install here</p><h3>${s.name}</h3><p class="map__blurb">${info.blurb}</p>
+    return `<article class="map__panel${s.ab === 'AL' ? ' on' : ''}" data-panel="${s.ab}"><p class="map__kick"><span class="n">${s.ab}</span>In our service area</p><h3>${s.name}</h3><p class="map__blurb">${info.blurb}</p>
 <ul class="map__tags">${info.conds.slice(0, 3).map(([t, hh]) => `<li><b>${t}</b>${hh}</li>`).join('')}</ul>
 <p class="map__sub">Local pages</p>${moreList(cities.map((c) => `<a class="chip chip--go" href="${c.path}">${c.name}</a>`), { show: 9 })}
 <a class="btn" href="/steel-buildings/${s.slug}/">Steel buildings in ${s.name} ${ARROW}</a></article>`; }).join('');
   return `<section class="sec sec--dark2 cov" id="${id}"><div class="wrap"><div class="sh sh--pair rv"><div><div class="eyebrow">${eyebrow}</div><${tag}>${h}</${tag}></div><p class="lead">${lead}</p></div>
-<div class="cov__grid rv" data-map><div class="cov__map"><svg class="map" viewBox="0 0 ${MAP.w} ${MAP.h}" role="group" aria-label="Map of the ${STATES.length} states where Southern Garage delivers and installs">${paths}${labels}${dots}${hq}</svg>
-<p class="cov__key"><span><i class="k-hq"></i>${SITE.city}, AL: home base</span><span><i class="k-city"></i>City with a local page</span><span><i class="k-on"></i>States we install in</span></p></div>
+<div class="cov__grid rv" data-map><div class="cov__map"><svg class="map" viewBox="0 0 ${MAP.w} ${MAP.h}" role="group" aria-label="Map of the ${STATES.length} states Southern Garage serves">${paths}${labels}${dots}${hq}</svg>
+<p class="cov__key"><span><i class="k-hq"></i>${SITE.city}, AL: home base</span><span><i class="k-city"></i>City with a local page</span><span><i class="k-on"></i>States we serve</span></p></div>
 <div class="cov__side"><div class="zip zip--bar" data-zip-main><form class="zip__row" data-zip><label class="sr" for="zipin">Your ZIP code</label><input id="zipin" inputmode="numeric" maxlength="5" placeholder="Your ZIP code" autocomplete="postal-code"><button class="btn" type="submit">Check</button></form><div class="zip__res" aria-live="polite"></div></div>
 <label class="cov__pick"><span class="sr">Choose a state</span><select data-map-pick>${STATES.map((s) => `<option value="${s.ab}"${s.ab === 'AL' ? ' selected' : ''}>${s.name}</option>`).join('')}</select></label>
 <div class="map__panels">${panels}</div></div></div></div></section>`;
@@ -86,15 +86,15 @@ const SPOTS = [
   [62, 42, 'Black roof', 'Or any roof color in the 3D designer.'],
   [44.5, 57, 'Roll-up doors', 'Sized to what you park. Add as many as you need.'],
   [62, 60, 'Walk-in door', 'Doors go on the wall that suits your lot.'],
-  [73, 65.8, 'Concrete, poured by us', 'Same crew, same invoice.'],
+  [73, 65.8, 'Concrete slab', '{{w:spot-slab}}'],
 ];
 export const heroSpots = () => `<div class="spots" data-spots data-ox="0" data-oy="72">${SPOTS.map(([x, y, h, p]) => `<button type="button" class="spot" data-x="${x}" data-y="${y}"><i></i><span><b>${h}</b>${p}</span></button>`).join('')}</div>`;
 export const localBar = () => `<div class="lbar" data-local><div class="wrap lbar__in"><p class="lbar__where"><i></i><small data-l="kick">Home base</small><b data-l="place">${HQ.name}, ${HQ.ab}</b></p>
-<p class="lbar__say" data-l="say">Slab, steel, delivery and install by our own crew.</p>
+<p class="lbar__say" data-l="say">{{w:lbar-say}}</p>
 <a class="lbar__go" data-l="link" href="${HQ.path}"><span>${HQ.name} page</span> ${ARROW}</a></div></div>`;
 
 // ---------- Real slab photos (public/pads; originals in photos-src/pads) ----------
-const PADS = { trowel: [914, 'Power trowel on a freshly poured concrete slab with the crew in the background'], stubs: [936, 'Finished concrete slab with plumbing stub-ups and an entry apron on red clay'], crew: [1707, 'Southern Garage crew working a formed concrete pad cut into red clay under a blue sky'], edge: [1963, 'Freshly poured concrete slab with a thickened edge in front of pines'],
+const PADS = { trowel: [914, 'Power trowel on a freshly poured concrete slab with the crew in the background'], stubs: [936, 'Finished concrete slab with plumbing stub-ups and an entry apron on red clay'], crew: [1707, 'A concrete crew working a formed pad cut into red clay under a blue sky'], edge: [1963, 'Freshly poured concrete slab with a thickened edge in front of pines'],
   rain: [1504, 'Wet concrete slab and apron after rain, with pines behind'], 'joints-field': [1152, 'New concrete slab with saw-cut control joints in an open field'], joints: [1200, 'Concrete slab with saw-cut control joints in evening light'], yard: [1104, 'New slab with stub-ups inside a fenced back yard'], apron: [1080, 'Slab and entry apron in a fenced yard at sunset'] };
 // Width over height. A row of photos sized by this ratio comes out the same height with nothing cropped.
 export const padRatio = (k) => +(1600 / PADS[k][0]).toFixed(4);
@@ -102,10 +102,10 @@ export const padSrc = (k, w = 1600) => `/pads/${k}-${w}.webp`;
 // A job photo with the brand tag and a word set over it.
 export const shot = (k, word, line, { cls = '', eager = false, sizes = '(max-width:900px) 100vw, 50vw', tag = 'Job photo' } = {}) => `<figure class="shot ${cls}" style="--ar:1600/${PADS[k][0]}"><img src="${padSrc(k)}" srcset="${padSrc(k, 800)} 800w, ${padSrc(k)} 1600w" sizes="${sizes}" alt="${esc(PADS[k][1])}" width="1600" height="${PADS[k][0]}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}><figcaption><small>Southern Garage Co. · ${tag}</small>${word ? `<b>${word}</b>` : ''}${line ? `<span>${line}</span>` : ''}</figcaption></figure>`;
 
-export const slabSection = () => `<section class="sec slab" id="concrete"><div class="wrap"><div class="sh sh--pair rv"><div><div class="eyebrow">Concrete</div><h2>We pour the slab, too.</h2></div><p class="lead">Formed, poured, troweled and cut by our own crew before the steel arrives, to the same plans the building is made from.</p></div>
-<div class="slab__grid"><div class="slab__main rv">${shot('crew', 'Poured by us.', 'Our crew on a slab, before the steel arrives.', { sizes: '(max-width:900px) 100vw, 46vw' })}</div>
-<div class="slab__side rv"><ul class="checks slab__checks"><li><span><b>4″ slab, 8″ × 8″ turn-down footing.</b> Poured as one piece.</span></li><li><span><b>Formed to the building’s plans.</b> Door openings and anchor lines land where the frame needs them.</span></li><li><span><b>Same crew stands the steel.</b> Nobody to chase, nothing to line up.</span></li></ul><div class="slab__pair">${shot('trowel', '', 'Troweled smooth', { sizes: '(max-width:900px) 50vw, 24vw' })}${shot('joints', '', 'Joints cut', { sizes: '(max-width:900px) 50vw, 24vw' })}</div>
-<div class="phero__cta"><a class="btn" href="/concrete-slabs/">How we pour a slab ${ARROW}</a><a class="btn btn--ghost" href="/#sg-quote">Price slab + building</a></div></div></div></div></section>`;
+export const slabSection = () => `<section class="sec slab" id="concrete"><div class="wrap"><div class="sh sh--pair rv"><div><div class="eyebrow">Concrete</div><h2>{{w:slab-h}}</h2></div><p class="lead">{{w:slab-lead}}</p></div>
+<div class="slab__grid"><div class="slab__main rv">${shot('crew', '{{w:slab-cap-b}}', '{{w:slab-cap}}', { sizes: '(max-width:900px) 100vw, 46vw' })}</div>
+<div class="slab__side rv"><ul class="checks slab__checks"><li><span><b>4″ slab, 8″ × 8″ turn-down footing.</b> Poured as one piece.</span></li><li><span><b>Formed to the building’s plans.</b> Door openings and anchor lines land where the frame needs them.</span></li><li><span><b>Scheduled with your building.</b> {{w:slab-check}}</span></li></ul><div class="slab__pair">${shot('trowel', '', 'Troweled smooth', { sizes: '(max-width:900px) 50vw, 24vw' })}${shot('joints', '', 'Joints cut', { sizes: '(max-width:900px) 50vw, 24vw' })}</div>
+<div class="phero__cta"><a class="btn" href="/concrete-slabs/">How the slab is done ${ARROW}</a><a class="btn btn--ghost" href="/#sg-quote">Price slab + building</a></div></div></div></div></section>`;
 
 // ---------- The six steps, arriving on a phone ----------
 const NOTES = ['Your 3D design is saved. Size, doors and colors are all on file.', 'Your quote is ready: slab, steel, doors, delivery and install on one page.', `Order confirmed. Your price is locked in writing for ${SITE.priceLockMonths} months.`, 'Your building is in fabrication, made to your order.', 'The crew is on site today. Steel is going up.', 'All done. Ready for your walk-around?'];

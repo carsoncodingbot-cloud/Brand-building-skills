@@ -113,11 +113,11 @@ const GROUPS = [
     ['/', 'What if I am just looking?'],
   ]],
   ['concrete', 'Concrete and site', [
-    ['/concrete-slabs/', 'Do you pour the concrete slab, or do I have to find someone?'],
+    ['/concrete-slabs/', 'Who pours the slab, and do I have to find them?'],
     // The footing size is left out here: /concrete-slabs/ says footings are set per building and site (see the report).
     ['/', 'What is a turn-down footing?', { fix: [[' (8″ × 8″) as one piece', ', as one piece']] }],
     ['/concrete-slabs/', 'Can you put a building on a slab I already have?'],
-    ['/concrete-slabs/', 'What weather can you pour concrete in?'],
+    ['/concrete-slabs/', 'What weather can concrete be poured in?'],
     ['/concrete-slabs/', 'How long after the pour does the steel go up?'],
     ['/steel-carports/', 'Do I need a concrete slab for a carport?'],
   ]],
@@ -127,12 +127,12 @@ const GROUPS = [
   ]],
   ['install', 'Delivery and install', [
     ['#quote-check', 'Is delivery included?'],
-    ['#quote-check', 'Who installs it?'],
+    ['#quote-check', 'Is the install included?'],
     ['/', 'Do I have to be there for the install?'],
     ['/steel-garages/', 'What does prefab mean for a metal garage?'],
     ['/steel-garage-kits/', 'Do you sell steel garage kits?'],
     ['/steel-garage-kits/', 'What does a steel garage kit leave out?'],
-    ['/steel-garage-kits/', 'How long does a kit take to put up compared with your crew?'],
+    ['/steel-garage-kits/', 'How long does a kit take to put up compared with an installed building?'],
     ['/steel-garage-kits/', 'Can you install a kit I already bought?'],
   ]],
   ['building', 'The building', [
@@ -182,7 +182,7 @@ const harvest = (pages, quoteCheck) => {
 
 // "Most asked": six questions already in the list below. Each card is a short link that jumps to its answer in the group below
 // and opens it (trust.js); the answer is not repeated.
-const TOP = ['How much does a steel building cost?', 'Do you pour the concrete slab, or do I have to find someone?', 'Are permits and plans included?', 'What do the two prices include?', 'How long is the price good?', 'Who installs it?'];
+const TOP = ['How much does a steel building cost?', 'Who pours the slab, and do I have to find them?', 'Are permits and plans included?', 'What do the two prices include?', 'How long is the price good?', 'Is the install included?'];
 const faqPage = (p) => {
   const trail = [['Home', '/'], ['Questions', '/preview/faq/']];
   const groups = harvest(p.pages, p.quoteCheck), all = groups.flatMap(([, , items]) => items);

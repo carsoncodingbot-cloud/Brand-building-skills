@@ -25,7 +25,7 @@ const ITEMS = ORDER.map((k) => BUNDLE_STACK.find(([x]) => x === k)).map(([k, h, 
 if (ITEMS.length !== 6) throw new Error('stackvar: the section says "Six things" and BUNDLE_STACK has ' + ITEMS.length);
 
 // The heading block of the live section, word for word.
-const copy = (cls = '') => `<div class="sv-copy ${cls}"><div class="eyebrow">What you get</div><h2>Six things.<br>One invoice.</h2><p class="lead">Most quotes stop at the steel and leave you to find a concrete crew. Every number we write covers all six.</p><div class="sv-cta"><a class="btn" href="/#sg-quote">Get my number ${ARROW}</a><a class="btn btn--ghost" href="/bundles/">See the bundles</a></div></div>`;
+const copy = (cls = '') => `<div class="sv-copy ${cls}"><div class="eyebrow">What you get</div><h2>Six things.<br>{{w:stack-h2}}</h2><p class="lead">{{w:stack-lead}}</p><div class="sv-cta"><a class="btn" href="/#sg-quote">Get my number ${ARROW}</a><a class="btn btn--ghost" href="/bundles/">See the bundles</a></div></div>`;
 // keep "29-gauge" and "6-month" on one line: a break after the hyphen reads as a typo on a phone
 const nw = (t) => t.replace(/(\d+-(?:gauge|month)|\d+″ × \d+″)/g, '<span class="sv-nw">$1</span>');
 const text = (it) => `<div class="sv-tx"><b>${nw(it.h)}</b><p>${nw(it.d)}</p></div>`;
@@ -35,10 +35,10 @@ const path = () => `<div class="sv-g"><p class="sv-g__lb">Before you order</p><o
 const OPTIONS = [
   ['Same layout, better icons', 'The layout you have now, with drawn-to-a-grid icons on a soft orange tile in place of the black ones.',
     () => `<div class="sv-split">${copy()}<ol class="sv-a">${ITEMS.map((it) => `<li><span class="sv-a__ic">${DUO[it.k]}</span>${text(it)}<span class="sv-a__n n">${it.n}</span></li>`).join('')}</ol></div>`],
-  ['The invoice', 'The promise drawn as the thing itself: one invoice, six lines, every line marked included.',
-    () => `<div class="sv-split">${copy()}<div class="sv-c"><div class="sv-c__pp"><div class="sv-c__hd"><span>Invoice</span><span>Southern Garage Co.</span></div>
+  ['The quote', 'The promise drawn as the thing itself: one quote, six lines, every line marked included.',
+    () => `<div class="sv-split">${copy()}<div class="sv-c"><div class="sv-c__pp"><div class="sv-c__hd"><span>Quote</span><span>Southern Garage Co.</span></div>
 <ol class="sv-c__ls">${ITEMS.map((it) => `<li><span class="sv-c__n n">${it.n}</span>${text(it)}<span class="sv-c__ok">${CHECK}Included</span></li>`).join('')}</ol>
-<div class="sv-c__tot"><span>Line items <b class="n">6</b></span><span>Invoices <b class="n">1</b></span></div></div></div></div>`],
+<div class="sv-c__tot"><span>Line items <b class="n">6</b></span><span>Quotes <b class="n">1</b></span></div></div></div></div>`],
   ['Picture and checklist', 'A building picture beside a tight checklist, so the eye lands on the product first.',
     () => `${copy('sv-copy--top')}<div class="sv-e"><div class="sv-e__ph">${photo('s30x40', { sizes: '(max-width:900px) 100vw, 600px' })}</div><ul class="sv-e__ls">${ITEMS.map((it) => `<li><span class="sv-e__ok">${CHECK}</span>${text(it)}</li>`).join('')}</ul></div>
 <p class="note sv-e__note">The picture is an illustration made from our 3D drawings, not a photo of a customer’s job.</p>`],
@@ -46,8 +46,8 @@ const OPTIONS = [
     () => `${copy('sv-copy--top')}<ul class="sv-b">${ITEMS.map((it) => `<li><span class="sv-b__ic">${DUO[it.k]}</span>${text(it)}</li>`).join('')}</ul>`],
   ['Big numbers', 'No icons at all: large orange numerals, heavy titles and thin rules.',
     () => `${copy('sv-copy--top')}<ol class="sv-d">${ITEMS.map((it) => `<li><span class="sv-d__n n" aria-hidden="true">${it.n}</span>${text(it)}</li>`).join('')}</ol>`],
-  ['One clean card', 'One white card, six quiet rows with line icons, and the invoice line at the bottom.',
-    () => `<div class="sv-split">${copy()}<div class="sv-f"><ul>${ITEMS.map((it) => `<li><span class="sv-f__ic">${LINE[it.k]}</span>${text(it)}<span class="sv-f__ok">${CHECK}</span></li>`).join('')}</ul><p class="sv-f__ft">${RECEIPT}<span>All six on <b>one invoice</b>.</span></p></div></div>`],
+  ['One clean card', 'One white card, six quiet rows with line icons, and the quote line at the bottom.',
+    () => `<div class="sv-split">${copy()}<div class="sv-f"><ul>${ITEMS.map((it) => `<li><span class="sv-f__ic">${LINE[it.k]}</span>${text(it)}<span class="sv-f__ok">${CHECK}</span></li>`).join('')}</ul><p class="sv-f__ft">${RECEIPT}<span>All six in <b>{{w:stack-foot}}</b>.</span></p></div></div>`],
   ['The order it happens', 'A numbered path in two parts, with no icons, and no picture.',
     () => `<div class="sv-split">${copy()}${path()}</div>`],
   ['The order it happens, with the picture', 'Your winner: the numbered path beside the building picture, now with a concrete driveway leading up to the doors. This is the one on home page Draft 3.',

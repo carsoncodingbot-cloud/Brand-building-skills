@@ -791,7 +791,7 @@ var ps = $$('.cprice > div:not(.hv-tmp__q)', card).filter(function () { return !
 lb = /^Building \+ slab$/i.test(lb) ? 'with our slab' : lb.charAt(0).toLowerCase() + lb.slice(1);
 return /, from$/.test(lb) ? 'from <b class="n">' + esc(v) + '</b> ' + esc(lb.replace(/, from$/, '')) : '<b class="n">' + esc(v) + '</b>' + (i === 0 && n > 1 ? '<span class="hv-ab__pl1"> ' + esc(lb) + '</span>' : ' ' + esc(lb)); });
 if (c.near) { var tw = c.alt.name.replace(/ garage$/, '');
-nearLd = { l: '<span class="hv-say__l">We build <b class="n">' + xs(tw) + '</b> to order. Closest standard size: </span>', s: '<span class="hv-say__s">Closest to <b class="n">' + xs(tw) + '</b>: </span>' };
+nearLd = { l: '<span class="hv-say__l">We offer <b class="n">' + xs(tw) + '</b> to order. Closest standard size: </span>', s: '<span class="hv-say__s">Closest to <b class="n">' + xs(tw) + '</b>: </span>' };
 h = (narrow.matches ? nearLd.s : nearLd.l) + name + (ps.length ? ' · ' + ps.join(' · ') + ' · plus tax' : '') + '.';
 o = c.alt.o; pick = c.alt.name; lab = 'Price my <span class="hv-nw">' + xs(tw) + '</span>';
 } else {
